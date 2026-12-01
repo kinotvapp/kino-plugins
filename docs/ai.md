@@ -176,6 +176,18 @@ Antes de escribir nada:
 9. Para el botón Compartir (va en todo plugin, mira las reglas), lee https://kinotvapp.github.io/kino-plugins/share/ y
    copia la forma de Megaplay (su repositorio kino-plugin-megaplay, src/browse/share.js y
    test/share.test.mjs).
+10. Desde apiVersion 28 hasta 35 (el máximo es 35, Kino 0.9.94; los apiVersion válidos van de 1 a 35) lee solo lo que uses y
+    nunca subas tu apiVersion de más. Qué leer: la bóveda `kino.vault` (28, Kino 0.9.90, requiere identity): https://kinotvapp.github.io/kino-plugins/vault/;
+    `go.searchScreen` y `go.relinkTelegram` (29), y `go.uninstallPlugin` y el color `success` (31): https://kinotvapp.github.io/kino-plugins/screens/;
+    `kino.plugins.setup`/`setupStatus` (30, Kino 0.9.91), federación (`consumes` por autor, `kino.plugins.callAll`/`providers`,
+    `origin` en una tarjeta), la capacidad `manage` y los paquetes (31, Kino 0.9.93): https://kinotvapp.github.io/kino-plugins/protocol/; la cola de música
+    `kino.player.queue` y el export `upNext` (32): https://kinotvapp.github.io/kino-plugins/music/; `go.applyImageTheme` (33): https://kinotvapp.github.io/kino-plugins/customize/; el rol
+    `resolver` y `embed` en `resolve()` (34): https://kinotvapp.github.io/kino-plugins/resolver/; y de Kino 0.9.94 (35): el widget del Home (`homeWidget` y el
+    export `widget()`), `go.addShortcut`, `go.episode`, `go.searchHere` (`go.search` con `q` vacío), `screen.insets`,
+    `screen.caps`, `scaffold.immersive`, `focusDetails`, `focusData.id`/`logo` y `focusSlot` "logo": https://kinotvapp.github.io/kino-plugins/screens/;
+    `job.plugins` (una tarea llama a otros plugins): https://kinotvapp.github.io/kino-plugins/jobs-and-shared/; `shareCatalog` (manifiesto): https://kinotvapp.github.io/kino-plugins/manifest/;
+    `catalogLarge` (1.000.000 de ítems y 512 MiB, sin apiVersion nuevo): https://kinotvapp.github.io/kino-plugins/catalog/; `gunzip` hasta 15 MB y
+    `timeoutsMs.upNext`: https://kinotvapp.github.io/kino-plugins/engine-limits/. Todo esto está resumido en https://kinotvapp.github.io/kino-plugins/changelog/.
 
 Lo que quiero:
 - Fuente: <<< el sitio o la API, p. ej. https://example.com >>>

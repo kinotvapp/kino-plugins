@@ -168,6 +168,19 @@ Before writing anything:
 9. For the Share button (it goes in every plugin, see the rules), read https://kinotvapp.github.io/kino-plugins/en/share/
    and copy Megaplay's shape (its kino-plugin-megaplay repository, src/browse/share.js and
    test/share.test.mjs).
+10. From apiVersion 28 up to 35 (the maximum is 35, Kino 0.9.94; valid apiVersion values run from 1 to 35) read only what
+    you use and never raise your apiVersion more than needed. What to read: the vault `kino.vault` (28, Kino 0.9.90, needs
+    identity): https://kinotvapp.github.io/kino-plugins/en/vault/; `go.searchScreen` and `go.relinkTelegram` (29), and `go.uninstallPlugin` and the `success`
+    colour (31): https://kinotvapp.github.io/kino-plugins/en/screens/; `kino.plugins.setup`/`setupStatus` (30, Kino 0.9.91), federation (`consumes` by author,
+    `kino.plugins.callAll`/`providers`, `origin` on a card), the `manage` capability and bundles (31, Kino 0.9.93):
+    https://kinotvapp.github.io/kino-plugins/en/protocol/; the music queue `kino.player.queue` and the `upNext` export (32): https://kinotvapp.github.io/kino-plugins/en/music/; `go.applyImageTheme`
+    (33): https://kinotvapp.github.io/kino-plugins/en/customize/; the `resolver` role and `embed` in `resolve()` (34): https://kinotvapp.github.io/kino-plugins/en/resolver/; and from Kino 0.9.94
+    (35): the home-screen widget (`homeWidget` and the `widget()` export), `go.addShortcut`, `go.episode`, `go.searchHere`
+    (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`,
+    `focusData.id`/`logo` and `focusSlot` "logo": https://kinotvapp.github.io/kino-plugins/en/screens/; `job.plugins` (a job calls other plugins):
+    https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/; `shareCatalog` (manifest): https://kinotvapp.github.io/kino-plugins/en/manifest/; `catalogLarge` (1,000,000 items and 512 MiB, no new
+    apiVersion): https://kinotvapp.github.io/kino-plugins/en/catalog/; `gunzip` up to 15 MB and `timeoutsMs.upNext`: https://kinotvapp.github.io/kino-plugins/en/engine-limits/. All of it is
+    summarised in https://kinotvapp.github.io/kino-plugins/en/changelog/.
 
 What I want:
 - Source: <<< the site or API, e.g. https://example.com >>>
