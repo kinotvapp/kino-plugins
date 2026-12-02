@@ -138,6 +138,14 @@ An allow-list:
 - [`kino.seed`](kino-api.md#seed), under exactly its usual rules: the same telemetry consent, filter and caps. So a
   contribution may move from after Home into a job (with [`enabledBy`](#enabled-by) on your contribution setting, it runs
   exactly while the person leaves that setting on).
+- [`kino.plugins`](kino-api.md#plugins) (apiVersion 35, Kino 0.9.94, additive): a job may call the doors its plugin consumes,
+  exactly as a screen does (`consumes`, the same consent lines, rate limits and checks): `kino.plugins.call`, `callAll` and
+  `providers`. Each is **one of the run's requests** (10, or 20 with `ai`; a `callAll` counts once, however many providers
+  answer); past them it answers `rate_limited` and the run is cut, like a fetch. The run's 20 s keep running while a provider
+  answers. `kino.plugins.setup` and `setupStatus` stay `not_allowed` (a job has nobody to ask), and an older Kino answers
+  `not_allowed` to the whole object: check `kino.apiVersion >= 35`, or catch it. A typical use: a job that asks the plugins
+  it consumes for a series' episodes and leaves a [notice](notifications.md) whose `go.episode`
+  ([Forms and `go`](screen-forms.md)) plays the new chapter.
 - The plain values: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`, `kino.screen`.
 
 Everything else (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
@@ -198,7 +206,7 @@ one at a time, oldest result first, each as its own run: its own caps, `lastRunM
 - `kino.library`, `kino.shared`, `kino.storage`, `kino.config` and `kino.cookies` (with `kino.fetch`'s jar) answer for that
   profile only. For a profile that is not the one in use the runtime is opened for that run alone, so nothing in memory crosses:
   never count on a module variable from one run to the next.
-- There, `kino.notifications`, `kino.coins`, `kino.seed` and `kino.progress` have no per-profile home and answer `not_allowed`: catch it.
+- There, `kino.notifications`, `kino.coins`, `kino.seed`, `kino.progress` and `kino.plugins` (apiVersion 35) have no per-profile home and answer `not_allowed`: catch it.
   `kino.log` stays out of the Registro and of reports, `kino.tmdb` uses Kino's key only, and hosts, `kino.lang` and typed
   servers are that profile's; code at module level there only reads.
 - **Consent is Kino's own row.** A `perProfile` job may not declare `enabledBy`: consent is Kino's own job row in Ajustes, off by

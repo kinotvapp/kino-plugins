@@ -139,6 +139,15 @@ Una lista permitida:
 - [`kino.seed`](kino-api.md#seed), con las mismas reglas de siempre: el mismo consentimiento de telemetría, el mismo
   filtro y los mismos topes. Así una contribución puede pasar de después de Inicio a un trabajo (con
   [`enabledBy`](#enabled-by) en tu ajuste de contribución, corre justo mientras la persona deje ese ajuste encendido).
+- [`kino.plugins`](kino-api.md#plugins) (apiVersion 35, Kino 0.9.94, aditivo): un trabajo puede llamar las puertas que su plugin
+  consume, igual que una pantalla (`consumes`, las mismas líneas de consentimiento, límites y revisiones): `kino.plugins.call`,
+  `callAll` y `providers`. Cada una es **una de las peticiones de la ejecución** (10, o 20 con `ai`; un `callAll` cuenta una
+  vez, sin importar cuántos proveedores respondan); pasadas esas, responde `rate_limited` y se corta la ejecución, como un
+  fetch. Los 20 s de la ejecución siguen corriendo mientras responde un proveedor. `kino.plugins.setup` y `setupStatus`
+  siguen en `not_allowed` (un trabajo no tiene a quién preguntarle), y un Kino anterior responde `not_allowed` a todo el
+  objeto: comprueba `kino.apiVersion >= 35` o atrápalo. Uso típico: un trabajo que les pide a los plugins que consume los
+  episodios de una serie y deja un [aviso](notifications.md) cuyo `go.episode` ([Formularios y `go`](screen-forms.md))
+  reproduce el capítulo nuevo.
 - Los valores simples: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`,
   `kino.screen`.
 
@@ -201,7 +210,7 @@ plugin activado, de a uno y empezando por el resultado más viejo, cada una como
 - `kino.library`, `kino.shared`, `kino.storage`, `kino.config` y `kino.cookies` (con el jar de `kino.fetch`) responden solo por
   ese perfil. Para un perfil que no es el que está en uso, el runtime se abre solo para esa ejecución, así que nada en memoria
   pasa de una a otra: no cuentes con una variable de módulo de una ejecución a la siguiente.
-- Allí, `kino.notifications`, `kino.coins`, `kino.seed` y `kino.progress` no tienen un lugar por perfil y responden `not_allowed`: atrápalo.
+- Allí, `kino.notifications`, `kino.coins`, `kino.seed`, `kino.progress` y `kino.plugins` (apiVersion 35) no tienen un lugar por perfil y responden `not_allowed`: atrápalo.
   `kino.log` queda fuera del Registro y de los reportes, `kino.tmdb` usa solo la llave de Kino, y los hosts, `kino.lang` y los
   servidores escritos por la persona son los de ese perfil; el código de nivel de módulo ahí solo lee.
 - **El consentimiento es la fila propia de Kino.** Un trabajo `perProfile` no puede declarar `enabledBy`: su consentimiento es

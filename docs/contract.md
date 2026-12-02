@@ -540,6 +540,21 @@ producir tú una `url`, y ten una alternativa cuando puedas. Todo lo demás -- e
 persona, `media` y `portable`, enviar a la TV, construir el otro lado -- está en
 [Aplicaciones resolutoras externas](resolver.md).
 
+### Entregar la página de un servidor de video (`embed`, apiVersion 34) { #embed }
+
+Si tu `resolve` solo encuentra la página de un servidor de video (un reproductor incrustado) y no el video, devuélvela como
+`embed` en lugar de `url`, y deja que un plugin resolutor haga el resto:
+
+```js
+return { embed: "https://voe.example/e/abc123", referer: "https://mi-sitio.example/movie/42", subtitles };
+```
+
+Kino le da la página a los resolutores que la persona instaló y reproduce el primer stream que encuentren, conservando tus
+`subtitles`, `audioTracks`, `durationMs`, `skip`, `label` y `media`. Con `url` y `embed` a la vez se reproduce la `url`. Sin
+resolutor instalado, la reproducción falla con «needs a video resolver plugin to open this server». Vale también dentro de
+`enhancements["34"]` (un Kino anterior lo ignora). Cómo funciona el rol de resolutor y el rescate automático de Kino:
+[Cualquier resolutor](protocol.md#resolver).
+
 ### Por un host que se te olvidó se puede preguntar, una vez { #forgotten-host }
 
 Cuando la persona abre un título en el reproductor y lo único malo de tu `Stream` es que una URL (el

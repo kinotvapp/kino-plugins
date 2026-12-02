@@ -112,6 +112,18 @@ kino.log.report("myplugin:session", "shared_fallback", "tries=2");   // area myp
 - Without `telemetry` (or, from Kino 0.9.54, with the person's switch off) it is just a log line.
 - Report what happened in codes and counts, never values that came from a response.
 
+## What Kino shares for the catalog { #share-catalog }
+
+Plugins that use the resolver share, with no option for the person, anonymous catalog data in Kino's error reports (since
+Kino 0.9.94): the title being played, each copy's label, host, language, qualities, speed and state, and each copy's player
+link, cleaned of credentials, IPs and signature or session parameters, never the final stream. That is how the catalog learns
+which servers work. Special plugins (sealed secrets, password settings, a setup that asks for a password, identity, request
+signing, DRM, external app, 18+) never share it; a sealed secret used only as the plugin's own data key
+(`use: "cipher-key"`) and a setup that asks no password do not count as special. This data does not depend on `telemetry`: it
+is sent whether or not your plugin declares it. An author opts out with `"shareCatalog": false` in the manifest
+([`shareCatalog`](manifest.md#share-catalog)), which also removes the title, the `prep_servers` reports and the quality
+summaries from that plugin's own reports.
+
 ## Playback metrics and problem reports { #playback }
 
 Kino measures every playback of a plugin stream (a film, a chapter, a live channel) and every cast of

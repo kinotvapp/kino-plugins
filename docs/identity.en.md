@@ -83,7 +83,7 @@ plugin.
 | `code` | When |
 | --- | --- |
 | `permission_denied` | The person did not approve it or switched it off, the plugin is disabled, the owner's switch, or the call is not one of the allowed ones; on Kino 0.9.87 and older also a plugin not signed with Kino's key. |
-| `not_available` | This device holds no token (the person must validate again in Kino) or the key could not sign. |
+| `not_available` | This device holds no token (the person must validate again in Kino) or the key could not sign. From apiVersion 29 your screen can answer `go.relinkTelegram`, which opens Kino's own «Reautenticar Telegram» screen. |
 | `rate_limited` | More than 10 calls in a minute. |
 | `bad_request` | Options that are not an object, an unknown key or a `challenge` that does not match the pattern. |
 

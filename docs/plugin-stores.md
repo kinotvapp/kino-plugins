@@ -70,7 +70,7 @@ Responde `{ full, entries, removed?, state? }`:
 
 Cómo consigues la lista (GitHub, tu servidor, un archivo estático) es asunto tuyo. `storeSync` corre **solo en segundo
 plano**, al ritmo que elija la persona (cada 2 horas por defecto, solo con Wi-Fi), y cuando toca el ícono de recargar; nada
-espera por él mientras la persona navega. Una tienda con 3 fallos seguidos se pausa hasta la siguiente recarga.
+espera por él mientras la persona navega. Una tienda con 3 fallos seguidos se pausa hasta la siguiente recarga. Desde Kino 0.9.94 (apiVersion 35) una tienda que consume puertas puede llamar `kino.plugins` dentro de `storeSync`: cada llamada (un `callAll` cuenta una vez) es una de sus 40 peticiones.
 
 **Prepárate para que `since` falte en cualquier momento.** Si Kino pierde las filas de tu tienda (una restauración, una base de
 datos reconstruida), la sincroniza de nuevo desde cero: sin `since` y sin `state`, igual que la primera vez. Tu `storeSync`

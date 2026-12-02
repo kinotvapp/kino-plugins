@@ -402,7 +402,7 @@ Only the argument itself reads as `{}` when absent: a `null` nested inside it (a
 | Field | Rules |
 | --- | --- |
 | *key* (the alias) | Letters and digits, starting with a letter, at most 32. Only your code sees it |
-| `repo` | Required. The provider's plain GitHub `owner/name` (no URL, no sub-path, no `@ref`), the same kind of string as `recommends`. A fork with another repository does **not** satisfy it |
+| `repo` | Required (or `author` or `role`, see [`author`](#author) and [`resolver`](#resolver)). The provider's plain GitHub `owner/name` (no URL, no sub-path, no `@ref`), the same kind of string as `recommends`. A fork with another repository does **not** satisfy it |
 | `door` | Required. The door's name in the provider's `provides` |
 | `calls` | The call names you use, at most 16. A call not listed here answers `not_declared` even if the door has it |
 | `streams` | The stream names you use, at most 8 |
@@ -603,6 +603,143 @@ is off screen is not drawn and the `focus` does nothing; an item on screen with 
 and cannot tell: it is **not guaranteed**. Prefer `focus` on a key outside the list (a button) or on an item you know is
 visible.
 
+## All of an author's plugins (`author`, apiVersion 31) { #author }
+
+Kino 0.9.93 lets a consumer use **every** plugin of one GitHub owner that opens a door, without naming each repository:
+
+```json
+"consumes": { "mine": { "author": "your-github-user", "door": "catalog", "calls": ["search"] } }
+```
+
+An entry names exactly one of `repo` and `author`; `author` needs apiVersion 31. The person consents once ("Uses data from
+all your <author> plugins, including ones you install later"): a plugin of that owner installed later joins without a new
+question. Only repositories of that owner count, never a fork.
+
+- `kino.plugins.callAll(alias, call, arg, { only })` calls them all at once (at most 32) and resolves with one entry per
+  plugin, in name order: `{ repo, id, name, ok: true, value }` or `{ repo, id, name, ok: false, code }`. One failing plugin
+  never fails the rest; each keeps its own limits. `only` asks just the repositories you list (to fill a page plugin by
+  plugin).
+- `kino.plugins.providers(alias)` lists them (`{ repo, id, name, version }`) without calling any.
+- `kino.plugins.call` on an `author` entry rejects with `bad_input`: there is no single provider to pick.
+
+```js
+const all = await kino.plugins.callAll("mine", "search", { q });
+const rows = all.filter((r) => r.ok).flatMap((r) => r.value.items.map((it) => ({ ...it, origin: r.repo })));
+```
+
+A title card on a screen of an apiVersion 31 plugin may carry `origin` (a plain `owner/name`, e.g. the `repo` a `callAll`
+entry gave you). Kino then opens its detail and plays it **in that plugin**, with that plugin's own `resolve`, as long as one
+of your `consumes` entries covers it and it is installed, switched on and set up; otherwise the card says it cannot open.
+Test with the kit: `run.mjs` takes several `--provider <folder>`; a folder's repository is its git origin.
+
+### Keeping an author's plugins up to date (`manage`) { #manage }
+
+A plugin with the `manage` capability (apiVersion 31, approved once with a red consent line), pinned to an author key and
+installed from a GitHub repository, keeps the person's other plugins of that same owner and key up to date:
+`kino.manage.updates()` lists them with the update the last check found, and `kino.manage.updateAll({ only })` starts one pass
+on Kino's side (at most one every 10 minutes; a job may call it, the pass never counts against its run). An update signed
+with the manager's key installs with no consent sheet, new hosts and permissions included (the person approved that once,
+with the manager's red line); an unsigned one only when it asks for nothing new; never a downgrade, another address or a key
+that changed. Nothing installs while a video plays or with automatic plugin updates switched off (`auto_update_off`). Sign
+each plugin with the same key (`node sdk/seal.mjs --sign`): a plugin not pinned yet takes the manager's key with its first
+signed update. The jobs of the manager and of every plugin it manages start on. To remove one, the manager's screen answers
+[`go.uninstallPlugin`](screen-forms.md) (the uninstall question is Kino's own and nothing is removed without the person's
+Desinstalar).
+
+A manifest may also carry [`bundles`](manifest.md#bundles): other plugins of the same owner that install together with yours
+on the same consent sheet.
+
+## Any resolver plugin (`role: "resolver"` and `embed`, apiVersion 34) { #resolver }
+
+Kino 0.9.93 knows one **role**: a plugin is a *resolver* when its `provides` opens the door named `resolver` with the call
+`resolve` (exported as `proto_resolver_resolve`). It takes `{ url, referer? }` (a video server's page) and answers
+`{ streams: [{ url, kind?, quality?, lang?, server?, referer?, headers? }], error? }`. Any plugin that opens that door is one.
+**A resolver must answer `streams: []` at once for a page it does not know** (no fetch): Kino relies on it to try several
+pages cheaply.
+
+Three ways the role is used, all with the protocol's own limits (10 s per call, the rate bucket, validation):
+
+- **By role in `consumes`.** Instead of naming one repository, ask for whichever resolver the person installed:
+
+  ```json
+  "consumes": { "resolver": { "role": "resolver", "calls": ["resolve"] } }
+  ```
+
+  `door` is `resolver` (or left out), `calls` may only list `resolve`, and a role entry has no streams.
+  `kino.plugins.call("resolver", "resolve", { url, referer })` asks the installed resolvers in name order (at most 3) and
+  resolves with the first answer that has streams, else the last answer; `provider_missing` when none is installed. The
+  consent sheet says "Uses the video resolver you have installed to open video servers". Other calls a specific resolver
+  offers still need a `repo` entry.
+- **`embed` instead of `url`.** A `resolve()` answer may hand Kino a video server's page and let the resolver do the rest:
+
+  ```js
+  return { embed: "https://voe.example/e/abc123", referer: "https://my-site.example/movie/42", subtitles };
+  ```
+
+  Kino gives the page to the installed resolvers and plays the first stream they find, keeping your `subtitles`,
+  `audioTracks`, `durationMs`, `skip`, `label` and `media`. With both `url` and `embed` the `url` plays. No resolver
+  installed: the play fails with "<plugin> needs a video resolver plugin to open this server"; none opened it: "No video
+  resolver could open the server <plugin> gave". The page's host is not checked against your `hosts` (your call never
+  fetches it). Also valid through `enhancements["34"]`, so an older Kino ignores it (and fails that stream like one with no
+  `url`).
+- **Kino's rescue (no apiVersion: every plugin).** When a plugin's own play fails (it threw, timed out or broke the
+  contract; never a refused host, `auth_required`, `geo_blocked` or `rate_limited`) or it answered a web page it had opened
+  itself, Kino offers the pages that very `resolve()` call opened (GET, 2xx, HTML, newest first, at most 6, within 25 s) to
+  the resolvers. Only while the person waits in the player, and only while their switch "Help other plugins with the
+  resolver" (Ajustes ▸ Plugins, on by default, synced) is on. A plugin that already works is never touched.
+
+A resolver's stream is checked against **the resolver's** hosts (any public host when its `fetchHosts: "any"` was approved),
+then plays under any public host for that playback only; the label gets " · <resolver name>". Kino never names, ships or
+assumes a hoster: what a resolver knows is its author's business.
+
+A plugin that consumes the resolver may add `tried: [{ url, referer?, state }]` (`state` is `dead`, `failed` or `timeout`, at
+most 12) to say which copies it tried before giving up; Kino reports them with the failed play when the person shares catalog
+data, and ignores a malformed list. Only the foreground `resolve` of the title on screen carries it. Additive, no new
+apiVersion.
+
+## Setting up another plugin (`kino.plugins.setup`, apiVersion 30) { #setup }
+
+A plugin that needs a one-time job before it is useful (downloading a catalog, say) declares a `setup` block
+([manifest](manifest.md#setup)). Another plugin can ask Kino to set it up, with the person's OK, limited to the inputs the
+other declares. No `consumes` entry and no capability are needed: Kino is the broker, and no plugin reaches another.
+
+```js
+// From the person's own tap (screenEvent), e.g. a "Set everything up" button:
+const started = await kino.plugins.setup("someone/kino-plugin-hdfull", { audio: "L" });   // { state: "SETTING_UP" } or { state: "READY" }
+// Later, e.g. from a screen timer:
+const s = await kino.plugins.setupStatus("someone/kino-plugin-hdfull");                    // { ready, running, progress?, label? }
+```
+
+- `repo` is the target's plain GitHub `owner/name` (any case; a fork does not stand in). Never your own repository.
+- `inputs` (optional) holds only keys of the target's `setup.inputs`: a select's value among the options it declares, a
+  toggle's a boolean, a text's a string within the setting's own limits. A setting with `unlockWith` is never settable this
+  way.
+- Kino asks the person in its own dialog, "<your plugin> wants to set up <target>", with both installed names and each input
+  in the target's own setting and option labels. On their OK it writes the inputs into the target's settings (the active
+  profile's) and starts the target's setup, and `setup` resolves `{ state: "SETTING_UP" }` at once: a download outlives any
+  call, so follow it with `setupStatus`. The setup goes on under Kino if your screen closes. A target already ready, given
+  no inputs, resolves `{ state: "READY" }` without asking.
+- Only from a call the person started: `screen`, `screenEvent` or `panelAction`; never a screen timer's tick, Home, search, a
+  background `job` or your own `setupRun`. An 18+ target is set up only while the person's 18+ lock is open.
+- `setupStatus` answers `{ ready, running, progress?, label? }` from any call (a timer's tick too), from what Kino last heard
+  from the target (no call to it). `!ready && !running` means its setup stopped without finishing (it failed, or the target
+  was switched off), so offer to start it again.
+- The person has 120 s to answer. Those seconds never count toward your call's own time limit (a `screenEvent`'s 20 s): the
+  promise always settles with the answer or `timeout`, and your code then has at least 10 s to go on.
+- At most 4 `setup` calls (each attempt counts) and 30 `setupStatus` calls in any 10 s per plugin. Feature-detect with
+  `typeof kino.plugins.setup === "function"`.
+
+| `code` | When |
+| --- | --- |
+| `not_installed` | No plugin of that repository is installed, it is switched off, or it is 18+ and your plugin is not |
+| `no_setup` | The target declares no `setup` block |
+| `bad_request` | An input the target does not declare (or over a setting with `unlockWith`), a value it does not allow, inputs that are not an object, or your own repository |
+| `refused` | The person said no |
+| `permission_denied` | Not from a call the person started, or the target is 18+ while the person's 18+ lock is closed |
+| `busy` | Another of these questions is on screen, or the target's setup already runs and you gave inputs |
+| `rate_limited` | More than 4 `setup` (or 30 `setupStatus`) calls in any 10 s from your plugin |
+| `timeout` | Nobody answered the question in 120 s, or your call ended while it was up |
+
 ## Streams { #streams }
 
 A stream is a subscription **Kino owns, tied to one of your screens**. Nothing runs in the background when no screen of yours
@@ -651,7 +788,7 @@ Good to know:
 | `timeout` | The provider took more than 10 s | Offer "Reintentar" |
 | `provider_failed` | The provider threw, or does not export `proto_<door>_<call>` | Offer "Reintentar"; if it keeps failing, the provider has a problem |
 
-In a background `job`, `kino.plugins.call` rejects with `not_allowed`. The rejection is a normal `Error`: always `await` the
+In a background `job`, `kino.plugins.call` rejects with `not_allowed` on a Kino older than 0.9.94 (apiVersion 35 allows it), and always in a `perProfile` job for a profile that is not the active one. The rejection is a normal `Error`: always `await` the
 call inside `try`/`catch`, and show the person a sentence of your own, in Spanish and English, never the raw code alone.
 
 ```js
@@ -680,7 +817,7 @@ try {
 | Stream interval | `everySeconds` 30 to 86,400, default 60 |
 | Live subscriptions | 4 per consumer; 16 flags read from the state |
 | Polls | 8 in any 10 s per provider door |
-| Where | screens and the other exports; never a background `job` (`not_allowed`) nor `sign()` |
+| Where | screens and the other exports; a background `job` only from Kino 0.9.94 (apiVersion 35: each `call`, `callAll` and `providers` is one of the run's requests; an older Kino answers `not_allowed`); never `sign()` |
 
 The same numbers are in [Limits and engine quirks](engine-limits.md#limits).
 

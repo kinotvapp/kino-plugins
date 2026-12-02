@@ -70,7 +70,7 @@ It answers `{ full, entries, removed?, state? }`:
 
 How you get the list (GitHub, your server, a static file) is your business. `storeSync` runs **only in the background**, at the
 interval the person chooses (every 2 hours by default, Wi-Fi only), and when they press the reload icon; nothing waits for it
-while they browse. A store that fails 3 times in a row pauses until the next reload.
+while they browse. A store that fails 3 times in a row pauses until the next reload. From Kino 0.9.94 (apiVersion 35) a store that consumes doors may call `kino.plugins` inside `storeSync`: each call (a `callAll` once) is one of its 40 requests.
 
 **Be ready for `since` to be absent at any time.** If Kino loses your store's rows (a restore, a rebuilt database), it syncs the
 store again from scratch: no `since` and no `state`, just like the first time. Your `storeSync` must then answer its **whole**

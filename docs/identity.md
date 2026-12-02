@@ -84,7 +84,7 @@ o la sincronización. Hasta **10 llamadas por minuto** por plugin.
 | `code` | Cuándo |
 | --- | --- |
 | `permission_denied` | La persona no la aprobó o la apagó, el plugin está desactivado, el interruptor del dueño, o la llamada no es de las permitidas; en Kino 0.9.87 y anteriores también un plugin que no está firmado con la llave de Kino. |
-| `not_available` | Este aparato no tiene token (la persona debe validarse otra vez en Kino) o la llave no pudo firmar. |
+| `not_available` | Este aparato no tiene token (la persona debe validarse otra vez en Kino) o la llave no pudo firmar. Desde apiVersion 29 tu pantalla puede responder `go.relinkTelegram`, que abre la pantalla «Reautenticar Telegram» de Kino. |
 | `rate_limited` | Más de 10 llamadas en un minuto. |
 | `bad_request` | Opciones que no son un objeto, una clave desconocida o un `challenge` que no cumple el patrón. |
 

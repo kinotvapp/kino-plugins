@@ -214,11 +214,32 @@ su `data` y los dos índices de búsqueda. Medido en las pruebas de Kino con un 
 bytes (unos 72.000), y unos 4.850 bytes con 4.000 bytes (unos 13.800). Mantén `data` pequeño: la referencia de un archivo
 y la URL de un póster, no una descripción.
 
+## Un catálogo grande (`catalogLarge`) { #catalog-large }
+
+Un plugin que guarda cada episodio de cada serie como un ítem propio (decenas de miles de títulos, cientos de miles de
+episodios) agrega `"catalogLarge": true` arriba en su manifiesto, junto a la capacidad `catalog`:
+
+```json
+"apiVersion": 13,
+"capabilities": ["search", "resolve", "catalog"],
+"catalogLarge": true
+```
+
+Entonces el catálogo guarda hasta 1.000.000 de ítems en un archivo de hasta 512 MiB; todos los demás límites de arriba se
+quedan igual. Es aditivo, sin `apiVersion` nuevo: lo leen Kino 0.9.94 y posteriores, y un Kino anterior ignora la clave, así
+que ahí tu plugin sigue con los 100.000 ítems y los 64 MiB normales, y el error `limit` que de todos modos debe atrapar.
+Como el archivo puede crecer cientos de MB, cada `upsert` de un catálogo grande se rechaza con `limit` y
+`"kino.catalog.upsert: the device is low on free space (catalogLarge needs 500 MiB free)"` mientras el aparato tenga menos de
+500 MiB libres (se mide una vez por llamada; no se escribe nada del lote). Como `catalog`, no tiene línea de consentimiento
+ni aprobación. `"catalogLarge"` sin la capacidad `catalog` se rechaza con «The "catalogLarge" field needs the "catalog"
+capability», y un valor que no sea `true` ni `false` con «The "catalogLarge" field must be true or false». Es el mismo
+`catalog.db`: solo en el aparato, nunca sincronizado, fuera de las copias de seguridad y borrado con el plugin.
+
 ## Límites y errores { #limits }
 
 | Límite | Valor |
 | --- | --- |
-| Ítems por plugin | 100.000, si caben en el archivo (mira "Cuántos ítems caben") |
+| Ítems por plugin | 100.000, si caben en el archivo (mira "Cuántos ítems caben"); 1.000.000 con [`catalogLarge`](#catalog-large) |
 | `id` | de 1 a 128 caracteres |
 | `title` | máximo 300 caracteres |
 | `data` | máximo 4.096 bytes de JSON (UTF-8) |
@@ -226,7 +247,7 @@ y la URL de un póster, no una descripción.
 | `limit` de `search` | 50 por defecto, máximo 100 |
 | `offset` de `search` | máximo 1.000.000 |
 | `q` de `search` | máximo 256 caracteres |
-| El archivo de la base de datos | máximo 64 MiB |
+| El archivo de la base de datos | máximo 64 MiB (512 MiB con `catalogLarge`) |
 
 Cada rechazo es un `KinoError` cuyo `code` dice qué hacer, y cuyo mensaje nombra el límite:
 
@@ -234,7 +255,7 @@ Cada rechazo es un `KinoError` cuyo `code` dice qué hacer, y cuyo mensaje nombr
 | --- | --- | --- |
 | `invalid_request` | Una forma o un tipo equivocado: `upsert` sin una lista, un ítem sin `id` o `title` de texto, un `sort` con decimales o no finito, un `data` que no es un objeto, un `limit` de 0 o `NaN`, un `order` desconocido. | Corrige la llamada; el mensaje dice qué ítem (`item 3`) y qué campo. |
 | `too_large` | Un valor o un lote sobre su límite: `"kino.catalog.upsert: at most 500 items per call (maxUpsertBatch)"`, `"kino.catalog.upsert: item 0 data is over 4096 bytes as JSON (maxDataBytes)"`, un `id` o un `title` largo, `"kino.catalog.search: limit is over 100 (maxSearchLimit)"`, un `offset` o un `q` sobre su límite. | Parte el lote, acorta el valor, pide una página más pequeña. |
-| `limit` | El catálogo está lleno: `"kino.catalog.upsert: the catalog is full (maxItems 100000)"` o `"kino.catalog.upsert: the catalog file is full (maxDbBytes 64 MiB)"`. | Quita ítems que ya no necesitas (o `clear` e indexa menos, con `data` más pequeño), y vuelve a intentar. |
+| `limit` | El catálogo está lleno: `"kino.catalog.upsert: the catalog is full (maxItems 100000)"` o `"kino.catalog.upsert: the catalog file is full (maxDbBytes 64 MiB)"` (con `catalogLarge`, 1000000 y 512 MiB), o el aparato de un plugin `catalogLarge` tiene poco espacio libre. | Quita ítems que ya no necesitas (o `clear` e indexa menos, con `data` más pequeño), y vuelve a intentar. |
 | `unavailable` | Kino no pudo leer ni escribir el archivo en este momento (el almacenamiento del aparato falló o está lleno), o el plugin se acaba de quitar. Cuando el archivo estaba dañado, Kino lo borra y empieza uno vacío, y esa llamada dice `"kino.catalog: the catalog file was damaged and has been reset to empty; rebuild it"`. Un archivo que escribió un Kino más nuevo (después de que la persona volvió a un Kino más viejo) dice `"kino.catalog: the catalog file was made by a newer Kino"` en cada llamada hasta que lo borres con `clear()`. | Intenta más tarde; después de "damaged", indexa otra vez desde tu fuente; después de "made by a newer Kino", `clear()` (borra ese archivo y empieza uno nuevo) e indexa otra vez. |
 
 Un `upsert` rechazado no escribe nada de su lote, así que reintentar con uno más pequeño es seguro. Kino nunca borra tu

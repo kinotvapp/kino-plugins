@@ -310,7 +310,7 @@ kino.crypto.aesIge("decrypt", keyHex, ivHex, dataHex, { keyEncoding: "hex", ivEn
 kino.crypto.aesIgeVerify(keyHex, ivHex, dataHex, { mac: msgKeyHex, macPrefix: authKeySliceHex, macOffset: 8,
   keyEncoding: "hex", ivEncoding: "hex", inputEncoding: "hex", outputEncoding: "hex" })   // decrypt + SHA-256 MAC check
 kino.crypto.modPow(baseHex, expHex, modHex)   // big-endian hex (at most 4,096 bits), padded to the modulus' width
-kino.crypto.gunzip(b64)                       // base64 in, text out by default
+kino.crypto.gunzip(b64)                       // base64 in, text out by default; may inflate to 15 MB
 kino.crypto.convert(hex, "hex", "base64")     // re-encode natively, no JavaScript loop over the bytes
 ```
 
@@ -653,7 +653,7 @@ guide: [Sockets and plugin-served bytes](bytes.md#ws).
 
 With the `catalog` capability: `upsert(items)`, `search({ q?, limit?, offset?, order? })`, `get(ids)`, `remove(ids)`,
 `clear()` and `count()` over a SQLite catalog of your own items (up to 100,000, in one 64 MiB file for your plugin alone,
-on the device only). Every call is `async`; there is no SQL. The whole guide, with every rule, limit and error:
+on the device only; up to 1,000,000 and 512 MiB with [`catalogLarge`](catalog.md#catalog-large)). Every call is `async`; there is no SQL. The whole guide, with every rule, limit and error:
 [Catalog and large storage](catalog.md).
 
 ## `kino.qr.scan(options?)` (apiVersion 13, Kino 0.9.74) { #qr }
@@ -784,14 +784,34 @@ if (typeof kino.plugins === "object") {                 // absent on a Kino olde
 
 - Resolves to the provider's answer checked against the call's `out` (fields the door does not declare are dropped).
 - Rejects with an `Error` whose `code` is `provider_missing`, `not_declared`, `bad_input`, `bad_output`, `rate_limited`
-  (more than 30 calls in any 10 s to one provider door), `timeout` (10 s) or `provider_failed`; in a background `job`,
-  `not_allowed`. What each one means and what to do: [Errors](protocol.md#errors).
-- Usable wherever the other Kino services are (`screen`, `screenEvent`, a panel's exports...); never in a `job` or in `sign()`.
+  (more than 30 calls in any 10 s to one provider door), `timeout` (10 s) or `provider_failed`; in a background `job` of a
+  Kino older than 0.9.94, `not_allowed`. What each one means and what to do: [Errors](protocol.md#errors).
+- Usable wherever the other Kino services are (`screen`, `screenEvent`, a panel's exports...); in a `job` only from Kino 0.9.94 (apiVersion 35, additive: each call is one of the run's requests); never in `sign()`.
 - `arg` reaches the provider, which may send it to its own hosts: put nothing private in it.
 - A provider's **streams** are not called with this function: your screen switches them on with
   `state.protocol.<alias>.<stream> = true` and receives the event `protocol` ([Streams](protocol.md#streams)).
 - From Kino 0.9.84 the provider knows who calls: its `proto_` exports get `ctx.caller`
   ([`ctx.caller`](share.md#ctx-caller)). To share to Kino Social with this function, see [Sharing](share.md#social).
+
+### `kino.plugins.callAll`, `providers` and `setup` { #plugins-more }
+
+- `await kino.plugins.callAll(alias, call, arg, { only })` (apiVersion 31, Kino 0.9.93): with a `consumes` entry by `author`,
+  calls **every** plugin of that owner at once and resolves with `{ repo, id, name, ok, value | code }` per plugin;
+  `kino.plugins.providers(alias)` only lists them. See [All of an author's plugins](protocol.md#author).
+- `await kino.plugins.setup(repo, inputs?)` and `await kino.plugins.setupStatus(repo)` (apiVersion 30, Kino 0.9.91): ask Kino
+  to set up another installed plugin, with the person's OK, and see how it goes. No `consumes`: see
+  [Setting up another plugin](protocol.md#setup).
+- With a `role: "resolver"` entry in `consumes`, `call("resolver", "resolve", { url })` uses whichever resolver the person
+  installed: see [Any resolver plugin](protocol.md#resolver).
+
+## `kino.manage` (apiVersion 31, Kino 0.9.93) { #manage }
+
+With the `manage` capability (approved once, red line; the plugin is pinned to an author key and was installed from GitHub):
+`await kino.manage.updates()` lists the person's other installed plugins of the same owner and key with the update the last
+check found (no network), and `await kino.manage.updateAll({ only? })` starts one pass on Kino's side and answers
+`{ started, running }` at once (at most one every 10 minutes; a job may call it too). Per-plugin statuses: `updated`,
+`current`, `left`, `later`, `failed`, `skipped`. Errors: `permission_denied`, `bad_request`, `rate_limited`,
+`auto_update_off`. The full rules: [Keeping an author's plugins up to date](protocol.md#manage).
 
 ## `kino.visualBrowser.open(options)` (apiVersion 20, Kino 0.9.81) { #visual-browser }
 
@@ -824,7 +844,7 @@ text of `e.message`: that is for the log, and may change (Spanish up to Kino 0.9
 | `kino.crypto` | `crypto_error` |
 | `kino.browser.capture` | `browser_unavailable`, `timeout`, `blocked`, `busy`, `not_allowed`, `invalid_request` |
 | `kino.browser.page` | the same, plus `rate_limited` ([Hidden browser](browser.md#page)) |
-| `kino.plugins.call` | `provider_missing`, `not_declared`, `bad_input`, `bad_output`, `rate_limited`, `timeout`, `provider_failed`; `not_allowed` in a `job` ([the plugin protocol](protocol.md#errors)) |
+| `kino.plugins.call` | `provider_missing`, `not_declared`, `bad_input`, `bad_output`, `rate_limited`, `timeout`, `provider_failed`; `not_allowed` in a `job` of a Kino older than 0.9.94 ([the plugin protocol](protocol.md#errors)); `kino.plugins.setup`: [its codes](protocol.md#setup) |
 | inside [`sign()`](signed-streams.md#rules) | `host_not_allowed` from `kino.fetch`; `not_allowed` from `kino.storage`, `kino.cookies` and `kino.sleep` |
 | `kino.storage` over 256 KB or a bad `ttlMs`, `kino.html.select` over its limits, `kino.secret` with an undeclared name | no `code`: a plain `Error` with a message (Spanish up to Kino 0.9.53, English from Kino 0.9.54) |
 

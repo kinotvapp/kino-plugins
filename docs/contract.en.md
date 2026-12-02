@@ -521,6 +521,20 @@ like any other `resolve()` failure. Use it only when you genuinely cannot produc
 fallback when you can. Everything else -- the whole flow, what the person sees, `media` and `portable`,
 casting to a TV, building the other side -- is on [External resolver apps](resolver.md).
 
+### Handing over a video server's page (`embed`, apiVersion 34) { #embed }
+
+If your `resolve` only finds the page of a video server (an embedded player) and not the video, return it as `embed` instead
+of `url` and let a resolver plugin do the rest:
+
+```js
+return { embed: "https://voe.example/e/abc123", referer: "https://my-site.example/movie/42", subtitles };
+```
+
+Kino gives the page to the resolvers the person installed and plays the first stream they find, keeping your `subtitles`,
+`audioTracks`, `durationMs`, `skip`, `label` and `media`. With both `url` and `embed` the `url` plays. With no resolver
+installed the play fails with "needs a video resolver plugin to open this server". Also valid through `enhancements["34"]`
+(an older Kino ignores it). How the resolver role and Kino's automatic rescue work: [Any resolver plugin](protocol.md#resolver).
+
 ### A host you forgot may be asked about, once { #forgotten-host }
 
 When the person opens a title in the player and the only thing wrong with your `Stream` is that a URL
