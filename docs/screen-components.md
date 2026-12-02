@@ -701,6 +701,7 @@ la configuración recomendada.
 | `floatingActionButton` | un `FloatingActionButton` | ninguno | no | sobre la barra de abajo |
 | `bottomNavigationBar` | un `NavigationBar` | ninguno | no | abajo |
 | `onBack` | acción | ninguno | no | apiVersion 19: Atrás te la envía a ti en vez de salir (el `PopScope` de Flutter con `canPop: false`); sin `go`; una llamada que falla o vence, o un segundo Atrás mientras tanto, cierra la pantalla |
+| `immersive` | boolean | `false` | no | apiVersion 35, solo el del Scaffold raíz: sin barra de Kino, tu árbol va de borde a borde; ver [Pantalla inmersiva](screen-immersive.md#immersive) |
 
 **`onBack` es el `PopScope` de Flutter con `canPop: false`** (apiVersion 19). Mientras la pantalla visible la declara, el
 Atrás del sistema (el del celular, el del control de la TV) no cierra la pantalla ni saca una ruta: Kino te envía esa acción
@@ -992,7 +993,7 @@ Un Kino anterior a apiVersion 17 no lo conoce y dibuja `p`, así que comprueba l
 
 ### Colores { #colors }
 
-`color` acepta un **rol**, nunca un valor: `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`,
+`color` acepta un **rol**, nunca un valor: `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`,
 `primaryContainer` y `surfaceVariant`, pintados con la paleta de Kino (el `theme` de tu manifiesto tiñe `primary` donde
 pasa las reglas de contraste). Un rol que no se leería sobre su superficie se acerca al color de texto propio de esa
 superficie hasta que se lee (4,5:1). En un `Text` colorea el texto; en un contenedor (un `Stack`, un fallback) es el

@@ -254,7 +254,7 @@ Todos los nodos aceptan estas propiedades.
 | `flex` | `weight` | de 1 a 12: su parte de un `Row` o un `Column` | sí |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: a lo ancho del eje principal (en un `Text`, el párrafo) | sí |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: a lo largo del eje principal | sí |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`, `surfaceVariant` | sí |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` | sí |
 | `span` |  | de 1 a 12 o `"auto"` (por defecto), solo en un `Row` con `wrap: true` | sí |
 | `offset` |  | de 0 a 11, solo en un `Row` con `wrap: true` | sí |
 | `maxWidthFraction` |  | de 0.25 a 1 en pasos de 0.05: como máximo esa parte del ancho del padre (exactamente, con `fill`) | sí |
@@ -391,7 +391,7 @@ y queda en el registro).
 | Espaciado (`padding`, `margin`, `gap`) | 0, 4, 8, 12, 16, 24, 32, 48 |
 | Tamaños (`width`, `height`, `minHeight`) | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | Esquinas (`borderRadius`) | `none`, `small`, `medium`, `large`, `full` (uno para todas las esquinas, o un mapa por esquina) |
-| Roles de color (`color`) | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
+| Roles de color (`color`) | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
 | Roles (`MaterialBanner`, un `toast`) | `info`, `warning`, `error`, `success` |
 | Estilos de texto (`Text.style`) | `hero`, `h1`, `h2`, `h3`, `h4`, `h5`, `p`, `caption`, `label` |
 | Tamaños de tarjeta (`titleCard`, `titleRail`, `QrImage`) | `small`, `medium`, `large` |

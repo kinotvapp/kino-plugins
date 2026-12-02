@@ -310,7 +310,7 @@ El estilo sale de escalas fijas, nunca de valores libres; un valor fuera de su e
 | `flex` | `weight` | de 1 a 12: su parte de un `Row` o un `Column` |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: a través del eje principal (en un `Text`, el párrafo) |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: a lo largo del eje principal |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
 | `span` |  | de 1 a 12 o `"auto"`, en un `Row` con `wrap: true` |
 | `offset` |  | de 0 a 11, en un `Row` con `wrap: true` |
 | `maxWidthFraction` |  | de 0.25 a 1 en pasos de 0.05: como mucho esa fracción del ancho del padre (exactamente, con `fill`) |
@@ -397,7 +397,7 @@ la marca de Kino ([Image](screen-components.md#image)).
 - Los títulos ya son negrita; `bold: true` pone en negrita cualquier estilo, `bold: false` nunca adelgaza un título.
   `maxLines` corta con puntos suspensivos.
 - **Un plugin nunca fija una familia de fuente, un tamaño, cursiva ni un color libre.** `color` recibe un rol (`primary`,
-  `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, y los roles contenedores `primaryContainer` y
+  `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, y los roles contenedores `primaryContainer` y
   `surfaceVariant`, cuya caja le da a su texto el color de encima correspondiente), pintado con la paleta de Kino (el
   `theme` de tu manifiesto tiñe `primary` cuando cumple las reglas de contraste). Un rol que no se leería sobre su
   superficie se acerca al color de texto propio de la superficie hasta que se lee (4.5:1); `onPrimary`, que no se lee

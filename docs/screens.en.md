@@ -295,7 +295,7 @@ Style comes from fixed scales, never from free values; a value off its scale is 
 | `flex` | `weight` | 1 to 12: its share of a `Row` or `Column` |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: across the main axis (on a `Text`, the paragraph) |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: along the main axis |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
 | `span` |  | 1 to 12 or `"auto"`, in a `Row` with `wrap: true` |
 | `offset` |  | 0 to 11, in a `Row` with `wrap: true` |
 | `maxWidthFraction` |  | 0.25 to 1 in steps of 0.05: at most that share of the parent's width (exactly, with `fill`) |
@@ -378,7 +378,7 @@ or refused is kept): only `Column`, `Row`, `Stack`, `Card`, `Spacer`, `SizedBox`
 - Headings are bold already; `bold: true` makes any style bold, `bold: false` never thins a heading. `maxLines` cuts with
   an ellipsis.
 - **A plugin never sets a font family, a size, italic or a free colour.** `color` takes a role (`primary`, `secondary`,
-  `surface`, `muted`, `warning`, `error`, `onPrimary`, and the container roles `primaryContainer` and `surfaceVariant`,
+  `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, and the container roles `primaryContainer` and `surfaceVariant`,
   whose box gives its text the matching on-colour), painted with Kino's palette (your manifest's `theme` tints
   `primary` where it passes the contrast rules). A role that would not read on its surface is nudged toward the surface's
   own text colour until it does (4.5:1); `onPrimary`, which cannot read on a plain surface, falls back to the default,

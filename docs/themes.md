@@ -418,6 +418,8 @@ export async function screenEvent() { return null; }
 - Una pantalla de presentación que no necesita ícono en el menú puede abrirse solo desde tu página de ajustes:
   `"screen": { "label": "Neón", "opensFrom": ["settings"], "settingsButton": { "label": "Ver presentación", "labelEn": "See presentation" } }`.
 
+Si tu tema es una imagen (un paquete de fondos o un «tema del día»), [`go.applyImageTheme`](screen-forms.md#go-apply-image-theme) ofrece esa imagen como tema detrás de la hoja de confirmación de Kino (apiVersion 33).
+
 ## Lo que ve la persona { #person }
 
 - Hay un solo tema activo a la vez, por perfil; la elección y los ajustes se sincronizan entre los aparatos vinculados de la
