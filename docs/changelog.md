@@ -3,6 +3,73 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 0.9.94: `apiVersion` 35, widget del Home, accesos directos y pantallas inmersivas { #v0994 }
+
+!!! note "Disponible desde Kino 0.9.94"
+    El `apiVersion` 35 llega con Kino 0.9.94: un Kino anterior rechaza `"apiVersion": 35` e ignora un bloque
+    `enhancements["35"]`. `go.addShortcut`, `go.episode`, `go.searchHere`, `manifest.shareCatalog`, `manifest.catalogLarge`
+    y `job.plugins` son aditivos: se usan en cualquier `apiVersion`, y un Kino anterior los ignora o los rechaza con un código.
+
+- **Widget en la pantalla de inicio del celular (`homeWidget`).** La capacidad `homeWidget` y el export `widget()` alimentan el
+  único widget genérico de Kino con hasta 6 títulos tuyos (nunca 18+; solo celulares). [Pantallas](screens.md).
+- **Acceso directo fijado (`go.addShortcut`).** `go: { addShortcut: true }` le pide al lanzador de Android fijar un acceso a tu
+  plugin; la persona confirma en el diálogo del lanzador. [Pantallas](screens.md).
+- **Pantallas inmersivas.** `scaffold.immersive: true` quita la barra de Kino (Kino dibuja su propio Cerrar flotante); el
+  contexto de la pantalla trae `insets` (`top`, `bottom`, `left`, `right` en dp) y `caps` (qué sabe hacer este Kino:
+  `immersive`, `searchHere`, `focusLogo`...). [Pantallas](screens.md).
+- **Detalle que sigue al foco.** `focusDetails` más `focusData.id` y `focusData.logo`, y el hueco `focusSlot` `"logo"`: el
+  detalle de la TV cambia con el foco, y el hueco de reproducir envía `go.play { ref, kind, id, title }`. [Pantallas](screens.md).
+- **`go.episode`.** Abre un capítulo (`season`, `episode`) de la serie de otro plugin, nombrado por su `origin`. [Pantallas](screens.md).
+- **`go.searchHere`.** `go.search` con `q` vacío abre la búsqueda de Kino limitada a tu plugin (revisa que `caps` traiga `searchHere`).
+- **Tareas que llaman a otros plugins (`job.plugins`).** Un `job` puede usar `kino.plugins.call`, `callAll` y `providers`; cada
+  llamada cuenta como una de las peticiones de la corrida. [Tareas en segundo plano](jobs-and-shared.md).
+- **Catálogo compartido (`shareCatalog`).** `"shareCatalog": false` en el manifiesto saca tu plugin de los datos anónimos de
+  catálogo que Kino comparte para los plugins que usan el resolutor. [El manifiesto](manifest.md).
+- **Catálogo enorme (`catalogLarge`).** `"catalogLarge": true`, junto a `catalog`, sube `kino.catalog` a 1.000.000 de ítems y
+  512 MiB (sin `apiVersion` nuevo). [Catálogo](catalog.md).
+- **`gunzip`** de `kino.crypto` puede inflar hasta 15 MB. [Límites](engine-limits.md).
+
+## Kino 0.9.93: `apiVersion` 31 a 34, federación, cola de música, tema desde una imagen y resolutores { #v0993 }
+
+!!! note "Disponible desde Kino 0.9.93"
+    Los `apiVersion` 31, 32, 33 y 34 llegan juntos con Kino 0.9.93: un Kino anterior rechaza esos números e ignora
+    `enhancements["31"]` a `enhancements["34"]`.
+
+- **Federación (31).** `consumes` por autor (`"author"` en vez de `"repo"`), `kino.plugins.callAll` y
+  `kino.plugins.providers`, y `origin` en una tarjeta para abrirla en el plugin que la dio. [El protocolo](protocol.md).
+- **Gestionar y paquetes (31).** La capacidad `manage` (`kino.manage.updates`, `updateAll`) mantiene al día los otros plugins
+  de tu autor; un plugin puede traer otros de su autor en su hoja de instalación; `go.uninstallPlugin` abre la pregunta de
+  desinstalar de Kino. [El protocolo](protocol.md).
+- **Color `success` (31).** Un rol de color más para las pantallas. [Pantallas](screens.md).
+- **Cola de música (32).** La capacidad `queue`, `kino.player.queue` (`list`, `add`, `remove`, `move`, `playAt`, `clear`; las
+  escrituras solo desde un toque de la persona) y el export opcional `upNext`; `timeoutsMs.upNext` en el contrato.
+  [Música y podcasts](music.md).
+- **Tema desde una imagen (33).** `go.applyImageTheme` ofrece una imagen como tema; nada cambia sin el sí de la persona.
+  [Personaliza tu plugin](customize.md).
+- **Resolutores (34).** El rol `resolver` (la puerta `resolver`, llamada `resolve`), `consumes` por rol y `embed` en la
+  respuesta de `resolve()` para que un resolutor instalado abra la página de un servidor. [Apps resolutoras](resolver.md).
+
+## Kino 0.9.91: `apiVersion` 29 y 30, buscar y configurar otro plugin { #v0991 }
+
+!!! note "Disponible desde Kino 0.9.91"
+    Los `apiVersion` 29 y 30 llegan con Kino 0.9.91: un Kino anterior rechaza esos números.
+
+- **`go.searchScreen`.** Abre la pantalla de búsqueda de Kino, vacía. [Pantallas](screens.md).
+- **`go.relinkTelegram`.** Abre «Reautenticar Telegram» para un plugin con `identity` (el arreglo de un `not_available`).
+  [Identidad](identity.md).
+- **`kino.plugins.setup` y `setupStatus` (30).** Piden configurar otro plugin instalado, con el OK de la persona, y dicen cómo
+  va. Nunca desde una tarea. [El protocolo](protocol.md).
+
+## Kino 0.9.90: `apiVersion` 28, la bóveda { #v0990 }
+
+!!! note "Disponible desde Kino 0.9.90"
+    El `apiVersion` 28 llega con Kino 0.9.90: un Kino anterior rechaza `"apiVersion": 28`.
+
+- **La bóveda (`vault`).** Una capacidad declarativa que requiere `identity`: `await kino.vault.get()` lee el secreto propio
+  del plugin sin que el plugin vea la bóveda. [La bóveda](vault.md).
+
+Kino 0.9.89 y 0.9.92 no cambian el contrato de plugins.
+
 ## Kino 0.9.88: títulos listos por adelantado, en vivo por reloj, imágenes http en las pantallas { #v0988 }
 
 !!! note "Disponible desde Kino 0.9.88"

@@ -92,13 +92,22 @@ plugins' cards may open), `ctx.caller` for protocol providers and `kino.image.th
 ClearKey; apiVersion 25 (Kino 0.9.86) lets a stream subtitle carry its own decrypted `text`; apiVersion 26 (Kino 0.9.87) lets
 an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `background.image`, `typography.fontFamily` (section
 4, "apiVersion 18: app themes", level 2), and Kino 0.9.87 lets `kino.visualBrowser` read the page's `localStorage`
-(`collect.localStorage`, `doneWhen.localStorage`; section 4, "a browser window the person drives"). apiVersion 27 (**the
-maximum today, Kino 0.9.88**) adds `clockLive`: **a live stream Kino builds itself from a CDN's media clock** (section 4,
+(`collect.localStorage`, `doneWhen.localStorage`; section 4, "a browser window the person drives"). apiVersion 27 (Kino 0.9.88) adds `clockLive`: **a live stream Kino builds itself from a CDN's media clock** (section 4,
 "apiVersion 27: live by clock"). Kino reads it from the plugin's **feature apiVersion**, so a plugin keeps its base, adds
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. Kino 0.9.82 also adds,
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 35 (35 is the maximum today, Kino 0.9.94).** apiVersion 28 (Kino 0.9.90) adds the
+`vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
+`go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
+`author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
+the `success` colour role; 32 adds the music queue (`queue`, `kino.player.queue`, `upNext`); 33 adds `go.applyImageTheme`; 34
+adds the `resolver` role and `embed` in `resolve()`. apiVersion 35 (Kino 0.9.94) adds `job.plugins`, `go.episode`,
+`go.addShortcut`, the `homeWidget` capability (`widget()` export), `go.searchHere`, `screen.insets` / `screen.caps`,
+`scaffold.immersive`, `focusDetails` with `focusData.id` / `logo` and `focusSlot` `"logo"`; `manifest.shareCatalog`,
+`manifest.catalogLarge` (a catalog of 1,000,000 items in 512 MiB) and `gunzip` up to 15 MB need no new apiVersion. Each is
+summarised in the section "apiVersion 28 to 35 at a glance" before the checklist; the pages are listed in
+[What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/). Kino 0.9.82 also adds,
 with no new apiVersion, `onSwipeLeft`/`onSwipeRight`, `data:` images, `divider: false` on `AppBar`/`TabBar`, `logo`/`h` on
 `heroCard` and optional borders in app themes. See
 [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/).
@@ -2020,6 +2029,24 @@ people. See
 
 **Sending to the TV** needs nothing from the plugin; it casts best with a correct `mime` and no
 `headers` (see [What people see](https://kinotvapp.github.io/kino-plugins/en/what-people-see/#cast)).
+
+<a id="api28-35"></a>
+## apiVersion 28 to 35 at a glance
+
+Read the linked page before you use one; declare the lowest `apiVersion` you need (or use `enhancements["N"]`), because an
+older Kino refuses a higher number.
+
+| apiVersion (Kino) | What it adds | Read |
+| --- | --- | --- |
+| 28 (0.9.90) | `vault` (needs `identity`): `await kino.vault.get()` reads the plugin's own secret | https://kinotvapp.github.io/kino-plugins/en/vault/ |
+| 29 (0.9.91) | `go.searchScreen`, `go.relinkTelegram` | https://kinotvapp.github.io/kino-plugins/en/screens/ |
+| 30 (0.9.91) | `kino.plugins.setup(repo, inputs?)`, `kino.plugins.setupStatus(repo)` (never from a job) | https://kinotvapp.github.io/kino-plugins/en/protocol/ |
+| 31 (0.9.93) | federation: `consumes` with `author`, `kino.plugins.callAll` / `providers`, card `origin`; `manage` capability and bundles; `go.uninstallPlugin`; colour role `success` | https://kinotvapp.github.io/kino-plugins/en/protocol/, https://kinotvapp.github.io/kino-plugins/en/screens/ |
+| 32 (0.9.93) | `queue` capability: `kino.player.queue` (writes only from a press) and the optional `upNext` export | https://kinotvapp.github.io/kino-plugins/en/music/ |
+| 33 (0.9.93) | `go.applyImageTheme` (the person's own yes) | https://kinotvapp.github.io/kino-plugins/en/customize/ |
+| 34 (0.9.93) | `role: "resolver"` in `consumes`, `embed` in a `resolve()` answer | https://kinotvapp.github.io/kino-plugins/en/resolver/ |
+| 35 (0.9.94) | `job.plugins`, `go.episode`, `go.addShortcut`, `homeWidget` + `widget()`, `go.searchHere` (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`, `focusData.id` / `logo`, `focusSlot` `"logo"` | https://kinotvapp.github.io/kino-plugins/en/screens/, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/ |
+| none (0.9.94) | `manifest.shareCatalog`, `manifest.catalogLarge` (1,000,000 items, 512 MiB), `kino.crypto` `gunzip` up to 15 MB, `timeoutsMs.upNext` | https://kinotvapp.github.io/kino-plugins/en/manifest/, https://kinotvapp.github.io/kino-plugins/en/catalog/, https://kinotvapp.github.io/kino-plugins/en/engine-limits/ |
 
 ## 5. Checklist before publishing
 
