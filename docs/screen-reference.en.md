@@ -241,7 +241,7 @@ Style comes from fixed scales, never from free values; a value off its scale is 
 | `flex` | `weight` | 1 to 12: its share of a `Row` or `Column` | yes |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: across the main axis (on a `Text`, the paragraph) | yes |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: along the main axis | yes |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`, `surfaceVariant` | yes |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` | yes |
 | `span` |  | 1 to 12 or `"auto"` (default), only in a `Row` with `wrap: true` | yes |
 | `offset` |  | 0 to 11, only in a `Row` with `wrap: true` | yes |
 | `maxWidthFraction` |  | 0.25 to 1 in steps of 0.05: at most that share of the parent's width (exactly, with `fill`) | yes |
@@ -370,7 +370,7 @@ jump; an animation never delays a press or focus; at most 24 animating nodes a s
 | Spacing (`padding`, `margin`, `gap`) | 0, 4, 8, 12, 16, 24, 32, 48 |
 | Sizes (`width`, `height`, `minHeight`) | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | Corners (`borderRadius`) | `none`, `small`, `medium`, `large`, `full` (one for every corner, or a map per corner) |
-| Colour roles (`color`) | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
+| Colour roles (`color`) | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
 | Roles (`MaterialBanner`, a toast) | `info`, `warning`, `error`, `success` |
 | Text styles (`Text.style`) | `hero`, `h1`, `h2`, `h3`, `h4`, `h5`, `p`, `caption`, `label` |
 | Card sizes (`titleCard`, `titleRail`, `QrImage`) | `small`, `medium`, `large` |

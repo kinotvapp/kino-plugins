@@ -405,6 +405,8 @@ export async function screenEvent() { return null; }
 - A presentation screen that needs no menu icon can open from your settings page only:
   `"screen": { "label": "Neón", "opensFrom": ["settings"], "settingsButton": { "label": "Ver presentación", "labelEn": "See presentation" } }`.
 
+If your theme is a picture (a wallpaper pack or a "theme of the day"), [`go.applyImageTheme`](screen-forms.en.md#go-apply-image-theme) offers that image as the theme behind Kino's own confirmation sheet (apiVersion 33).
+
 ## The person's side { #person }
 
 - One theme is active at a time, per profile; the choice and the adjustments sync between the person's linked devices, both

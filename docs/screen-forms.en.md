@@ -826,6 +826,11 @@ Kino opens). The guide covers `go` in
 | [`setExperience`](#go-set-experience) | `{ setExperience: "light" \| "full" }` | asks for the light or the full experience of the whole app; Kino asks the person first and changes nothing without their yes | only the person's own press or submit on your screen, from apiVersion 18 |
 | [`installPlugin`](#go-install-plugin) | `{ installPlugin: { repo } }` | Kino's own install sheet for `repo` (a plain `owner/name`); nothing installs without the person's own Instalar | only the person's own press or submit on your screen, from apiVersion 19 |
 | [`plugin`](#go-plugin) | `{ plugin: { repo, route?, args?, query? } }` | another plugin's screen at `route` with `args`, or its search for `query`, found by `repo` (a GitHub `owner/name[/path]`); Kino 0.9.84 | only the person's own press or submit on your screen, from apiVersion 20 |
+| [`searchScreen`](#go-search-screen) | `{ searchScreen: true }` | Kino's native search screen, empty (no query, no source) | a tap or an event's answer (never `open`'s, a timer's or an `onClose`'s) |
+| [`relinkTelegram`](#go-relink-telegram) | `{ relinkTelegram: true }` | Kino's «Reautenticar Telegram» screen (only with `identity`) | only the person's own press or submit, from apiVersion 29 |
+| [`applyImageTheme`](#go-apply-image-theme) | `{ applyImageTheme: { name, image, colors, fit, dim } }` | Kino's own sheet offering an image as the theme; nothing changes without the person's yes | only the person's own press or submit, from apiVersion 33 |
+| [`episode`](#go-episode) | `{ episode: { origin, ref, season, episode, title, id, adult } }` | one chapter of another plugin's series, by its `origin` (`owner/repo`) and the series `ref`; Kino 0.9.94 | only the person's own press or submit |
+| [`addShortcut`](#go-add-shortcut) | `{ addShortcut: true }` | the launcher pins a shortcut to this plugin on the phone's home screen; Kino 0.9.94 | only the person's own press or submit |
 
 ![Navigation on the phone](assets/ui/navigation-phone.png)
 ![Navigation on the TV](assets/ui/navigation-tv.png)
@@ -1133,6 +1138,91 @@ export async function screen({ installed }) {
 
 In the kit, `node sdk/run.mjs <plugin dir> screen` passes `installed` with every `recommends` entry `false`; mark some as
 installed with `--context '{"installed":{"kinotvapp/kino-plugin-archive":true}}'`.
+
+### `go.searchScreen` { #go-search-screen }
+
+Opens Kino's own native search screen, empty: nothing typed and no source narrowed to, so the person searches from there.
+Unlike `search`, it carries no query (it is the «send me to search» button). Additive, no apiVersion or capability.
+
+```json
+{ "go": { "searchScreen": true } }
+```
+
+### `go.search` with an empty `q` { #go-search-here }
+
+ApiVersion 35, additive (check the context's `caps` has `"searchHere"`). `{ "go": { "search": { "q": "" } } }` (or no `q`) opens
+Kino's search with an empty box, the keyboard in it and **this** plugin already chosen as the only source. If the plugin cannot
+be searched, the normal search opens empty. With `scope: "all"` an empty `q` behaves like `searchScreen`.
+
+### `go.relinkTelegram` { #go-relink-telegram }
+
+ApiVersion 29. Opens Kino's own «Reautenticar Telegram» screen, where the person re-validates this device with their Telegram
+account. It is the way out when `kino.identity.telegram` answered `not_available`. It carries only `true`.
+
+```json
+{ "type": "ElevatedButton", "labelText": "Validar mi Telegram", "labelTextEn": "Validate my Telegram", "onPressed": { "go": { "relinkTelegram": true } } }
+```
+
+Only for a plugin with the `identity` capability; only from the person's own press or submit. Below apiVersion 29 it is dropped.
+
+### `go.applyImageTheme` { #go-apply-image-theme }
+
+From `apiVersion` 33: a button on your screen that offers the person **an image as their Kino theme** (a wallpaper pack, a
+"theme of the day"). Kino shows its own confirmation sheet (name, preview, Usar or Cancelar); nothing changes without that yes.
+
+```js
+{ type: "TextButton", labelText: "Usar como tema", labelTextEn: "Use as theme",
+  onPressed: { go: { applyImageTheme: { name: "Atardecer", image: { url: "https://img.example.org/atardecer.jpg" },
+                                        colors: { accent: "#E8743B", background: "#1B1015" }, fit: "cover", dim: 0.4 } } } }
+```
+
+- `name` is 1 to 40 characters. `image` is **exactly one of** `{ url }` (https, at most 2048 characters) or `{ data, mime }` (base64,
+  at most 1,400,000 bytes decoded; `image/jpeg`, `image/png` or `image/webp`). `data` travels only in the answer to the press,
+  never in a node's own `onPressed`.
+- `colors` (optional) maps a colour role of `appThemes` (`accent`, `background`, `surface`, `textPrimary`...) to `#RRGGBB`.
+  `fit` is `"cover"` (the default) or `"contain"`; `dim`, 0 to 0.9, darkens the picture under the text.
+- A `url` is fetched only from your approved `hosts` (https, every redirect hop too), at most 10,000,000 bytes within 15 s, and
+  must be a JPEG, PNG or WebP that is not animated. For an 18+ plugin it is refused before any fetch in a kids profile or while
+  18+ is locked.
+- Only from the person's own press or submit; below apiVersion 33 it is dropped.
+
+Fixed-data themes are in [App themes](themes.en.md#use-theme).
+
+### `go.episode` { #go-episode }
+
+One chapter of **another plugin's** series, named by that plugin's `owner/repo` (`origin`) and its own series `ref`. Additive,
+from Kino 0.9.94: no new apiVersion is needed, and a Kino that does not know it drops the `go`.
+
+```json
+{ "type": "ElevatedButton", "labelText": "Ver el capítulo 3", "labelTextEn": "Watch episode 3",
+  "onPressed": { "go": { "episode": { "origin": "someone/kino-plugin-series", "ref": "serie/x", "season": 4, "episode": 3 } } } }
+```
+
+- `origin` is `owner/repo` (exactly one `/`, at most 200 characters); `ref` 1 to 4096; `season` 0 to 999; `episode` 1 to 9999;
+  `title` optional (at most 200). Optional `id` (1 to 128 of `A-Z a-z 0-9 . _ ~ -`) is the origin plugin's stable id for the
+  series: send it when it is not the `ref`, or the chapter is saved as a second copy of the series. Optional `adult` marks an
+  18+ series. Any other field drops the `go`.
+- Kino opens it in that plugin only when yours consumes it (`consumes`) and the other is installed, usable and set up. The
+  chapter matching that `season` AND `episode` plays; if there is none, the series page opens.
+- Only from the person's own press or submit. A bell notice may carry it too
+  (`kino.notifications.post({ ..., go: { episode } })`), for example from a job that finds a new chapter.
+
+### `go.addShortcut` { #go-add-shortcut }
+
+Asks Android's launcher to pin a shortcut to **your own plugin** on the phone's home screen (your plugin's name and icon; a tap
+opens Kino on your screen, or your section if you have none). Additive, from Kino 0.9.94, no new apiVersion.
+
+```json
+{ "type": "ElevatedButton", "labelText": "Agregar ícono al inicio", "labelTextEn": "Add icon to Home screen",
+  "onPressed": { "go": { "addShortcut": true } } }
+```
+
+- The value is exactly `true`: it can only name the plugin that sent it.
+- The launcher shows its own dialog: nothing is added without the person's yes. The answer must come within 5 s of the tap, and
+  the launcher is asked once per screen session; if it is already on the Home screen Kino says so. On a TV, or a launcher that
+  cannot pin shortcuts, nothing happens: offer the button only on a phone.
+- Only from the person's own press or submit on your screen; dropped from `open`, a timer, a panel, a notice or a `playerEvent`.
+  The [`homeWidget`](home-widget.en.md) heading opens the same screen on a tap.
 
 ### Routes (`route` push and pop) { #routes }
 

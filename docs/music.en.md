@@ -44,3 +44,51 @@ for an audio plugin; see also [Example plugins](examples.md).
 What the person gets in Kino 0.9.54 (square covers, the album or podcast page, the audio player,
 "Seguir escuchando", downloads and cast) is listed in
 [the contract](contract.md#music-podcasts).
+
+## The play queue (`queue`) { #queue }
+
+!!! note "Kino 0.9.93, apiVersion 32"
+    `queue` is a declarative `"apiVersion": 32` capability (also valid in `enhancements["32"]`). Only beside `resolve`, so only
+    a plugin that plays music or podcasts has a queue.
+
+Without `queue`, tapping a song plays that one song and stops. With it, Kino keeps **one in-memory queue** for the listening
+session (not saved across restarts, not synced), owned by the plugin whose music plays: the track playing (`current`), what comes
+after it (`upcoming`) and what already played (`history`, oldest first). It starts from the tracks of the album or podcast that
+plays, in your order. **Kino draws no list**: you show it (your panel, your screen) and edit it through `kino.player.queue`.
+Next, previous, the notification and the end of a track follow the queue.
+
+A queued track is an `episodes` entry: `{ ref, title?, artist?, still?, runtimeMinutes?, ids? }`. Kino gives each one a `queueId`,
+which is what you pass to `remove`, `move` and `playAt`.
+
+| `kino.player.queue` function | What it does |
+| --- | --- |
+| `list()` | `{ current, upcoming, history, upcomingTotal, historyTotal }`: a window of up to 500 upcoming and 100 played |
+| `add(tracks, { position })` | adds tracks (up to 50 per call); `position` is `"next"` or `"end"` (the default) |
+| `remove(queueId)` | removes an upcoming or played track, not the one playing |
+| `move(queueId, toIndex)` | moves an upcoming track (0 plays next) |
+| `playAt(queueId)` | plays that track now |
+| `clear()` | empties what is upcoming |
+
+Each write answers the new queue. Errors are `not_allowed`, `not_playing`, `invalid_request`, `not_found` and `too_many`.
+**Writes work only inside a call the person started with a press**: your `screenEvent` (a tap or a submit), your `panelAction` or
+your `playerSlotAction`; from a job, a timer or a `playerEvent` they are refused with `not_allowed`.
+
+### `upNext({ current, queue })`: what plays after the queue { #up-next }
+
+When the last track starts and nothing is upcoming, Kino calls your optional `upNext` export with `{ current, queue }` and appends
+what you return at the end; it asks again each time the queue runs out, so a plugin can offer an endless radio:
+
+```js
+export async function upNext({ current }) {
+  const r = await kino.fetch("https://api.example.com/similar/" + current.ref).then((x) => x.json());
+  return { tracks: r.items.map((t) => ({ ref: t.id, title: t.name, artist: t.artist })) };
+}
+```
+
+Kino keeps the first 50 valid tracks. An empty answer (`null`, `{ tracks: [] }`) counts as empty: after 3 empty answers or failures
+in a row Kino stops asking and playback ends as it does without a queue. The deadline is 20 s (`timeoutsMs.upNext` tunes it) and its
+failures never mark your plugin "No responde". Your `playerEvent` also gets `trackChanged` and `queueChanged`.
+
+**Consent.** The person approves a plain line («Podrá elegir qué suena después y añadir canciones a tu cola») at install and can
+switch it off in your tab in Ajustes: without it `upNext` is not called and `kino.player.queue` rejects with `not_allowed`.
+Try it with `node sdk/run.mjs <folder> upNext <ref>`. Full detail and limits: [`engine-limits`](engine-limits.en.md).

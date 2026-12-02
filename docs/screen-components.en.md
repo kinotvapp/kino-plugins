@@ -675,6 +675,7 @@ bar, and [one compact bar](#one-compact-bar) is the recommended setup.
 | `floatingActionButton` | a `FloatingActionButton` | none | no | above the bottom bar |
 | `bottomNavigationBar` | a `NavigationBar` | none | no | at the bottom |
 | `onBack` | action | none | no | apiVersion 19: Back sends this to you instead of leaving (Flutter's `PopScope` with `canPop: false`); no `go`; a failed or timed-out call, or a second Back meanwhile, closes the screen |
+| `immersive` | boolean | `false` | no | apiVersion 35, the root Scaffold only: no Kino bar, your tree runs edge to edge; see [Immersive screen](screen-immersive.en.md#immersive) |
 
 **`onBack` is Flutter's `PopScope` with `canPop: false`** (apiVersion 19). While the screen on show declares it, the system
 Back (the phone's, the TV remote's) does not close the screen or pop a route: Kino sends you that action as the person's press
@@ -954,7 +955,7 @@ A Kino from before apiVersion 17 does not know it and draws `p`, so check the AP
 
 ### Colours { #colors }
 
-`color` takes a **role**, never a value: `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`,
+`color` takes a **role**, never a value: `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`,
 `primaryContainer` and `surfaceVariant`, painted with Kino's palette (your manifest's `theme` tints `primary` where it
 passes the contrast rules). A role that would not read on its surface is nudged toward the surface's own text colour
 until it does (4.5:1). On a `Text` it colours the text; on a container (a `Stack`, a fallback) it is the fill.

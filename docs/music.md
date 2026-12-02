@@ -45,3 +45,51 @@ con etiqueta. Parte de él para un plugin de audio; mira también [Plugins de ej
 Lo que recibe la persona en Kino 0.9.54 (portadas cuadradas, la página del álbum o del podcast, el
 reproductor de audio, "Seguir escuchando", descargas y envío a la TV) está en
 [el contrato](contract.md#music-podcasts).
+
+## La cola de reproducción (`queue`) { #queue }
+
+!!! note "Kino 0.9.93, apiVersion 32"
+    `queue` es una capacidad declarativa de `"apiVersion": 32` (también vale en `enhancements["32"]`). Solo junto a `resolve`, así
+    que solo un plugin que reproduce música o podcasts tiene cola.
+
+Sin `queue`, tocar una canción reproduce esa canción y se acaba. Con ella, Kino lleva **una cola en memoria** para la sesión de
+escucha (no se guarda al reiniciar ni se sincroniza), de la que es dueño el plugin cuya música suena: la pista que suena
+(`current`), lo que viene (`upcoming`) y lo que ya sonó (`history`, la más vieja primero). Arranca con las pistas del álbum o del
+podcast que suena, en tu orden. **Kino no dibuja la lista**: la muestras tú (tu panel, tu pantalla) y la editas con
+`kino.player.queue`. Siguiente, anterior, la notificación y el fin de una pista siguen la cola.
+
+Una pista en cola es una entrada de `episodes`: `{ ref, title?, artist?, still?, runtimeMinutes?, ids? }`. Kino le da a cada una un
+`queueId`, que es lo que pasas a `remove`, `move` y `playAt`.
+
+| Función de `kino.player.queue` | Qué hace |
+| --- | --- |
+| `list()` | `{ current, upcoming, history, upcomingTotal, historyTotal }`: una ventana de hasta 500 próximas y 100 ya sonadas |
+| `add(tracks, { position })` | agrega pistas (hasta 50 por llamada); `position` es `"next"` o `"end"` (por defecto) |
+| `remove(queueId)` | quita una pista próxima o ya sonada, no la que suena |
+| `move(queueId, toIndex)` | mueve una pista próxima (0 suena después) |
+| `playAt(queueId)` | reproduce esa pista ya |
+| `clear()` | vacía lo que viene |
+
+Cada escritura responde la cola nueva. Los errores son `not_allowed`, `not_playing`, `invalid_request`, `not_found` y `too_many`.
+**Las escrituras solo valen dentro de una llamada que empezó la propia persona con una pulsación**: tu `screenEvent` (un toque o un
+envío), tu `panelAction` o tu `playerSlotAction`; desde un job, un temporizador o un `playerEvent` se rechazan con `not_allowed`.
+
+### `upNext({ current, queue })`: qué suena después { #up-next }
+
+Cuando empieza la última pista y no queda nada próximo, Kino llama a tu export opcional `upNext` con `{ current, queue }` y agrega
+al final lo que devuelvas; vuelve a preguntar cada vez que la cola se acaba, así un plugin puede ofrecer una radio sin fin:
+
+```js
+export async function upNext({ current }) {
+  const r = await kino.fetch("https://api.example.com/similar/" + current.ref).then((x) => x.json());
+  return { tracks: r.items.map((t) => ({ ref: t.id, title: t.name, artist: t.artist })) };
+}
+```
+
+Kino conserva las primeras 50 pistas válidas. Una respuesta vacía (`null`, `{ tracks: [] }`) cuenta como vacía: tras 3 vacías o fallos
+seguidos Kino deja de preguntar y la reproducción termina como sin cola. El plazo es de 20 s (`timeoutsMs.upNext` lo ajusta) y sus
+fallos nunca marcan tu plugin como «No responde». Tu `playerEvent` también recibe `trackChanged` y `queueChanged`.
+
+**Consentimiento.** La persona aprueba una línea simple («Podrá elegir qué suena después y añadir canciones a tu cola») al instalar,
+y puede apagarlo en tu pestaña de Ajustes: sin él, `upNext` no se llama y `kino.player.queue` rechaza con `not_allowed`.
+Prueba con `node sdk/run.mjs <carpeta> upNext <ref>`. El detalle completo y los límites: [`engine-limits`](engine-limits.md).
