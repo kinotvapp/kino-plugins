@@ -643,7 +643,7 @@ with the manager's red line); an unsigned one only when it asks for nothing new;
 that changed. Nothing installs while a video plays or with automatic plugin updates switched off (`auto_update_off`). Sign
 each plugin with the same key (`node sdk/seal.mjs --sign`): a plugin not pinned yet takes the manager's key with its first
 signed update. The jobs of the manager and of every plugin it manages start on. To remove one, the manager's screen answers
-[`go.uninstallPlugin`](screen-forms.md) (the uninstall question is Kino's own and nothing is removed without the person's
+[`go.uninstallPlugin`](screen-forms.md#go-uninstall-plugin) (the uninstall question is Kino's own and nothing is removed without the person's
 Desinstalar).
 
 A manifest may also carry [`bundles`](manifest.md#bundles): other plugins of the same owner that install together with yours

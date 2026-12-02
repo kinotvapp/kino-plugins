@@ -2039,13 +2039,13 @@ older Kino refuses a higher number.
 | apiVersion (Kino) | What it adds | Read |
 | --- | --- | --- |
 | 28 (0.9.90) | `vault` (needs `identity`): `await kino.vault.get()` reads the plugin's own secret | https://kinotvapp.github.io/kino-plugins/en/vault/ |
-| 29 (0.9.91) | `go.searchScreen`, `go.relinkTelegram` | https://kinotvapp.github.io/kino-plugins/en/screens/ |
+| 29 (0.9.91) | `go.searchScreen`, `go.relinkTelegram` | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-search-screen |
 | 30 (0.9.91) | `kino.plugins.setup(repo, inputs?)`, `kino.plugins.setupStatus(repo)` (never from a job) | https://kinotvapp.github.io/kino-plugins/en/protocol/ |
-| 31 (0.9.93) | federation: `consumes` with `author`, `kino.plugins.callAll` / `providers`, card `origin`; `manage` capability and bundles; `go.uninstallPlugin`; colour role `success` | https://kinotvapp.github.io/kino-plugins/en/protocol/, https://kinotvapp.github.io/kino-plugins/en/screens/ |
-| 32 (0.9.93) | `queue` capability: `kino.player.queue` (writes only from a press) and the optional `upNext` export | https://kinotvapp.github.io/kino-plugins/en/music/ |
-| 33 (0.9.93) | `go.applyImageTheme` (the person's own yes) | https://kinotvapp.github.io/kino-plugins/en/customize/ |
+| 31 (0.9.93) | federation: `consumes` with `author`, `kino.plugins.callAll` / `providers`, card `origin`; `manage` capability and bundles; `go.uninstallPlugin`; colour role `success` | https://kinotvapp.github.io/kino-plugins/en/protocol/, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-uninstall-plugin |
+| 32 (0.9.93) | `queue` capability: `kino.player.queue` (writes only from a press) and the optional `upNext` export | https://kinotvapp.github.io/kino-plugins/en/music/#queue |
+| 33 (0.9.93) | `go.applyImageTheme` (the person's own yes) | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-apply-image-theme |
 | 34 (0.9.93) | `role: "resolver"` in `consumes`, `embed` in a `resolve()` answer | https://kinotvapp.github.io/kino-plugins/en/resolver/ |
-| 35 (0.9.94) | `job.plugins`, `go.episode`, `go.addShortcut`, `homeWidget` + `widget()`, `go.searchHere` (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`, `focusData.id` / `logo`, `focusSlot` `"logo"` | https://kinotvapp.github.io/kino-plugins/en/screens/, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/ |
+| 35 (0.9.94) | `job.plugins`, `go.episode`, `go.addShortcut`, `homeWidget` + `widget()`, `go.searchHere` (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`, `focusData.id` / `logo`, `focusSlot` `"logo"` | https://kinotvapp.github.io/kino-plugins/en/home-widget/, https://kinotvapp.github.io/kino-plugins/en/screen-immersive/, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-episode, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/ |
 | none (0.9.94) | `manifest.shareCatalog`, `manifest.catalogLarge` (1,000,000 items, 512 MiB), `kino.crypto` `gunzip` up to 15 MB, `timeoutsMs.upNext` | https://kinotvapp.github.io/kino-plugins/en/manifest/, https://kinotvapp.github.io/kino-plugins/en/catalog/, https://kinotvapp.github.io/kino-plugins/en/engine-limits/ |
 
 ## 5. Checklist before publishing

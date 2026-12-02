@@ -816,6 +816,7 @@ cannot change or hide:
 | `ai` | "Podrá enviar texto a un servicio de IA de terceros (Kilo) para que lo resuma o clasifique; lo que envíe sale de tu aparato" ("Can send text to a third-party AI service (Kilo) to have it summarized or classified; what it sends leaves your device") | yes | "Dejar que use la IA de texto" ("Let it use the text AI") |
 | `shared` | "Guarda unos pocos resultados que se sincronizan entre tus aparatos vinculados" ("Keeps a few small results that sync between your linked devices") | no | none |
 | `playerSlot` | with a `fixed` element: "Mostrará algo suyo de forma permanente en el reproductor mientras ves un video" ("Will keep something of its own on screen in the player while you watch a video") | yes, only when an element is `fixed` (an overlay-only slot asks nothing) | "Dejar que muestre algo en el reproductor" ("Let it show something in the player") |
+| `queue` | «Podrá elegir qué suena después y añadir canciones a tu cola» ("Can choose what plays next and add songs to your queue") | yes | the switch in your tab in Ajustes; off, `upNext` is not called and `kino.player.queue` rejects with `not_allowed` |
 
 - A red line is asked at install and again on the update that adds it, **never approved by Kino on its own**; the kit's
   import starts it unticked. Until the person approves it the API refuses (`permission_denied`, `refused`), so always handle

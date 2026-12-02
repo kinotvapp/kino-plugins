@@ -146,7 +146,7 @@ Una lista permitida:
   fetch. Los 20 s de la ejecución siguen corriendo mientras responde un proveedor. `kino.plugins.setup` y `setupStatus`
   siguen en `not_allowed` (un trabajo no tiene a quién preguntarle), y un Kino anterior responde `not_allowed` a todo el
   objeto: comprueba `kino.apiVersion >= 35` o atrápalo. Uso típico: un trabajo que les pide a los plugins que consume los
-  episodios de una serie y deja un [aviso](notifications.md) cuyo `go.episode` ([Formularios y `go`](screen-forms.md))
+  episodios de una serie y deja un [aviso](notifications.md) cuyo `go.episode` ([Formularios y `go`](screen-forms.md#go-episode))
   reproduce el capítulo nuevo.
 - Los valores simples: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`,
   `kino.screen`.

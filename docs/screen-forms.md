@@ -853,6 +853,7 @@ instalación abre Kino; `plugin`, desde Kino 0.9.84, un repositorio cuya pantall
 | [`useTheme`](#go-use-theme) | `{ useTheme: { theme } }` | activa uno de los `appThemes` de este plugin como lo hace Apariencia, o vuelve al tema de Kino con `theme: null`; Kino muestra su propio aviso | solo la pulsación o el envío de la propia persona en tu pantalla, desde apiVersion 18 |
 | [`setExperience`](#go-set-experience) | `{ setExperience: "light" \| "full" }` | pide la experiencia ligera o la completa de toda la app; Kino le pregunta antes a la persona y no cambia nada sin su sí | solo la pulsación o el envío de la propia persona en tu pantalla, desde apiVersion 18 |
 | [`installPlugin`](#go-install-plugin) | `{ installPlugin: { repo } }` | la hoja de instalación propia de Kino para `repo` (un `owner/name` sin más); nada se instala sin el Instalar de la propia persona | solo la pulsación o el envío de la propia persona en tu pantalla, desde apiVersion 19 |
+| [`uninstallPlugin`](#go-uninstall-plugin) | `{ uninstallPlugin: { repo } }` | la pregunta de desinstalar propia de Kino para un plugin que el tuyo gestiona; nada se quita sin la confirmación de la propia persona | solo la pulsación o el envío de la propia persona en tu pantalla, desde apiVersion 31 |
 | [`plugin`](#go-plugin) | `{ plugin: { repo, route?, args?, query? } }` | la pantalla de otro plugin en `route` con `args`, o su búsqueda de `query`, encontrado por `repo` (un `owner/name[/ruta]` de GitHub); Kino 0.9.84 | solo la pulsación o el envío de la propia persona en tu pantalla, desde apiVersion 20 |
 | [`searchScreen`](#go-search-screen) | `{ searchScreen: true }` | la búsqueda nativa de Kino, vacía (sin consulta ni fuente) | un toque o la respuesta a un evento (nunca la de `open`, la de un temporizador ni la de un `onClose`) |
 | [`relinkTelegram`](#go-relink-telegram) | `{ relinkTelegram: true }` | la pantalla «Reautenticar Telegram» de Kino (solo con `identity`) | solo la pulsación o el envío de la propia persona, desde apiVersion 29 |
@@ -1122,6 +1123,18 @@ export async function screen() {
 - Solo desde la pulsación o el envío de la propia persona en tu pantalla (un toque, un envío, la respuesta a uno, el botón de
   una ventana): se descarta, con registro, desde `open`, un temporizador, un cambio, un «cargar más», el `onClose` de una
   ventana, un panel o un aviso. Por debajo de `apiVersion` 19 se descarta.
+
+### `go.uninstallPlugin` { #go-uninstall-plugin }
+
+Desde `apiVersion` 31 (Kino 0.9.93): un botón en tu pantalla que pide a Kino desinstalar un plugin que el tuyo gestiona (con la
+capacidad [`manage`](protocol.md#manage) aprobada, el mismo dueño de GitHub y la misma clave de autor). Kino hace su propia
+pregunta de todo el aparato (la de Desinstalar de la pantalla Plugins: quién lo usa, qué queda en la biblioteca) y desinstala
+**solo con la confirmación de esa pregunta**.
+
+- El único campo es `repo`, un `owner/name` de máximo 100 caracteres. Otro plugin, uno que no está instalado o uno que Kino
+  mantiene instalado se descarta, con registro.
+- Solo desde la pulsación o el envío de la propia persona en tu pantalla: se descarta, con registro, desde `open`, un
+  temporizador, un cambio o un panel. Por debajo de `apiVersion` 31 se descarta.
 
 ### `go.plugin` { #go-plugin }
 

@@ -825,6 +825,7 @@ Kino opens). The guide covers `go` in
 | [`useTheme`](#go-use-theme) | `{ useTheme: { theme } }` | turns on one of this plugin's own `appThemes` as Apariencia does, or back to Kino's theme with `theme: null`; Kino shows its own toast | only the person's own press or submit on your screen, from apiVersion 18 |
 | [`setExperience`](#go-set-experience) | `{ setExperience: "light" \| "full" }` | asks for the light or the full experience of the whole app; Kino asks the person first and changes nothing without their yes | only the person's own press or submit on your screen, from apiVersion 18 |
 | [`installPlugin`](#go-install-plugin) | `{ installPlugin: { repo } }` | Kino's own install sheet for `repo` (a plain `owner/name`); nothing installs without the person's own Instalar | only the person's own press or submit on your screen, from apiVersion 19 |
+| [`uninstallPlugin`](#go-uninstall-plugin) | `{ uninstallPlugin: { repo } }` | Kino's own uninstall question for a plugin yours manages; nothing is removed without the person's own confirmation | only the person's own press or submit on your screen, from apiVersion 31 |
 | [`plugin`](#go-plugin) | `{ plugin: { repo, route?, args?, query? } }` | another plugin's screen at `route` with `args`, or its search for `query`, found by `repo` (a GitHub `owner/name[/path]`); Kino 0.9.84 | only the person's own press or submit on your screen, from apiVersion 20 |
 | [`searchScreen`](#go-search-screen) | `{ searchScreen: true }` | Kino's native search screen, empty (no query, no source) | a tap or an event's answer (never `open`'s, a timer's or an `onClose`'s) |
 | [`relinkTelegram`](#go-relink-telegram) | `{ relinkTelegram: true }` | Kino's «Reautenticar Telegram» screen (only with `identity`) | only the person's own press or submit, from apiVersion 29 |
@@ -1083,6 +1084,18 @@ export async function screen() {
 - Only from the person's own press or submit on your screen (a tap, a submit, the answer to one, a pop-up's button): dropped,
   logged, from `open`, a timer, a change, a load-more, a pop-up's `onClose`, a panel or a notice. Below `apiVersion` 19 it is
   dropped.
+
+### `go.uninstallPlugin` { #go-uninstall-plugin }
+
+From `apiVersion` 31 (Kino 0.9.93): a button on your screen that asks Kino to uninstall a plugin yours manages (its
+[`manage`](protocol.md#manage) capability approved, the same GitHub owner and author key). Kino asks the person with its own
+device-wide question (the Plugins screen's Desinstalar: who uses it, what stays in the library) and uninstalls **only on that
+question's own confirmation**.
+
+- The only field is `repo`, an `owner/name` of at most 100 characters. Any other plugin, one not installed or one Kino keeps
+  installed is dropped, with a log line.
+- Only from the person's own press or submit on your screen: it is dropped, with a log line, from `open`, a timer, a change
+  or a panel. Below `apiVersion` 31 it is dropped.
 
 ### `go.plugin` { #go-plugin }
 

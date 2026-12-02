@@ -145,7 +145,7 @@ An allow-list:
   answers. `kino.plugins.setup` and `setupStatus` stay `not_allowed` (a job has nobody to ask), and an older Kino answers
   `not_allowed` to the whole object: check `kino.apiVersion >= 35`, or catch it. A typical use: a job that asks the plugins
   it consumes for a series' episodes and leaves a [notice](notifications.md) whose `go.episode`
-  ([Forms and `go`](screen-forms.md)) plays the new chapter.
+  ([Forms and `go`](screen-forms.md#go-episode)) plays the new chapter.
 - The plain values: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`, `kino.screen`.
 
 Everything else (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,

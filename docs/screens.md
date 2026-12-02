@@ -877,6 +877,7 @@ pregunta a la persona **con sus propias palabras**, que no puedes cambiar ni esc
 | `ai` | "Podrá enviar texto a un servicio de IA de terceros (Kilo) para que lo resuma o clasifique; lo que envíe sale de tu aparato" | sí | "Dejar que use la IA de texto" |
 | `shared` | "Guarda unos pocos resultados que se sincronizan entre tus aparatos vinculados" | no | ninguno |
 | `playerSlot` | con un elemento `fixed`: "Mostrará algo suyo de forma permanente en el reproductor mientras ves un video" | sí, solo cuando un elemento es `fixed` (un hueco con solo `overlay` no pregunta nada) | "Dejar que muestre algo en el reproductor" |
+| `queue` | «Podrá elegir qué suena después y añadir canciones a tu cola» ("Can choose what plays next and add songs to your queue") | sí | el interruptor de tu pestaña en Ajustes; sin él, `upNext` no se llama y `kino.player.queue` rechaza con `not_allowed` |
 
 - Una línea en rojo se pregunta al instalar y otra vez en la actualización que la agrega, y **Kino nunca la aprueba por su
   cuenta**; la importación del kit la deja sin marcar. Hasta que la persona la aprueba, la API se niega

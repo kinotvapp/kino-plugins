@@ -656,7 +656,7 @@ firmar solo cuando no pide nada nuevo; nunca una versión anterior, otra direcci
 mientras se reproduce un video ni con las actualizaciones automáticas de plugins apagadas (`auto_update_off`). Firma cada
 plugin con la misma llave (`node sdk/seal.mjs --sign`): uno que todavía no está fijado toma la llave del gestor con su primera
 actualización firmada. Los trabajos del gestor y de cada plugin que gestiona quedan encendidos. Para quitar uno, la pantalla
-del gestor responde [`go.uninstallPlugin`](screen-forms.md) (la pregunta de desinstalar es de Kino y nada se quita sin el
+del gestor responde [`go.uninstallPlugin`](screen-forms.md#go-uninstall-plugin) (la pregunta de desinstalar es de Kino y nada se quita sin el
 Desinstalar de la persona).
 
 Un manifiesto también puede traer [`bundles`](manifest.md#bundles): otros plugins del mismo dueño que se instalan junto con

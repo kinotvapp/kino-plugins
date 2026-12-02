@@ -12,16 +12,16 @@ What changed in Kino that matters when you write a plugin, by app version. Every
     refuses them with a code.
 
 - **Home-screen widget on the phone (`homeWidget`).** The `homeWidget` capability and the `widget()` export feed Kino's one
-  generic widget with up to 6 of your titles (never 18+; phones only). [Screens](screens.md).
+  generic widget with up to 6 of your titles (never 18+; phones only). [Home widget](home-widget.md).
 - **Pinned shortcut (`go.addShortcut`).** `go: { addShortcut: true }` asks Android's launcher to pin a shortcut to your
-  plugin; the person confirms in the launcher's dialog. [Screens](screens.md).
+  plugin; the person confirms in the launcher's dialog. [Screens](screen-forms.md#go-add-shortcut).
 - **Immersive screens.** `scaffold.immersive: true` removes Kino's bar (Kino draws its own floating Close); the screen
   context carries `insets` (`top`, `bottom`, `left`, `right` in dp) and `caps` (what this Kino can do: `immersive`,
-  `searchHere`, `focusLogo`...). [Screens](screens.md).
+  `searchHere`, `focusLogo`...). [Screens](screen-immersive.md#immersive).
 - **Details that follow focus.** `focusDetails` plus `focusData.id` and `focusData.logo`, and the `focusSlot` `"logo"`: the
-  TV detail changes with the focus, and the play slot sends `go.play { ref, kind, id, title }`. [Screens](screens.md).
-- **`go.episode`.** Opens one chapter (`season`, `episode`) of another plugin's series, named by its `origin`. [Screens](screens.md).
-- **`go.searchHere`.** `go.search` with an empty `q` opens Kino's search narrowed to your plugin (check that `caps` has `searchHere`).
+  TV detail changes with the focus, and the play slot sends `go.play { ref, kind, id, title }`. [Screens](screen-immersive.md#focus-details).
+- **`go.episode`.** Opens one chapter (`season`, `episode`) of another plugin's series, named by its `origin`. [Screens](screen-forms.md#go-episode).
+- **`go.searchHere`.** `go.search` with an empty `q` opens Kino's search narrowed to your plugin (check that `caps` has `searchHere`). [Forms and `go`](screen-forms.md#go-search).
 - **Jobs that call other plugins (`job.plugins`).** A `job` may use `kino.plugins.call`, `callAll` and `providers`; each call
   is one of the run's requests. [Background jobs](jobs-and-shared.md).
 - **Catalog sharing (`shareCatalog`).** `"shareCatalog": false` in the manifest takes your plugin out of the anonymous
@@ -37,16 +37,16 @@ What changed in Kino that matters when you write a plugin, by app version. Every
     `enhancements["31"]` to `enhancements["34"]`.
 
 - **Federation (31).** `consumes` by author (`"author"` instead of `"repo"`), `kino.plugins.callAll` and
-  `kino.plugins.providers`, and `origin` on a card to open it in the plugin that gave it. [The protocol](protocol.md).
+  `kino.plugins.providers`, and `origin` on a card to open it in the plugin that gave it. [The protocol](protocol.md#consumes).
 - **Manage and bundles (31).** The `manage` capability (`kino.manage.updates`, `updateAll`) keeps your author's other plugins
   up to date; a plugin can bring others of its author on its install sheet; `go.uninstallPlugin` opens Kino's uninstall
-  question. [The protocol](protocol.md).
-- **`success` colour (31).** One more colour role for screens. [Screens](screens.md).
+  question. [The protocol](protocol.md#manage).
+- **`success` colour (31).** One more colour role for screens. [Screens](screen-components.md#colors).
 - **Music queue (32).** The `queue` capability, `kino.player.queue` (`list`, `add`, `remove`, `move`, `playAt`, `clear`;
   writes only from the person's press) and the optional `upNext` export; `timeoutsMs.upNext` in the contract.
-  [Music and podcasts](music.md).
+  [Music and podcasts](music.md#queue).
 - **Theme from an image (33).** `go.applyImageTheme` offers an image as a theme; nothing changes without the person's yes.
-  [Customize your plugin](customize.md).
+  [Customize your plugin](screen-forms.md#go-apply-image-theme).
 - **Resolvers (34).** The `resolver` role (the `resolver` door, call `resolve`), `consumes` by role and `embed` in a
   `resolve()` answer so an installed resolver opens a video server's page. [External resolver apps](resolver.md).
 
@@ -55,11 +55,11 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 !!! note "Available from Kino 0.9.91"
     `apiVersion` 29 and 30 arrive with Kino 0.9.91: an older Kino refuses those numbers.
 
-- **`go.searchScreen`.** Opens Kino's own search screen, empty. [Screens](screens.md).
+- **`go.searchScreen`.** Opens Kino's own search screen, empty. [Screens](screen-forms.md#go-search-screen).
 - **`go.relinkTelegram`.** Opens "Reautenticar Telegram" for a plugin with `identity` (the fix for a `not_available`).
   [Identity](identity.md).
 - **`kino.plugins.setup` and `setupStatus` (30).** Ask Kino to set up another installed plugin, with the person's OK, and
-  say how it stands. Never from a job. [The protocol](protocol.md).
+  say how it stands. Never from a job. [The protocol](protocol.md#setup).
 
 ## Kino 0.9.90: `apiVersion` 28, the vault { #v0990 }
 
