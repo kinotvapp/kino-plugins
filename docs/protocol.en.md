@@ -705,9 +705,9 @@ other declares. No `consumes` entry and no capability are needed: Kino is the br
 
 ```js
 // From the person's own tap (screenEvent), e.g. a "Set everything up" button:
-const started = await kino.plugins.setup("someone/kino-plugin-hdfull", { audio: "L" });   // { state: "SETTING_UP" } or { state: "READY" }
+const started = await kino.plugins.setup("someone/kino-plugin-example", { audio: "L" });   // { state: "SETTING_UP" } or { state: "READY" }
 // Later, e.g. from a screen timer:
-const s = await kino.plugins.setupStatus("someone/kino-plugin-hdfull");                    // { ready, running, progress?, label? }
+const s = await kino.plugins.setupStatus("someone/kino-plugin-example");                    // { ready, running, progress?, label? }
 ```
 
 - `repo` is the target's plain GitHub `owner/name` (any case; a fork does not stand in). Never your own repository.

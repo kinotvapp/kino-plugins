@@ -721,9 +721,9 @@ alcanza a otro.
 
 ```js
 // Desde un toque de la persona (screenEvent), por ejemplo un botón «Preparar todo»:
-const started = await kino.plugins.setup("alguien/kino-plugin-hdfull", { audio: "L" });   // { state: "SETTING_UP" } o { state: "READY" }
+const started = await kino.plugins.setup("alguien/kino-plugin-ejemplo", { audio: "L" });   // { state: "SETTING_UP" } o { state: "READY" }
 // Después, por ejemplo desde un temporizador de la pantalla:
-const s = await kino.plugins.setupStatus("alguien/kino-plugin-hdfull");                    // { ready, running, progress?, label? }
+const s = await kino.plugins.setupStatus("alguien/kino-plugin-ejemplo");                    // { ready, running, progress?, label? }
 ```
 
 - `repo` es el `owner/name` de GitHub del destino (cualquier mayúscula; un fork no lo reemplaza); nunca tu propio repositorio.
