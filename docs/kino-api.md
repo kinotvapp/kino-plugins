@@ -897,6 +897,13 @@ Kino anterior a 0.9.81, y `kino.visualBrowser.available` es `false` en el escrit
 experimental allí). Las reglas, los topes de cookies, `storeAs` y la receta "Vincular cuenta" están en
 [Una ventana de navegador que la persona maneja](visual-browser.md).
 
+## `kino.theme.applyFromUrl(options)` y `kino.theme.applyFromImage(options)` (apiVersion 37, Kino 0.9.96) { #theme }
+
+Ofrece a la persona una imagen como su tema de Kino y se resuelve con su respuesta, `{ applied: true }` o `{ applied: false, error }`,
+detrás de la hoja de confirmación propia de Kino. Solo desde la pulsación de la propia persona (un `screenEvent` tras un toque o un
+envío, o una `action` de ajustes). Detéctalo con `typeof kino.theme?.applyFromUrl === "function"`. La guía completa:
+[`kino.theme`](screen-forms.md#kino-theme).
+
 ## `kino.sleep(ms)` y `kino.error(code, message?, { userMessage }?)` { #sleep-error }
 
 `await kino.sleep(1500)` espera de 0 a 5000 ms (para un sitio que te limita las peticiones); el tiempo

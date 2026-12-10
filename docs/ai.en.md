@@ -168,7 +168,7 @@ Before writing anything:
 9. For the Share button (it goes in every plugin, see the rules), read https://kinotvapp.github.io/kino-plugins/en/share/
    and copy Megaplay's shape (its kino-plugin-megaplay repository, src/browse/share.js and
    test/share.test.mjs).
-10. From apiVersion 28 up to 36 (the maximum is 36, Kino 0.9.95; valid apiVersion values run from 1 to 36) read only what
+10. From apiVersion 28 up to 37 (the maximum is 37, Kino 0.9.96; valid apiVersion values run from 1 to 37) read only what
     you use and never raise your apiVersion more than needed. What to read: the vault `kino.vault` (28, Kino 0.9.90, needs
     identity): https://kinotvapp.github.io/kino-plugins/en/vault/; `go.searchScreen` and `go.relinkTelegram` (29), and `go.uninstallPlugin` and the `success`
     colour (31): https://kinotvapp.github.io/kino-plugins/en/screen-forms/; `kino.plugins.setup`/`setupStatus` (30, Kino 0.9.91), federation (`consumes` by author,
@@ -179,7 +179,7 @@ Before writing anything:
     (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`,
     `focusData.id`/`logo` and `focusSlot` "logo": https://kinotvapp.github.io/kino-plugins/en/home-widget/, https://kinotvapp.github.io/kino-plugins/en/screen-immersive/, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-episode; `job.plugins` (a job calls other plugins):
     https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/; `shareCatalog` (manifest): https://kinotvapp.github.io/kino-plugins/en/manifest/; `catalogLarge` (1,000,000 items and 512 MiB, no new
-    apiVersion): https://kinotvapp.github.io/kino-plugins/en/catalog/; from Kino 0.9.95: the `video` screen node (36, an inline player for your own channel or item, at most 1 per screen): https://kinotvapp.github.io/kino-plugins/en/screen-components/#video; `kino.crypto.xor` and the `sha256-ctr` algorithm: https://kinotvapp.github.io/kino-plugins/en/kino-api/#crypto; the `connectTo` option of `kino.fetch` (`kino.fetchConnectTo`): https://kinotvapp.github.io/kino-plugins/en/kino-api/#fetch; `kino.catalog` in jobs: https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/#jobs-caps; `gunzip` up to 15 MB and `timeoutsMs.upNext`: https://kinotvapp.github.io/kino-plugins/en/engine-limits/. All of it is
+    apiVersion): https://kinotvapp.github.io/kino-plugins/en/catalog/; from Kino 0.9.95: the `video` screen node (36, an inline player for your own channel or item, at most 1 per screen): https://kinotvapp.github.io/kino-plugins/en/screen-components/#video; `kino.crypto.xor` and the `sha256-ctr` algorithm: https://kinotvapp.github.io/kino-plugins/en/kino-api/#crypto; the `connectTo` option of `kino.fetch` (`kino.fetchConnectTo`): https://kinotvapp.github.io/kino-plugins/en/kino-api/#fetch; `kino.catalog` in jobs: https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/#jobs-caps; from Kino 0.9.96 (37): `kino.theme.applyFromUrl`/`applyFromImage` (an image as the theme, from a press): https://kinotvapp.github.io/kino-plugins/en/screen-forms/#kino-theme; `startAtMs` on a live channel: https://kinotvapp.github.io/kino-plugins/en/live-channels/#start-at-ms; per-word lyrics timing (no new apiVersion): https://kinotvapp.github.io/kino-plugins/en/contract/#lyrics-words; `gunzip` up to 15 MB and `timeoutsMs.upNext`: https://kinotvapp.github.io/kino-plugins/en/engine-limits/. All of it is
     summarised in https://kinotvapp.github.io/kino-plugins/en/changelog/.
 
 What I want:

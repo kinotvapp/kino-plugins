@@ -156,7 +156,7 @@ Una lista permitida:
 - Los valores simples: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`,
   `kino.screen`.
 
-Todo lo demás (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
+Todo lo demás (`kino.room`, `kino.qr`, `kino.theme`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
 `kino.sync`, `kino.cloudstream` y cualquier API posterior) responde `not_allowed` (con una línea en el
 registro). De un trabajo no puede salir ninguna interfaz, `go`, aviso, acción del reproductor ni sala. Cuando la ejecución
 terminó (respondió o se cortó), toda API rechaza lo que su evaluación todavía intente.

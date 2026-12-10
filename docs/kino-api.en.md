@@ -846,6 +846,12 @@ storedNames?, userAgent? }`. Kino asks the person in its own sheet at every open
 The rules, the cookie caps, `storeAs` and the "Vincular cuenta" recipe are on
 [A browser window the person drives](visual-browser.md).
 
+## `kino.theme.applyFromUrl(options)` and `kino.theme.applyFromImage(options)` (apiVersion 37, Kino 0.9.96) { #theme }
+
+Offer the person an image as their Kino theme and resolve with their answer, `{ applied: true }` or `{ applied: false, error }`,
+behind Kino's own confirmation sheet. Only from the person's own press (a `screenEvent` after a tap or submit, or a settings
+`action`). Feature test: `typeof kino.theme?.applyFromUrl === "function"`. The whole guide: [`kino.theme`](screen-forms.md#kino-theme).
+
 ## `kino.sleep(ms)` and `kino.error(code, message?, { userMessage }?)` { #sleep-error }
 
 `await kino.sleep(1500)` waits 0 to 5000 ms (for a site that rate-limits you); the time counts

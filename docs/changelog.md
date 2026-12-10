@@ -3,6 +3,24 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 0.9.96: `apiVersion` 37, tema desde una imagen como llamada y posición de inicio { #v0996 }
+
+!!! note "Disponible desde Kino 0.9.96"
+    El `apiVersion` 37 llega con Kino 0.9.96: un Kino anterior rechaza `"apiVersion": 37` e ignora un bloque
+    `enhancements["37"]`. Las letras por palabra y el cambio de la ventana visible son aditivos: un Kino anterior los ignora.
+
+- **`kino.theme.applyFromUrl` / `applyFromImage` (37).** La forma de función de `go.applyImageTheme`: ofrece una imagen como tema de
+  Kino detrás de la hoja propia de Kino y se resuelve con `{ applied: true }` o `{ applied: false, error }` (`cancelled`, `busy`,
+  `timeout`, `not_allowed`, `refused`, `failed`). Solo desde una pulsación de la persona; nunca en un trabajo.
+  [Formularios y navegación](screen-forms.md#kino-theme).
+- **`startAtMs` (37).** Un canal en vivo que es un VOD finito empieza en esa posición (1 a 86.400.000 ms) en lugar de en el borde en
+  vivo. [Canales en vivo](live-channels.md#start-at-ms).
+- **Letras con tiempo por palabra.** Una línea sincronizada puede llevar `endMs` y `words` (máximo 120), y Kino la rellena palabra por
+  palabra. [El contrato](contract.md#lyrics-words).
+- **Ventana visible con `"fetchHosts": "any"`.** Con esa opción aprobada, la ventana puede ir a cualquier host público https y
+  `collect` lee de todos los hosts por los que pasó. [Ventana de navegador](visual-browser.md#rules).
+- **`go.applyImageTheme`** lee `colors.primary` como `accent` y acepta un prefijo `data:image/...;base64,` en `data`.
+
 ## Kino 0.9.95: `apiVersion` 36, el nodo `video` y más { #v0995 }
 
 !!! note "Disponible desde Kino 0.9.95"

@@ -257,6 +257,12 @@ export async function liveSearch({ query }) {
 Use the same `id` your `liveChannels` gives that channel. Test it with
 `node sdk/run.mjs . live search <query>` ([Test it locally](test-locally.md#live)).
 
+### Start position (`startAtMs`, apiVersion 37) { #start-at-ms }
+
+A live channel whose stream is a finite VOD (a 24/7 loop) may add `startAtMs`, a whole number of ms from 1 to 86,400,000, to its
+`resolve` answer: the player starts there instead of at the live edge, and again after every re-resolve that follows a cut. Out of
+range or not a whole number, it is ignored; a movie or episode never reads it. Needs `"apiVersion": 37` (Kino 0.9.96).
+
 ## Live by clock (`clockLive`, apiVersion 27) { #clock-live }
 
 !!! note "Available from Kino 0.9.88"

@@ -1241,8 +1241,39 @@ el «tema del día»). Kino muestra su propia hoja de confirmación (nombre, vis
 - Una `url` se descarga solo de tus `hosts` aprobados (https, cada redirección también), hasta 10.000.000 bytes en 15 s, y debe ser
   un JPEG, PNG o WebP sin animar. Para un plugin +18 se rechaza antes de descargar en un perfil infantil o con el +18 bloqueado.
 - Solo desde la pulsación o el envío de la propia persona; por debajo de apiVersion 33 se descarta.
+- Desde Kino 0.9.96, `colors.primary` se lee como `accent`, y `data` puede empezar con `data:image/jpeg;base64,` (o `png`, `webp`),
+  que fija `mime`.
 
 Los temas de datos fijos están en [Temas de la app](themes.md#use-theme).
+
+### `kino.theme.applyFromUrl` y `kino.theme.applyFromImage` { #kino-theme }
+
+Desde `apiVersion` 37 (Kino 0.9.96): la misma oferta que [`go.applyImageTheme`](#go-apply-image-theme), escrita como una llamada que te
+dice qué respondió la persona. Kino muestra su propia hoja de confirmación (nombre, vista previa, Usar o Cancelar); nada cambia sin
+el sí de la persona ahí.
+
+```js
+const r = await kino.theme.applyFromUrl({ url: "https://img.example.org/atardecer.jpg",
+  colors: { primary: "#E8743B", background: "#1B1015" }, name: "Atardecer", fit: "cover", dim: 0.4 });
+const r2 = await kino.theme.applyFromImage({ base64: "data:image/jpeg;base64,/9j/4AAQ...", colors: { primary: "#E8743B" },
+  name: "Mi fondo", fit: "cover", dim: 0.4 });
+if (r.applied) { /* el tema quedó puesto */ } else { /* r.error dice por qué */ }
+```
+
+- `applyFromUrl({ url, name, colors?, fit?, dim? })` y `applyFromImage({ base64, mime?, name, colors?, fit?, dim? })`: los campos son
+  los de `go.applyImageTheme`, con sus topes y las mismas reglas de descarga (solo tus `hosts` aprobados, https, 10.000.000 bytes,
+  15 s, JPEG, PNG o WebP). `colors.primary` se lee como `accent` (da uno de los dos). `base64` puede empezar con
+  `data:image/jpeg;base64,` (o `png`, `webp`), que fija `mime`; sin ese prefijo da `mime`. Máximo 1.400.000 bytes decodificados.
+- El resultado es `{ applied: true }` o `{ applied: false, error }`, con `error` uno de `cancelled` (la persona dijo que no), `busy`
+  (otra solicitud está en pantalla), `timeout` (sin respuesta en 120 s), `not_allowed`, `refused` (plugin +18 en un perfil infantil, o
+  el contenido +18 bloqueado) y `failed` (descarga, decodificación, un host que no es tuyo, demasiado grande).
+- Una solicitud no válida (un campo erróneo, una `url` que no es https, un mime desconocido, un base64 por encima del tope) **lanza un
+  `TypeError`**.
+- Solo desde la pulsación de la propia persona: un `screenEvent` que sigue a un toque o un envío, o una `action` de ajustes. Desde una
+  `panelAction`, el `open` de una pantalla, un temporizador, un cambio, un "cargar más" o un trabajo se resuelve
+  `{ applied: false, error: "not_allowed" }`.
+- Detéctalo con `typeof kino.theme?.applyFromUrl === "function"` (por debajo de `apiVersion` 37, `kino.theme` no existe).
+- En el kit, `node sdk/run.mjs` imprime lo que Kino descargaría o decodificaría y responde `{ applied: true }` desde una pulsación.
 
 ### `go.episode` { #go-episode }
 

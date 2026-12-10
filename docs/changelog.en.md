@@ -3,6 +3,23 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
+## Kino 0.9.96: `apiVersion` 37, image theme as a call and a start position { #v0996 }
+
+!!! note "Available from Kino 0.9.96"
+    `apiVersion` 37 ships with Kino 0.9.96: an older Kino refuses `"apiVersion": 37` and ignores an
+    `enhancements["37"]` block. Per-word lyrics and the visual browser change are additive: an older Kino ignores them.
+
+- **`kino.theme.applyFromUrl` / `applyFromImage` (37).** The function form of `go.applyImageTheme`: offers an image as the Kino theme
+  behind Kino's own sheet and resolves with `{ applied: true }` or `{ applied: false, error }` (`cancelled`, `busy`, `timeout`,
+  `not_allowed`, `refused`, `failed`). Only from the person's press; never in a job. [Forms and navigation](screen-forms.md#kino-theme).
+- **`startAtMs` (37).** A live channel that is a finite VOD starts at that position (1 to 86,400,000 ms) instead of the live edge.
+  [Live channels](live-channels.md#start-at-ms).
+- **Per-word lyrics timing.** A synced line may carry `endMs` and `words` (at most 120), and Kino fills it word by word.
+  [The contract](contract.md#lyrics-words).
+- **Visual browser under `"fetchHosts": "any"`.** With it approved, the window may go to any public https host and `collect` reads
+  from every host it was on. [Browser window](visual-browser.md#rules).
+- **`go.applyImageTheme`** reads `colors.primary` as `accent` and accepts a `data:image/...;base64,` prefix on `data`.
+
 ## Kino 0.9.95: `apiVersion` 36, the `video` node and more { #v0995 }
 
 !!! note "Available from Kino 0.9.95"

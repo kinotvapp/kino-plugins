@@ -1,4 +1,4 @@
-# The contract (apiVersion 1 to 36)
+# The contract (apiVersion 1 to 37)
 
 Your entry file is one ES module that exports one `async` function for each capability you
 declared, and nothing is called that you did not declare:
@@ -1169,6 +1169,28 @@ The call is a background one (10 s, never "No responde"). Kino's logs carry only
 artist. Lyrics are copyrighted: your plugin and its source are yours to answer for. Try it with
 `node sdk/run.mjs <plugin dir> lyrics "Song" "Artist" "Album" 215000` or a JSON query: it prints what Kino keeps, what it
 dropped and why, and what it would draw.
+
+### Word timing (karaoke) { #lyrics-words }
+
+A synced line may also say when each word is sung, and Kino then fills the current line word by word (Kino 0.9.96, additive):
+
+```js
+{ ms: 1000, endMs: 3000, text: "Hello world",
+  words: [ { ms: 1000, endMs: 1400, text: "Hel" }, { ms: 1400, text: "lo " }, { ms: 2000, endMs: 2900, text: "world" } ] }
+```
+
+- `endMs` (line or word) is optional: a whole number after its `ms`, else it is ignored.
+- **Spelling rule.** The words' `text`s, joined and trimmed, must equal the line's `text`; that is how you say where the spaces
+  are: `"Hel"`, `"lo "`, `"world"` spell `Hello world`. A word may carry its trailing space and may be a single syllable.
+- Each word's `ms` is a whole number of at least 0 and never below the previous word's; a word's text may not be empty or only
+  spaces (a space between words goes at the end of the word before it). At most 120 words per line. Break any rule and Kino drops
+  that line's words (the line itself stays, and it says why in the logs).
+- A word stops at its own `endMs`, else the next word's `ms`, else the line's `endMs`, else the next line's `ms`, else 1 s later.
+- Older Kino versions ignore `endMs` and `words` and keep showing whole lines, so there is nothing to detect and no apiVersion.
+- From TTML, `begin`/`end` are clock values: convert them to whole milliseconds. The whitespace between spans belongs to the
+  text, so append the whitespace that follows a span to that span's word text (otherwise the words spell "Helloworld" and the
+  line loses its words).
+- Words count toward the answer's 102,400-character cap (`maxAnswerChars`).
 
 ## Being the person's sync transport (`syncProvider`, apiVersion 12, Kino 0.9.74) { #sync-provider }
 

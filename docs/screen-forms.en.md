@@ -1198,8 +1198,37 @@ From `apiVersion` 33: a button on your screen that offers the person **an image 
   must be a JPEG, PNG or WebP that is not animated. For an 18+ plugin it is refused before any fetch in a kids profile or while
   18+ is locked.
 - Only from the person's own press or submit; below apiVersion 33 it is dropped.
+- From Kino 0.9.96 `colors.primary` is read as `accent`, and `data` may start with `data:image/jpeg;base64,` (or `png`, `webp`),
+  which sets `mime`.
 
 Fixed-data themes are in [App themes](themes.en.md#use-theme).
+
+### `kino.theme.applyFromUrl` and `kino.theme.applyFromImage` { #kino-theme }
+
+From `apiVersion` 37 (Kino 0.9.96): the same offer as [`go.applyImageTheme`](#go-apply-image-theme), written as a plain call that
+tells you what the person answered. Kino shows its own confirmation sheet (name, preview, Usar or Cancelar); nothing changes
+without the person's yes there.
+
+```js
+const r = await kino.theme.applyFromUrl({ url: "https://img.example.org/sunset.jpg",
+  colors: { primary: "#E8743B", background: "#1B1015" }, name: "Sunset", fit: "cover", dim: 0.4 });
+const r2 = await kino.theme.applyFromImage({ base64: "data:image/jpeg;base64,/9j/4AAQ...", colors: { primary: "#E8743B" },
+  name: "My wallpaper", fit: "cover", dim: 0.4 });
+if (r.applied) { /* the theme is on */ } else { /* r.error says why */ }
+```
+
+- `applyFromUrl({ url, name, colors?, fit?, dim? })` and `applyFromImage({ base64, mime?, name, colors?, fit?, dim? })`: the fields
+  are those of `go.applyImageTheme`, with its limits and the same fetch rules (only your approved `hosts`, https, 10,000,000 bytes,
+  15 s, JPEG, PNG or WebP). `colors.primary` is read as `accent` (give one of them). `base64` may start with
+  `data:image/jpeg;base64,` (or `png`, `webp`), which sets `mime`; without that prefix give `mime`. At most 1,400,000 bytes decoded.
+- The result is `{ applied: true }` or `{ applied: false, error }`, `error` one of `cancelled` (the person said no), `busy` (another
+  request is on screen), `timeout` (no answer in 120 s), `not_allowed`, `refused` (18+ plugin in a kids profile, or adult content
+  locked) and `failed` (download, decode, a host that is not yours, too large).
+- A request that is not valid (a wrong field, a non-https `url`, an unknown mime, a base64 over the cap) **throws a `TypeError`**.
+- Only from the person's own press: a `screenEvent` that follows a tap or submit, or a settings `action`. From a `panelAction`, a
+  screen's `open`, a timer, a change, a load-more or a job it resolves `{ applied: false, error: "not_allowed" }`.
+- Feature test: `typeof kino.theme?.applyFromUrl === "function"` (below `apiVersion` 37 `kino.theme` does not exist).
+- In the kit, `node sdk/run.mjs` prints what Kino would fetch or decode and answers `{ applied: true }` from a press.
 
 ### `go.episode` { #go-episode }
 

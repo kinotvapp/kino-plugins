@@ -65,13 +65,15 @@ que no puedes cambiar. Decir que No, Cerrar y Atrás te dan `{ status: "closed" 
   un trabajo, la apertura o el "cargar más" de una pantalla, una llamada en segundo plano) la llamada lanza `forbidden`.
 - **Solo tus hosts.** La primera `url` y cada página a la que pase la ventana deben ser https en el puerto por defecto y de un host
   de los `hosts` de tu manifest (con comodines como allí). Cualquier otra se detiene y Kino lo dice; la red local nunca es
-  alcanzable. Un inicio de sesión que pasa por `accounts.google.com` necesita declararlo.
-- **Cookies.** Los nombres de `collect.cookies` (32 como máximo) se leen de los hosts por los que pasó la ventana y que tú declaras,
+  alcanzable. Un inicio de sesión que pasa por `accounts.google.com` necesita declararlo. Con `"fetchHosts": "any"` aprobado por la
+  persona (Kino 0.9.96), la ventana también puede ir a cualquier otro host público, https en el puerto por defecto y un nombre con
+  punto, nunca la red local; `collect` lee entonces de todos los hosts por los que pasó la ventana.
+- **Cookies.** Los nombres de `collect.cookies` (32 como máximo) se leen de los hosts por los que pasó la ventana (los que declaras, más cualquier host público con un `"fetchHosts": "any"` aprobado),
   también las HttpOnly, con 64 cookies como máximo y 16.384 caracteres entre nombres y valores; llegan solo con `done`.
   `collect.html` es el DOM de la página (2.000.000 de caracteres como máximo) y `collect.finalUrl` su última dirección.
 - **localStorage.** Muchos sitios guardan el token de sesión en el `localStorage` de la página y no en una cookie. `collect.localStorage`
   nombra claves (hasta 32, de 1 a 256 caracteres, sin caracteres de control); Kino lee **solo esas claves** de la página donde termina
-  la ventana (que debe estar en uno de tus hosts), nunca todo el almacén, y solo con `done`. El `localStorage` de la respuesta es
+  la ventana (que debe estar en uno de tus hosts, o en cualquier host público con un `"fetchHosts": "any"` aprobado), nunca todo el almacén, y solo con `done`. El `localStorage` de la respuesta es
   `{ clave: valor }` con las claves que existen (una clave que la página no tiene no aparece, nunca es `null`), con un máximo de 65.536
   caracteres de claves y valores juntos (lo que no cabe se deja fuera, sin cortarlo por la mitad). La hoja de Kino lista las claves junto a
   los nombres de las cookies. **`storeAs` solo cubre las cookies**: los valores de `localStorage` vuelven a tu script, así que guárdalos en

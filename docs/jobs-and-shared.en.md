@@ -153,7 +153,7 @@ An allow-list:
   by catching it.
 - The plain values: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`, `kino.screen`.
 
-Everything else (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
+Everything else (`kino.room`, `kino.qr`, `kino.theme`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
 `kino.sync`, `kino.cloudstream` and any later API) answers `not_allowed` (logged). No UI, `go`, toast,
 player action or room can come out of a job. Once a run is over (it answered or was cut), every API refuses whatever its
 evaluation still tries.

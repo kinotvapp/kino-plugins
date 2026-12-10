@@ -1,4 +1,4 @@
-# El contrato (apiVersion 1 a 36)
+# El contrato (apiVersion 1 a 37)
 
 Tu archivo de entrada es un módulo ES que exporta una función `async` por cada capacidad que
 declaraste, y no se llama nada que no hayas declarado:
@@ -1217,6 +1217,31 @@ La llamada es de segundo plano (10 s, nunca «No responde»). Los registros de K
 el título ni el artista. Las letras tienen derechos de autor: tu plugin y su fuente son responsabilidad tuya. Pruébalo con
 `node sdk/run.mjs <carpeta del plugin> lyrics "Song" "Artist" "Album" 215000` o una consulta JSON: imprime lo que Kino
 conserva, lo que descartó y por qué, y lo que dibujaría.
+
+### Tiempo por palabra (karaoke) { #lyrics-words }
+
+Una línea sincronizada también puede decir cuándo se canta cada palabra, y Kino rellena la línea actual palabra por palabra
+(Kino 0.9.96, aditivo):
+
+```js
+{ ms: 1000, endMs: 3000, text: "Hello world",
+  words: [ { ms: 1000, endMs: 1400, text: "Hel" }, { ms: 1400, text: "lo " }, { ms: 2000, endMs: 2900, text: "world" } ] }
+```
+
+- `endMs` (de la línea o de la palabra) es opcional: un número entero posterior a su `ms`; si no, se ignora.
+- **Regla de escritura.** Los `text` de las palabras, unidos y sin espacios en los extremos, deben ser igual al `text` de la línea;
+  así dices dónde van los espacios: `"Hel"`, `"lo "`, `"world"` escriben `Hello world`. Una palabra puede llevar su espacio final y
+  puede ser una sola sílaba.
+- El `ms` de cada palabra es un número entero de al menos 0 y nunca menor que el de la palabra anterior; el texto de una palabra no
+  puede estar vacío ni ser solo espacios (el espacio entre palabras va al final de la palabra anterior). Máximo 120 palabras por
+  línea. Si rompes una regla, Kino descarta las palabras de esa línea (la línea se queda, y los registros dicen por qué).
+- Una palabra termina en su propio `endMs`; si no, en el `ms` de la palabra siguiente; si no, en el `endMs` de la línea; si no, en
+  el `ms` de la línea siguiente; y si no, 1 s después.
+- Las versiones anteriores de Kino ignoran `endMs` y `words` y siguen mostrando líneas enteras: no hay nada que detectar ni
+  apiVersion nuevo.
+- En TTML, `begin`/`end` son valores de reloj: conviértelos a milisegundos enteros. El espacio entre `span` es parte del texto:
+  agrégalo al texto de la palabra que lo precede (si no, las palabras escriben «Helloworld» y la línea pierde sus palabras).
+- Las palabras cuentan para el tope de 102.400 caracteres de la respuesta (`maxAnswerChars`).
 
 ## Ser el transporte de la sincronización de la persona (`syncProvider`, apiVersion 12, Kino 0.9.74) { #sync-provider }
 

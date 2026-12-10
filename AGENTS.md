@@ -97,7 +97,7 @@ an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `backgrou
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 36 (36 is the maximum today, Kino 0.9.95).** apiVersion 28 (Kino 0.9.90) adds the
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 37 (37 is the maximum today, Kino 0.9.96).** apiVersion 28 (Kino 0.9.90) adds the
 `vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
 `go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
 `author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
@@ -108,8 +108,11 @@ adds the `resolver` role and `embed` in `resolve()`. apiVersion 35 (Kino 0.9.94)
 `manifest.catalogLarge` (a catalog of 1,000,000 items in 512 MiB) and `gunzip` up to 15 MB need no new apiVersion. apiVersion 36
 (Kino 0.9.95) adds the `video` screen node (a plugin plays a channel or an item inline in its own screen, at most 1 per screen); with no
 new apiVersion Kino 0.9.95 adds `kino.crypto.xor` and the `"sha256-ctr"` algorithm, the `connectTo` option of `kino.fetch`
-(`kino.fetchConnectTo`), `kino.catalog` in background jobs with bigger caps for `catalogLarge`, and `ass`/`ssa` subtitles. Each is
-summarised in the section "apiVersion 28 to 36 at a glance" before the checklist; the pages are listed in
+(`kino.fetchConnectTo`), `kino.catalog` in background jobs with bigger caps for `catalogLarge`, and `ass`/`ssa` subtitles. apiVersion 37
+(Kino 0.9.96) adds `kino.theme.applyFromUrl` / `applyFromImage` (an image as the person's theme, behind Kino's own sheet, from a press)
+and `startAtMs` on a live channel's `resolve` answer; with no new apiVersion Kino 0.9.96 adds per-word lyrics timing (`endMs`, `words`)
+and lets the visual browser reach any public https host under an approved `"fetchHosts": "any"`. Each is
+summarised in the section "apiVersion 28 to 37 at a glance" before the checklist; the pages are listed in
 [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/). Kino 0.9.82 also adds,
 with no new apiVersion, `onSwipeLeft`/`onSwipeRight`, `data:` images, `divider: false` on `AppBar`/`TabBar`, `logo`/`h` on
 `heroCard` and optional borders in app themes. See
@@ -2034,7 +2037,7 @@ people. See
 `headers` (see [What people see](https://kinotvapp.github.io/kino-plugins/en/what-people-see/#cast)).
 
 <a id="api28-36"></a>
-## apiVersion 28 to 36 at a glance
+## apiVersion 28 to 37 at a glance
 
 Read the linked page before you use one; declare the lowest `apiVersion` you need (or use `enhancements["N"]`), because an
 older Kino refuses a higher number.
@@ -2049,6 +2052,9 @@ older Kino refuses a higher number.
 | 33 (0.9.93) | `go.applyImageTheme` (the person's own yes) | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-apply-image-theme |
 | 34 (0.9.93) | `role: "resolver"` in `consumes`, `embed` in a `resolve()` answer | https://kinotvapp.github.io/kino-plugins/en/resolver/ |
 | 35 (0.9.94) | `job.plugins`, `go.episode`, `go.addShortcut`, `homeWidget` + `widget()`, `go.searchHere` (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`, `focusData.id` / `logo`, `focusSlot` `"logo"` | https://kinotvapp.github.io/kino-plugins/en/home-widget/, https://kinotvapp.github.io/kino-plugins/en/screen-immersive/, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-episode, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/ |
+| 37 (0.9.96) | `kino.theme.applyFromUrl({ url, name, colors?, fit?, dim? })` / `applyFromImage({ base64, mime?, name, ... })` resolve `{ applied }` or `{ applied: false, error }` (only from a press; never in a job; feature-detect `typeof kino.theme?.applyFromUrl === "function"`) | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#kino-theme |
+| 37 (0.9.96) | `startAtMs` (1 to 86,400,000) in a live channel's `resolve` answer: a VOD-as-channel starts there | https://kinotvapp.github.io/kino-plugins/en/live-channels/#start-at-ms |
+| none (0.9.96) | synced lyrics lines may carry `endMs` and `words: [{ ms, endMs?, text }]` (at most 120, their texts spell the line); the visual browser under an approved `"fetchHosts": "any"` reaches any public https host | https://kinotvapp.github.io/kino-plugins/en/contract/#lyrics-words, https://kinotvapp.github.io/kino-plugins/en/visual-browser/#rules |
 | 36 (0.9.95) | the `video` screen node: `{ type: "video", key, source?: { channel } or { ref }, aspect? }`, at most 1 per screen, Play/Pause + Fullscreen, DRM / 18+ / `clockLive` go to the full player | https://kinotvapp.github.io/kino-plugins/en/screen-components/#video |
 | none (0.9.95) | `kino.crypto.xor(data, key, opts)` and the `"sha256-ctr"` algorithm (feature-detect `typeof kino.crypto.xor === "function"`), `kino.fetch` option `connectTo` (public IPv4, https only; `kino.fetchConnectTo === true`), `kino.catalog` in a background job (older Kino: `not_allowed`) and bigger job caps for `catalogLarge` (60 s, 20 requests, 8 MB, 4 MB written), Stream subtitle `format` `ass` / `ssa` | https://kinotvapp.github.io/kino-plugins/en/kino-api/#crypto, https://kinotvapp.github.io/kino-plugins/en/kino-api/#fetch, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/#jobs-caps |
 | none (0.9.94) | `manifest.shareCatalog`, `manifest.catalogLarge` (1,000,000 items, 512 MiB), `kino.crypto` `gunzip` up to 15 MB, `timeoutsMs.upNext` | https://kinotvapp.github.io/kino-plugins/en/manifest/, https://kinotvapp.github.io/kino-plugins/en/catalog/, https://kinotvapp.github.io/kino-plugins/en/engine-limits/ |

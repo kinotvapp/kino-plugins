@@ -65,13 +65,15 @@ change. Saying No, Cerrar and Back all give you `{ status: "closed" }`.
   load-more, a background call) the call throws `forbidden`.
 - **Your hosts only.** The first `url` and every page the window moves to must be https on the default port on a host of your
   manifest `hosts` (wildcards as there). Anything else is stopped and Kino says so; the local network is never reachable. A
-  sign-in that goes through `accounts.google.com` needs it declared.
-- **Cookies.** `collect.cookies` names (at most 32) are read from the hosts the window was on that you declare, HttpOnly ones
+  sign-in that goes through `accounts.google.com` needs it declared. With `"fetchHosts": "any"` approved by the person (Kino
+  0.9.96), the window may also go to any other public host, https on the default port and a name with a dot, never the local
+  network; `collect` then reads from every host the window was on.
+- **Cookies.** `collect.cookies` names (at most 32) are read from the hosts the window was on (the ones you declare, plus any public host with an approved `"fetchHosts": "any"`), HttpOnly ones
   included, at most 64 cookies and 16,384 characters of names and values together; they come back with `done` only.
   `collect.html` is the page's DOM (at most 2,000,000 characters), `collect.finalUrl` its last address.
 - **localStorage.** Many sites keep the session token in the page's `localStorage`, not in a cookie. `collect.localStorage` names keys
   (at most 32, each 1 to 256 characters, no control character); Kino reads **only those keys** from the page the window ends on (which
-  must be on one of your hosts), never the whole store, and only with `done`. The answer's `localStorage` is `{ key: value }` for the
+  must be on one of your hosts, or on any public host with an approved `"fetchHosts": "any"`), never the whole store, and only with `done`. The answer's `localStorage` is `{ key: value }` for the
   keys that exist (a key the page does not have is absent, never `null`), at most 65,536 characters of keys and values together (what
   does not fit is left out, never cut in half). Kino's sheet lists the keys next to the cookie names. **`storeAs` keeps to the
   cookies**: localStorage values come back to your script, so keep them in `kino.storage` or a `password` setting you write yourself,
