@@ -123,7 +123,7 @@ Episode    = { season: number, number: number, ref: string, title?: string,
                still?: string, overview?: string, airDate?: string, runtimeMinutes?: number }
 Season     = { id: string, ref: string, title: string, number?: number, current?: boolean }
 Stream     = { url: string, mime?: string, headers?: Record<string, string>,
-               subtitles?: { lang: string, url: string, format?: "vtt" | "srt" }[],
+               subtitles?: { lang: string, url: string, format?: "vtt" | "srt" | "ass" | "ssa" }[],
                audioTracks?: { lang: string, url: string, label?: string }[],
                durationMs?: number, expiresInSeconds?: number,
                drm?: { type: "widevine", licenseUrl: string, licenseHeaders?: Record<string, string> },
@@ -355,7 +355,7 @@ no aplican a él, y sus propias reglas están en [Sockets y bytes del plugin](by
   caracteres sin saltos de línea; `Host`, `Content-Length`, `Transfer-Encoding` y `Connection` se
   ignoran.
 - `subtitles`: máximo 30, cada uno `{ lang, url, format? }`. `lang` es un código de idioma corto como
-  `"es"` (hasta 20 caracteres; vacío se vuelve `"und"`), `format` es `"vtt"` o `"srt"`.
+  `"es"` (hasta 20 caracteres; vacío se vuelve `"und"`), `format` es `"vtt"`, `"srt"`, `"ass"` o `"ssa"` (`ass` y `ssa` solo con `url`, no con `text` en línea).
 - `audioTracks`: máximo 8, cada una `{ lang, url, label? }` -- un doblaje o una mezcla alterna que tu
   fuente sirve como archivo propio, aparte del video. Se revisa exactamente como un subtítulo: `url`
   tiene que ser `https` en un host declarado, o el servidor propio de la persona exactamente como lo

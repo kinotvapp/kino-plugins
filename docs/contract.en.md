@@ -121,7 +121,7 @@ Episode    = { season: number, number: number, ref: string, title?: string,
                still?: string, overview?: string, airDate?: string, runtimeMinutes?: number }
 Season     = { id: string, ref: string, title: string, number?: number, current?: boolean }
 Stream     = { url: string, mime?: string, headers?: Record<string, string>,
-               subtitles?: { lang: string, url: string, format?: "vtt" | "srt" }[],
+               subtitles?: { lang: string, url: string, format?: "vtt" | "srt" | "ass" | "ssa" }[],
                audioTracks?: { lang: string, url: string, label?: string }[],
                durationMs?: number, expiresInSeconds?: number,
                drm?: { type: "widevine", licenseUrl: string, licenseHeaders?: Record<string, string> },
@@ -346,7 +346,7 @@ do not apply to it, and its own rules are in [Sockets and plugin-served bytes](b
   hyphens; values are at most 4096 characters with no line breaks; `Host`, `Content-Length`,
   `Transfer-Encoding` and `Connection` are ignored.
 - `subtitles`: at most 30, each `{ lang, url, format? }`. `lang` is a short language code such as
-  `"es"` (up to 20 characters; blank becomes `"und"`), `format` is `"vtt"` or `"srt"`.
+  `"es"` (up to 20 characters; blank becomes `"und"`), `format` is `"vtt"`, `"srt"`, `"ass"` or `"ssa"` (`ass`/`ssa` only with `url`, not inline `text`).
 - `audioTracks`: at most 8, each `{ lang, url, label? }` -- a dub or an alternate mix your source
   serves as its own file, separate from the video. Checked exactly like a subtitle: `url` must be
   `https` on a declared host, or the person's own server exactly as typed; a bad entry is dropped and
