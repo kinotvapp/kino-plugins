@@ -3,6 +3,30 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 0.9.95: `apiVersion` 36, el nodo `video` y más { #v0995 }
+
+!!! note "Disponible desde Kino 0.9.95"
+    El `apiVersion` 36 llega con Kino 0.9.95: un Kino anterior rechaza `"apiVersion": 36` e ignora un bloque
+    `enhancements["36"]`. Todo lo demás de esta lista es aditivo: se usa en cualquier `apiVersion`, y un Kino anterior lo
+    ignora o lo rechaza con un código.
+
+- **Nodo `video` (36).** Un plugin reproduce un canal o un ítem dentro de su propia pantalla: `{ type: "video", key, source?, aspect? }`,
+  con `source` `{ channel }` o `{ ref }` (sin `source`, queda en reposo) y `aspect` como en `image`. Máximo 1 por pantalla, con
+  Reproducir/Pausa y Pantalla completa; el contenido con DRM, 18+ o `clockLive` pasa al reproductor completo. No va en ventanas
+  emergentes ni en el panel del reproductor. [Componentes de pantalla](screen-components.md#video).
+- **`kino.crypto.xor(data, key, opts)`.** Datos XOR llave repetida, de forma nativa; ambos no vacíos, datos de máximo 5 MB, un valor
+  sellado se rechaza. [Bytes](bytes.md#crypto).
+- **Algoritmo `"sha256-ctr"`** en `kino.crypto.encrypt`/`decrypt`: flujo de claves `SHA-256(key || iv || counter)`, con `counter`
+  (`bytes` 4 u 8, `endian`, `start`). Detéctalo con `typeof kino.crypto.xor === "function"`. [`kino.crypto`](kino-api.md#crypto).
+- **`connectTo` en `kino.fetch`.** Una IPv4 pública a la que Kino se conecta conservando el host de la URL (SNI, `Host`,
+  certificado); solo https; detéctalo con `kino.fetchConnectTo === true`. [`kino.fetch`](kino-api.md#fetch).
+- **`kino.catalog` en un trabajo.** Un trabajo en segundo plano puede llamar a `kino.catalog` (con la capacidad `catalog`); un Kino
+  anterior responde `not_allowed`. [Trabajos en segundo plano](jobs-and-shared.md).
+- **Topes mayores para `catalogLarge`.** Un trabajo de un plugin `catalogLarge` tiene 60 s, 20 peticiones, 8 MB de respuestas y 4 MB
+  escritos en `kino.storage`. [Trabajos en segundo plano](jobs-and-shared.md#jobs-caps), [Catálogo](catalog.md#catalog-large).
+- **`gunzip`** de `kino.crypto` infla hasta 15 MB (ahora documentado como límite). [Límites](engine-limits.md).
+- **Subtítulos `ass` y `ssa`.** El `format` de un subtítulo de un `Stream` acepta también `ass` y `ssa` (solo con `url`, no con `text`).
+
 ## Kino 0.9.94: `apiVersion` 35, widget del Home, accesos directos y pantallas inmersivas { #v0994 }
 
 !!! note "Disponible desde Kino 0.9.94"

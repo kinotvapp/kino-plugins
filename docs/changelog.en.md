@@ -3,6 +3,30 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
+## Kino 0.9.95: `apiVersion` 36, the `video` node and more { #v0995 }
+
+!!! note "Available from Kino 0.9.95"
+    `apiVersion` 36 arrives with Kino 0.9.95: an older Kino refuses `"apiVersion": 36` and ignores an
+    `enhancements["36"]` block. Everything else in this list is additive: use it at any `apiVersion`; an older Kino ignores it
+    or refuses it with a code.
+
+- **`video` node (36).** A plugin plays a channel or an item inline in its own screen: `{ type: "video", key, source?, aspect? }`,
+  with `source` `{ channel }` or `{ ref }` (no `source` means idle) and `aspect` as in `image`. At most 1 per screen, with
+  Play/Pause and Fullscreen; DRM, 18+ and `clockLive` content goes to the full player. Not in pop-ups or the player panel.
+  [Screen components](screen-components.md#video).
+- **`kino.crypto.xor(data, key, opts)`.** Data XOR the repeated key, natively; both non-empty, data at most 5 MB, a sealed value is
+  refused. [Bytes](bytes.md#crypto).
+- **Algorithm `"sha256-ctr"`** in `kino.crypto.encrypt`/`decrypt`: keystream `SHA-256(key || iv || counter)`, with `counter`
+  (`bytes` 4 or 8, `endian`, `start`). Detect it with `typeof kino.crypto.xor === "function"`. [`kino.crypto`](kino-api.md#crypto).
+- **`connectTo` in `kino.fetch`.** A public IPv4 Kino connects to while keeping the URL's host (SNI, `Host`, certificate); https
+  only; detect it with `kino.fetchConnectTo === true`. [`kino.fetch`](kino-api.md#fetch).
+- **`kino.catalog` in a job.** A background job may call `kino.catalog` (with the `catalog` capability); an older Kino answers
+  `not_allowed`. [Background jobs](jobs-and-shared.md).
+- **Bigger caps for `catalogLarge`.** A job of a `catalogLarge` plugin gets 60 s, 20 requests, 8 MB of answers and 4 MB written to
+  `kino.storage`. [Background jobs](jobs-and-shared.md#jobs-caps), [Catalog](catalog.md#catalog-large).
+- **`gunzip`** of `kino.crypto` inflates up to 15 MB (now documented as a limit). [Limits](engine-limits.md).
+- **`ass` and `ssa` subtitles.** A `Stream` subtitle's `format` also accepts `ass` and `ssa` (with `url` only, not inline `text`).
+
 ## Kino 0.9.94: `apiVersion` 35, home-screen widget, shortcuts and immersive screens { #v0994 }
 
 !!! note "Available from Kino 0.9.94"

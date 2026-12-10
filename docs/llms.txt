@@ -73,17 +73,19 @@ Everything a person reads in Kino is Spanish (Bogotá, tuteo); from Kino 0.9.54 
 
 - [Claims and plugin takedowns](https://kinotvapp.github.io/kino-plugins/en/claims/): Kino is a player; community plugins are an automatic index (listed, not recommended or promoted; each author is responsible for their plugin); how to file a claim or report a rule-breaking plugin ("Reclamo / retiro de plugin" issue template), community-blocklist.json and its reasons (claim, malware, broken, rules, author_request), what happens to installed copies, how authors appeal
 
-## apiVersion 28 to 35 (Kino 0.9.90 to 0.9.94; valid apiVersion values run from 1 to 35)
+## apiVersion 28 to 36 (Kino 0.9.90 to 0.9.95; valid apiVersion values run from 1 to 36)
 
 - [The vault](https://kinotvapp.github.io/kino-plugins/en/vault/): apiVersion 28, kino.vault.get() (needs identity)
 - [Screens](https://kinotvapp.github.io/kino-plugins/en/screen-forms/): go.searchScreen, go.relinkTelegram (29), go.uninstallPlugin and the success colour (31), and from apiVersion 35 (Kino 0.9.94) go.episode, go.addShortcut, go.searchHere, the homeWidget capability (widget() export), screen.insets, screen.caps, scaffold.immersive, focusDetails, focusData.id/logo and focusSlot "logo"
 - [The plugin protocol](https://kinotvapp.github.io/kino-plugins/en/protocol/): kino.plugins.setup and setupStatus (30), federation (consumes by author, kino.plugins.callAll/providers, card origin), manage and bundles (31)
 - [Music and podcasts](https://kinotvapp.github.io/kino-plugins/en/music/#queue): the queue capability, kino.player.queue and upNext (32)
 - [Navigation (`go`)](https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-apply-image-theme): go.applyImageTheme (33)
+- [Screen components](https://kinotvapp.github.io/kino-plugins/en/screen-components/#video): the video node, an inline player for your own channel or item, at most 1 per screen (36)
+- [The kino API](https://kinotvapp.github.io/kino-plugins/en/kino-api/#crypto): Kino 0.9.95: kino.crypto.xor and the sha256-ctr algorithm, the connectTo option of kino.fetch (kino.fetchConnectTo)
 - [Home widget](https://kinotvapp.github.io/kino-plugins/en/home-widget/): the homeWidget capability and the widget() export (35)
 - [Immersive screens](https://kinotvapp.github.io/kino-plugins/en/screen-immersive/): insets, caps, scaffold.immersive, focusDetails, focusData id/logo, focusSlot logo (35)
 - [External resolver apps](https://kinotvapp.github.io/kino-plugins/en/resolver/): the resolver role and embed in resolve() (34)
-- [Background jobs](https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/): job.plugins (35)
+- [Background jobs](https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/): job.plugins (35); from Kino 0.9.95 kino.catalog in a job and bigger caps for catalogLarge
 - [The manifest](https://kinotvapp.github.io/kino-plugins/en/manifest/): shareCatalog (Kino 0.9.94)
 - [Catalog and large storage](https://kinotvapp.github.io/kino-plugins/en/catalog/): catalogLarge, 1,000,000 items in 512 MiB (Kino 0.9.94)
 - [Limits and engine quirks](https://kinotvapp.github.io/kino-plugins/en/engine-limits/): kino.crypto gunzip up to 15 MB, timeoutsMs.upNext

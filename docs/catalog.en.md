@@ -231,6 +231,11 @@ approval. `"catalogLarge"` without the `catalog` capability is refused with "The
 \"catalog\" capability", and a value that is not `true` or `false` with "The \"catalogLarge\" field must be true or
 false". It is the same `catalog.db`: device-only, never synced, not in backups, deleted with the plugin.
 
+From Kino 0.9.95 a background job (`schedule`) may call `kino.catalog` too, so a large catalog applies its updates without the
+screen open; a job of a `catalogLarge` plugin also gets bigger run caps (60 s, 20 requests, 8 MB of answers, 4 MB written to
+`kino.storage`; see [Background jobs](jobs-and-shared.md#jobs-caps)). An older Kino answers `not_allowed` to `kino.catalog` in a job:
+feature-detect by catching it.
+
 ## Limits and errors { #limits }
 
 | Limit | Value |

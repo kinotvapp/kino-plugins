@@ -7,6 +7,7 @@ kino.apiVersion   // 8 on Kino 0.9.54 (7 on 0.9.51 to 0.9.53) -- the highest api
 kino.appVersion   // the version of Kino, for example "1.42.0"
 kino.lang         // "es-CO"; from Kino 0.9.54 "en-US" too, when Kino speaks English
 kino.fetchAnyHost // Kino 0.9.55+: true when this install's kino.fetch may reach any public host; undefined before
+kino.fetchConnectTo // Kino 0.9.95+: true when kino.fetch honours the connectTo option; undefined on an older Kino
 kino.device       // Kino 0.9.55+: "tv" or "phone", the UI Kino shows on this device; undefined before
 kino.pluginApiVersion // Kino 0.9.88+: your plugin's feature apiVersion (your apiVersion or the highest enhancements key applied); undefined before
 kino.seed(session) // Kino 0.9.55+: share one anonymous guest session (see below); absent before
@@ -106,6 +107,7 @@ const r = await kino.fetch("https://archive.org/metadata/" + encodeURIComponent(
   timeoutMs: 20000,           // default 15000, at most 30000
   maxBytes: 65536,            // apiVersion 14: read at most this many bytes of the body (1 to 2000000)
   stopAt: "</head>",          // apiVersion 14: end the read at this marker (1 to 32 ASCII characters), kept
+  connectTo: "203.0.113.7",    // Kino 0.9.95: open the socket to this public IPv4, keep the URL's host (https only)
 });
 r.ok        // true for 200 to 299
 r.status    // the HTTP status
@@ -135,6 +137,15 @@ seconds of your call's time. Ask for the form the content is.
   first limit reached wins; a marker that never comes leaves `maxBytes` (or the 5 MB limit) in charge.
   `{ stopAt: "</head>", maxBytes: 65536 }` reads a page's metadata and nothing more. Below apiVersion 14 the option is
   ignored.
+- **`connectTo` (Kino 0.9.95, additive).** A public IPv4 address, as a string, that Kino connects to instead of resolving
+  the URL's host, for a site whose DNS answer is blocked or poisoned but whose address you know. The URL is untouched:
+  SNI, the `Host` header and the certificate check still use its host, and the certificate is still verified. It needs
+  an `https` URL, and the host must still be one your plugin may reach. A number, an IPv6 address, a host name or a private
+  address fails with `invalid_request` ("connectTo must be a public IPv4 address"), an `http` URL too ("connectTo needs an https
+  URL"), before any request goes out. It applies to the URL's host (any letter case, a trailing dot is the same host) on every hop to
+  that host; a redirect to another host resolves that host normally. It is ignored behind an HTTP proxy, by an older Kino and by
+  the webOS proxy: test `kino.fetchConnectTo === true` (Kino 0.9.95+; `undefined` on an older Kino) before relying on it. The kit
+  accepts the option, writes "connectTo is not modelled by the kit" to stderr and does not open the socket.
 - **Bodies.** A string is sent as is (`text/plain` unless you set `Content-Type`).
   `{ json: value }` sends `JSON.stringify(value)` as `application/json`; `{ form: { a: 1 } }` sends
   `application/x-www-form-urlencoded`; `{ base64: "…" }` sends those bytes.
@@ -284,6 +295,14 @@ kino.crypto.uuid()
   `encrypt`/`decrypt`, or as part of an HMAC `key` or `pbkdf2`'s `password`/`salt` -- never in
   `data`, `iv` or `aad`, nor as a `des-ede3` key. A [typed cipher key](manifest.md#typed-keys)
   (apiVersion 6) is the exception: the whole key of any cipher, `des-ede3` included, and nothing else.
+- `"sha256-ctr"` (Kino 0.9.95) is a stream cipher some sites use: block `i` of the keystream is `SHA-256(key || iv || counter_i)`,
+  XORed with the data, so `encrypt` and `decrypt` are the same operation. A plain key is 1 to 64 bytes, the iv 0 to 64 bytes, and it
+  takes no `aad` (it throws). `counter: { bytes?: 4 | 8, endian?: "big" | "little", start?: number }` sets the counter appended to
+  `key || iv` (default 4 bytes, big endian, from 0); `bytes` must be exactly 4 or 8 and `start` a whole number from 0 to 2^53-1
+  (below 2^32 with 4 bytes), and a `counter` that is not an object fails with "invalid crypto operation"; a counter that would
+  overflow its width fails instead of wrapping. A sealed key must be a [typed cipher key](manifest.md#typed-keys) (16, 24 or 32
+  bytes); an untyped `kino.secret` marker is refused. Detect it with `typeof kino.crypto.xor === "function"` (both ship together
+  in Kino 0.9.95): an older Kino answers `crypto_error` for the unknown algorithm, so fall back to a JavaScript implementation.
 
 <!-- contract:crypto:start -->
 | Function | Algorithms |
@@ -299,10 +318,10 @@ kino.crypto.uuid()
 
 ### Byte operations (Kino 0.9.74: feature-detect) { #crypto-bytes }
 
-For binary protocols (MTProto and the like), Kino 0.9.74 has five more operations on
+For binary protocols (MTProto and the like), Kino 0.9.74 has five more operations (and Kino 0.9.95 a sixth, `xor`) on
 strings in any of the three encodings. They are gated on the Kino you run on, not on your manifest: every plugin gets the
 `kino.crypto` of that Kino's own version, whatever `apiVersion` it declares, and a Kino that predates one of them lacks it
-(Kino 0.9.74 has all five, an older Kino none; development builds before 0.9.74 lack `convert` and `aesIgeVerify`). Feature-detect each one and keep a fallback:
+(Kino 0.9.74 has the first five, an older Kino none; development builds before 0.9.74 lack `convert` and `aesIgeVerify`; `xor` comes with Kino 0.9.95). Feature-detect each one and keep a fallback:
 `typeof kino.crypto.convert === "function"`. No capability is needed.
 
 ```js
@@ -312,12 +331,15 @@ kino.crypto.aesIgeVerify(keyHex, ivHex, dataHex, { mac: msgKeyHex, macPrefix: au
 kino.crypto.modPow(baseHex, expHex, modHex)   // big-endian hex (at most 4,096 bits), padded to the modulus' width
 kino.crypto.gunzip(b64)                       // base64 in, text out by default; may inflate to 15 MB
 kino.crypto.convert(hex, "hex", "base64")     // re-encode natively, no JavaScript loop over the bytes
+kino.crypto.xor(dataHex, keyHex, { inputEncoding: "hex", keyEncoding: "hex", outputEncoding: "hex" }) // data ^ repeated key (Kino 0.9.95)
 ```
 
 `aesIge` is AES-256-IGE (32-byte key, 32-byte iv, data a multiple of 16 bytes); `aesIgeVerify` answers the plaintext
 only when bytes `macOffset` to `macOffset + mac.length` of `SHA-256(macPrefix || plaintext)` equal `mac`, else it fails
-with "the mac doesn't match". A sealed value is refused in every field; anything malformed fails with "invalid crypto
-operation". Why they exist and how to use them on a 1 MiB chunk: [Sockets and plugin-served bytes](bytes.md#crypto).
+with "the mac doesn't match". `xor(data, key, options)` XORs the data with the key repeated over its length (`inputEncoding` / `keyEncoding` default `utf8`,
+answer `outputEncoding` default `base64`); both must be non-empty and the data at most 5 MB. A sealed value is refused in every
+field; anything malformed fails with "invalid crypto operation" (`xor` also says "xor needs a non-empty key" or "xor needs
+non-empty data"). Why they exist and how to use them on a 1 MiB chunk: [Sockets and plugin-served bytes](bytes.md#crypto).
 
 ### Key pairs, signatures and key agreement (apiVersion 6) { #key-pairs }
 

@@ -117,7 +117,9 @@ Cualquier otra clave de un trabajo se ignora. Los textos con que se rechaza un m
 | Ejecuciones | 96 al día por plugin (UTC), todos sus trabajos juntos |
 
 Desde apiVersion 17, la ejecución de un plugin cuya `ai` está aprobada y encendida tiene 60 s y 20 peticiones en vez de 20 s y 10;
-los demás topes siguen igual.
+los demás topes siguen igual. Desde Kino 0.9.95 (aditivo, sin `apiVersion`), la ejecución de un plugin que declara
+[`catalogLarge`](catalog.md#catalog-large) tiene 60 s, 20 peticiones, 8 MB de cuerpos de respuesta y 4 MB escritos en `kino.storage`
+(con `ai` aprobada también, el mayor de cada tope); los mensajes `too_large` nombran el tope de la propia ejecución.
 
 Un tope cruzado corta la ejecución y cuenta como falla. Una falla espera 15 minutos, duplicándose hasta 6 h; **3 seguidas
 pausan el trabajo** hasta que la persona lo apague y lo encienda, o una ejecución manual salga bien. Kino nombra la falla
@@ -148,11 +150,14 @@ Una lista permitida:
   objeto: comprueba `kino.apiVersion >= 35` o atrápalo. Uso típico: un trabajo que les pide a los plugins que consume los
   episodios de una serie y deja un [aviso](notifications.md) cuyo `go.episode` ([Formularios y `go`](screen-forms.md#go-episode))
   reproduce el capítulo nuevo.
+- `kino.catalog` (Kino 0.9.95, con tu propia capacidad `catalog`): `upsert`, `search`... sobre tu propio `catalog.db`, de modo que un
+  catálogo grande aplica sus actualizaciones sin la pantalla abierta; no cuenta ninguna petición. Un Kino anterior responde
+  `not_allowed`: detéctalo atrapándolo.
 - Los valores simples: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`,
   `kino.screen`.
 
 Todo lo demás (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
-`kino.catalog`, `kino.sync`, `kino.cloudstream` y cualquier API posterior) responde `not_allowed` (con una línea en el
+`kino.sync`, `kino.cloudstream` y cualquier API posterior) responde `not_allowed` (con una línea en el
 registro). De un trabajo no puede salir ninguna interfaz, `go`, aviso, acción del reproductor ni sala. Cuando la ejecución
 terminó (respondió o se cortó), toda API rechaza lo que su evaluación todavía intente.
 
@@ -210,7 +215,7 @@ plugin activado, de a uno y empezando por el resultado más viejo, cada una como
 - `kino.library`, `kino.shared`, `kino.storage`, `kino.config` y `kino.cookies` (con el jar de `kino.fetch`) responden solo por
   ese perfil. Para un perfil que no es el que está en uso, el runtime se abre solo para esa ejecución, así que nada en memoria
   pasa de una a otra: no cuentes con una variable de módulo de una ejecución a la siguiente.
-- Allí, `kino.notifications`, `kino.coins`, `kino.seed`, `kino.progress` y `kino.plugins` (apiVersion 35) no tienen un lugar por perfil y responden `not_allowed`: atrápalo.
+- Allí, `kino.notifications`, `kino.coins`, `kino.seed`, `kino.progress`, `kino.plugins` (apiVersion 35) y `kino.catalog` (Kino 0.9.95: ese turno recibiría el `catalog.db` del perfil en uso) no tienen un lugar por perfil y responden `not_allowed`: atrápalo.
   `kino.log` queda fuera del Registro y de los reportes, `kino.tmdb` usa solo la llave de Kino, y los hosts, `kino.lang` y los
   servidores escritos por la persona son los de ese perfil; el código de nivel de módulo ahí solo lee.
 - **El consentimiento es la fila propia de Kino.** Un trabajo `perProfile` no puede declarar `enabledBy`: su consentimiento es
@@ -363,6 +368,6 @@ El kit responde un texto de prueba. Las variables `KINO_AI_REPLY` (la respuesta)
 
 | Qué | Límite |
 | --- | --- |
-| Trabajos (`schedule`) | de 1 a 3 trabajos, cada 15 a 1440 minutos; una ejecución máximo 20 s, 10 peticiones una a la vez, 2 MB de respuestas y 256 KB escritos en `kino.storage`; 96 ejecuciones al día por plugin; una falla espera 15 minutos, duplicándose hasta 6 h, y 3 seguidas pausan el trabajo; desde apiVersion 17, un plugin con `ai` aprobada tiene 60 s y 20 peticiones |
+| Trabajos (`schedule`) | de 1 a 3 trabajos, cada 15 a 1440 minutos; una ejecución máximo 20 s, 10 peticiones una a la vez, 2 MB de respuestas y 256 KB escritos en `kino.storage`; 96 ejecuciones al día por plugin; una falla espera 15 minutos, duplicándose hasta 6 h, y 3 seguidas pausan el trabajo; desde apiVersion 17, un plugin con `ai` aprobada tiene 60 s y 20 peticiones; desde Kino 0.9.95 un plugin `catalogLarge` tiene 60 s, 20 peticiones, 8 MB de respuestas y 4 MB escritos |
 | `kino.shared` | 4 claves de máximo 40 caracteres por plugin; un valor de máximo 64 KB y 16 niveles, 128 KB en total; 30 escrituras por minuto; el valor nuevo de una clave viaja como mucho una vez cada 60 s |
 | `kino.ai` | un `prompt` de máximo 8192 bytes, `system` 2048; la respuesta cortada en `maxChars` (1 a 4096, por defecto 2048); 10 preguntas en cualquier minuto, 100 al día y 1 a la vez por plugin; 300 al día y 2 a la vez para todos los plugins del aparato juntos; 20 s por pregunta |

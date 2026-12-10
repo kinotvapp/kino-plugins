@@ -117,7 +117,9 @@ Any other key of a job is ignored. The texts a manifest is refused with:
 | Runs | 96 a day per plugin (UTC), all its jobs together |
 
 From apiVersion 17, a run of a plugin whose `ai` is approved and switched on has 60 s and 20 requests instead of 20 s and 10;
-every other cap stands.
+every other cap stands. From Kino 0.9.95 (additive, no apiVersion), a run of a plugin that declares
+[`catalogLarge`](catalog.md#catalog-large) has 60 s, 20 requests, 8 MB of answer bodies and 4 MB written to `kino.storage`
+(with `ai` approved too, the larger of each cap); the `too_large` messages name the run's own cap.
 
 A cap crossed cuts the run and counts as a failure. A failure waits 15 minutes, doubling up to 6 h; **3 in a row pause the
 job** until the person switches it off and on, or a manual run succeeds. Kino words the failure itself (`timeout`,
@@ -146,10 +148,13 @@ An allow-list:
   `not_allowed` to the whole object: check `kino.apiVersion >= 35`, or catch it. A typical use: a job that asks the plugins
   it consumes for a series' episodes and leaves a [notice](notifications.md) whose `go.episode`
   ([Forms and `go`](screen-forms.md#go-episode)) plays the new chapter.
+- `kino.catalog` (Kino 0.9.95, with your own `catalog` capability): `upsert`, `search`... on your own `catalog.db`, so a large
+  catalog applies its updates without the screen open; it counts no request. An older Kino answers `not_allowed`: feature-detect
+  by catching it.
 - The plain values: `kino.apiVersion`, `kino.appVersion`, `kino.lang`, `kino.device`, `kino.fetchAnyHost`, `kino.screen`.
 
 Everything else (`kino.room`, `kino.qr`, `kino.browser`, `kino.ws`, `kino.meta`, `kino.nuvio`,
-`kino.catalog`, `kino.sync`, `kino.cloudstream` and any later API) answers `not_allowed` (logged). No UI, `go`, toast,
+`kino.sync`, `kino.cloudstream` and any later API) answers `not_allowed` (logged). No UI, `go`, toast,
 player action or room can come out of a job. Once a run is over (it answered or was cut), every API refuses whatever its
 evaluation still tries.
 
@@ -206,7 +211,7 @@ one at a time, oldest result first, each as its own run: its own caps, `lastRunM
 - `kino.library`, `kino.shared`, `kino.storage`, `kino.config` and `kino.cookies` (with `kino.fetch`'s jar) answer for that
   profile only. For a profile that is not the one in use the runtime is opened for that run alone, so nothing in memory crosses:
   never count on a module variable from one run to the next.
-- There, `kino.notifications`, `kino.coins`, `kino.seed`, `kino.progress` and `kino.plugins` (apiVersion 35) have no per-profile home and answer `not_allowed`: catch it.
+- There, `kino.notifications`, `kino.coins`, `kino.seed`, `kino.progress`, `kino.plugins` (apiVersion 35) and `kino.catalog` (Kino 0.9.95: that turn would get the profile in use's `catalog.db`) have no per-profile home and answer `not_allowed`: catch it.
   `kino.log` stays out of the Registro and of reports, `kino.tmdb` uses Kino's key only, and hosts, `kino.lang` and typed
   servers are that profile's; code at module level there only reads.
 - **Consent is Kino's own row.** A `perProfile` job may not declare `enabledBy`: consent is Kino's own job row in Ajustes, off by
@@ -352,6 +357,6 @@ The kit answers canned text. The variables `KINO_AI_REPLY` (the reply), `KINO_AI
 
 | What | Limit |
 | --- | --- |
-| Jobs (`schedule`) | 1 to 3 jobs, every 15 to 1440 minutes; one run at most 20 s, 10 requests made one at a time, 2 MB of answers and 256 KB written to `kino.storage`; 96 runs a day per plugin; a failure waits 15 minutes, doubling up to 6 h, and 3 in a row pause the job; from apiVersion 17 a plugin with `ai` approved gets 60 s and 20 requests |
+| Jobs (`schedule`) | 1 to 3 jobs, every 15 to 1440 minutes; one run at most 20 s, 10 requests made one at a time, 2 MB of answers and 256 KB written to `kino.storage`; 96 runs a day per plugin; a failure waits 15 minutes, doubling up to 6 h, and 3 in a row pause the job; from apiVersion 17 a plugin with `ai` approved gets 60 s and 20 requests; from Kino 0.9.95 a `catalogLarge` plugin gets 60 s, 20 requests, 8 MB of answers and 4 MB written |
 | `kino.shared` | 4 keys of at most 40 characters per plugin; a value at most 64 KB and 16 levels, 128 KB in all; 30 writes a minute; a key's new value travels at most once every 60 s |
 | `kino.ai` | a `prompt` at most 8192 bytes, `system` 2048; the reply cut at `maxChars` (1 to 4096, default 2048); 10 asks in any minute, 100 a day and 1 at a time per plugin; 300 a day and 2 at a time for every plugin of the device together; 20 s an ask |

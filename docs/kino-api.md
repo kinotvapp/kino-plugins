@@ -7,6 +7,7 @@ kino.apiVersion   // 8 on Kino 0.9.54 (7 on 0.9.51 to 0.9.53) -- the highest api
 kino.appVersion   // the version of Kino, for example "1.42.0"
 kino.lang         // "es-CO"; from Kino 0.9.54 "en-US" too, when Kino speaks English
 kino.fetchAnyHost // Kino 0.9.55+: true when this install's kino.fetch may reach any public host; undefined before
+kino.fetchConnectTo // Kino 0.9.95+: true when kino.fetch honours the connectTo option; undefined on an older Kino
 kino.device       // Kino 0.9.55+: "tv" or "phone", the UI Kino shows on this device; undefined before
 kino.pluginApiVersion // Kino 0.9.88+: your plugin's feature apiVersion (your apiVersion or the highest enhancements key applied); undefined before
 kino.seed(session) // Kino 0.9.55+: share one anonymous guest session (see below); absent before
@@ -112,6 +113,7 @@ const r = await kino.fetch("https://archive.org/metadata/" + encodeURIComponent(
   timeoutMs: 20000,           // default 15000, at most 30000
   maxBytes: 65536,            // apiVersion 14: read at most this many bytes of the body (1 to 2000000)
   stopAt: "</head>",          // apiVersion 14: end the read at this marker (1 to 32 ASCII characters), kept
+  connectTo: "203.0.113.7",    // Kino 0.9.95: open the socket to this public IPv4, keep the URL's host (https only)
 });
 r.ok        // true for 200 to 299
 r.status    // the HTTP status
@@ -134,6 +136,15 @@ Kino le entrega a tu código el texto o los bytes de un cuerpo, según su `Conte
 se convierte dentro del motor cuando la pides, y para un cuerpo de varios MB eso toma segundos del
 tiempo de tu llamada. Pide la forma que tiene el contenido.
 
+- **`connectTo` (Kino 0.9.95, aditivo).** Una dirección IPv4 pública, como texto, a la que Kino se conecta en lugar de resolver
+  el host de la URL, para un sitio cuya respuesta DNS está bloqueada o envenenada pero cuya dirección conoces. La URL no cambia:
+  SNI, el header `Host` y la revisión del certificado siguen usando su host, y el certificado se sigue verificando. Necesita una URL
+  `https`, y el host tiene que ser uno al que tu plugin puede llegar. Un número, una dirección IPv6, un nombre de host o una dirección
+  privada falla con `invalid_request` ("connectTo must be a public IPv4 address"), y una URL `http` también ("connectTo needs an https
+  URL"), antes de que salga cualquier petición. Se aplica al host de la URL (en mayúsculas o minúsculas, un punto final es el mismo host) en cada salto
+  hacia ese host; una redirección a otro host resuelve ese host de forma normal. Se ignora detrás de un proxy HTTP, en un Kino anterior y en el proxy
+  de webOS: comprueba `kino.fetchConnectTo === true` (Kino 0.9.95+; `undefined` en un Kino anterior) antes de depender de ella. El kit
+  acepta la opción, escribe "connectTo is not modelled by the kit" en stderr y no abre el socket.
 - **`maxBytes` (apiVersion 14, Kino 0.9.74).** Kino lee el cuerpo hasta esa cantidad de bytes y se detiene: el
   resto nunca se descarga, y `r.truncated` es `true` (es `false` cuando el cuerpo entero cupo). Úsalo cuando te basta
   con la cabecera de una página (sus etiquetas `<meta>`): un servidor que ignora `Range` te cuesta igual solo lo que
@@ -309,11 +320,19 @@ kino.crypto.uuid()
   nunca en `data`, `iv` o `aad`, ni como llave `des-ede3`. Una [llave de cifrado con
   tipo](manifest.md#typed-keys) (apiVersion 6) es la excepción: la llave completa de cualquier cifrado,
   `des-ede3` incluido, y nada más.
+- `"sha256-ctr"` (Kino 0.9.95) es un cifrado de flujo que usan algunos sitios: el bloque `i` del flujo de claves es
+  `SHA-256(key || iv || counter_i)`, combinado con XOR con los datos, así que `encrypt` y `decrypt` son la misma operación. Una llave
+  normal tiene de 1 a 64 bytes, el iv de 0 a 64 bytes, y no admite `aad` (lanza un error). `counter: { bytes?: 4 | 8, endian?: "big" | "little", start?: number }`
+  fija el contador que se agrega a `key || iv` (por defecto 4 bytes, big endian, desde 0); `bytes` debe ser exactamente 4 u 8 y `start` un
+  entero de 0 a 2^53-1 (menor que 2^32 con 4 bytes), y un `counter` que no sea un objeto falla con "invalid crypto operation"; un contador que
+  se desbordaría en su ancho falla en vez de dar la vuelta. Una llave sellada debe ser una [llave de cifrado con tipo](manifest.md#typed-keys)
+  (de 16, 24 o 32 bytes); un marcador de `kino.secret` sin tipo se rechaza. Detéctalo con `typeof kino.crypto.xor === "function"` (los dos
+  llegan juntos en Kino 0.9.95): un Kino anterior responde `crypto_error` por el algoritmo desconocido, así que ten un plan B en JavaScript.
 
 | Función | Algoritmos |
 | --- | --- |
 | `hash`, `hmac` | `md5`, `sha1`, `sha256`, `sha512` |
-| `encrypt`, `decrypt` | `aes-128-cbc`, `aes-192-cbc`, `aes-256-cbc`, `aes-128-ecb`, `aes-192-ecb`, `aes-256-ecb`, `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-gcm`, `aes-192-gcm`, `aes-256-gcm`, `des-ede3-cbc`, `des-ede3-ecb` |
+| `encrypt`, `decrypt` | `aes-128-cbc`, `aes-192-cbc`, `aes-256-cbc`, `aes-128-ecb`, `aes-192-ecb`, `aes-256-ecb`, `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-gcm`, `aes-192-gcm`, `aes-256-gcm`, `des-ede3-cbc`, `des-ede3-ecb`, `sha256-ctr` |
 | `pbkdf2` | `sha1`, `sha256`, `sha512` |
 | codificaciones | `utf8`, `hex`, `base64` |
 | `generateKeyPair` (apiVersion 6) | `ec`, `ed25519`, `x25519`; `ec` en `P-256`, `P-384`; máximo 64 llaves privadas vivas por runtime (una nueva descarta la más vieja) |
@@ -322,10 +341,10 @@ kino.crypto.uuid()
 
 ### Operaciones de bytes (Kino 0.9.74: revisa si están) { #crypto-bytes }
 
-Para protocolos binarios (MTProto y parecidos), Kino 0.9.74 tiene cinco operaciones más
+Para protocolos binarios (MTProto y parecidos), Kino 0.9.74 tiene cinco operaciones más (y Kino 0.9.95 una sexta, `xor`)
 sobre textos en cualquiera de las tres codificaciones. Dependen del Kino en el que corres, no de tu manifiesto: cada plugin
 recibe el `kino.crypto` de la versión de ese Kino, declare el `apiVersion` que declare, y un Kino anterior a una de ellas no
-la tiene (Kino 0.9.74 tiene las cinco, un Kino más viejo ninguna; las versiones de desarrollo anteriores a 0.9.74 no tienen `convert` ni `aesIgeVerify`). Revisa cada una y ten
+la tiene (Kino 0.9.74 tiene las primeras cinco, un Kino más viejo ninguna; las versiones de desarrollo anteriores a 0.9.74 no tienen `convert` ni `aesIgeVerify`; `xor` llega con Kino 0.9.95). Revisa cada una y ten
 un plan B: `typeof kino.crypto.convert === "function"`. No necesitan capacidad.
 
 ```js
@@ -335,12 +354,14 @@ kino.crypto.aesIgeVerify(keyHex, ivHex, dataHex, { mac: msgKeyHex, macPrefix: au
 kino.crypto.modPow(baseHex, expHex, modHex)   // big-endian hex (at most 4,096 bits), padded to the modulus' width
 kino.crypto.gunzip(b64)                       // base64 in, text out by default; puede inflar hasta 15 MB
 kino.crypto.convert(hex, "hex", "base64")     // re-encode natively, no JavaScript loop over the bytes
+kino.crypto.xor(dataHex, keyHex, { inputEncoding: "hex", keyEncoding: "hex", outputEncoding: "hex" }) // data ^ repeated key (Kino 0.9.95)
 ```
 
 `aesIge` es AES-256-IGE (llave de 32 bytes, iv de 32 bytes, datos múltiplos de 16 bytes); `aesIgeVerify` responde el
 texto descifrado solo cuando los bytes `macOffset` a `macOffset + mac.length` de `SHA-256(macPrefix || plaintext)` son
-iguales a `mac`, y si no falla con "the mac doesn't match". Un valor sellado se rechaza en cualquier campo; cualquier cosa
-mal formada falla con "invalid crypto operation". Para qué existen y cómo usarlas sobre un trozo de 1 MiB: [Sockets y
+iguales a `mac`, y si no falla con "the mac doesn't match". `xor(data, key, options)` combina con XOR los datos con la llave repetida a lo largo de su longitud (`inputEncoding` / `keyEncoding` por defecto `utf8`,
+la respuesta `outputEncoding` por defecto `base64`); ambos deben ser no vacíos y los datos de máximo 5 MB. Un valor sellado se rechaza en cualquier campo; cualquier cosa
+mal formada falla con "invalid crypto operation" (`xor` también dice "xor needs a non-empty key" o "xor needs non-empty data"). Para qué existen y cómo usarlas sobre un trozo de 1 MiB: [Sockets y
 bytes del plugin](bytes.md#crypto).
 
 ### Pares de llaves, firmas y acuerdo de llaves (apiVersion 6) { #key-pairs }
