@@ -195,6 +195,7 @@ Kino's own texts are always its own; yours take an English twin with the `En` su
 | `GridView` | `grid` | its children in `columns` | `columns` |  |
 | `Text` | `text` | plain text (`text`, `textEn`) | `style`, `maxLines`, `bold`, `time`, `timeFormat` |  |
 | `Image` | `image` | a picture on a public host: https, or http where `kino.screen.httpImages` is true (`url`, `alt`, `fallback`) | `aspect` |  |
+| `video` | `video` | an embedded player for your own live channel or title (`source`: `{ channel }` or `{ ref }`, `aspect`), one per screen (apiVersion 36) | `aspect` |  |
 | `Icon` | `icon` | one of Kino's icons (`name`) |  |  |
 | `Badge` | `badge` | a small label (`text`) |  |  |
 | `LinearProgressIndicator` | `progress` | a progress bar (`value`, `labelText`) |  |  |

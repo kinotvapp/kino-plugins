@@ -167,6 +167,7 @@ logged. Only nodes are renamed: the fields of an answer's `dialog`, `sheet` and 
 | `GridView` | `grid` |  |
 | `Text` | `text` |  |
 | `Image` | `image` |  |
+| `video` | `video` |  |
 | `Icon` | `icon` |  |
 | `Badge` | `badge` |  |
 | `LinearProgressIndicator` | `progress` |  |

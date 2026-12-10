@@ -22,7 +22,7 @@ El catálogo se reparte en tres páginas:
 
 | Página | Familias | Componentes |
 | --- | --- | --- |
-| Esta página | Diseño, Contenido, Acciones | [Column](#column) · [Row](#row) · [Fila de doce columnas](#wrap-row) · [Stack](#stack) · [Hijos posicionados](#positioned) · [Spacer y SizedBox](#spacer) · [Divider](#divider) · [Scroll](#scroll) · [GridView](#grid-view) · [ListView](#list-view) · [TabBar](#tab-bar) · [ExpansionTile](#accordion) · [steps](#steps) · [Card](#card) · [Scaffold](#scaffold) ([AppBar](#app-bar), [NavigationBar](#navigation-bar)) · [PageView](#page-view) · [pages](#pages) · [ListTile](#list-tile) · [Text](#text) · [Escala de texto](#text-scale) · [Colores](#colors) · [Image](#image) · [Icon](#icon) ([nombres](#icon-names)) · [Badge](#badge) · [CircleAvatar](#circle-avatar) · [MaterialBanner](#banner) · [Barra de progreso](#progress) · [Indicador de carga](#loading) · [Skeleton](#skeleton) · [QrImage](#qr) ([cuenta regresiva](#qr-countdown)) · [DataTable](#table) ([TableRow](#table-row), [TableCell](#table-cell)) · [emptyState](#empty-state) · [errorState](#error-state) · [titleCard](#title-card) · [titleRail](#title-rail) · [titleGrid](#title-grid) · [heroCard](#hero-card) · [Acciones y eventos](#actions) · [Botones](#button) ([pulsaciones lentas](#busy)) · [FloatingActionButton](#floating-action-button) · [Tooltip](#tooltip) · [Chips](#chips) · [Toasts](#toast) · [Operaciones `ui` locales](#ui-ops) |
+| Esta página | Diseño, Contenido, Acciones | [Column](#column) · [Row](#row) · [Fila de doce columnas](#wrap-row) · [Stack](#stack) · [Hijos posicionados](#positioned) · [Spacer y SizedBox](#spacer) · [Divider](#divider) · [Scroll](#scroll) · [GridView](#grid-view) · [ListView](#list-view) · [TabBar](#tab-bar) · [ExpansionTile](#accordion) · [steps](#steps) · [Card](#card) · [Scaffold](#scaffold) ([AppBar](#app-bar), [NavigationBar](#navigation-bar)) · [PageView](#page-view) · [pages](#pages) · [video](#video) · [ListTile](#list-tile) · [Text](#text) · [Escala de texto](#text-scale) · [Colores](#colors) · [Image](#image) · [Icon](#icon) ([nombres](#icon-names)) · [Badge](#badge) · [CircleAvatar](#circle-avatar) · [MaterialBanner](#banner) · [Barra de progreso](#progress) · [Indicador de carga](#loading) · [Skeleton](#skeleton) · [QrImage](#qr) ([cuenta regresiva](#qr-countdown)) · [DataTable](#table) ([TableRow](#table-row), [TableCell](#table-cell)) · [emptyState](#empty-state) · [errorState](#error-state) · [titleCard](#title-card) · [titleRail](#title-rail) · [titleGrid](#title-grid) · [heroCard](#hero-card) · [Acciones y eventos](#actions) · [Botones](#button) ([pulsaciones lentas](#busy)) · [FloatingActionButton](#floating-action-button) · [Tooltip](#tooltip) · [Chips](#chips) · [Toasts](#toast) · [Operaciones `ui` locales](#ui-ops) |
 | [Formularios, ventanas y navegación](screen-forms.md) | Formularios, Ventanas emergentes, Navegación | Form, TextField (campos secretos, varias líneas), DropdownButton, RadioGroup, Checkbox, Switch, Slider, NumberStepper, el foco en la TV, validación, patrones, reglas de envío, el nodo de ajustes, bind y config; Dialog, Sheet, Menu, ventanas declaradas y `onClose`; cada `go.*` y las rutas |
 | [Datos, comportamiento y recetas](screen-reference.md) | Datos y comportamiento, Recetas | Estado, entradas, eventos, respuestas, temporizadores, valores por tamaño, nombres al estilo Flutter, estilo, propiedades comunes, compartidas, de caja y de texto, animaciones, tokens, límites; recetas (rejilla de noticias, formulario de ajustes, confirmación, pestañas con chips, matriz de botones, barra de app con pestañas y botón flotante) |
 
@@ -871,6 +871,34 @@ registro. Nunca dentro de un desplazamiento lateral, de una celda de tabla ni de
   { "type": "Column", "padding": 24, "children": [{ "type": "Text", "text": "47", "style": "hero" }] },
   { "type": "Column", "padding": 24, "children": [{ "type": "Text", "text": "Lo tuyo es la madrugada", "style": "h2" }] }
 ] }
+```
+
+### video { #video }
+
+Un reproductor incrustado para un canal en vivo o un título de tu propio plugin (apiVersion 36). Es un nodo propio de Kino, así que
+no tiene nombre de Flutter. Necesita una `key` tuya; sin ella el nodo se descarta, con registro. `source` es ausente o `null` (una caja
+negra en reposo), `{ "channel": "<código>" }` o `{ "ref": "<ref>" }`; las dos a la vez, o cualquier otra forma, descartan el nodo, con
+registro. Uno por pantalla: los demás se descartan, con registro. Nunca dentro de una ventana emergente, de la ventana emergente de una
+respuesta ni del panel del reproductor (se descarta, con registro). Por debajo de `apiVersion` 36 el nodo se descarta: comprueba
+`kino.screen.widgets.includes("video")`.
+
+Qué hace Kino con él: la fuente es siempre contenido de tu propio plugin, y se resuelve por la misma puerta de hosts que el
+reproductor (un host no declarado se rechaza). El teléfono y la TV lo dibujan en línea, con Reproducir/Pausa y Pantalla completa, y
+arrancan solos al mostrarlo. En un teléfono girado, el video pasa a pantalla completa mientras abre o se reproduce (un nodo en reposo o
+no disponible se queda en línea); en la TV, OK sobre el video en línea lo lleva a pantalla completa y reintenta uno que falló. Atrás lo
+devuelve a su lugar. Conserva el mismo nodo y la misma `key` en el árbol horizontal para que la imagen siga sin volver a cargar desde
+cero. Un stream con DRM, uno `clockLive`, uno que necesita a la persona (una configuración, un host o una app externa que confirmar) o
+un canal de 18+ con 18+ desbloqueado no se dibuja en línea: el nodo dice "solo en el reproductor completo". Con 18+ bloqueado, un plugin
+o canal de 18+ muestra el aviso de bloqueo de 18+. Una `source` nueva al redibujar (un toque que cambia el estado) cambia la imagen.
+
+| Propiedad | Tipo | Por defecto | Por tamaño | Notas |
+| --- | --- | --- | --- | --- |
+| `key` | string | obligatorio | no | sin ella el nodo se descarta, con registro |
+| `source` | `{ channel }` \| `{ ref }` | ninguna (en reposo) | no | `channel`: el código de uno de tus canales en vivo (de 1 a 200 caracteres); `ref`: uno de tus títulos o episodios (de 1 a 512); las dos a la vez, o cualquier otra forma, descartan el nodo |
+| `aspect` | `16:9` \| `2:3` \| `1:1` \| `banner` \| `w:h` | `16:9` | sí | la forma del reproductor, como la de [`Image`](#image) (`w:h` es cualquier ancho sobre alto de 0,2 a 5) |
+
+```json
+{ "type": "video", "key": "tv", "source": { "channel": "hosanna" }, "aspect": "16:9" }
 ```
 
 ### ListTile { #list-tile }

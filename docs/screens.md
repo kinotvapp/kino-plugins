@@ -207,6 +207,7 @@ Los textos de Kino son siempre suyos; los tuyos llevan un gemelo en inglés con 
 | `GridView` | `grid` | sus hijos en `columns` | `columns` |  |
 | `Text` | `text` | texto simple (`text`, `textEn`) | `style`, `maxLines`, `bold`, `time`, `timeFormat` |  |
 | `Image` | `image` | una imagen en un host público: https, o http donde `kino.screen.httpImages` es true (`url`, `alt`, `fallback`) | `aspect` |  |
+| `video` | `video` | un reproductor incrustado para tu propio canal en vivo o título (`source`: `{ channel }` o `{ ref }`, `aspect`), uno por pantalla (apiVersion 36) | `aspect` |  |
 | `Icon` | `icon` | uno de los íconos de Kino (`name`) |  |  |
 | `Badge` | `badge` | una etiqueta pequeña (`text`) |  |  |
 | `LinearProgressIndicator` | `progress` | una barra de progreso (`value`, `labelText`) |  |  |

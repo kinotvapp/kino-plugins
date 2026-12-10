@@ -179,6 +179,7 @@ Los componentes propios de Kino (`titleCard`, `titleRail`, `titleGrid`, `heroCar
 | `GridView` | `grid` |  |
 | `Text` | `text` |  |
 | `Image` | `image` |  |
+| `video` | `video` |  |
 | `Icon` | `icon` |  |
 | `Badge` | `badge` |  |
 | `LinearProgressIndicator` | `progress` |  |

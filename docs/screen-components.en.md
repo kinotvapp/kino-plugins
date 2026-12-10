@@ -21,7 +21,7 @@ The catalogue is split across three pages:
 
 | Page | Families | Components |
 | --- | --- | --- |
-| This page | Layout, Content, Actions | [Column](#column) · [Row](#row) · [Twelve-column row](#wrap-row) · [Stack](#stack) · [Positioned children](#positioned) · [Spacer and SizedBox](#spacer) · [Divider](#divider) · [Scroll](#scroll) · [GridView](#grid-view) · [ListView](#list-view) · [TabBar](#tab-bar) · [ExpansionTile](#accordion) · [steps](#steps) · [Card](#card) · [Scaffold](#scaffold) ([AppBar](#app-bar), [NavigationBar](#navigation-bar)) · [PageView](#page-view) · [pages](#pages) · [ListTile](#list-tile) · [Text](#text) · [Text scale](#text-scale) · [Colours](#colors) · [Image](#image) · [Icon](#icon) ([names](#icon-names)) · [Badge](#badge) · [CircleAvatar](#circle-avatar) · [MaterialBanner](#banner) · [Progress bar](#progress) · [Spinner](#loading) · [Skeleton](#skeleton) · [QrImage](#qr) ([countdown](#qr-countdown)) · [DataTable](#table) ([TableRow](#table-row), [TableCell](#table-cell)) · [emptyState](#empty-state) · [errorState](#error-state) · [titleCard](#title-card) · [titleRail](#title-rail) · [titleGrid](#title-grid) · [heroCard](#hero-card) · [Actions and events](#actions) · [Buttons](#button) ([busy presses](#busy)) · [FloatingActionButton](#floating-action-button) · [Tooltip](#tooltip) · [Chips](#chips) · [Toasts](#toast) · [Local `ui` operations](#ui-ops) |
+| This page | Layout, Content, Actions | [Column](#column) · [Row](#row) · [Twelve-column row](#wrap-row) · [Stack](#stack) · [Positioned children](#positioned) · [Spacer and SizedBox](#spacer) · [Divider](#divider) · [Scroll](#scroll) · [GridView](#grid-view) · [ListView](#list-view) · [TabBar](#tab-bar) · [ExpansionTile](#accordion) · [steps](#steps) · [Card](#card) · [Scaffold](#scaffold) ([AppBar](#app-bar), [NavigationBar](#navigation-bar)) · [PageView](#page-view) · [pages](#pages) · [video](#video) · [ListTile](#list-tile) · [Text](#text) · [Text scale](#text-scale) · [Colours](#colors) · [Image](#image) · [Icon](#icon) ([names](#icon-names)) · [Badge](#badge) · [CircleAvatar](#circle-avatar) · [MaterialBanner](#banner) · [Progress bar](#progress) · [Spinner](#loading) · [Skeleton](#skeleton) · [QrImage](#qr) ([countdown](#qr-countdown)) · [DataTable](#table) ([TableRow](#table-row), [TableCell](#table-cell)) · [emptyState](#empty-state) · [errorState](#error-state) · [titleCard](#title-card) · [titleRail](#title-rail) · [titleGrid](#title-grid) · [heroCard](#hero-card) · [Actions and events](#actions) · [Buttons](#button) ([busy presses](#busy)) · [FloatingActionButton](#floating-action-button) · [Tooltip](#tooltip) · [Chips](#chips) · [Toasts](#toast) · [Local `ui` operations](#ui-ops) |
 | [Forms, overlays and navigation](screen-forms.md) | Forms, Overlays, Navigation | Form, TextField (secret fields, several lines), DropdownButton, RadioGroup, Checkbox, Switch, Slider, NumberStepper, focus on TV, validation, patterns, submit rules, the settings node, bind and config; Dialog, Sheet, Menu, declared pop-ups and `onClose`; every `go.*` and routes |
 | [Data, behaviour and recipes](screen-reference.md) | Data and behaviour, Recipes | State, inputs, events, answers, timers, per-size values, Flutter-style names, style, common, shared, box and text properties, animations, tokens, limits; recipes (news grid, settings form, confirmation pop-up, tabs with chips, button matrix, app bar with tabs and a floating button) |
 
@@ -837,6 +837,33 @@ An older Kino drops the node: check `kino.screen.widgets.includes("pages")`.
   { "type": "Column", "padding": 24, "children": [{ "type": "Text", "text": "47", "style": "hero" }] },
   { "type": "Column", "padding": 24, "children": [{ "type": "Text", "text": "Lo tuyo es la madrugada", "style": "h2" }] }
 ] }
+```
+
+### video { #video }
+
+An embedded player for the plugin's own live channel or title (apiVersion 36). It is Kino's own node, so it has no Flutter name. It
+needs a `key` of your own, else the node is dropped, logged. `source` is absent or `null` (an idle black box), `{ "channel": "<code>" }`
+or `{ "ref": "<ref>" }`; both, or any other shape, drops the node, logged. One per screen: the rest are dropped, logged. Never in a
+pop-up, an answer's pop-up or the player panel (dropped, logged). Below `apiVersion` 36 the node is dropped: check
+`kino.screen.widgets.includes("video")`.
+
+What Kino does with it: the source is always one of the plugin's own content, and it goes through the same host gate as the player
+(an undeclared host is refused). Phone and TV draw it inline, with Play/Pause and Fullscreen, and start it on their own when it shows. On a
+phone held sideways the video goes full screen while it opens or plays (an idle or unavailable node stays inline); on the TV, OK on the
+inline video takes it full screen and retries one that failed. Back returns it inline. Keep the same node and `key` in the landscape
+tree, so the picture carries on without buffering from zero. A stream that is DRM, a `clockLive` one, one that needs the person (a setup,
+a host or an external app to confirm) or an 18+ channel while 18+ is unlocked is not drawn inline: the node shows "full player only". While
+18+ is locked, an 18+ plugin or channel shows the 18+ lock text instead. A new `source` on a re-render (a tap that sets the state)
+switches the picture.
+
+| Property | Type | Default | Per size | Notes |
+| --- | --- | --- | --- | --- |
+| `key` | string | required | no | without it the node is dropped, logged |
+| `source` | `{ channel }` \| `{ ref }` | none (idle) | no | `channel`: one of your own live channels' code (1 to 200 characters); `ref`: one of your own titles or episodes (1 to 512); both, or any other shape, drops the node |
+| `aspect` | `16:9` \| `2:3` \| `1:1` \| `banner` \| `w:h` | `16:9` | yes | the player's shape, as [`Image`](#image)'s (`w:h` is any width over height from 0.2 to 5) |
+
+```json
+{ "type": "video", "key": "tv", "source": { "channel": "hosanna" }, "aspect": "16:9" }
 ```
 
 ### ListTile { #list-tile }
