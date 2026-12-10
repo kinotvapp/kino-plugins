@@ -866,6 +866,8 @@ switches the picture.
 { "type": "video", "key": "tv", "source": { "channel": "hosanna" }, "aspect": "16:9" }
 ```
 
+A full example: [`video-screen`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen) in the SDK kit repo.
+
 ### ListTile { #list-tile }
 
 Flutter's `ListTile`: one row of a list in Material's heights (56 dp, 72 with a `subtitle`, 48 `dense`): a `leading` and

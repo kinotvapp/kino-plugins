@@ -901,6 +901,8 @@ o canal de 18+ muestra el aviso de bloqueo de 18+. Una `source` nueva al redibuj
 { "type": "video", "key": "tv", "source": { "channel": "hosanna" }, "aspect": "16:9" }
 ```
 
+Un ejemplo completo: [`video-screen`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen) en el repo del kit del SDK.
+
 ### ListTile { #list-tile }
 
 El `ListTile` de Flutter: una fila de una lista con las alturas de Material (56 dp, 72 con `subtitle`, 48 con `dense`):

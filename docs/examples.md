@@ -60,6 +60,15 @@ Archive Audio** para música y podcasts ([apiVersion 8](music.md), Kino 0.9.54).
     [:octicons-repo-template-16: Usar como plantilla](https://github.com/kinotvapp/kino-plugin-vault-demo/generate){ .md-button .md-button--primary }
     [:octicons-mark-github-16: Ver en GitHub](https://github.com/kinotvapp/kino-plugin-vault-demo){ .md-button }
 
+-   **Pantalla de video** · `kinotvapp/kino-plugin-sdk`
+
+    ---
+
+    **Un plugin de pantalla mínimo con un nodo `video`.** apiVersion 36 (Kino 0.9.95): una pantalla con un
+    reproductor en línea para el canal o título propio del plugin. Está en `examples/video-screen` del repo del kit del SDK. Mira [`video`](screen-components.md#video).
+
+    [:octicons-mark-github-16: Ver en GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen){ .md-button }
+
 </div>
 
 Para probar cualquiera en Kino, abre Ajustes > Plugins y escribe `kinotvapp/kino-plugin-archive`,

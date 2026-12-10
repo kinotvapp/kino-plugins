@@ -41,6 +41,16 @@ for page in "$ROOT"/docs/*.en.md "$ROOT"/docs/*/*.en.md; do
   if grep -q '<!-- contract:' "$page"; then
     node "$KINO/plugins/sdk/guide-tables.mjs" "$page"
     echo "tables regenerated: ${page#"$ROOT/"}"
+    # Site-only fixes the generator would undo in engine-limits.en.md (it is not ours to edit):
+    #  - rows the app's contract lacks live in scripts/engine-limits-site-rows.md and are re-inserted
+    #    after the kino.qr.scan row when missing (drop a row from that file once the app generates it);
+    #  - the generator emits (#screen-limits) for the screens link, which breaks `mkdocs build --strict`.
+    if [ "${page##*/}" = "engine-limits.en.md" ]; then
+      if ! grep -q '^| `kino.files`' "$page"; then
+        sed -i -e '/^| `kino.qr.scan`/r '"$ROOT/scripts/engine-limits-site-rows.md" "$page"
+      fi
+      sed -i 's|\[Screen limits\](#screen-limits)|[Screen limits](screens.md#limits)|' "$page"
+    fi
   fi
 done
 

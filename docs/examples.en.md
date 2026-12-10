@@ -60,6 +60,16 @@ podcasts ([apiVersion 8](music.md), Kino 0.9.54).
     [:octicons-repo-template-16: Use as template](https://github.com/kinotvapp/kino-plugin-vault-demo/generate){ .md-button .md-button--primary }
     [:octicons-mark-github-16: View on GitHub](https://github.com/kinotvapp/kino-plugin-vault-demo){ .md-button }
 
+-   **Video screen** · `kinotvapp/kino-plugin-sdk`
+
+    ---
+
+    **A minimal screen plugin with a `video` node.** apiVersion 36 (Kino 0.9.95): one screen with an
+    inline player for the plugin's own channel or title. It lives in
+    `examples/video-screen` of the SDK kit repo. See [`video`](screen-components.md#video).
+
+    [:octicons-mark-github-16: View on GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen){ .md-button }
+
 </div>
 
 To try one in Kino, open Ajustes > Plugins and type `kinotvapp/kino-plugin-archive`,
