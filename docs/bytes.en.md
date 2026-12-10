@@ -160,6 +160,7 @@ kino.crypto.aesIgeVerify(keyHex, ivHex, dataHex, {   // AES-IGE decrypt + SHA-25
   mac: msgKeyHex, macPrefix: authKeySliceHex, macOffset: 8,
   keyEncoding: "hex", ivEncoding: "hex", inputEncoding: "hex", outputEncoding: "hex",
 })
+kino.crypto.xor(dataHex, keyHex, { inputEncoding: "hex", keyEncoding: "hex", outputEncoding: "hex" }) // data ^ repeated key, natively (Kino 0.9.95)
 ```
 
 - `aesIge` is AES-256-IGE: a 32-byte key, a 32-byte iv (two blocks) and data a multiple of 16 bytes.
@@ -171,12 +172,14 @@ kino.crypto.aesIgeVerify(keyHex, ivHex, dataHex, {   // AES-IGE decrypt + SHA-25
   `macEncoding`, hex by default). It answers the plaintext only when they match; otherwise it fails with "the mac
   doesn't match". MTProto 2.0's msg_key check is exactly that, with 32 bytes of the auth key as `macPrefix` and
   `macOffset: 8`: one call instead of a decryption, a join of the key slice with the plaintext and a hash.
-- A sealed value is refused in every field of these five. Anything malformed fails with "invalid crypto operation".
+- `xor(data, key, options)` (Kino 0.9.95) XORs the data with the key repeated over its length (`inputEncoding` / `keyEncoding` default
+  `utf8`, answer `outputEncoding` default `base64`); both must be non-empty and the data at most 5 MB.
+- A sealed value is refused in every field of these six. Anything else malformed fails with "invalid crypto operation" (`xor` also says "xor needs a non-empty key" or "xor needs non-empty data").
 - They are gated on the Kino you run on, not on your manifest: Kino gives every plugin the `kino.crypto` of its own
-  version, so a Kino that predates one of them lacks it whatever `apiVersion` you declare (Kino 0.9.74 has all five, an
-  older Kino none; development builds before 0.9.74 lack `convert` and `aesIgeVerify`). Feature-detect each one and keep a fallback:
+  version, so a Kino that predates one of them lacks it whatever `apiVersion` you declare (Kino 0.9.74 has the first five, an
+  older Kino none; development builds before 0.9.74 lack `convert` and `aesIgeVerify`; `xor` comes with Kino 0.9.95). Feature-detect each one and keep a fallback:
   `typeof kino.crypto.convert === "function"`. The kit does the same: it offers what its own contract has. No capability
-  is needed. Every `kino.crypto` call takes at most 5 MB of data.
+  is needed. Every `kino.crypto` call takes at most 5 MB of data (`gunzip` may inflate to 15 MB).
 
 The engine's own `atob` and `btoa` are also faster from Kino 0.9.74 (table-driven, same answers and errors), but a
 1 MiB string through them is still a JavaScript-speed pass: for bulk bytes use `kino.crypto.convert`.

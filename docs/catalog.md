@@ -235,6 +235,11 @@ ni aprobación. `"catalogLarge"` sin la capacidad `catalog` se rechaza con «The
 capability», y un valor que no sea `true` ni `false` con «The "catalogLarge" field must be true or false». Es el mismo
 `catalog.db`: solo en el aparato, nunca sincronizado, fuera de las copias de seguridad y borrado con el plugin.
 
+Desde Kino 0.9.95 un trabajo en segundo plano (`schedule`) también puede llamar a `kino.catalog`, así que un catálogo grande aplica
+sus actualizaciones sin la pantalla abierta; el trabajo de un plugin `catalogLarge` además tiene topes de ejecución mayores (60 s,
+20 peticiones, 8 MB de respuestas, 4 MB escritos en `kino.storage`; mira [Trabajos en segundo plano](jobs-and-shared.md#jobs-caps)).
+Un Kino anterior responde `not_allowed` a `kino.catalog` en un trabajo: detéctalo atrapándolo.
+
 ## Límites y errores { #limits }
 
 | Límite | Valor |
