@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": 1797027053288,
+ "generatedAt": 1797037942320,
  "windowDays": 7,
  "minUsers": 5,
  "method": "wilson_upper_bound_of_per_call_failure_rate_v2",
  "rankMethod": "score_shrunk_toward_prior_by_shrinkK_users",
- "prior": 72.7,
+ "prior": 71.5,
  "shrinkK": 100,
  "newPlugins": {
   "days": 14,
   "slots": 5,
   "floorPercentile": 0.85,
-  "floor": 80.6
+  "floor": 80.2
  },
  "weights": {
   "core_hard": 1.0,
@@ -27,28 +27,28 @@
    "name": "Kino Social",
    "address": "kinotvapp/kino-social",
    "version": "0.9.11",
-   "score": 99.3,
+   "score": 99.2,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 5015,
-   "users_failing": 11,
-   "fail_rate": 0.005,
+   "active_users": 5377,
+   "users_failing": 13,
+   "fail_rate": 0.0054,
    "trend": {
     "direction": "mejorando",
-    "delta": 34.7
+    "delta": 31.6
    },
    "top_failures": [
     {
      "kind": "timeout",
      "function": "track",
-     "events": 31,
-     "users": 17
+     "events": 35,
+     "users": 21
     },
     {
      "kind": "network",
      "function": "track",
-     "events": 16,
-     "users": 9
+     "events": 18,
+     "users": 11
     },
     {
      "kind": "timeout",
@@ -57,19 +57,19 @@
      "users": 2
     }
    ],
-   "rank": 98.8
+   "rank": 98.7
   },
   {
    "id": "premium-tv",
    "name": "Premium TV",
    "address": "xuper-plugin/kino-plugin-premium-tv",
    "version": "0.1.1",
-   "score": 94.9,
+   "score": 94.6,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 1525,
-   "users_failing": 59,
-   "fail_rate": 0.0404,
+   "active_users": 1659,
+   "users_failing": 69,
+   "fail_rate": 0.0435,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -78,14 +78,14 @@
     {
      "kind": "playback",
      "function": "play_live",
-     "events": 28,
-     "users": 26
+     "events": 33,
+     "users": 31
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 22,
-     "users": 22
+     "events": 27,
+     "users": 27
     },
     {
      "kind": "load",
@@ -94,19 +94,19 @@
      "users": 13
     }
    ],
-   "rank": 96.5
+   "rank": 96.3
   },
   {
    "id": "vampi-tv",
    "name": "Vampi TV",
    "address": "xuper-plugin/kino-plugin-vampi-tv",
    "version": "0.1.1",
-   "score": 95.0,
+   "score": 95.4,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 633,
+   "active_users": 692,
    "users_failing": 20,
-   "fail_rate": 0.0332,
+   "fail_rate": 0.0303,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -131,19 +131,19 @@
      "users": 2
     }
    ],
-   "rank": 95.0
+   "rank": 95.4
   },
   {
    "id": "nuvio-sports",
    "name": "Nuvio Sports",
    "address": "xuper-plugin/kino-plugin-nuvio-sports",
    "version": "1.1.3",
-   "score": 92.4,
+   "score": 92.9,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 1124,
-   "users_failing": 65,
-   "fail_rate": 0.0602,
+   "active_users": 1217,
+   "users_failing": 66,
+   "fail_rate": 0.0569,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -152,13 +152,13 @@
     {
      "kind": "network",
      "function": "resolve",
-     "events": 45,
-     "users": 45
+     "events": 46,
+     "users": 46
     },
     {
      "kind": "network",
      "function": "liveChannels",
-     "events": 47,
+     "events": 53,
      "users": 17
     },
     {
@@ -168,34 +168,34 @@
      "users": 12
     }
    ],
-   "rank": 93.8
+   "rank": 94.3
   },
   {
    "id": "mis-listas-m3u",
    "name": "Mis Listas M3U",
    "address": "baskettv23/kino-plugin-m3u",
    "version": "1.0.0",
-   "score": 98.1,
+   "score": 98.0,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 368,
-   "users_failing": 3,
-   "fail_rate": 0.0049,
+   "active_users": 391,
+   "users_failing": 4,
+   "fail_rate": 0.0059,
    "trend": {
     "direction": "sin_datos",
     "delta": null
    },
    "top_failures": [
     {
+     "kind": "load",
+     "function": "liveCategories",
+     "events": 3,
+     "users": 3
+    },
+    {
      "kind": "timeout",
      "function": "action",
      "events": 3,
-     "users": 2
-    },
-    {
-     "kind": "load",
-     "function": "liveCategories",
-     "events": 2,
      "users": 2
     },
     {
@@ -205,56 +205,56 @@
      "users": 1
     }
    ],
-   "rank": 92.7
+   "rank": 92.6
   },
   {
    "id": "maraton",
    "name": "PelisYSeries",
    "address": "xuper-plugin/maraton",
    "version": "0.9.6",
-   "score": 90.0,
-   "grade": "A",
+   "score": 89.8,
+   "grade": "B",
    "confidence": "alta",
-   "active_users": 3324,
-   "users_failing": 159,
-   "fail_rate": 0.0902,
+   "active_users": 3654,
+   "users_failing": 184,
+   "fail_rate": 0.0922,
    "trend": {
-    "direction": "sin_datos",
-    "delta": null
+    "direction": "mejorando",
+    "delta": 54.6
    },
    "top_failures": [
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1356,
-     "users": 989
+     "events": 1563,
+     "users": 1108
     },
     {
      "kind": "timeout",
      "function": "search",
-     "events": 105,
-     "users": 84
+     "events": 127,
+     "users": 102
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 35,
-     "users": 30
+     "events": 40,
+     "users": 35
     }
    ],
-   "rank": 92.5
+   "rank": 92.3
   },
   {
    "id": "tv-latam-lista",
    "name": "TV Latam",
    "address": "JuandreXter/kino-plugin-tvlatam",
    "version": "0.2.1",
-   "score": 94.1,
+   "score": 94.4,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 778,
+   "active_users": 839,
    "users_failing": 26,
-   "fail_rate": 0.042,
+   "fail_rate": 0.0402,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -263,14 +263,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 41,
-     "users": 39
+     "events": 46,
+     "users": 43
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 23,
-     "users": 23
+     "events": 24,
+     "users": 24
     },
     {
      "kind": "runtime",
@@ -279,24 +279,30 @@
      "users": 6
     }
    ],
-   "rank": 91.7
+   "rank": 92.0
   },
   {
    "id": "psxtv",
    "name": "PSXtv",
    "address": "efraynns-stack/Kinoiptv",
    "version": "0.2.1",
-   "score": 96.2,
+   "score": 95.7,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 381,
-   "users_failing": 5,
-   "fail_rate": 0.0186,
+   "active_users": 420,
+   "users_failing": 8,
+   "fail_rate": 0.0233,
    "trend": {
     "direction": "sin_datos",
     "delta": null
    },
    "top_failures": [
+    {
+     "kind": "network",
+     "function": "resolve",
+     "events": 5,
+     "users": 3
+    },
     {
      "kind": "load",
      "function": "home",
@@ -308,15 +314,9 @@
      "function": "resolve",
      "events": 3,
      "users": 3
-    },
-    {
-     "kind": "timeout",
-     "function": "liveChannels",
-     "events": 2,
-     "users": 2
     }
    ],
-   "rank": 91.3
+   "rank": 91.0
   },
   {
    "id": "deportv",
@@ -326,9 +326,9 @@
    "score": 87.7,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 808,
-   "users_failing": 121,
-   "fail_rate": 0.1003,
+   "active_users": 880,
+   "users_failing": 135,
+   "fail_rate": 0.1014,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -337,20 +337,20 @@
     {
      "kind": "network",
      "function": "liveCategories",
-     "events": 146,
-     "users": 94
+     "events": 172,
+     "users": 105
     },
     {
      "kind": "timeout",
      "function": "liveCategories",
-     "events": 101,
-     "users": 62
+     "events": 117,
+     "users": 68
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 15,
-     "users": 13
+     "events": 17,
+     "users": 15
     }
    ],
    "rank": 89.0
@@ -360,12 +360,12 @@
    "name": "Pluto TV",
    "address": null,
    "version": null,
-   "score": 92.1,
+   "score": 91.3,
    "grade": "A",
    "confidence": "alta",
-   "active_users": 493,
-   "users_failing": 27,
-   "fail_rate": 0.055,
+   "active_users": 539,
+   "users_failing": 34,
+   "fail_rate": 0.0633,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -374,35 +374,35 @@
     {
      "kind": "invalid_output",
      "function": "home",
-     "events": 20,
-     "users": 15
+     "events": 28,
+     "users": 19
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 9,
-     "users": 8
+     "events": 11,
+     "users": 10
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 4,
-     "users": 4
+     "events": 5,
+     "users": 5
     }
    ],
-   "rank": 88.8
+   "rank": 88.2
   },
   {
    "id": "mega-catalogo",
    "name": "Mega Catálogo",
    "address": "kinotvapp/kino-plugin-mega-catalogo",
    "version": "0.2.3",
-   "score": 88.8,
+   "score": 89.1,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 523,
-   "users_failing": 37,
-   "fail_rate": 0.0848,
+   "active_users": 577,
+   "users_failing": 40,
+   "fail_rate": 0.0834,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -411,35 +411,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 94,
-     "users": 65
+     "events": 112,
+     "users": 77
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 20,
-     "users": 18
+     "events": 21,
+     "users": 19
     },
     {
      "kind": "network",
      "function": "home",
-     "events": 15,
-     "users": 13
+     "events": 17,
+     "users": 14
     }
    ],
-   "rank": 86.2
+   "rank": 86.5
   },
   {
    "id": "davideo",
    "name": "Da-Video",
    "address": "xuper-plugin/kino-plugin-davideo",
    "version": "0.5.3",
-   "score": 92.5,
+   "score": 92.7,
    "grade": "A",
    "confidence": "media",
-   "active_users": 113,
+   "active_users": 123,
    "users_failing": 0,
-   "fail_rate": 0.0265,
+   "fail_rate": 0.0268,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -452,12 +452,12 @@
    "name": "TDBN Play",
    "address": "stanpx/tdbn-play",
    "version": "0.1.2",
-   "score": 87.7,
+   "score": 87.4,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 793,
-   "users_failing": 51,
-   "fail_rate": 0.1001,
+   "active_users": 859,
+   "users_failing": 59,
+   "fail_rate": 0.1035,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -466,35 +466,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 349,
-     "users": 282
+     "events": 395,
+     "users": 313
     },
     {
      "kind": "timeout",
      "function": "liveChannels",
-     "events": 266,
-     "users": 183
+     "events": 298,
+     "users": 207
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 10,
-     "users": 8
+     "events": 12,
+     "users": 10
     }
    ],
-   "rank": 86.0
+   "rank": 85.7
   },
   {
    "id": "hdfull-local",
    "name": "HDFull",
    "address": "xuper-plugin/kino-plugin-hdfull",
    "version": "0.7.2",
-   "score": 84.4,
+   "score": 84.3,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 667,
-   "users_failing": 35,
-   "fail_rate": 0.1287,
+   "active_users": 724,
+   "users_failing": 43,
+   "fail_rate": 0.1303,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -503,72 +503,72 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 127,
-     "users": 112
+     "events": 142,
+     "users": 122
     },
     {
      "kind": "timeout",
      "function": "setupStatus",
-     "events": 25,
+     "events": 26,
      "users": 23
     },
     {
      "kind": "runtime",
      "function": "setupStatus",
-     "events": 23,
-     "users": 20
+     "events": 25,
+     "users": 22
     }
    ],
-   "rank": 85.9
+   "rank": 85.7
   },
   {
    "id": "latino",
    "name": "Latino",
    "address": "xuper-plugin/kino-plugin-latino",
    "version": "2.6.13",
-   "score": 81.7,
+   "score": 81.1,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1543,
-   "users_failing": 161,
-   "fail_rate": 0.1636,
+   "active_users": 1686,
+   "users_failing": 192,
+   "fail_rate": 0.1704,
    "trend": {
-    "direction": "sin_datos",
-    "delta": null
+    "direction": "mejorando",
+    "delta": 55.4
    },
    "top_failures": [
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1232,
-     "users": 836
+     "events": 1407,
+     "users": 917
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 103,
-     "users": 82
+     "events": 116,
+     "users": 92
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 22,
-     "users": 22
+     "events": 24,
+     "users": 24
     }
    ],
-   "rank": 84.2
+   "rank": 83.6
   },
   {
    "id": "futbol-libre",
    "name": "Fútbol Libre",
    "address": "xuper-plugin/kino-plugin-futbol-libre",
    "version": "0.1.7",
-   "score": 81.4,
+   "score": 80.9,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1757,
-   "users_failing": 148,
-   "fail_rate": 0.1678,
+   "active_users": 1918,
+   "users_failing": 177,
+   "fail_rate": 0.1735,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -577,35 +577,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1170,
-     "users": 831
+     "events": 1332,
+     "users": 915
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 38,
-     "users": 38
+     "events": 48,
+     "users": 48
     },
     {
      "kind": "timeout",
      "function": "categories",
-     "events": 24,
-     "users": 23
+     "events": 25,
+     "users": 24
     }
    ],
-   "rank": 83.9
+   "rank": 83.4
   },
   {
    "id": "kino-resolver",
    "name": "Kino Resolver",
    "address": "xuper-plugin/kino-plugin-kino-resolver",
    "version": "0.0.45",
-   "score": 86.3,
+   "score": 87.1,
    "grade": "B",
    "confidence": "media",
-   "active_users": 104,
-   "users_failing": 6,
-   "fail_rate": 0.0707,
+   "active_users": 120,
+   "users_failing": 7,
+   "fail_rate": 0.0692,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -614,8 +614,8 @@
     {
      "kind": "timeout",
      "function": "proto_resolver_resolve",
-     "events": 30,
-     "users": 27
+     "events": 33,
+     "users": 30
     },
     {
      "kind": "load",
@@ -626,134 +626,23 @@
     {
      "kind": "load",
      "function": "proto_resolver_resolve",
-     "events": 2,
-     "users": 2
+     "events": 3,
+     "users": 3
     }
    ],
-   "rank": 82.6
-  },
-  {
-   "id": "area-documental",
-   "name": "Area Documental",
-   "address": "xuper-plugin/kino-plugin-areadocumental",
-   "version": "0.2.6",
-   "score": 80.4,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 550,
-   "users_failing": 48,
-   "fail_rate": 0.1626,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 521,
-     "users": 385
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 8,
-     "users": 8
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 6,
-     "users": 6
-    }
-   ],
-   "rank": 82.2
-  },
-  {
-   "id": "tvall",
-   "name": "TVall",
-   "address": "xuper-plugin/kino-plugin-tvall",
-   "version": "0.6.1",
-   "score": 80.8,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 422,
-   "users_failing": 60,
-   "fail_rate": 0.1544,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 81,
-     "users": 71
-    },
-    {
-     "kind": "timeout",
-     "function": "liveCategories",
-     "events": 85,
-     "users": 67
-    },
-    {
-     "kind": "invalid_output",
-     "function": "home",
-     "events": 67,
-     "users": 46
-    }
-   ],
-   "rank": 82.2
-  },
-  {
-   "id": "seriesflix",
-   "name": "Seriesflix",
-   "address": "xuper-plugin/kino-plugin-seriesflix",
-   "version": "1.3.10",
-   "score": 80.2,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 559,
-   "users_failing": 42,
-   "fail_rate": 0.1654,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 180,
-     "users": 158
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 14,
-     "users": 14
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 16,
-     "users": 12
-    }
-   ],
-   "rank": 82.1
+   "rank": 83.0
   },
   {
    "id": "tvenvivo",
    "name": "TV en Vivo",
    "address": "xuper-plugin/kino-plugin-tvenvivo",
    "version": "0.1.2",
-   "score": 80.2,
+   "score": 80.5,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 554,
-   "users_failing": 33,
-   "fail_rate": 0.1648,
+   "active_users": 596,
+   "users_failing": 35,
+   "fail_rate": 0.1636,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -762,14 +651,14 @@
     {
      "kind": "network",
      "function": "resolve",
-     "events": 19,
-     "users": 18
+     "events": 20,
+     "users": 19
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 9,
-     "users": 9
+     "events": 10,
+     "users": 10
     },
     {
      "kind": "runtime",
@@ -778,19 +667,19 @@
      "users": 3
     }
    ],
-   "rank": 82.1
+   "rank": 82.2
   },
   {
-   "id": "archive-audio",
-   "name": "Internet Archive Audio",
-   "address": "kinotvapp/kino-plugin-archive-audio",
-   "version": "1.0.0",
-   "score": 83.3,
+   "id": "area-documental",
+   "name": "Area Documental",
+   "address": "xuper-plugin/kino-plugin-areadocumental",
+   "version": "0.2.6",
+   "score": 80.2,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 531,
-   "users_failing": 47,
-   "fail_rate": 0.1353,
+   "active_users": 610,
+   "users_failing": 59,
+   "fail_rate": 0.1664,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -799,14 +688,125 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 283,
-     "users": 228
+     "events": 605,
+     "users": 430
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 9,
+     "users": 9
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 6,
+     "users": 6
+    }
+   ],
+   "rank": 82.0
+  },
+  {
+   "id": "seriesflix",
+   "name": "Seriesflix",
+   "address": "xuper-plugin/kino-plugin-seriesflix",
+   "version": "1.3.10",
+   "score": 80.1,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 623,
+   "users_failing": 47,
+   "fail_rate": 0.1674,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 204,
+     "users": 176
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 19,
+     "users": 19
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 18,
+     "users": 14
+    }
+   ],
+   "rank": 81.9
+  },
+  {
+   "id": "tvall",
+   "name": "TVall",
+   "address": "xuper-plugin/kino-plugin-tvall",
+   "version": "0.6.1",
+   "score": 80.4,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 456,
+   "users_failing": 66,
+   "fail_rate": 0.1592,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 94,
+     "users": 82
+    },
+    {
+     "kind": "timeout",
+     "function": "liveCategories",
+     "events": 95,
+     "users": 76
+    },
+    {
+     "kind": "invalid_output",
+     "function": "home",
+     "events": 75,
+     "users": 52
+    }
+   ],
+   "rank": 81.8
+  },
+  {
+   "id": "archive-audio",
+   "name": "Internet Archive Audio",
+   "address": "kinotvapp/kino-plugin-archive-audio",
+   "version": "1.0.0",
+   "score": 82.8,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 582,
+   "users_failing": 53,
+   "fail_rate": 0.1417,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 325,
+     "users": 259
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 16,
-     "users": 16
+     "events": 19,
+     "users": 19
     },
     {
      "kind": "timeout",
@@ -815,93 +815,19 @@
      "users": 11
     }
    ],
-   "rank": 81.6
-  },
-  {
-   "id": "framextv",
-   "name": "FrameXTV",
-   "address": "baskettv23/Framextv",
-   "version": "0.1.0",
-   "score": 83.0,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 341,
-   "users_failing": 30,
-   "fail_rate": 0.1301,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 83,
-     "users": 69
-    },
-    {
-     "kind": "timeout",
-     "function": "resolve",
-     "events": 20,
-     "users": 20
-    },
-    {
-     "kind": "timeout",
-     "function": "search",
-     "events": 7,
-     "users": 7
-    }
-   ],
-   "rank": 80.7
-  },
-  {
-   "id": "addon-latam",
-   "name": "PelicuSeries",
-   "address": "xuper-plugin/kino-plugin-addon-latam",
-   "version": "1.3.3",
-   "score": 78.2,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 881,
-   "users_failing": 99,
-   "fail_rate": 0.1911,
-   "trend": {
-    "direction": "mejorando",
-    "delta": 33.0
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 587,
-     "users": 473
-    },
-    {
-     "kind": "network",
-     "function": "resolve",
-     "events": 31,
-     "users": 30
-    },
-    {
-     "kind": "playback",
-     "function": "play_vod",
-     "events": 21,
-     "users": 19
-    }
-   ],
-   "rank": 80.6
+   "rank": 81.1
   },
   {
    "id": "pelispedia",
    "name": "Pelispedia",
    "address": "xuper-plugin/kino-plugin-pelispedia",
    "version": "0.4.10",
-   "score": 78.3,
+   "score": 78.4,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 697,
-   "users_failing": 75,
-   "fail_rate": 0.1867,
+   "active_users": 773,
+   "users_failing": 84,
+   "fail_rate": 0.1866,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -910,74 +836,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 483,
-     "users": 378
+     "events": 554,
+     "users": 424
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 34,
-     "users": 25
+     "events": 40,
+     "users": 29
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 25,
-     "users": 22
+     "events": 29,
+     "users": 26
     }
    ],
    "rank": 80.6
-  },
-  {
-   "id": "animeav1",
-   "name": "AnimeAV1",
-   "address": "cuentademo051092/kino-plugin-animeav1",
-   "version": "1.7.0",
-   "score": 73.3,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 658,
-   "users_failing": 96,
-   "fail_rate": 0.2336,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 670,
-     "users": 457
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 26,
-     "users": 22
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 21,
-     "users": 19
-    }
-   ],
-   "rank": 80.6,
-   "new": true,
-   "newUntil": 1797494089114
   },
   {
    "id": "nickelodeon-pluto",
    "name": "Pluto TV: Nick y Reality",
    "address": "cobrolegalgca-droid/nickelodeon-pluto",
    "version": "2.0.0",
-   "score": 84.9,
+   "score": 84.8,
    "grade": "B",
-   "confidence": "media",
-   "active_users": 187,
-   "users_failing": 16,
-   "fail_rate": 0.0997,
+   "confidence": "alta",
+   "active_users": 210,
+   "users_failing": 19,
+   "fail_rate": 0.1038,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -986,23 +873,99 @@
     {
      "kind": "load",
      "function": "home",
-     "events": 13,
-     "users": 12
+     "events": 15,
+     "users": 14
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 14,
-     "users": 11
+     "events": 16,
+     "users": 12
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 8,
-     "users": 7
+     "events": 9,
+     "users": 8
     }
    ],
-   "rank": 80.6
+   "rank": 80.5
+  },
+  {
+   "id": "animeav1",
+   "name": "AnimeAV1",
+   "address": "cuentademo051092/kino-plugin-animeav1",
+   "version": "1.7.0",
+   "score": 72.9,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 709,
+   "users_failing": 112,
+   "fail_rate": 0.2384,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 761,
+     "users": 495
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 28,
+     "users": 24
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 21,
+     "users": 19
+    }
+   ],
+   "rank": 80.2,
+   "new": true,
+   "newUntil": 1797494089114
+  },
+  {
+   "id": "flixlatam",
+   "name": "FlixLatam",
+   "address": "YumeminHotarunData/Kino-FlixLatam",
+   "version": "1.2.8",
+   "score": 81.5,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 649,
+   "users_failing": 43,
+   "fail_rate": 0.1552,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 479,
+     "users": 373
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 28,
+     "users": 25
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 15,
+     "users": 13
+    }
+   ],
+   "rank": 80.2
   },
   {
    "id": "doomsday-theme",
@@ -1012,21 +975,21 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 80.6,
+   "rank": 80.2,
    "new": true,
    "newUntil": 1797548081961
   },
   {
-   "id": "gallery-hot",
-   "name": "Gallery Hot",
-   "address": "YumeminHotarunData/Kino-18-GalleryHot",
-   "version": "1.1.0",
+   "id": "kawaii",
+   "name": "Kawaii Animes",
+   "address": "xuper-plugin/kino-plugin-kawaii",
+   "version": "0.1.0",
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 80.6,
+   "rank": 80.2,
    "new": true,
-   "newUntil": 1797494089114
+   "newUntil": 1798247542320
   },
   {
    "id": "susejing-gallery",
@@ -1036,7 +999,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 80.6,
+   "rank": 80.2,
    "new": true,
    "newUntil": 1797623697103
   },
@@ -1048,21 +1011,21 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 80.6,
+   "rank": 80.2,
    "new": true,
    "newUntil": 1797623697103
   },
   {
-   "id": "flixlatam",
-   "name": "FlixLatam",
-   "address": "YumeminHotarunData/Kino-FlixLatam",
-   "version": "1.2.8",
-   "score": 81.6,
+   "id": "framextv",
+   "name": "FrameXTV",
+   "address": "baskettv23/Framextv",
+   "version": "0.1.0",
+   "score": 82.2,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 595,
-   "users_failing": 34,
-   "fail_rate": 0.1525,
+   "active_users": 390,
+   "users_failing": 41,
+   "fail_rate": 0.1402,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1071,35 +1034,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 417,
-     "users": 342
+     "events": 97,
+     "users": 80
     },
     {
      "kind": "timeout",
-     "function": "episodes",
-     "events": 25,
-     "users": 23
+     "function": "resolve",
+     "events": 24,
+     "users": 24
     },
     {
-     "kind": "timeout",
-     "function": "search",
-     "events": 14,
-     "users": 12
+     "kind": "network",
+     "function": "home",
+     "events": 8,
+     "users": 7
     }
    ],
-   "rank": 80.3
+   "rank": 80.0
   },
   {
    "id": "cinehdplus",
    "name": "CineHD Plus",
    "address": "xuper-plugin/kino-plugin-cinehdplus",
    "version": "0.5.14",
-   "score": 77.4,
+   "score": 77.2,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1426,
-   "users_failing": 181,
-   "fail_rate": 0.2039,
+   "active_users": 1563,
+   "users_failing": 209,
+   "fail_rate": 0.2071,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1108,35 +1071,72 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1155,
-     "users": 839
+     "events": 1318,
+     "users": 935
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 82,
-     "users": 62
+     "events": 90,
+     "users": 68
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 38,
-     "users": 32
+     "events": 43,
+     "users": 36
     }
    ],
-   "rank": 80.1
+   "rank": 79.9
+  },
+  {
+   "id": "addon-latam",
+   "name": "PelicuSeries",
+   "address": "xuper-plugin/kino-plugin-addon-latam",
+   "version": "1.3.3",
+   "score": 77.4,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 978,
+   "users_failing": 120,
+   "fail_rate": 0.2,
+   "trend": {
+    "direction": "mejorando",
+    "delta": 29.4
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 671,
+     "users": 526
+    },
+    {
+     "kind": "network",
+     "function": "resolve",
+     "events": 39,
+     "users": 36
+    },
+    {
+     "kind": "playback",
+     "function": "play_vod",
+     "events": 27,
+     "users": 25
+    }
+   ],
+   "rank": 79.9
   },
   {
    "id": "lacartoons",
    "name": "LA Cartoons Plus",
    "address": "xuper-plugin/kino-plugin-lacartoons",
    "version": "0.4.10",
-   "score": 77.9,
+   "score": 77.5,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 518,
-   "users_failing": 52,
-   "fail_rate": 0.1856,
+   "active_users": 558,
+   "users_failing": 59,
+   "fail_rate": 0.1906,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1145,35 +1145,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 441,
-     "users": 346
+     "events": 490,
+     "users": 376
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 19,
+     "users": 18
     },
     {
      "kind": "network",
      "function": "episodes",
      "events": 19,
      "users": 16
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 16,
-     "users": 16
     }
    ],
-   "rank": 80.1
+   "rank": 79.6
   },
   {
    "id": "tmdb",
    "name": "TMDB",
    "address": "kinotvapp/kino-plugin-tmdb",
    "version": null,
-   "score": 81.7,
+   "score": 81.2,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 465,
-   "users_failing": 41,
-   "fail_rate": 0.1483,
+   "active_users": 513,
+   "users_failing": 49,
+   "fail_rate": 0.1546,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1182,8 +1182,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 381,
-     "users": 279
+     "events": 439,
+     "users": 310
     },
     {
      "kind": "network",
@@ -1192,99 +1192,25 @@
      "users": 6
     },
     {
-     "kind": "load",
-     "function": "home",
-     "events": 4,
-     "users": 4
-    }
-   ],
-   "rank": 80.1
-  },
-  {
-   "id": "embed69",
-   "name": "Embed 69",
-   "address": "xuper-plugin/kino-plugin-embed69",
-   "version": "1.7.1",
-   "score": 77.5,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 389,
-   "users_failing": 28,
-   "fail_rate": 0.1833,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 224,
-     "users": 199
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 15,
-     "users": 15
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 8,
-     "users": 8
-    }
-   ],
-   "rank": 79.5
-  },
-  {
-   "id": "pelispro",
-   "name": "PelisPro",
-   "address": "baskettv23/Pelispro",
-   "version": "1.0.1",
-   "score": 79.7,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 1059,
-   "users_failing": 121,
-   "fail_rate": 0.1786,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 1188,
-     "users": 782
-    },
-    {
-     "kind": "network",
-     "function": "search",
-     "events": 12,
-     "users": 11
-    },
-    {
      "kind": "runtime",
      "function": "home",
-     "events": 11,
-     "users": 11
+     "events": 6,
+     "users": 6
     }
    ],
-   "rank": 79.1
+   "rank": 79.6
   },
   {
    "id": "brics-tv",
    "name": "BRICS TV (Otro mundo)",
    "address": "stanpx/brics-tv",
    "version": "0.1.5",
-   "score": 89.1,
-   "grade": "B",
+   "score": 90.2,
+   "grade": "A",
    "confidence": "media",
-   "active_users": 63,
+   "active_users": 70,
    "users_failing": 2,
-   "fail_rate": 0.0317,
+   "fail_rate": 0.0286,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1297,19 +1223,19 @@
      "users": 2
     }
    ],
-   "rank": 79.0
+   "rank": 79.2
   },
   {
-   "id": "cuevana-plus",
-   "name": "Cuevana+",
-   "address": "ice-dev-x/c_plus",
-   "version": "1.2.9",
-   "score": 78.7,
+   "id": "embed69",
+   "name": "Embed 69",
+   "address": "xuper-plugin/kino-plugin-embed69",
+   "version": "1.7.1",
+   "score": 76.8,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1899,
-   "users_failing": 275,
-   "fail_rate": 0.1949,
+   "active_users": 419,
+   "users_failing": 36,
+   "fail_rate": 0.1916,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1318,35 +1244,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1129,
-     "users": 869
+     "events": 254,
+     "users": 214
     },
     {
-     "kind": "network",
-     "function": "search",
-     "events": 135,
-     "users": 110
+     "kind": "load",
+     "function": "home",
+     "events": 17,
+     "users": 17
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 116,
-     "users": 88
+     "events": 8,
+     "users": 8
     }
    ],
-   "rank": 78.4
+   "rank": 78.8
   },
   {
    "id": "pelispanda",
    "name": "Pelispanda",
    "address": "baskettv23/Pelispanda",
    "version": "1.0.2",
-   "score": 78.8,
+   "score": 79.1,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1111,
-   "users_failing": 108,
-   "fail_rate": 0.1876,
+   "active_users": 1214,
+   "users_failing": 119,
+   "fail_rate": 0.1864,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1355,23 +1281,23 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 988,
-     "users": 754
+     "events": 1111,
+     "users": 826
     },
     {
      "kind": "timeout",
      "function": "search",
-     "events": 55,
-     "users": 54
+     "events": 57,
+     "users": 55
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 31,
-     "users": 25
+     "events": 33,
+     "users": 27
     }
    ],
-   "rank": 78.3
+   "rank": 78.5
   },
   {
    "id": "cuevanapro",
@@ -1381,46 +1307,46 @@
    "score": 75.3,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1547,
-   "users_failing": 254,
-   "fail_rate": 0.2256,
+   "active_users": 1716,
+   "users_failing": 286,
+   "fail_rate": 0.2263,
    "trend": {
-    "direction": "sin_datos",
-    "delta": null
+    "direction": "mejorando",
+    "delta": 38.6
    },
    "top_failures": [
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1023,
-     "users": 783
+     "events": 1173,
+     "users": 875
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 104,
-     "users": 78
+     "events": 113,
+     "users": 85
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 91,
-     "users": 77
+     "events": 98,
+     "users": 83
     }
    ],
    "rank": 78.1
   },
   {
-   "id": "tioanime",
-   "name": "TioAnime",
-   "address": "syberia1/tioanime",
-   "version": "1.8.3",
-   "score": 79.0,
+   "id": "cuevana-plus",
+   "name": "Cuevana+",
+   "address": "ice-dev-x/c_plus",
+   "version": "1.2.9",
+   "score": 78.3,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 557,
-   "users_failing": 60,
-   "fail_rate": 0.1757,
+   "active_users": 2092,
+   "users_failing": 316,
+   "fail_rate": 0.199,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1429,35 +1355,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 589,
-     "users": 400
+     "events": 1280,
+     "users": 966
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 150,
+     "users": 120
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 15,
-     "users": 14
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 12,
-     "users": 11
+     "events": 132,
+     "users": 100
     }
    ],
    "rank": 78.0
   },
   {
-   "id": "mundodonghua",
-   "name": "MundoDonghua",
-   "address": "xuper-plugin/kino-plugin-mundodonghua",
-   "version": "0.5.13",
-   "score": 76.2,
+   "id": "pelispro",
+   "name": "PelisPro",
+   "address": "baskettv23/Pelispro",
+   "version": "1.0.1",
+   "score": 78.5,
    "grade": "B",
-   "confidence": "media",
-   "active_users": 147,
-   "users_failing": 14,
-   "fail_rate": 0.1694,
+   "confidence": "alta",
+   "active_users": 1162,
+   "users_failing": 162,
+   "fail_rate": 0.1913,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1466,35 +1392,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 127,
-     "users": 93
+     "events": 1373,
+     "users": 861
     },
     {
-     "kind": "timeout",
+     "kind": "network",
      "function": "search",
-     "events": 4,
-     "users": 4
+     "events": 16,
+     "users": 15
     },
     {
-     "kind": "load",
+     "kind": "runtime",
      "function": "home",
-     "events": 2,
-     "users": 2
+     "events": 15,
+     "users": 15
     }
    ],
-   "rank": 77.8
+   "rank": 77.9
   },
   {
    "id": "megaplay",
    "name": "Megaplay",
    "address": "xuper-plugin/kino-plugin-megaplay",
    "version": "1.2.1",
-   "score": 76.9,
+   "score": 77.8,
    "grade": "B",
    "confidence": "media",
-   "active_users": 100,
-   "users_failing": 7,
-   "fail_rate": 0.1485,
+   "active_users": 113,
+   "users_failing": 9,
+   "fail_rate": 0.1456,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1503,14 +1429,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 18,
-     "users": 17
+     "events": 24,
+     "users": 22
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 7,
-     "users": 6
+     "events": 11,
+     "users": 9
     },
     {
      "kind": "timeout",
@@ -1526,12 +1452,12 @@
    "name": "RT Addon",
    "address": "stanpx/rt-addon",
    "version": "1.0.2",
-   "score": 80.2,
+   "score": 80.4,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 205,
-   "users_failing": 15,
-   "fail_rate": 0.143,
+   "active_users": 235,
+   "users_failing": 18,
+   "fail_rate": 0.1452,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1540,8 +1466,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 208,
-     "users": 137
+     "events": 242,
+     "users": 158
     },
     {
      "kind": "timeout",
@@ -1559,53 +1485,16 @@
    "rank": 77.7
   },
   {
-   "id": "absolute-cinema",
-   "name": "Absolute Cinema",
-   "address": "xuper-plugin/kino-plugin-absolute-cinema",
-   "version": "1.4.6",
-   "score": 74.8,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 371,
-   "users_failing": 25,
-   "fail_rate": 0.2083,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 205,
-     "users": 156
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 7,
-     "users": 7
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 5,
-     "users": 5
-    }
-   ],
-   "rank": 77.4
-  },
-  {
    "id": "kingred",
    "name": "KingRed",
    "address": "xuper-plugin/kino-plugin-kingred",
    "version": "0.3.1",
-   "score": 75.3,
+   "score": 75.9,
    "grade": "B",
    "confidence": "media",
-   "active_users": 176,
-   "users_failing": 17,
-   "fail_rate": 0.183,
+   "active_users": 197,
+   "users_failing": 21,
+   "fail_rate": 0.1812,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1614,13 +1503,13 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 220,
-     "users": 150
+     "events": 246,
+     "users": 164
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 13,
+     "events": 14,
      "users": 11
     },
     {
@@ -1633,53 +1522,16 @@
    "rank": 77.4
   },
   {
-   "id": "plaviohd",
-   "name": "PlavioHD",
-   "address": "xuper-plugin/kino-plugin-plaviohd",
-   "version": "1.2.3",
-   "score": 74.1,
-   "grade": "C",
+   "id": "tioanime",
+   "name": "TioAnime",
+   "address": "syberia1/tioanime",
+   "version": "1.8.3",
+   "score": 78.3,
+   "grade": "B",
    "confidence": "alta",
-   "active_users": 373,
-   "users_failing": 70,
-   "fail_rate": 0.2149,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "liveCategories",
-     "events": 136,
-     "users": 100
-    },
-    {
-     "kind": "playback",
-     "function": "play_vod",
-     "events": 44,
-     "users": 40
-    },
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 22,
-     "users": 20
-    }
-   ],
-   "rank": 76.8
-  },
-  {
-   "id": "ultra-hd",
-   "name": "Ultra Hd",
-   "address": "xuper-plugin/kino-plugin-ultrahd",
-   "version": "0.8.10",
-   "score": 73.7,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 1063,
-   "users_failing": 103,
-   "fail_rate": 0.2361,
+   "active_users": 595,
+   "users_failing": 76,
+   "fail_rate": 0.1843,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1688,33 +1540,33 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 865,
-     "users": 564
+     "events": 672,
+     "users": 433
     },
     {
      "kind": "timeout",
-     "function": "search",
-     "events": 52,
-     "users": 48
+     "function": "episodes",
+     "events": 18,
+     "users": 16
     },
     {
-     "kind": "load",
+     "kind": "runtime",
      "function": "home",
-     "events": 21,
-     "users": 20
+     "events": 13,
+     "users": 12
     }
    ],
-   "rank": 76.6
+   "rank": 77.3
   },
   {
-   "id": "serieskao",
-   "name": "SeriesKao",
-   "address": "xuper-plugin/kino-plugin-serieskao",
-   "version": "0.3.15",
-   "score": 73.8,
+   "id": "absolute-cinema",
+   "name": "Absolute Cinema",
+   "address": "xuper-plugin/kino-plugin-absolute-cinema",
+   "version": "1.4.6",
+   "score": 74.7,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 286,
+   "active_users": 410,
    "users_failing": 31,
    "fail_rate": 0.211,
    "trend": {
@@ -1725,35 +1577,146 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 281,
-     "users": 198
+     "events": 240,
+     "users": 179
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 7,
+     "users": 7
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 6,
+     "users": 6
+    }
+   ],
+   "rank": 77.1
+  },
+  {
+   "id": "plaviohd",
+   "name": "PlavioHD",
+   "address": "xuper-plugin/kino-plugin-plaviohd",
+   "version": "1.2.3",
+   "score": 74.6,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 397,
+   "users_failing": 75,
+   "fail_rate": 0.2115,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "liveCategories",
+     "events": 154,
+     "users": 108
+    },
+    {
+     "kind": "playback",
+     "function": "play_vod",
+     "events": 46,
+     "users": 41
     },
     {
      "kind": "timeout",
-     "function": "episodes",
-     "events": 7,
+     "function": "home",
+     "events": 26,
+     "users": 24
+    }
+   ],
+   "rank": 77.0
+  },
+  {
+   "id": "mundodonghua",
+   "name": "MundoDonghua",
+   "address": "xuper-plugin/kino-plugin-mundodonghua",
+   "version": "0.5.13",
+   "score": 75.4,
+   "grade": "B",
+   "confidence": "media",
+   "active_users": 168,
+   "users_failing": 17,
+   "fail_rate": 0.181,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 146,
+     "users": 104
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 5,
      "users": 5
     },
     {
-     "kind": "network",
-     "function": "search",
-     "events": 6,
-     "users": 5
+     "kind": "load",
+     "function": "home",
+     "events": 3,
+     "users": 3
     }
    ],
-   "rank": 76.5
+   "rank": 76.9
+  },
+  {
+   "id": "ultra-hd",
+   "name": "Ultra Hd",
+   "address": "xuper-plugin/kino-plugin-ultrahd",
+   "version": "0.8.10",
+   "score": 73.5,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 1148,
+   "users_failing": 117,
+   "fail_rate": 0.2395,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 973,
+     "users": 612
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 63,
+     "users": 57
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 23,
+     "users": 23
+    }
+   ],
+   "rank": 76.3
   },
   {
    "id": "moviezone",
    "name": "MovieZone",
    "address": "sebasmc214-ship-it/kino_plugin_moviezone",
    "version": "0.3.11",
-   "score": 76.7,
+   "score": 76.6,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 1172,
-   "users_failing": 140,
-   "fail_rate": 0.2083,
+   "active_users": 1272,
+   "users_failing": 161,
+   "fail_rate": 0.2105,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1762,183 +1725,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1045,
-     "users": 797
+     "events": 1160,
+     "users": 859
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 47,
+     "users": 45
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 42,
+     "events": 43,
      "users": 39
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 40,
-     "users": 38
     }
    ],
-   "rank": 76.4
-  },
-  {
-   "id": "megavideo",
-   "name": "MegaVideo",
-   "address": "xuper-plugin/kino-plugin-megavideo",
-   "version": "0.5.23",
-   "score": 73.1,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 891,
-   "users_failing": 208,
-   "fail_rate": 0.2403,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 1401,
-     "users": 611
-    },
-    {
-     "kind": "timeout",
-     "function": "screenEvent",
-     "events": 32,
-     "users": 29
-    },
-    {
-     "kind": "runtime",
-     "function": "setupStatus",
-     "events": 19,
-     "users": 17
-    }
-   ],
-   "rank": 76.1
-  },
-  {
-   "id": "doramasyt",
-   "name": "DoramasYT",
-   "address": "noennn/doramasyt-kino-plugin",
-   "version": "1.0.11",
-   "score": 76.7,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 487,
-   "users_failing": 50,
-   "fail_rate": 0.1954,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 330,
-     "users": 260
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 16,
-     "users": 15
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 12,
-     "users": 10
-    }
-   ],
-   "rank": 76.0
-  },
-  {
-   "id": "youtube-player",
-   "name": "YouTube Player",
-   "address": "stanpx/youtube-kino-plugin",
-   "version": "1.3.0",
-   "score": 76.5,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 462,
-   "users_failing": 71,
-   "fail_rate": 0.1967,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 653,
-     "users": 374
-    },
-    {
-     "kind": "timeout",
-     "function": "search",
-     "events": 11,
-     "users": 10
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 7,
-     "users": 7
-    }
-   ],
-   "rank": 75.8
-  },
-  {
-   "id": "pelis-juanita",
-   "name": "Premiere",
-   "address": "ice-dev-x/pelis-juanita",
-   "version": "0.2.4",
-   "score": 76.1,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 705,
-   "users_failing": 62,
-   "fail_rate": 0.2074,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 409,
-     "users": 339
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 49,
-     "users": 42
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 23,
-     "users": 20
-    }
-   ],
-   "rank": 75.7
+   "rank": 76.2
   },
   {
    "id": "seriesmetro",
    "name": "SeriesMetro",
    "address": "xuper-plugin/kino-plugin-seriesmetro",
    "version": "1.3.9",
-   "score": 72.7,
+   "score": 73.6,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 242,
-   "users_failing": 28,
-   "fail_rate": 0.2168,
+   "active_users": 270,
+   "users_failing": 30,
+   "fail_rate": 0.2116,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1947,8 +1762,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 83,
-     "users": 74
+     "events": 91,
+     "users": 81
     },
     {
      "kind": "load",
@@ -1963,29 +1778,19 @@
      "users": 7
     }
    ],
-   "rank": 75.7
+   "rank": 76.0
   },
   {
-   "id": "lector-mobi",
-   "name": "Lector de libros",
-   "address": "xuper-plugin/kino-plugin-lector-mobi",
-   "version": "1.4.0",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 2,
-   "rank": 75.7
-  },
-  {
-   "id": "ajplus",
-   "name": "AJ+",
-   "address": "stanpx/ajplus",
-   "version": "1.0.4",
-   "score": 77.1,
-   "grade": "B",
-   "confidence": "media",
-   "active_users": 198,
-   "users_failing": 22,
-   "fail_rate": 0.1703,
+   "id": "megavideo",
+   "name": "MegaVideo",
+   "address": "xuper-plugin/kino-plugin-megavideo",
+   "version": "0.5.24",
+   "score": 72.8,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 938,
+   "users_failing": 229,
+   "fail_rate": 0.2439,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -1994,23 +1799,134 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 237,
-     "users": 151
+     "events": 1554,
+     "users": 640
     },
     {
-     "kind": "load",
+     "kind": "timeout",
+     "function": "screenEvent",
+     "events": 36,
+     "users": 33
+    },
+    {
+     "kind": "runtime",
+     "function": "setupStatus",
+     "events": 23,
+     "users": 20
+    }
+   ],
+   "rank": 75.7
+  },
+  {
+   "id": "pelis-juanita",
+   "name": "Premiere",
+   "address": "ice-dev-x/pelis-juanita",
+   "version": "0.2.4",
+   "score": 76.2,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 769,
+   "users_failing": 70,
+   "fail_rate": 0.2083,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
      "function": "home",
-     "events": 3,
-     "users": 3
+     "events": 463,
+     "users": 374
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 50,
+     "users": 43
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 24,
+     "users": 20
+    }
+   ],
+   "rank": 75.7
+  },
+  {
+   "id": "youtube-player",
+   "name": "YouTube Player",
+   "address": "stanpx/youtube-kino-plugin",
+   "version": "1.3.0",
+   "score": 76.5,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 506,
+   "users_failing": 79,
+   "fail_rate": 0.1985,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 744,
+     "users": 414
     },
     {
      "kind": "timeout",
      "function": "search",
-     "events": 3,
-     "users": 3
+     "events": 13,
+     "users": 12
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 9,
+     "users": 7
     }
    ],
-   "rank": 75.6
+   "rank": 75.7
+  },
+  {
+   "id": "doramasyt",
+   "name": "DoramasYT",
+   "address": "noennn/doramasyt-kino-plugin",
+   "version": "1.0.11",
+   "score": 76.3,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 538,
+   "users_failing": 62,
+   "fail_rate": 0.201,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 382,
+     "users": 288
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 18,
+     "users": 17
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 12,
+     "users": 10
+    }
+   ],
+   "rank": 75.5
   },
   {
    "id": "rpdb-catalog",
@@ -2020,9 +1936,9 @@
    "score": 76.6,
    "grade": "B",
    "confidence": "alta",
-   "active_users": 212,
-   "users_failing": 16,
-   "fail_rate": 0.1767,
+   "active_users": 240,
+   "users_failing": 22,
+   "fail_rate": 0.1808,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2031,8 +1947,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 159,
-     "users": 136
+     "events": 183,
+     "users": 153
     },
     {
      "kind": "load",
@@ -2043,23 +1959,23 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 4,
-     "users": 4
+     "events": 5,
+     "users": 5
     }
    ],
-   "rank": 75.3
+   "rank": 75.1
   },
   {
-   "id": "super-tv",
-   "name": "SuperTV",
-   "address": "xuper-plugin/kino-plugin-supertv",
-   "version": "0.4.3",
-   "score": 71.9,
-   "grade": "C",
+   "id": "top-streaming-2",
+   "name": "TOP Streaming",
+   "address": "ghosti-vc/Top-streaming2.0",
+   "version": "1.2.8",
+   "score": 75.8,
+   "grade": "B",
    "confidence": "alta",
-   "active_users": 1144,
-   "users_failing": 140,
-   "fail_rate": 0.255,
+   "active_users": 311,
+   "users_failing": 41,
+   "fail_rate": 0.1943,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2068,14 +1984,88 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1053,
-     "users": 674
+     "events": 290,
+     "users": 197
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 15,
+     "users": 15
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 30,
-     "users": 30
+     "events": 12,
+     "users": 12
+    }
+   ],
+   "rank": 74.8
+  },
+  {
+   "id": "ajplus",
+   "name": "AJ+",
+   "address": "stanpx/ajplus",
+   "version": "1.0.4",
+   "score": 76.3,
+   "grade": "B",
+   "confidence": "alta",
+   "active_users": 215,
+   "users_failing": 31,
+   "fail_rate": 0.1798,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 278,
+     "users": 162
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 3,
+     "users": 3
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 3,
+     "users": 3
+    }
+   ],
+   "rank": 74.8
+  },
+  {
+   "id": "super-tv",
+   "name": "SuperTV",
+   "address": "xuper-plugin/kino-plugin-supertv",
+   "version": "0.4.3",
+   "score": 71.6,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 1238,
+   "users_failing": 166,
+   "fail_rate": 0.2586,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 1209,
+     "users": 742
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 33,
+     "users": 33
     },
     {
      "kind": "load",
@@ -2084,19 +2074,19 @@
      "users": 16
     }
    ],
-   "rank": 75.0
+   "rank": 74.6
   },
   {
    "id": "cinemitas",
    "name": "Cinemitas",
    "address": "xuper-plugin/kino-plugin-cinemitas",
    "version": "0.1.13",
-   "score": 71.2,
+   "score": 71.5,
    "grade": "C",
    "confidence": "media",
-   "active_users": 154,
-   "users_failing": 19,
-   "fail_rate": 0.2167,
+   "active_users": 169,
+   "users_failing": 21,
+   "fail_rate": 0.217,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2105,14 +2095,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 191,
-     "users": 134
+     "events": 206,
+     "users": 147
     },
     {
      "kind": "timeout",
      "function": "search",
-     "events": 6,
-     "users": 5
+     "events": 7,
+     "users": 6
     },
     {
      "kind": "network",
@@ -2121,19 +2111,29 @@
      "users": 3
     }
    ],
-   "rank": 74.8
+   "rank": 74.5
   },
   {
-   "id": "top-streaming-2",
-   "name": "TOP Streaming",
-   "address": "ghosti-vc/Top-streaming2.0",
-   "version": "1.2.8",
-   "score": 75.4,
-   "grade": "B",
+   "id": "lector-mobi",
+   "name": "Lector de libros",
+   "address": "xuper-plugin/kino-plugin-lector-mobi",
+   "version": "1.4.0",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 2,
+   "rank": 74.5
+  },
+  {
+   "id": "serieskao",
+   "name": "SeriesKao",
+   "address": "xuper-plugin/kino-plugin-serieskao",
+   "version": "0.3.15",
+   "score": 71.4,
+   "grade": "C",
    "confidence": "alta",
-   "active_users": 273,
-   "users_failing": 35,
-   "fail_rate": 0.1951,
+   "active_users": 311,
+   "users_failing": 44,
+   "fail_rate": 0.2357,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2142,35 +2142,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 250,
-     "users": 170
+     "events": 310,
+     "users": 214
     },
     {
-     "kind": "runtime",
-     "function": "home",
-     "events": 12,
-     "users": 12
+     "kind": "network",
+     "function": "search",
+     "events": 10,
+     "users": 9
     },
     {
-     "kind": "load",
-     "function": "home",
-     "events": 11,
-     "users": 11
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 7,
+     "users": 5
     }
    ],
-   "rank": 74.7
+   "rank": 74.4
   },
   {
    "id": "viki",
    "name": "Viki Gratis",
    "address": "xuper-plugin/kino-plugin-viki",
    "version": "1.0.1",
-   "score": 71.2,
+   "score": 71.0,
    "grade": "C",
-   "confidence": "media",
-   "active_users": 195,
-   "users_failing": 28,
-   "fail_rate": 0.2241,
+   "confidence": "alta",
+   "active_users": 212,
+   "users_failing": 33,
+   "fail_rate": 0.229,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2179,14 +2179,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 179,
-     "users": 136
+     "events": 200,
+     "users": 146
     },
     {
      "kind": "playback",
      "function": "play_vod",
-     "events": 12,
-     "users": 12
+     "events": 14,
+     "users": 14
     },
     {
      "kind": "timeout",
@@ -2195,19 +2195,19 @@
      "users": 6
     }
    ],
-   "rank": 74.7
+   "rank": 74.2
   },
   {
    "id": "biblia",
    "name": "Biblia en audio",
    "address": "xuper-plugin/kino-plugin-biblia",
    "version": "1.1.1",
-   "score": 62.3,
+   "score": 68.5,
    "grade": "C",
    "confidence": "baja",
-   "active_users": 11,
+   "active_users": 14,
    "users_failing": 1,
-   "fail_rate": 0.0909,
+   "fail_rate": 0.0714,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2226,19 +2226,19 @@
      "users": 1
     }
    ],
-   "rank": 74.7
+   "rank": 74.1
   },
   {
-   "id": "archivo-rta",
-   "name": "Archivo RTA",
-   "address": "stanpx/kino-plugin-archivo-rta",
-   "version": "0.2.0",
-   "score": 75.5,
+   "id": "donghuas-sub-es",
+   "name": "Donghuas Sub ES",
+   "address": "myne23/donghuas-sub-es",
+   "version": "0.1.70",
+   "score": 76.0,
    "grade": "B",
-   "confidence": "alta",
-   "active_users": 224,
-   "users_failing": 29,
-   "fail_rate": 0.1886,
+   "confidence": "media",
+   "active_users": 115,
+   "users_failing": 9,
+   "fail_rate": 0.1622,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2247,14 +2247,88 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 276,
-     "users": 161
+     "events": 86,
+     "users": 71
     },
     {
      "kind": "timeout",
      "function": "search",
-     "events": 19,
-     "users": 16
+     "events": 7,
+     "users": 7
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 5,
+     "users": 5
+    }
+   ],
+   "rank": 73.9
+  },
+  {
+   "id": "latinomegahd",
+   "name": "LatinoMegaHD",
+   "address": "baskettv23/Latinomegahd",
+   "version": "0.1.0",
+   "score": 74.1,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 606,
+   "users_failing": 84,
+   "fail_rate": 0.2238,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 534,
+     "users": 388
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 42,
+     "users": 39
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 11,
+     "users": 11
+    }
+   ],
+   "rank": 73.7
+  },
+  {
+   "id": "archivo-rta",
+   "name": "Archivo RTA",
+   "address": "stanpx/kino-plugin-archivo-rta",
+   "version": "0.2.0",
+   "score": 74.6,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 239,
+   "users_failing": 38,
+   "fail_rate": 0.1986,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 318,
+     "users": 173
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 21,
+     "users": 18
     },
     {
      "kind": "runtime",
@@ -2263,93 +2337,19 @@
      "users": 3
     }
    ],
-   "rank": 74.6
-  },
-  {
-   "id": "donghuas-sub-es",
-   "name": "Donghuas Sub ES",
-   "address": "myne23/donghuas-sub-es",
-   "version": "0.1.70",
-   "score": 76.3,
-   "grade": "B",
-   "confidence": "media",
-   "active_users": 103,
-   "users_failing": 7,
-   "fail_rate": 0.1549,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 75,
-     "users": 64
-    },
-    {
-     "kind": "timeout",
-     "function": "search",
-     "events": 5,
-     "users": 5
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 4,
-     "users": 4
-    }
-   ],
-   "rank": 74.5
-  },
-  {
-   "id": "megadede",
-   "name": "Megadede",
-   "address": "myne23/mgdede",
-   "version": "0.1.19",
-   "score": 75.2,
-   "grade": "B",
-   "confidence": "alta",
-   "active_users": 228,
-   "users_failing": 27,
-   "fail_rate": 0.1921,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 164,
-     "users": 129
-    },
-    {
-     "kind": "network",
-     "function": "search",
-     "events": 21,
-     "users": 18
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 6,
-     "users": 6
-    }
-   ],
-   "rank": 74.4
+   "rank": 73.7
   },
   {
    "id": "cinecalidad",
    "name": "CineCalidad",
    "address": "xuper-plugin/kino-plugin-cinecalidad",
    "version": "1.6.1",
-   "score": 70.5,
+   "score": 70.4,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 346,
-   "users_failing": 37,
-   "fail_rate": 0.2471,
+   "active_users": 380,
+   "users_failing": 43,
+   "fail_rate": 0.2497,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2358,8 +2358,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 307,
-     "users": 219
+     "events": 343,
+     "users": 240
     },
     {
      "kind": "timeout",
@@ -2374,185 +2374,148 @@
      "users": 9
     }
    ],
-   "rank": 74.0
+   "rank": 73.6
   },
   {
-   "id": "xuper",
-   "name": "Xuper",
-   "address": "xuper-plugin/kino-plugin-xuper",
-   "version": "3.1.21",
-   "score": 70.8,
+   "id": "framextvplus",
+   "name": "FrameXTV +",
+   "address": "syberia1/frametv",
+   "version": "1.3.1",
+   "score": 74.3,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 8489,
-   "users_failing": 1769,
-   "fail_rate": 0.2826,
+   "active_users": 235,
+   "users_failing": 24,
+   "fail_rate": 0.201,
    "trend": {
-    "direction": "mejorando",
-    "delta": 19.2
+    "direction": "sin_datos",
+    "delta": null
    },
    "top_failures": [
     {
      "kind": "timeout",
      "function": "home",
-     "events": 3652,
-     "users": 2731
+     "events": 175,
+     "users": 142
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 991,
-     "users": 791
+     "events": 16,
+     "users": 12
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 13,
+     "users": 12
+    }
+   ],
+   "rank": 73.5
+  },
+  {
+   "id": "sololatino",
+   "name": "SoloLatino",
+   "address": "xuper-plugin/kino-plugin-sololatino",
+   "version": "0.3.13",
+   "score": 70.3,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 1025,
+   "users_failing": 88,
+   "fail_rate": 0.2689,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 595,
+     "users": 431
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 19,
+     "users": 18
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 398,
-     "users": 321
+     "events": 18,
+     "users": 16
     }
    ],
-   "rank": 73.8
+   "rank": 73.4
+  },
+  {
+   "id": "megadede",
+   "name": "Megadede",
+   "address": "myne23/mgdede",
+   "version": "0.1.19",
+   "score": 74.2,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 252,
+   "users_failing": 34,
+   "fail_rate": 0.2042,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 187,
+     "users": 144
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 25,
+     "users": 21
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 8,
+     "users": 8
+    }
+   ],
+   "rank": 73.4
   },
   {
    "id": "mangatrack",
    "name": "MangaTrack",
    "address": "Susejing/kino-mangatrack",
    "version": "0.4.124",
-   "score": 78.8,
+   "score": 79.6,
    "grade": "B",
    "confidence": "baja",
-   "active_users": 22,
+   "active_users": 23,
    "users_failing": 0,
-   "fail_rate": 0.0409,
+   "fail_rate": 0.0391,
    "trend": {
     "direction": "sin_datos",
     "delta": null
    },
    "top_failures": [],
-   "rank": 73.8
-  },
-  {
-   "id": "torcino-hd",
-   "name": "Torrentio",
-   "address": "torcino/kino-plugin-torcino-hd",
-   "version": "1.5.0",
-   "score": 74.2,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 209,
-   "users_failing": 23,
-   "fail_rate": 0.1986,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 87,
-     "users": 76
-    },
-    {
-     "kind": "playback",
-     "function": "play_vod",
-     "events": 12,
-     "users": 12
-    },
-    {
-     "kind": "network",
-     "function": "search",
-     "events": 4,
-     "users": 4
-    }
-   ],
-   "rank": 73.7
-  },
-  {
-   "id": "cncverse",
-   "name": "CNCVerse",
-   "address": "xuper-plugin/kino-plugin-cncverse",
-   "version": "2.2.0",
-   "score": 70.2,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 602,
-   "users_failing": 64,
-   "fail_rate": 0.2614,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 376,
-     "users": 245
-    },
-    {
-     "kind": "timeout",
-     "function": "liveCategories",
-     "events": 26,
-     "users": 13
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 7,
-     "users": 7
-    }
-   ],
-   "rank": 73.6
-  },
-  {
-   "id": "peerflix-es",
-   "name": "Peerflix ES",
-   "address": "torcino/kino-plugin-peerflix-es",
-   "version": "1.2.0",
-   "score": 74.5,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 94,
-   "users_failing": 6,
-   "fail_rate": 0.1667,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 50,
-     "users": 42
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 2,
-     "users": 2
-    },
-    {
-     "kind": "network",
-     "function": "resolve",
-     "events": 2,
-     "users": 1
-    }
-   ],
-   "rank": 73.6
+   "rank": 73.0
   },
   {
    "id": "zeno-fm",
    "name": "Zeno FM",
    "address": "xuper-plugin/kino-plugin-zeno",
    "version": "0.1.0",
-   "score": 65.1,
+   "score": 66.5,
    "grade": "C",
    "confidence": "media",
-   "active_users": 40,
-   "users_failing": 4,
-   "fail_rate": 0.2012,
+   "active_users": 46,
+   "users_failing": 5,
+   "fail_rate": 0.1989,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2561,8 +2524,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 28,
-     "users": 24
+     "events": 32,
+     "users": 28
     },
     {
      "kind": "timeout",
@@ -2577,19 +2540,19 @@
      "users": 2
     }
    ],
-   "rank": 73.5
+   "rank": 72.9
   },
   {
-   "id": "sololatino",
-   "name": "SoloLatino",
-   "address": "xuper-plugin/kino-plugin-sololatino",
-   "version": "0.3.13",
-   "score": 70.2,
+   "id": "peerflix-es",
+   "name": "Peerflix ES",
+   "address": "torcino/kino-plugin-peerflix-es",
+   "version": "1.2.0",
+   "score": 74.0,
    "grade": "C",
-   "confidence": "alta",
-   "active_users": 932,
-   "users_failing": 80,
-   "fail_rate": 0.2682,
+   "confidence": "media",
+   "active_users": 111,
+   "users_failing": 9,
+   "fail_rate": 0.1785,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2598,35 +2561,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 524,
-     "users": 386
+     "events": 57,
+     "users": 43
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 18,
-     "users": 17
+     "events": 3,
+     "users": 3
     },
     {
-     "kind": "network",
-     "function": "episodes",
-     "events": 15,
-     "users": 13
+     "kind": "load",
+     "function": "home",
+     "events": 2,
+     "users": 2
     }
    ],
-   "rank": 73.4
+   "rank": 72.8
   },
   {
-   "id": "framextvplus",
-   "name": "FrameXTV +",
-   "address": "syberia1/frametv",
-   "version": "1.3.1",
-   "score": 73.6,
+   "id": "cncverse",
+   "name": "CNCVerse",
+   "address": "xuper-plugin/kino-plugin-cncverse",
+   "version": "2.2.0",
+   "score": 69.3,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 220,
-   "users_failing": 24,
-   "fail_rate": 0.2059,
+   "active_users": 646,
+   "users_failing": 82,
+   "fail_rate": 0.2716,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2635,35 +2598,146 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 163,
-     "users": 132
+     "events": 423,
+     "users": 267
+    },
+    {
+     "kind": "timeout",
+     "function": "liveCategories",
+     "events": 29,
+     "users": 14
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 8,
+     "users": 8
+    }
+   ],
+   "rank": 72.6
+  },
+  {
+   "id": "crunchyroll-catalogo",
+   "name": "Crunchyroll Catálogo",
+   "address": "kinotvapp/kino-plugin-crunchyroll-catalogo",
+   "version": "0.1.5",
+   "score": 73.2,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 190,
+   "users_failing": 13,
+   "fail_rate": 0.2054,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 172,
+     "users": 136
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 5,
+     "users": 5
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 72.6
+  },
+  {
+   "id": "xuper",
+   "name": "Xuper",
+   "address": "xuper-plugin/kino-plugin-xuper",
+   "version": "3.1.21",
+   "score": 69.3,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 9072,
+   "users_failing": 2090,
+   "fail_rate": 0.2972,
+   "trend": {
+    "direction": "mejorando",
+    "delta": 18.4
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 4217,
+     "users": 3038
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 16,
-     "users": 12
+     "events": 1118,
+     "users": 869
     },
     {
-     "kind": "thrown",
-     "function": "resolve",
-     "events": 12,
-     "users": 12
+     "kind": "playback",
+     "function": "play_vod",
+     "events": 597,
+     "users": 461
     }
    ],
-   "rank": 73.3
+   "rank": 72.3
+  },
+  {
+   "id": "oleadatv",
+   "name": "Oleada TV",
+   "address": "xuper-plugin/kino-plugin-oleadatv",
+   "version": "0.6.22",
+   "score": 66.5,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 87,
+   "users_failing": 18,
+   "fail_rate": 0.2362,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 79,
+     "users": 48
+    },
+    {
+     "kind": "timeout",
+     "function": "screenEvent",
+     "events": 16,
+     "users": 15
+    },
+    {
+     "kind": "invalid_output",
+     "function": "resolve",
+     "events": 17,
+     "users": 7
+    }
+   ],
+   "rank": 72.2
   },
   {
    "id": "hentaimama",
    "name": "HentaiMama",
    "address": "xuper-plugin/kino-plugin-hentaimama",
    "version": "1.2.2",
-   "score": 61.4,
+   "score": 61.7,
    "grade": "C",
-   "confidence": "baja",
-   "active_users": 27,
-   "users_failing": 2,
-   "fail_rate": 0.2025,
+   "confidence": "media",
+   "active_users": 30,
+   "users_failing": 3,
+   "fail_rate": 0.2089,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2672,8 +2746,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 19,
-     "users": 17
+     "events": 27,
+     "users": 21
     },
     {
      "kind": "timeout",
@@ -2688,19 +2762,19 @@
      "users": 1
     }
    ],
-   "rank": 73.3
+   "rank": 72.2
   },
   {
-   "id": "latinomegahd",
-   "name": "LatinoMegaHD",
-   "address": "baskettv23/Latinomegahd",
-   "version": "0.1.0",
-   "score": 73.3,
+   "id": "torcino-hd",
+   "name": "Torrentio",
+   "address": "torcino/kino-plugin-torcino-hd",
+   "version": "1.5.0",
+   "score": 72.3,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 552,
-   "users_failing": 80,
-   "fail_rate": 0.2296,
+   "active_users": 232,
+   "users_failing": 31,
+   "fail_rate": 0.2196,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2709,72 +2783,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 479,
-     "users": 354
+     "events": 101,
+     "users": 84
     },
     {
-     "kind": "network",
-     "function": "search",
-     "events": 40,
-     "users": 37
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 10,
-     "users": 10
-    }
-   ],
-   "rank": 73.2
-  },
-  {
-   "id": "crunchyroll-catalogo",
-   "name": "Crunchyroll Catálogo",
-   "address": "kinotvapp/kino-plugin-crunchyroll-catalogo",
-   "version": "0.1.5",
-   "score": 73.5,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 172,
-   "users_failing": 10,
-   "fail_rate": 0.1993,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 151,
-     "users": 121
+     "kind": "playback",
+     "function": "play_vod",
+     "events": 16,
+     "users": 16
     },
     {
      "kind": "load",
      "function": "home",
      "events": 4,
      "users": 4
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 1,
-     "users": 1
     }
    ],
-   "rank": 73.2
+   "rank": 72.1
   },
   {
    "id": "pelisgo",
    "name": "Pelisgo",
    "address": "xuper-plugin/kino-plugin-pelisgo",
    "version": "0.2.11",
-   "score": 68.2,
+   "score": 67.6,
    "grade": "C",
    "confidence": "media",
-   "active_users": 139,
-   "users_failing": 22,
-   "fail_rate": 0.2406,
+   "active_users": 154,
+   "users_failing": 26,
+   "fail_rate": 0.2497,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2783,109 +2820,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 134,
-     "users": 106
+     "events": 153,
+     "users": 118
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 14,
+     "events": 16,
      "users": 11
     },
     {
      "kind": "network",
      "function": "episodes",
-     "events": 4,
-     "users": 3
+     "events": 5,
+     "users": 4
     }
    ],
-   "rank": 73.1
-  },
-  {
-   "id": "onlineradiobox",
-   "name": "Online Radio Box",
-   "address": "xuper-plugin/kino-plugin-onlineradiobox",
-   "version": "0.1.1",
-   "score": 63.8,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 44,
-   "users_failing": 6,
-   "fail_rate": 0.2205,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 44,
-     "users": 29
-    },
-    {
-     "kind": "network",
-     "function": "search",
-     "events": 2,
-     "users": 2
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 2,
-     "users": 2
-    }
-   ],
-   "rank": 73.0
-  },
-  {
-   "id": "animaxlatino",
-   "name": "Animax Latino",
-   "address": "xuper-plugin/kino-plugin-animaxlatino",
-   "version": "1.5.3",
-   "score": 62.9,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 40,
-   "users_failing": 3,
-   "fail_rate": 0.2213,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 27,
-     "users": 21
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 1,
-     "users": 1
-    },
-    {
-     "kind": "network",
-     "function": "resolve",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 72.9
+   "rank": 72.1
   },
   {
    "id": "cometa",
    "name": "Cometa",
    "address": "torcino/kino-plugin-cometa",
    "version": "1.2.0",
-   "score": 72.7,
+   "score": 72.5,
    "grade": "C",
    "confidence": "media",
-   "active_users": 126,
-   "users_failing": 11,
-   "fail_rate": 0.1956,
+   "active_users": 137,
+   "users_failing": 14,
+   "fail_rate": 0.2,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -2894,14 +2857,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 50,
-     "users": 43
+     "events": 56,
+     "users": 45
     },
     {
      "kind": "timeout",
      "function": "resolve",
-     "events": 17,
-     "users": 15
+     "events": 22,
+     "users": 18
     },
     {
      "kind": "load",
@@ -2910,37 +2873,136 @@
      "users": 6
     }
    ],
-   "rank": 72.7
+   "rank": 72.1
   },
   {
-   "id": "hentaird",
-   "name": "HentaiRD",
-   "address": "YumeminHotarunData/Kino-18-HemtaiIRD",
-   "version": "1.2.0",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 4,
-   "rank": 72.7
+   "id": "onlineradiobox",
+   "name": "Online Radio Box",
+   "address": "xuper-plugin/kino-plugin-onlineradiobox",
+   "version": "0.1.1",
+   "score": 63.2,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 45,
+   "users_failing": 7,
+   "fail_rate": 0.2267,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 48,
+     "users": 30
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 2,
+     "users": 2
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 71.9
   },
   {
-   "id": "news",
-   "name": "Solo noticias",
-   "address": "kinotvapp/kino-plugin-news",
-   "version": "1.0.4",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 4,
-   "rank": 72.7
+   "id": "animaxlatino",
+   "name": "Animax Latino",
+   "address": "xuper-plugin/kino-plugin-animaxlatino",
+   "version": "1.5.3",
+   "score": 62.6,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 45,
+   "users_failing": 4,
+   "fail_rate": 0.2322,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 29,
+     "users": 23
+    },
+    {
+     "kind": "network",
+     "function": "resolve",
+     "events": 2,
+     "users": 2
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 71.7
   },
   {
-   "id": "tiohentai",
-   "name": "TioHentai",
-   "address": "YumeminHotarunData/Kino-18-TioHemtai",
-   "version": "1.1.1",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 4,
-   "rank": 72.7
+   "id": "instant-audio",
+   "name": "Instant Audio",
+   "address": "YumeminHotarunData/Kino-Radio-InstantAudio",
+   "version": "1.0.6",
+   "score": 71.8,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 91,
+   "users_failing": 8,
+   "fail_rate": 0.1896,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 87,
+     "users": 66
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 3,
+     "users": 3
+    },
+    {
+     "kind": "timeout",
+     "function": "resolve",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 71.6
+  },
+  {
+   "id": "flixtrack",
+   "name": "FlixTrack",
+   "address": "Susejing/kino-flixtrack",
+   "version": "0.2.4",
+   "score": 72.2,
+   "grade": "C",
+   "confidence": "baja",
+   "active_users": 10,
+   "users_failing": 0,
+   "fail_rate": 0.0,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [],
+   "rank": 71.6
   },
   {
    "id": "tu-mes",
@@ -2950,7 +3012,17 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 4,
-   "rank": 72.7
+   "rank": 71.5
+  },
+  {
+   "id": "zonatm0",
+   "name": "ZonaTM0",
+   "address": "YumeminHotarunData/Kino-Manga-ZonaTMO",
+   "version": "1.2.1",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 4,
+   "rank": 71.5
   },
   {
    "id": "better-lyrics",
@@ -2960,7 +3032,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 3,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "subtitlecat",
@@ -2970,17 +3042,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 3,
-   "rank": 72.7
-  },
-  {
-   "id": "zonatm0",
-   "name": "ZonaTM0",
-   "address": "YumeminHotarunData/Kino-Manga-ZonaTMO",
-   "version": "1.2.1",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 3,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-hatsune-miku",
@@ -2990,7 +3052,67 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 2,
-   "rank": 72.7
+   "rank": 71.5
+  },
+  {
+   "id": "gallery-hot",
+   "name": "Gallery Hot",
+   "address": "YumeminHotarunData/Kino-18-GalleryHot",
+   "version": "1.1.0",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 1,
+   "rank": 71.5
+  },
+  {
+   "id": "theme-goku-ultra-instinto",
+   "name": "Goku Ultra Instinto",
+   "address": "MAIJESS/Goku-ultra-instinto",
+   "version": "1.0.0",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 1,
+   "rank": 71.5
+  },
+  {
+   "id": "theme-hechizo-boreal",
+   "name": "Elsa",
+   "address": "kinotvapp/kino-theme-hechizo-boreal",
+   "version": "1.1.0",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 1,
+   "rank": 71.5
+  },
+  {
+   "id": "theme-kino-jp-neon",
+   "name": "Kino TV JP",
+   "address": "D3STRUCTOR3024/JP-TV",
+   "version": "1.0.2",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 1,
+   "rank": 71.5
+  },
+  {
+   "id": "theme-kino-tv-liquid-glass",
+   "name": "Kino TV · Liquid Glass",
+   "address": "Juan2Carlos7/Liquid-Glass-2",
+   "version": "1.0.1",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 1,
+   "rank": 71.5
+  },
+  {
+   "id": "theme-lluvia-de-codigo",
+   "name": "Neo",
+   "address": "kinotvapp/kino-theme-lluvia-de-codigo",
+   "version": "1.1.0",
+   "score": null,
+   "grade": "sin_datos",
+   "active_users": 1,
+   "rank": 71.5
   },
   {
    "id": "anime-catalogs",
@@ -3000,7 +3122,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "anime-kitsu",
@@ -3010,7 +3132,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "animes-season",
@@ -3020,7 +3142,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "ben10-theme",
@@ -3030,7 +3152,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "cine-trivia",
@@ -3040,7 +3162,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "cinema-time-machine",
@@ -3050,7 +3172,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "cinemeta",
@@ -3060,7 +3182,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "dc-universe",
@@ -3070,7 +3192,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "dmc-themes",
@@ -3080,7 +3202,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "dragonball-es",
@@ -3090,7 +3212,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "film-festivals",
@@ -3100,7 +3222,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "ghosti-tema-dbs",
@@ -3110,7 +3232,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "glitch-theme",
@@ -3120,7 +3242,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "godzilla-theme",
@@ -3130,7 +3252,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "gtv-style-theme",
@@ -3140,7 +3262,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "hive",
@@ -3150,7 +3272,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "imdb-catalogs",
@@ -3160,7 +3282,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "internet-archive",
@@ -3170,7 +3292,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "james-bond",
@@ -3180,7 +3302,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "lectura18",
@@ -3190,7 +3312,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "lyrics-lrclib",
@@ -3200,7 +3322,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "lyrics-ytmusic",
@@ -3210,7 +3332,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "marvel",
@@ -3220,7 +3342,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "mi-iptv-personal",
@@ -3230,7 +3352,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "moonknight-theme",
@@ -3240,7 +3362,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "mubi",
@@ -3250,7 +3372,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "nba-by-niasua",
@@ -3260,7 +3382,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "opensubtitles-v3",
@@ -3270,7 +3392,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "piltraflix247",
@@ -3280,7 +3402,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "radios",
@@ -3290,7 +3412,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "rotten-tomatoes",
@@ -3300,7 +3422,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "seenr",
@@ -3310,7 +3432,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "star-wars",
@@ -3320,7 +3442,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "streaming-catalogs",
@@ -3330,7 +3452,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "stremboxd",
@@ -3340,7 +3462,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "subsense",
@@ -3350,7 +3472,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "subtis",
@@ -3360,7 +3482,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "subtitles-website",
@@ -3370,7 +3492,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "temiuskin",
@@ -3380,7 +3502,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-aguijon-de-acero",
@@ -3390,7 +3512,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-cine-negro",
@@ -3400,7 +3522,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-crimson",
@@ -3410,7 +3532,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-freezer",
@@ -3420,7 +3542,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-gala-vampirica",
@@ -3430,7 +3552,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-gohan-bestia",
@@ -3440,17 +3562,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
-  },
-  {
-   "id": "theme-goku-ultra-instinto",
-   "name": "Goku Ultra Instinto",
-   "address": "MAIJESS/Goku-ultra-instinto",
-   "version": "1.0.0",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-gran-tesoro",
@@ -3460,7 +3572,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-halloween",
@@ -3470,17 +3582,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
-  },
-  {
-   "id": "theme-hechizo-boreal",
-   "name": "Elsa",
-   "address": "kinotvapp/kino-theme-hechizo-boreal",
-   "version": "1.1.0",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-hueso",
@@ -3490,7 +3592,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-jurassic-world",
@@ -3500,7 +3602,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-justiciero-nocturno",
@@ -3510,7 +3612,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-kaiju-no8",
@@ -3520,7 +3622,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-ki-desatado",
@@ -3530,7 +3632,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-kino-christmas",
@@ -3540,7 +3642,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-kino-diademuertos",
@@ -3550,17 +3652,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
-  },
-  {
-   "id": "theme-kino-jp-neon",
-   "name": "Kino TV JP",
-   "address": "D3STRUCTOR3024/JP-TV",
-   "version": "1.0.2",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-kino-naruto",
@@ -3570,7 +3662,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-kino-netflix",
@@ -3580,17 +3672,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
-  },
-  {
-   "id": "theme-kino-tv-liquid-glass",
-   "name": "Kino TV · Liquid Glass",
-   "address": "Juan2Carlos7/Liquid-Glass-2",
-   "version": "1.0.1",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-kino-tv-obsidiana",
@@ -3600,17 +3682,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
-  },
-  {
-   "id": "theme-lluvia-de-codigo",
-   "name": "Neo",
-   "address": "kinotvapp/kino-theme-lluvia-de-codigo",
-   "version": "1.1.0",
-   "score": null,
-   "grade": "sin_datos",
-   "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-manga",
@@ -3620,7 +3692,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-naruto-shippuden-pro",
@@ -3630,7 +3702,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-navidad",
@@ -3640,7 +3712,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-neon",
@@ -3650,7 +3722,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-neon-eclipse",
@@ -3660,7 +3732,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-nublado",
@@ -3670,7 +3742,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-pirates-caribbean",
@@ -3680,7 +3752,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-reactor-escarlata",
@@ -3690,7 +3762,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-sasuke-uchiha",
@@ -3700,7 +3772,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-sasuke-uchiha2",
@@ -3710,7 +3782,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-sexy",
@@ -3720,7 +3792,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-vegeta-ultra-ego",
@@ -3730,7 +3802,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "theme-vegito-gogeta",
@@ -3740,7 +3812,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "watch-party",
@@ -3750,7 +3822,7 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
+   "rank": 71.5
   },
   {
    "id": "yuri-online",
@@ -3760,62 +3832,19 @@
    "score": null,
    "grade": "sin_datos",
    "active_users": 0,
-   "rank": 72.7
-  },
-  {
-   "id": "flixtrack",
-   "name": "FlixTrack",
-   "address": "Susejing/kino-flixtrack",
-   "version": "0.2.4",
-   "score": 70.1,
-   "grade": "C",
-   "confidence": "baja",
-   "active_users": 9,
-   "users_failing": 0,
-   "fail_rate": 0.0,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [],
-   "rank": 72.5
-  },
-  {
-   "id": "poster-pro",
-   "name": "Poster Pro",
-   "address": "kinotvapp/kino-plugin-poster-pro",
-   "version": "1.0.0",
-   "score": 66.7,
-   "grade": "C",
-   "confidence": "baja",
-   "active_users": 12,
-   "users_failing": 1,
-   "fail_rate": 0.0667,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "load",
-     "function": "meta",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 72.1
+   "rank": 71.5
   },
   {
    "id": "anifeed",
    "name": "AniFeed",
    "address": "Susejing/kino-anifeed",
    "version": "0.5.1",
-   "score": 71.5,
+   "score": 71.1,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 214,
-   "users_failing": 34,
-   "fail_rate": 0.2248,
+   "active_users": 234,
+   "users_failing": 41,
+   "fail_rate": 0.2309,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -3824,23 +3853,103 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 243,
-     "users": 159
+     "events": 278,
+     "users": 172
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 11,
-     "users": 11
+     "events": 13,
+     "users": 13
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 4,
-     "users": 3
+     "events": 5,
+     "users": 4
     }
    ],
-   "rank": 71.9
+   "rank": 71.2
+  },
+  {
+   "id": "poster-pro",
+   "name": "Poster Pro",
+   "address": "kinotvapp/kino-plugin-poster-pro",
+   "version": "1.0.0",
+   "score": 67.7,
+   "grade": "C",
+   "confidence": "baja",
+   "active_users": 15,
+   "users_failing": 2,
+   "fail_rate": 0.0867,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "load",
+     "function": "meta",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 71.0
+  },
+  {
+   "id": "multi-verso-kin",
+   "name": "Multi-verso Kin",
+   "address": "Lenoxlkz/multi-verso-kin",
+   "version": "2.20.0",
+   "score": 70.0,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 76,
+   "users_failing": 11,
+   "fail_rate": 0.1974,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 73,
+     "users": 46
+    },
+    {
+     "kind": "timeout",
+     "function": "screenEvent",
+     "events": 5,
+     "users": 5
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 70.9
+  },
+  {
+   "id": "news",
+   "name": "Solo noticias",
+   "address": "kinotvapp/kino-plugin-news",
+   "version": "1.0.4",
+   "score": 61.0,
+   "grade": "C",
+   "confidence": "baja",
+   "active_users": 6,
+   "users_failing": 0,
+   "fail_rate": 0.0,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [],
+   "rank": 70.9
   },
   {
    "id": "anitrack",
@@ -3858,56 +3967,19 @@
     "delta": null
    },
    "top_failures": [],
-   "rank": 71.9
+   "rank": 70.8
   },
   {
-   "id": "monoschinos",
-   "name": "MonosChinos",
-   "address": "syberia1/MonosChinos",
-   "version": "4.0.0",
-   "score": 71.6,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 412,
-   "users_failing": 104,
-   "fail_rate": 0.2407,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 769,
-     "users": 349
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 8,
-     "users": 7
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 7,
-     "users": 7
-    }
-   ],
-   "rank": 71.8
-  },
-  {
-   "id": "instant-audio",
-   "name": "Instant Audio",
-   "address": "YumeminHotarunData/Kino-Radio-InstantAudio",
-   "version": "1.0.6",
-   "score": 70.5,
+   "id": "ak47sports",
+   "name": "Deportes en Vivo",
+   "address": "xuper-plugin/kino-plugin-ak47sports",
+   "version": "2.0.7",
+   "score": 65.8,
    "grade": "C",
    "confidence": "media",
-   "active_users": 81,
-   "users_failing": 7,
-   "fail_rate": 0.1957,
+   "active_users": 199,
+   "users_failing": 29,
+   "fail_rate": 0.2758,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -3916,23 +3988,23 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 80,
-     "users": 62
+     "events": 227,
+     "users": 137
+    },
+    {
+     "kind": "thrown",
+     "function": "resolve",
+     "events": 5,
+     "users": 5
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 3,
-     "users": 3
-    },
-    {
-     "kind": "timeout",
-     "function": "resolve",
-     "events": 2,
-     "users": 2
+     "events": 4,
+     "users": 4
     }
    ],
-   "rank": 71.7
+   "rank": 70.7
   },
   {
    "id": "reloj-kino",
@@ -3963,44 +4035,19 @@
      "users": 1
     }
    ],
-   "rank": 71.7
+   "rank": 70.6
   },
   {
-   "id": "discord-rpc",
-   "name": "Discord RPC",
-   "address": "JuandreXter/kino-discord-rpc",
-   "version": "1.3.1",
-   "score": 56.9,
+   "id": "monoschinos",
+   "name": "MonosChinos",
+   "address": "syberia1/MonosChinos",
+   "version": "4.0.0",
+   "score": 70.2,
    "grade": "C",
-   "confidence": "baja",
-   "active_users": 7,
-   "users_failing": 0,
-   "fail_rate": 0.0643,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "track",
-     "events": 5,
-     "users": 3
-    }
-   ],
-   "rank": 71.7
-  },
-  {
-   "id": "iwara-tv",
-   "name": "Iwara",
-   "address": "YumeminHotarunData/Kino-18-lwara",
-   "version": "1.5.3",
-   "score": 62.6,
-   "grade": "C",
-   "confidence": "baja",
-   "active_users": 12,
-   "users_failing": 0,
-   "fail_rate": 0.1,
+   "confidence": "alta",
+   "active_users": 435,
+   "users_failing": 125,
+   "fail_rate": 0.2549,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4009,8 +4056,45 @@
     {
      "kind": "timeout",
      "function": "home",
+     "events": 869,
+     "users": 372
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
      "events": 9,
+     "users": 9
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 8,
      "users": 7
+    }
+   ],
+   "rank": 70.4
+  },
+  {
+   "id": "iwara-tv",
+   "name": "Iwara",
+   "address": "YumeminHotarunData/Kino-18-lwara",
+   "version": "1.5.3",
+   "score": 62.9,
+   "grade": "C",
+   "confidence": "baja",
+   "active_users": 14,
+   "users_failing": 0,
+   "fail_rate": 0.1179,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 10,
+     "users": 8
     },
     {
      "kind": "timeout",
@@ -4019,56 +4103,19 @@
      "users": 1
     }
    ],
-   "rank": 71.6
+   "rank": 70.4
   },
   {
-   "id": "ak47sports",
-   "name": "Deportes en Vivo",
-   "address": "xuper-plugin/kino-plugin-ak47sports",
-   "version": "2.0.7",
-   "score": 66.3,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 186,
-   "users_failing": 25,
-   "fail_rate": 0.2687,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 205,
-     "users": 130
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 4,
-     "users": 4
-    },
-    {
-     "kind": "thrown",
-     "function": "resolve",
-     "events": 4,
-     "users": 4
-    }
-   ],
-   "rank": 71.5
-  },
-  {
-   "id": "lectoronlinetmo",
-   "name": "LectorOnlineTMO",
-   "address": "Lenoxlkz/Lector-Online-TMO",
-   "version": "1.2.2",
-   "score": 65.6,
-   "grade": "C",
+   "id": "discord-rpc",
+   "name": "Discord RPC",
+   "address": "JuandreXter/kino-discord-rpc",
+   "version": "1.3.1",
+   "score": 51.5,
+   "grade": "D",
    "confidence": "baja",
-   "active_users": 21,
+   "active_users": 7,
    "users_failing": 1,
-   "fail_rate": 0.1405,
+   "fail_rate": 0.1143,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4076,73 +4123,24 @@
    "top_failures": [
     {
      "kind": "timeout",
-     "function": "home",
-     "events": 16,
-     "users": 14
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 1,
-     "users": 1
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 1,
-     "users": 1
+     "function": "track",
+     "events": 6,
+     "users": 3
     }
    ],
-   "rank": 71.5
-  },
-  {
-   "id": "oleadatv",
-   "name": "Oleada TV",
-   "address": "xuper-plugin/kino-plugin-oleadatv",
-   "version": "0.6.22",
-   "score": 61.3,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 68,
-   "users_failing": 18,
-   "fail_rate": 0.2713,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 63,
-     "users": 39
-    },
-    {
-     "kind": "timeout",
-     "function": "screenEvent",
-     "events": 16,
-     "users": 15
-    },
-    {
-     "kind": "invalid_output",
-     "function": "resolve",
-     "events": 14,
-     "users": 7
-    }
-   ],
-   "rank": 71.1
+   "rank": 70.2
   },
   {
    "id": "torrentclaw",
    "name": "TorrentClaw",
    "address": "torcino/kino-plugin-torrentclaw",
    "version": "1.2.0",
-   "score": 69.3,
+   "score": 68.9,
    "grade": "C",
    "confidence": "media",
-   "active_users": 101,
-   "users_failing": 13,
-   "fail_rate": 0.2168,
+   "active_users": 110,
+   "users_failing": 16,
+   "fail_rate": 0.2245,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4151,14 +4149,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 46,
-     "users": 39
+     "events": 51,
+     "users": 41
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 6,
-     "users": 6
+     "events": 7,
+     "users": 7
     },
     {
      "kind": "playback",
@@ -4167,7 +4165,106 @@
      "users": 4
     }
    ],
-   "rank": 71.0
+   "rank": 70.1
+  },
+  {
+   "id": "hentaird",
+   "name": "HentaiRD",
+   "address": "YumeminHotarunData/Kino-18-HemtaiIRD",
+   "version": "1.2.0",
+   "score": 41.8,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 5,
+   "users_failing": 0,
+   "fail_rate": 0.15,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 7,
+     "users": 5
+    }
+   ],
+   "rank": 70.1
+  },
+  {
+   "id": "lectoronlinetmo",
+   "name": "LectorOnlineTMO",
+   "address": "Lenoxlkz/Lector-Online-TMO",
+   "version": "1.2.2",
+   "score": 64.5,
+   "grade": "C",
+   "confidence": "baja",
+   "active_users": 27,
+   "users_failing": 3,
+   "fail_rate": 0.1741,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 24,
+     "users": 19
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 70.0
+  },
+  {
+   "id": "iflix",
+   "name": "iFlix",
+   "address": "ice-dev-x/iflix",
+   "version": "1.2.2",
+   "score": 69.7,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 837,
+   "users_failing": 176,
+   "fail_rate": 0.2714,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 538,
+     "users": 423
+    },
+    {
+     "kind": "thrown",
+     "function": "resolve",
+     "events": 117,
+     "users": 100
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 81,
+     "users": 62
+    }
+   ],
+   "rank": 69.9
   },
   {
    "id": "boyfriend-tv",
@@ -4192,44 +4289,19 @@
      "users": 5
     }
    ],
-   "rank": 71.0
+   "rank": 69.9
   },
   {
-   "id": "genteclic",
-   "name": "Gente Clic",
-   "address": "baskettv23/Gente-clic",
-   "version": "1.0.1",
-   "score": 37.6,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 5,
-   "users_failing": 1,
-   "fail_rate": 0.2,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "network",
-     "function": "search",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 71.0
-  },
-  {
-   "id": "multi-verso-kin",
-   "name": "Multi-verso Kin",
-   "address": "Lenoxlkz/multi-verso-kin",
-   "version": "2.20.0",
-   "score": 68.3,
+   "id": "animes-es",
+   "name": "AnimES",
+   "address": "xuper-plugin/kino-plugin-animes-es",
+   "version": "1.7.9",
+   "score": 66.2,
    "grade": "C",
-   "confidence": "media",
-   "active_users": 67,
-   "users_failing": 10,
-   "fail_rate": 0.2052,
+   "confidence": "alta",
+   "active_users": 1150,
+   "users_failing": 219,
+   "fail_rate": 0.3104,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4238,35 +4310,72 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 62,
-     "users": 41
+     "events": 445,
+     "users": 347
     },
     {
      "kind": "timeout",
-     "function": "screenEvent",
-     "events": 4,
-     "users": 4
+     "function": "categories",
+     "events": 272,
+     "users": 224
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 169,
+     "users": 133
+    }
+   ],
+   "rank": 69.6
+  },
+  {
+   "id": "lo-mas-visto",
+   "name": "Lo más visto",
+   "address": "Rayoapp5/cinema-plus",
+   "version": "0.1.0",
+   "score": 68.9,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 298,
+   "users_failing": 56,
+   "fail_rate": 0.2582,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 193,
+     "users": 155
+    },
+    {
+     "kind": "thrown",
+     "function": "resolve",
+     "events": 54,
+     "users": 42
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 2,
-     "users": 2
+     "events": 11,
+     "users": 10
     }
    ],
-   "rank": 70.9
+   "rank": 69.6
   },
   {
    "id": "redtube",
    "name": "RedTube",
    "address": "xuper-plugin/kino-plugin-redtube",
    "version": "1.1.1",
-   "score": 56.6,
+   "score": 56.1,
    "grade": "C",
    "confidence": "media",
-   "active_users": 44,
-   "users_failing": 7,
-   "fail_rate": 0.2875,
+   "active_users": 46,
+   "users_failing": 8,
+   "fail_rate": 0.2957,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4275,13 +4384,13 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 49,
-     "users": 28
+     "events": 53,
+     "users": 29
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 1,
+     "events": 2,
      "users": 1
     },
     {
@@ -4291,19 +4400,19 @@
      "users": 1
     }
    ],
-   "rank": 70.8
+   "rank": 69.6
   },
   {
-   "id": "xasiat",
-   "name": "Xasiat",
-   "address": "YumeminHotarunData/Kino-18-Xasiat",
-   "version": "1.0.1",
-   "score": 53.9,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 12,
-   "users_failing": 1,
-   "fail_rate": 0.1792,
+   "id": "crexify",
+   "name": "CrexiFy Deportes",
+   "address": "xuper-plugin/kino-plugin-crexify",
+   "version": "0.1.1",
+   "score": 65.0,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 323,
+   "users_failing": 122,
+   "fail_rate": 0.2982,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4312,11 +4421,23 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 26,
-     "users": 12
+     "events": 802,
+     "users": 296
+    },
+    {
+     "kind": "timeout",
+     "function": "liveCategories",
+     "events": 51,
+     "users": 31
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 8,
+     "users": 8
     }
    ],
-   "rank": 70.7
+   "rank": 69.5
   },
   {
    "id": "video-gram",
@@ -4347,19 +4468,19 @@
      "users": 2
     }
    ],
-   "rank": 70.6
+   "rank": 69.5
   },
   {
-   "id": "vjav",
-   "name": "VJAV",
-   "address": "YumeminHotarunData/Kino-18-VJAV",
-   "version": "1.0.0",
-   "score": 51.4,
+   "id": "xasiat",
+   "name": "Xasiat",
+   "address": "YumeminHotarunData/Kino-18-Xasiat",
+   "version": "1.0.1",
+   "score": 53.7,
    "grade": "D",
    "confidence": "baja",
-   "active_users": 11,
+   "active_users": 13,
    "users_failing": 2,
-   "fail_rate": 0.1909,
+   "fail_rate": 0.1923,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4368,29 +4489,23 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 7,
-     "users": 5
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 1,
-     "users": 1
+     "events": 29,
+     "users": 12
     }
    ],
-   "rank": 70.6
+   "rank": 69.5
   },
   {
-   "id": "iflix",
-   "name": "iFlix",
-   "address": "ice-dev-x/iflix",
-   "version": "1.2.2",
-   "score": 70.2,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 760,
-   "users_failing": 157,
-   "fail_rate": 0.2655,
+   "id": "tiohentai",
+   "name": "TioHentai",
+   "address": "YumeminHotarunData/Kino-18-TioHemtai",
+   "version": "1.1.1",
+   "score": 28.5,
+   "grade": "F",
+   "confidence": "baja",
+   "active_users": 5,
+   "users_failing": 1,
+   "fail_rate": 0.32,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4399,109 +4514,29 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 486,
-     "users": 381
-    },
-    {
-     "kind": "thrown",
-     "function": "resolve",
-     "events": 98,
-     "users": 87
+     "events": 6,
+     "users": 5
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 71,
-     "users": 56
+     "events": 1,
+     "users": 1
     }
    ],
-   "rank": 70.5
-  },
-  {
-   "id": "crexify",
-   "name": "CrexiFy Deportes",
-   "address": "xuper-plugin/kino-plugin-crexify",
-   "version": "0.1.1",
-   "score": 65.8,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 302,
-   "users_failing": 107,
-   "fail_rate": 0.2884,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 708,
-     "users": 280
-    },
-    {
-     "kind": "timeout",
-     "function": "liveCategories",
-     "events": 48,
-     "users": 30
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 6,
-     "users": 6
-    }
-   ],
-   "rank": 70.5
-  },
-  {
-   "id": "animes-es",
-   "name": "AnimES",
-   "address": "xuper-plugin/kino-plugin-animes-es",
-   "version": "1.7.9",
-   "score": 66.9,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 1041,
-   "users_failing": 190,
-   "fail_rate": 0.3029,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 389,
-     "users": 314
-    },
-    {
-     "kind": "timeout",
-     "function": "categories",
-     "events": 237,
-     "users": 198
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 151,
-     "users": 119
-    }
-   ],
-   "rank": 70.4
+   "rank": 69.5
   },
   {
    "id": "xhamster",
    "name": "Xhamster",
    "address": "YumeminHotarunData/Kino-18-xHamster",
    "version": "1.4.2",
-   "score": 64.5,
+   "score": 64.2,
    "grade": "C",
    "confidence": "media",
-   "active_users": 39,
-   "users_failing": 7,
-   "fail_rate": 0.2051,
+   "active_users": 41,
+   "users_failing": 8,
+   "fail_rate": 0.211,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4510,8 +4545,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 76,
-     "users": 33
+     "events": 82,
+     "users": 35
     },
     {
      "kind": "timeout",
@@ -4520,93 +4555,56 @@
      "users": 1
     }
    ],
-   "rank": 70.4
+   "rank": 69.4
   },
   {
-   "id": "18eu",
-   "name": "18eu.net",
-   "address": "YumeminHotarunData/Kino-18-18eu",
+   "id": "hentaila",
+   "name": "HentaiLa",
+   "address": "YumeminHotarunData/Kino-18-HemtaiLa",
+   "version": "1.1.4",
+   "score": 62.9,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 34,
+   "users_failing": 3,
+   "fail_rate": 0.2088,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 33,
+     "users": 25
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 1,
+     "users": 1
+    },
+    {
+     "kind": "timeout",
+     "function": "categories",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 69.3
+  },
+  {
+   "id": "genteclic",
+   "name": "Gente Clic",
+   "address": "baskettv23/Gente-clic",
    "version": "1.0.1",
-   "score": 56.0,
-   "grade": "C",
-   "confidence": "baja",
-   "active_users": 16,
-   "users_failing": 2,
-   "fail_rate": 0.1969,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 15,
-     "users": 11
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 1,
-     "users": 1
-    },
-    {
-     "kind": "thrown",
-     "function": "browse",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 70.4
-  },
-  {
-   "id": "lo-mas-visto",
-   "name": "Lo más visto",
-   "address": "Rayoapp5/cinema-plus",
-   "version": "0.1.0",
-   "score": 69.3,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 273,
-   "users_failing": 50,
-   "fail_rate": 0.2522,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 171,
-     "users": 142
-    },
-    {
-     "kind": "thrown",
-     "function": "resolve",
-     "events": 47,
-     "users": 37
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 9,
-     "users": 9
-    }
-   ],
-   "rank": 70.2
-  },
-  {
-   "id": "verhentai",
-   "name": "VerHentai",
-   "address": "YumeminHotarunData/Kino-18-verhemtai",
-   "version": "1.0.7",
-   "score": 19.4,
+   "score": 30.0,
    "grade": "F",
    "confidence": "baja",
-   "active_users": 5,
+   "active_users": 6,
    "users_failing": 2,
-   "fail_rate": 0.46,
+   "fail_rate": 0.3333,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4614,30 +4612,24 @@
    "top_failures": [
     {
      "kind": "network",
-     "function": "home",
-     "events": 15,
-     "users": 3
-    },
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 3,
+     "function": "search",
+     "events": 2,
      "users": 2
     }
    ],
-   "rank": 70.2
+   "rank": 69.2
   },
   {
-   "id": "hanime1",
-   "name": "Hanime1.me",
-   "address": "YumeminHotarunData/Kino-18-Hanime1me",
-   "version": "1.0.2",
-   "score": 48.0,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 12,
-   "users_failing": 2,
-   "fail_rate": 0.2375,
+   "id": "cosxplay",
+   "name": "CosXplay",
+   "address": "YumeminHotarunData/Kino-18-CosXpIay",
+   "version": "1.3.0",
+   "score": 63.3,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 43,
+   "users_failing": 9,
+   "fail_rate": 0.2233,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4646,17 +4638,17 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 23,
-     "users": 10
+     "events": 71,
+     "users": 35
     },
     {
-     "kind": "runtime",
-     "function": "home",
+     "kind": "timeout",
+     "function": "search",
      "events": 1,
      "users": 1
     }
    ],
-   "rank": 70.1
+   "rank": 69.0
   },
   {
    "id": "sync-gram-account",
@@ -4689,91 +4681,23 @@
     {
      "kind": "thrown",
      "function": "syncPush",
-     "events": 1,
+     "events": 2,
      "users": 1
     }
    ],
-   "rank": 70.1
-  },
-  {
-   "id": "cosxplay",
-   "name": "CosXplay",
-   "address": "YumeminHotarunData/Kino-18-CosXpIay",
-   "version": "1.3.0",
-   "score": 63.1,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 39,
-   "users_failing": 8,
-   "fail_rate": 0.2179,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 62,
-     "users": 32
-    },
-    {
-     "kind": "timeout",
-     "function": "search",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 70.0
-  },
-  {
-   "id": "hentaila",
-   "name": "HentaiLa",
-   "address": "YumeminHotarunData/Kino-18-HemtaiLa",
-   "version": "1.1.4",
-   "score": 59.7,
-   "grade": "C",
-   "confidence": "baja",
-   "active_users": 28,
-   "users_failing": 3,
-   "fail_rate": 0.2214,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 30,
-     "users": 23
-    },
-    {
-     "kind": "network",
-     "function": "search",
-     "events": 1,
-     "users": 1
-    },
-    {
-     "kind": "timeout",
-     "function": "categories",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 69.9
+   "rank": 69.0
   },
   {
    "id": "tubepornclassic",
    "name": "TubePornClassic",
    "address": "YumeminHotarunData/Kino-18-TubePomClassic",
    "version": "1.0.2",
-   "score": 62.9,
+   "score": 63.2,
    "grade": "C",
    "confidence": "media",
-   "active_users": 42,
+   "active_users": 46,
    "users_failing": 3,
-   "fail_rate": 0.225,
+   "fail_rate": 0.2283,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4782,23 +4706,54 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 42,
-     "users": 24
+     "events": 45,
+     "users": 26
     }
    ],
-   "rank": 69.8
+   "rank": 68.9
+  },
+  {
+   "id": "rule34video",
+   "name": "Rule34Video",
+   "address": "YumeminHotarunData/Kino-18-RuIe34video",
+   "version": "1.6.3",
+   "score": 55.5,
+   "grade": "C",
+   "confidence": "baja",
+   "active_users": 20,
+   "users_failing": 4,
+   "fail_rate": 0.2275,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 38,
+     "users": 19
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 2,
+     "users": 1
+    }
+   ],
+   "rank": 68.8
   },
   {
    "id": "sync-drive",
    "name": "Sync Drive",
    "address": "YumeminHotarunData/Kino-SyncDrive",
    "version": "1.2.0",
-   "score": 54.4,
-   "grade": "D",
+   "score": 55.2,
+   "grade": "C",
    "confidence": "baja",
-   "active_users": 19,
-   "users_failing": 7,
-   "fail_rate": 0.2316,
+   "active_users": 20,
+   "users_failing": 8,
+   "fail_rate": 0.23,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -4807,13 +4762,13 @@
     {
      "kind": "timeout",
      "function": "syncStatus",
-     "events": 13,
+     "events": 15,
      "users": 9
     },
     {
      "kind": "thrown",
      "function": "syncPush",
-     "events": 15,
+     "events": 18,
      "users": 5
     },
     {
@@ -4823,17 +4778,116 @@
      "users": 4
     }
    ],
-   "rank": 69.8
+   "rank": 68.8
   },
   {
-   "id": "rule34video",
-   "name": "Rule34Video",
-   "address": "YumeminHotarunData/Kino-18-RuIe34video",
-   "version": "1.6.3",
-   "score": 51.8,
+   "id": "vjav",
+   "name": "VJAV",
+   "address": "YumeminHotarunData/Kino-18-VJAV",
+   "version": "1.0.0",
+   "score": 47.8,
    "grade": "D",
    "confidence": "baja",
-   "active_users": 16,
+   "active_users": 13,
+   "users_failing": 3,
+   "fail_rate": 0.25,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 8,
+     "users": 6
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 68.8
+  },
+  {
+   "id": "unlimitedsubs",
+   "name": "Toku Kino",
+   "address": "efraynns-stack/TokuKino",
+   "version": "0.3.5",
+   "score": 67.1,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 183,
+   "users_failing": 9,
+   "fail_rate": 0.2612,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 59,
+     "users": 48
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 7,
+     "users": 5
+    },
+    {
+     "kind": "thrown",
+     "function": "home",
+     "events": 8,
+     "users": 1
+    }
+   ],
+   "rank": 68.7
+  },
+  {
+   "id": "eporner",
+   "name": "Eporner",
+   "address": "YumeminHotarunData/Kino-18-Eponner",
+   "version": "1.2.2",
+   "score": 61.8,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 41,
+   "users_failing": 12,
+   "fail_rate": 0.2329,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 88,
+     "users": 35
+    }
+   ],
+   "rank": 68.7
+  },
+  {
+   "id": "123av",
+   "name": "123AV",
+   "address": "YumeminHotarunData/Kino-18-123AV",
+   "version": "1.3.4",
+   "score": 54.4,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 20,
    "users_failing": 4,
    "fail_rate": 0.2375,
    "trend": {
@@ -4844,199 +4898,7 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 33,
-     "users": 16
-    },
-    {
-     "kind": "timeout",
-     "function": "search",
-     "events": 2,
-     "users": 1
-    }
-   ],
-   "rank": 69.8
-  },
-  {
-   "id": "juansync",
-   "name": "JuanSync",
-   "address": "JuandreXter/kino-plugin-juansync",
-   "version": "1.6.1",
-   "score": 65.8,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 79,
-   "users_failing": 27,
-   "fail_rate": 0.2373,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "syncStatus",
-     "events": 67,
-     "users": 25
-    },
-    {
-     "kind": "thrown",
-     "function": "syncPush",
-     "events": 54,
-     "users": 22
-    },
-    {
-     "kind": "timeout",
-     "function": "syncPull",
-     "events": 7,
-     "users": 5
-    }
-   ],
-   "rank": 69.7
-  },
-  {
-   "id": "hentaijk",
-   "name": "HentaiJK",
-   "address": "YumeminHotarunData/Kino-18-HemtaiJK",
-   "version": "1.4.0",
-   "score": 50.8,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 16,
-   "users_failing": 3,
-   "fail_rate": 0.2469,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 26,
-     "users": 16
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 69.7
-  },
-  {
-   "id": "sync-gdrive",
-   "name": "Kino Sync",
-   "address": "kinotvapp/kino-plugin-sync-gdrive",
-   "version": "0.2.5",
-   "score": 44.4,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 12,
-   "users_failing": 3,
-   "fail_rate": 0.275,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "syncStatus",
-     "events": 16,
-     "users": 5
-    },
-    {
-     "kind": "thrown",
-     "function": "syncPush",
-     "events": 3,
-     "users": 2
-    }
-   ],
-   "rank": 69.7
-  },
-  {
-   "id": "eporner",
-   "name": "Eporner",
-   "address": "YumeminHotarunData/Kino-18-Eponner",
-   "version": "1.2.2",
-   "score": 61.4,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 38,
-   "users_failing": 11,
-   "fail_rate": 0.2316,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 76,
-     "users": 33
-    }
-   ],
-   "rank": 69.6
-  },
-  {
-   "id": "sync-gram",
-   "name": "Sync-Gram",
-   "address": "kinotvapp/kino-plugin-sync-gram",
-   "version": "1.1.1",
-   "score": 51.5,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 17,
-   "users_failing": 3,
-   "fail_rate": 0.2471,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "syncStatus",
-     "events": 20,
-     "users": 10
-    },
-    {
-     "kind": "timeout",
-     "function": "syncPull",
-     "events": 4,
-     "users": 3
-    },
-    {
-     "kind": "timeout",
-     "function": "syncPush",
-     "events": 2,
-     "users": 2
-    }
-   ],
-   "rank": 69.6
-  },
-  {
-   "id": "123av",
-   "name": "123AV",
-   "address": "YumeminHotarunData/Kino-18-123AV",
-   "version": "1.3.4",
-   "score": 52.5,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 19,
-   "users_failing": 4,
-   "fail_rate": 0.25,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 21,
+     "events": 23,
      "users": 14
     },
     {
@@ -5052,7 +4914,291 @@
      "users": 1
     }
    ],
-   "rank": 69.5
+   "rank": 68.7
+  },
+  {
+   "id": "sync-gram",
+   "name": "Sync-Gram",
+   "address": "kinotvapp/kino-plugin-sync-gram",
+   "version": "1.1.1",
+   "score": 53.9,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 19,
+   "users_failing": 3,
+   "fail_rate": 0.2368,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "syncStatus",
+     "events": 21,
+     "users": 11
+    },
+    {
+     "kind": "timeout",
+     "function": "syncPull",
+     "events": 4,
+     "users": 3
+    },
+    {
+     "kind": "timeout",
+     "function": "syncPush",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 68.7
+  },
+  {
+   "id": "hanime1",
+   "name": "Hanime1.me",
+   "address": "YumeminHotarunData/Kino-18-Hanime1me",
+   "version": "1.0.2",
+   "score": 45.2,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 12,
+   "users_failing": 3,
+   "fail_rate": 0.2667,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 25,
+     "users": 10
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 68.7
+  },
+  {
+   "id": "juansync",
+   "name": "JuanSync",
+   "address": "JuandreXter/kino-plugin-juansync",
+   "version": "1.6.1",
+   "score": 65.3,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 87,
+   "users_failing": 30,
+   "fail_rate": 0.2466,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "syncStatus",
+     "events": 97,
+     "users": 30
+    },
+    {
+     "kind": "thrown",
+     "function": "syncPush",
+     "events": 59,
+     "users": 24
+    },
+    {
+     "kind": "timeout",
+     "function": "syncPull",
+     "events": 8,
+     "users": 6
+    }
+   ],
+   "rank": 68.6
+  },
+  {
+   "id": "18eu",
+   "name": "18eu.net",
+   "address": "YumeminHotarunData/Kino-18-18eu",
+   "version": "1.0.1",
+   "score": 51.8,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 17,
+   "users_failing": 3,
+   "fail_rate": 0.2441,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 15,
+     "users": 11
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 68.6
+  },
+  {
+   "id": "miruro-anime",
+   "name": "Miruro Anime",
+   "address": "Lenoxlkz/Miruro-plugin-",
+   "version": "1.4.6",
+   "score": 63.4,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 59,
+   "users_failing": 12,
+   "fail_rate": 0.2432,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 81,
+     "users": 46
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 5,
+     "users": 5
+    },
+    {
+     "kind": "thrown",
+     "function": "home",
+     "events": 2,
+     "users": 1
+    }
+   ],
+   "rank": 68.5
+  },
+  {
+   "id": "hentaijk",
+   "name": "HentaiJK",
+   "address": "YumeminHotarunData/Kino-18-HemtaiJK",
+   "version": "1.4.0",
+   "score": 50.1,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 17,
+   "users_failing": 4,
+   "fail_rate": 0.2618,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 30,
+     "users": 17
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 68.4
+  },
+  {
+   "id": "ok-cine",
+   "name": "OK.ru Video",
+   "address": "YumeminHotarunData/Kino-OkRu",
+   "version": "1.2.7",
+   "score": 67.4,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 334,
+   "users_failing": 106,
+   "fail_rate": 0.2762,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 642,
+     "users": 300
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 97,
+     "users": 62
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 5,
+     "users": 5
+    }
+   ],
+   "rank": 68.3
+  },
+  {
+   "id": "verhentai",
+   "name": "VerHentai",
+   "address": "YumeminHotarunData/Kino-18-verhemtai",
+   "version": "1.0.7",
+   "score": 20.7,
+   "grade": "F",
+   "confidence": "baja",
+   "active_users": 7,
+   "users_failing": 3,
+   "fail_rate": 0.4929,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "network",
+     "function": "home",
+     "events": 17,
+     "users": 4
+    },
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 4,
+     "users": 3
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 1,
+     "users": 1
+    }
+   ],
+   "rank": 68.2
   },
   {
    "id": "twitter-x-media",
@@ -5083,19 +5229,19 @@
      "users": 1
     }
    ],
-   "rank": 69.4
+   "rank": 68.2
   },
   {
-   "id": "miruro-anime",
-   "name": "Miruro Anime",
-   "address": "Lenoxlkz/Miruro-plugin-",
-   "version": "1.4.6",
-   "score": 62.4,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 53,
-   "users_failing": 11,
-   "fail_rate": 0.2453,
+   "id": "sync-gdrive",
+   "name": "Kino Sync",
+   "address": "kinotvapp/kino-plugin-sync-gdrive",
+   "version": "0.2.5",
+   "score": 45.5,
+   "grade": "D",
+   "confidence": "baja",
+   "active_users": 15,
+   "users_failing": 4,
+   "fail_rate": 0.2933,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5103,36 +5249,30 @@
    "top_failures": [
     {
      "kind": "timeout",
-     "function": "home",
-     "events": 74,
-     "users": 43
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 5,
-     "users": 5
+     "function": "syncStatus",
+     "events": 19,
+     "users": 8
     },
     {
      "kind": "thrown",
-     "function": "home",
-     "events": 2,
-     "users": 1
+     "function": "syncPush",
+     "events": 5,
+     "users": 3
     }
    ],
-   "rank": 69.1
+   "rank": 68.1
   },
   {
-   "id": "ok-cine",
-   "name": "OK.ru Video",
-   "address": "YumeminHotarunData/Kino-OkRu",
-   "version": "1.2.7",
-   "score": 67.8,
+   "id": "gnulahdx",
+   "name": "GnulaHD",
+   "address": "xuper-plugin/kino-plugin-gnulahd",
+   "version": "0.1.0",
+   "score": 61.2,
    "grade": "C",
-   "confidence": "alta",
-   "active_users": 305,
-   "users_failing": 93,
-   "fail_rate": 0.27,
+   "confidence": "media",
+   "active_users": 182,
+   "users_failing": 42,
+   "fail_rate": 0.317,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5141,72 +5281,72 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 570,
-     "users": 277
+     "events": 185,
+     "users": 135
     },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 41,
+     "users": 29
+    },
+    {
+     "kind": "network",
+     "function": "resolve",
+     "events": 5,
+     "users": 5
+    }
+   ],
+   "rank": 67.9
+  },
+  {
+   "id": "latanime",
+   "name": "Latanime",
+   "address": "noennn/latanime-kino-plugin",
+   "version": "1.0.19",
+   "score": 66.0,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 229,
+   "users_failing": 26,
+   "fail_rate": 0.2787,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
     {
      "kind": "timeout",
-     "function": "search",
-     "events": 86,
-     "users": 57
+     "function": "home",
+     "events": 129,
+     "users": 106
     },
     {
-     "kind": "runtime",
+     "kind": "thrown",
+     "function": "resolve",
+     "events": 17,
+     "users": 12
+    },
+    {
+     "kind": "load",
      "function": "home",
      "events": 4,
      "users": 4
     }
    ],
-   "rank": 69.0
-  },
-  {
-   "id": "unlimitedsubs",
-   "name": "Toku Kino",
-   "address": "efraynns-stack/TokuKino",
-   "version": "0.3.5",
-   "score": 66.7,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 170,
-   "users_failing": 9,
-   "fail_rate": 0.2618,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 52,
-     "users": 44
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 7,
-     "users": 5
-    },
-    {
-     "kind": "thrown",
-     "function": "home",
-     "events": 8,
-     "users": 1
-    }
-   ],
-   "rank": 68.9
+   "rank": 67.7
   },
   {
    "id": "xvideos",
    "name": "XVideos",
    "address": "YumeminHotarunData/Kino-18-Xuideos",
    "version": "1.6.1",
-   "score": 63.6,
+   "score": 62.3,
    "grade": "C",
    "confidence": "media",
-   "active_users": 72,
-   "users_failing": 20,
-   "fail_rate": 0.2528,
+   "active_users": 74,
+   "users_failing": 22,
+   "fail_rate": 0.2662,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5215,72 +5355,35 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 131,
-     "users": 56
+     "events": 143,
+     "users": 59
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 2,
+     "users": 2
     },
     {
      "kind": "timeout",
      "function": "search",
      "events": 2,
      "users": 2
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 1,
-     "users": 1
     }
    ],
-   "rank": 68.9
-  },
-  {
-   "id": "legionanime-k",
-   "name": "LegionAnime",
-   "address": "YxhelZvl/legionanime-k",
-   "version": "1.1.3",
-   "score": 53.4,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 27,
-   "users_failing": 0,
-   "fail_rate": 0.2778,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 4,
-     "users": 4
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 1,
-     "users": 1
-    },
-    {
-     "kind": "timeout",
-     "function": "resolve",
-     "events": 1,
-     "users": 1
-    }
-   ],
-   "rank": 68.6
+   "rank": 67.6
   },
   {
    "id": "veohentai",
    "name": "Veo Hentai",
    "address": "sonny-debug12/veohentai-kino",
    "version": "2.1.0",
-   "score": 51.7,
+   "score": 50.2,
    "grade": "D",
    "confidence": "baja",
    "active_users": 24,
-   "users_failing": 4,
-   "fail_rate": 0.2833,
+   "users_failing": 5,
+   "fail_rate": 0.2979,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5289,7 +5392,7 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 24,
+     "events": 27,
      "users": 13
     },
     {
@@ -5305,19 +5408,19 @@
      "users": 2
     }
    ],
-   "rank": 68.6
+   "rank": 67.4
   },
   {
-   "id": "latanime",
-   "name": "Latanime",
-   "address": "noennn/latanime-kino-plugin",
-   "version": "1.0.19",
-   "score": 66.5,
+   "id": "legionanime-k",
+   "name": "LegionAnime",
+   "address": "YxhelZvl/legionanime-k",
+   "version": "1.1.4",
+   "score": 56.0,
    "grade": "C",
-   "confidence": "alta",
-   "active_users": 207,
-   "users_failing": 21,
-   "fail_rate": 0.2709,
+   "confidence": "media",
+   "active_users": 39,
+   "users_failing": 0,
+   "fail_rate": 0.2846,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5325,166 +5428,36 @@
    "top_failures": [
     {
      "kind": "timeout",
-     "function": "home",
-     "events": 112,
-     "users": 95
-    },
-    {
-     "kind": "thrown",
-     "function": "resolve",
-     "events": 13,
-     "users": 10
-    },
-    {
-     "kind": "runtime",
      "function": "home",
      "events": 4,
      "users": 4
-    }
-   ],
-   "rank": 68.5
-  },
-  {
-   "id": "gnulahdx",
-   "name": "GnulaHD",
-   "address": "xuper-plugin/kino-plugin-gnulahd",
-   "version": "0.1.0",
-   "score": 60.5,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 163,
-   "users_failing": 38,
-   "fail_rate": 0.3196,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
+    },
     {
      "kind": "timeout",
-     "function": "home",
-     "events": 157,
-     "users": 117
+     "function": "episodes",
+     "events": 1,
+     "users": 1
     },
     {
-     "kind": "network",
-     "function": "search",
-     "events": 36,
-     "users": 26
-    },
-    {
-     "kind": "network",
+     "kind": "timeout",
      "function": "resolve",
-     "events": 5,
-     "users": 5
+     "events": 1,
+     "users": 1
     }
    ],
-   "rank": 68.1
-  },
-  {
-   "id": "missav",
-   "name": "MissAV",
-   "address": "YumeminHotarunData/Kino-18-MissAV",
-   "version": "1.6.4",
-   "score": 45.1,
-   "grade": "D",
-   "confidence": "baja",
-   "active_users": 22,
-   "users_failing": 12,
-   "fail_rate": 0.3409,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 65,
-     "users": 20
-    }
-   ],
-   "rank": 67.7
-  },
-  {
-   "id": "porcore",
-   "name": "Porcore",
-   "address": "YumeminHotarunData/Kino-18-PorCore",
-   "version": "1.2.1",
-   "score": 32.3,
-   "grade": "F",
-   "confidence": "baja",
-   "active_users": 14,
-   "users_failing": 5,
-   "fail_rate": 0.4321,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 7,
-     "users": 7
-    },
-    {
-     "kind": "thrown",
-     "function": "home",
-     "events": 6,
-     "users": 5
-    }
-   ],
-   "rank": 67.7
-  },
-  {
-   "id": "telelatino-tv",
-   "name": "TeleLatino TV",
-   "address": "xuper-plugin/kino-plugin-telelatino",
-   "version": "0.12.18",
-   "score": 62.0,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 329,
-   "users_failing": 119,
-   "fail_rate": 0.3277,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 463,
-     "users": 206
-    },
-    {
-     "kind": "timeout",
-     "function": "screenEvent",
-     "events": 123,
-     "users": 101
-    },
-    {
-     "kind": "invalid_output",
-     "function": "resolve",
-     "events": 51,
-     "users": 29
-    }
-   ],
-   "rank": 67.5
+   "rank": 67.2
   },
   {
    "id": "loop",
    "name": "Loop — TikTok",
    "address": "Susejing/Loop",
    "version": "0.4.3",
-   "score": 62.2,
+   "score": 62.9,
    "grade": "C",
    "confidence": "media",
-   "active_users": 99,
+   "active_users": 110,
    "users_failing": 7,
-   "fail_rate": 0.2829,
+   "fail_rate": 0.2805,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5493,8 +5466,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 43,
-     "users": 26
+     "events": 47,
+     "users": 28
     },
     {
      "kind": "load",
@@ -5509,19 +5482,19 @@
      "users": 1
     }
    ],
-   "rank": 67.5
+   "rank": 67.0
   },
   {
-   "id": "dujav",
-   "name": "DuJAV",
-   "address": "YumeminHotarunData/Kino-18-DuJAV",
-   "version": "1.0.2",
-   "score": 34.0,
-   "grade": "F",
+   "id": "missav",
+   "name": "MissAV",
+   "address": "YumeminHotarunData/Kino-18-MissAV",
+   "version": "1.6.4",
+   "score": 46.4,
+   "grade": "D",
    "confidence": "baja",
-   "active_users": 16,
-   "users_failing": 6,
-   "fail_rate": 0.4281,
+   "active_users": 23,
+   "users_failing": 12,
+   "fail_rate": 0.3326,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5530,29 +5503,91 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 24,
-     "users": 11
+     "events": 73,
+     "users": 21
+    }
+   ],
+   "rank": 66.8
+  },
+  {
+   "id": "porcore",
+   "name": "Porcore",
+   "address": "YumeminHotarunData/Kino-18-PorCore",
+   "version": "1.2.1",
+   "score": 33.7,
+   "grade": "F",
+   "confidence": "baja",
+   "active_users": 15,
+   "users_failing": 5,
+   "fail_rate": 0.4233,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 8,
+     "users": 7
     },
     {
      "kind": "thrown",
-     "function": "resolve",
-     "events": 8,
+     "function": "home",
+     "events": 6,
      "users": 5
     }
    ],
-   "rank": 67.4
+   "rank": 66.6
+  },
+  {
+   "id": "todoanime",
+   "name": "TodoAnime",
+   "address": "xuper-plugin/kino-plugin-latanime",
+   "version": "0.5.14",
+   "score": 58.0,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 156,
+   "users_failing": 31,
+   "fail_rate": 0.3426,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 100,
+     "users": 72
+    },
+    {
+     "kind": "network",
+     "function": "episodes",
+     "events": 7,
+     "users": 7
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 5,
+     "users": 5
+    }
+   ],
+   "rank": 66.3
   },
   {
    "id": "youporn",
    "name": "YouPorn",
    "address": "YumeminHotarunData/Kino-18-Youpom",
    "version": "1.0.2",
-   "score": 56.2,
+   "score": 56.0,
    "grade": "C",
    "confidence": "media",
-   "active_users": 50,
-   "users_failing": 16,
-   "fail_rate": 0.3,
+   "active_users": 51,
+   "users_failing": 17,
+   "fail_rate": 0.3039,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5561,8 +5596,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 97,
-     "users": 40
+     "events": 104,
+     "users": 41
     },
     {
      "kind": "thrown",
@@ -5577,19 +5612,19 @@
      "users": 2
     }
    ],
-   "rank": 67.2
+   "rank": 66.3
   },
   {
-   "id": "kisskh",
-   "name": "KissKH",
-   "address": "xuper-plugin/kino-plugin-kisskh",
-   "version": "0.1.4",
-   "score": 53.3,
+   "id": "dujav",
+   "name": "DuJAV",
+   "address": "YumeminHotarunData/Kino-18-DuJAV",
+   "version": "1.0.2",
+   "score": 36.0,
    "grade": "D",
-   "confidence": "media",
-   "active_users": 82,
-   "users_failing": 23,
-   "fail_rate": 0.3591,
+   "confidence": "baja",
+   "active_users": 17,
+   "users_failing": 6,
+   "fail_rate": 0.4118,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5598,109 +5633,29 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 59,
-     "users": 51
+     "events": 28,
+     "users": 12
     },
     {
-     "kind": "load",
-     "function": "home",
+     "kind": "thrown",
+     "function": "resolve",
      "events": 8,
-     "users": 8
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 7,
-     "users": 6
-    }
-   ],
-   "rank": 67.0
-  },
-  {
-   "id": "todoanime",
-   "name": "TodoAnime",
-   "address": "xuper-plugin/kino-plugin-latanime",
-   "version": "0.5.14",
-   "score": 57.7,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 147,
-   "users_failing": 30,
-   "fail_rate": 0.3435,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 93,
-     "users": 68
-    },
-    {
-     "kind": "network",
-     "function": "episodes",
-     "events": 7,
-     "users": 7
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 5,
      "users": 5
     }
    ],
-   "rank": 66.8
-  },
-  {
-   "id": "zapptv",
-   "name": "ZappTV",
-   "address": "xuper-plugin/kino-plugin-zapptv",
-   "version": "0.3.11",
-   "score": 62.4,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 716,
-   "users_failing": 355,
-   "fail_rate": 0.3406,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 2659,
-     "users": 681
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 16,
-     "users": 15
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 8,
-     "users": 8
-    }
-   ],
-   "rank": 66.7
+   "rank": 66.3
   },
   {
    "id": "pelis182",
    "name": "Pelis182",
    "address": "YxhelZvl/Pelis182-Yxhel",
    "version": "1.0.3",
-   "score": 55.4,
+   "score": 56.7,
    "grade": "C",
    "confidence": "media",
-   "active_users": 54,
+   "active_users": 57,
    "users_failing": 12,
-   "fail_rate": 0.313,
+   "fail_rate": 0.3044,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5709,8 +5664,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 44,
-     "users": 36
+     "events": 47,
+     "users": 39
     },
     {
      "kind": "network",
@@ -5725,7 +5680,118 @@
      "users": 2
     }
    ],
-   "rank": 66.6
+   "rank": 66.1
+  },
+  {
+   "id": "kisskh",
+   "name": "KissKH",
+   "address": "xuper-plugin/kino-plugin-kisskh",
+   "version": "0.1.4",
+   "score": 54.0,
+   "grade": "D",
+   "confidence": "media",
+   "active_users": 94,
+   "users_failing": 26,
+   "fail_rate": 0.3596,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 67,
+     "users": 58
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 10,
+     "users": 8
+    },
+    {
+     "kind": "network",
+     "function": "search",
+     "events": 8,
+     "users": 7
+    }
+   ],
+   "rank": 66.0
+  },
+  {
+   "id": "zapptv",
+   "name": "ZappTV",
+   "address": "xuper-plugin/kino-plugin-zapptv",
+   "version": "0.3.11",
+   "score": 61.6,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 747,
+   "users_failing": 390,
+   "fail_rate": 0.3495,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 2947,
+     "users": 709
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 17,
+     "users": 16
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 10,
+     "users": 10
+    }
+   ],
+   "rank": 65.8
+  },
+  {
+   "id": "telelatino-tv",
+   "name": "TeleLatino TV",
+   "address": "xuper-plugin/kino-plugin-telelatino",
+   "version": "0.12.18",
+   "score": 60.3,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 363,
+   "users_failing": 140,
+   "fail_rate": 0.3463,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 517,
+     "users": 224
+    },
+    {
+     "kind": "timeout",
+     "function": "screenEvent",
+     "events": 124,
+     "users": 101
+    },
+    {
+     "kind": "invalid_output",
+     "function": "resolve",
+     "events": 64,
+     "users": 40
+    }
+   ],
+   "rank": 65.7
   },
   {
    "id": "javtiful",
@@ -5746,7 +5812,7 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 27,
+     "events": 30,
      "users": 12
     },
     {
@@ -5762,19 +5828,19 @@
      "users": 1
     }
    ],
-   "rank": 66.5
+   "rank": 65.5
   },
   {
    "id": "animeav1-revamp",
    "name": "AnimeAV1 Revamp",
    "address": "LifReizei/K-Av1",
    "version": "3.3.1",
-   "score": 62.2,
+   "score": 62.0,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 223,
-   "users_failing": 59,
-   "fail_rate": 0.3146,
+   "active_users": 240,
+   "users_failing": 66,
+   "fail_rate": 0.3181,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5783,8 +5849,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 311,
-     "users": 171
+     "events": 359,
+     "users": 186
     },
     {
      "kind": "runtime",
@@ -5793,25 +5859,25 @@
      "users": 10
     },
     {
-     "kind": "timeout",
+     "kind": "network",
      "function": "episodes",
-     "events": 8,
-     "users": 8
+     "events": 10,
+     "users": 9
     }
    ],
-   "rank": 65.5
+   "rank": 64.8
   },
   {
    "id": "ytmusic",
    "name": "YouTube Music",
    "address": "JuandreXter/kino-plugin-ytmusic",
    "version": "9.11.3",
-   "score": 64.4,
+   "score": 63.8,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 734,
-   "users_failing": 214,
-   "fail_rate": 0.3217,
+   "active_users": 807,
+   "users_failing": 241,
+   "fail_rate": 0.3293,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5820,35 +5886,103 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 286,
-     "users": 224
+     "events": 332,
+     "users": 257
     },
     {
      "kind": "network",
      "function": "home",
-     "events": 208,
-     "users": 171
+     "events": 234,
+     "users": 191
     },
     {
      "kind": "timeout",
      "function": "episodes",
-     "events": 68,
-     "users": 55
+     "events": 74,
+     "users": 58
     }
    ],
-   "rank": 65.4
+   "rank": 64.6
+  },
+  {
+   "id": "moviep-yxhel",
+   "name": "Movie+",
+   "address": "YxhelZvl/Movie-",
+   "version": "0.1.15",
+   "score": 59.3,
+   "grade": "C",
+   "confidence": "media",
+   "active_users": 168,
+   "users_failing": 17,
+   "fail_rate": 0.333,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 48,
+     "users": 32
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 6,
+     "users": 5
+    },
+    {
+     "kind": "runtime",
+     "function": "home",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 63.9
+  },
+  {
+   "id": "xxx1",
+   "name": "Xxx1",
+   "address": "bryan13913613-collab/kino-plugin-xxx1",
+   "version": "0.1.2",
+   "score": 48.6,
+   "grade": "D",
+   "confidence": "media",
+   "active_users": 52,
+   "users_failing": 30,
+   "fail_rate": 0.3779,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 180,
+     "users": 50
+    },
+    {
+     "kind": "network",
+     "function": "home",
+     "events": 8,
+     "users": 4
+    }
+   ],
+   "rank": 63.7
   },
   {
    "id": "kinora",
    "name": "Kinora",
    "address": "JuanResolve/kino-plugin-kinora",
    "version": "4.7.39",
-   "score": 55.7,
-   "grade": "C",
+   "score": 54.3,
+   "grade": "D",
    "confidence": "media",
-   "active_users": 80,
-   "users_failing": 28,
-   "fail_rate": 0.3342,
+   "active_users": 85,
+   "users_failing": 31,
+   "fail_rate": 0.3516,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5857,23 +5991,23 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 104,
-     "users": 55
+     "events": 114,
+     "users": 57
     },
     {
      "kind": "network",
      "function": "home",
-     "events": 24,
-     "users": 16
+     "events": 29,
+     "users": 18
     },
     {
      "kind": "thrown",
      "function": "liveCategories",
-     "events": 3,
+     "events": 4,
      "users": 3
     }
    ],
-   "rank": 65.1
+   "rank": 63.6
   },
   {
    "id": "caracol-tv",
@@ -5883,12 +6017,12 @@
    "region_locked": [
     "CO"
    ],
-   "score": 37.1,
+   "score": 37.0,
    "grade": "D",
    "confidence": "media",
-   "active_users": 44,
-   "users_failing": 18,
-   "fail_rate": 0.4864,
+   "active_users": 48,
+   "users_failing": 20,
+   "fail_rate": 0.4937,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -5897,91 +6031,23 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 352,
-     "users": 259
+     "events": 392,
+     "users": 285
     },
     {
      "kind": "timeout",
      "function": "home",
-     "events": 339,
-     "users": 247
+     "events": 383,
+     "users": 272
     },
     {
      "kind": "timeout",
      "function": "liveChannels",
-     "events": 184,
-     "users": 115
+     "events": 211,
+     "users": 127
     }
    ],
-   "rank": 64.8
-  },
-  {
-   "id": "xxx1",
-   "name": "Xxx1",
-   "address": "bryan13913613-collab/kino-plugin-xxx1",
-   "version": "0.1.2",
-   "score": 47.5,
-   "grade": "D",
-   "confidence": "media",
-   "active_users": 49,
-   "users_failing": 29,
-   "fail_rate": 0.3847,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 165,
-     "users": 47
-    },
-    {
-     "kind": "network",
-     "function": "home",
-     "events": 6,
-     "users": 4
-    }
-   ],
-   "rank": 64.4
-  },
-  {
-   "id": "moviep-yxhel",
-   "name": "Movie+",
-   "address": "YxhelZvl/Movie-",
-   "version": "0.1.15",
-   "score": 58.7,
-   "grade": "C",
-   "confidence": "media",
-   "active_users": 159,
-   "users_failing": 16,
-   "fail_rate": 0.3362,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 36,
-     "users": 25
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 5,
-     "users": 4
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 2,
-     "users": 2
-    }
-   ],
-   "rank": 64.1
+   "rank": 63.3
   },
   {
    "id": "mi-xtream",
@@ -6002,8 +6068,8 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 20,
-     "users": 11
+     "events": 22,
+     "users": 12
     },
     {
      "kind": "timeout",
@@ -6018,93 +6084,56 @@
      "users": 2
     }
    ],
-   "rank": 63.6
-  },
-  {
-   "id": "anijing",
-   "name": "AniJing",
-   "address": "Susejing/AniJing",
-   "version": "0.9.28",
-   "score": 59.3,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 435,
-   "users_failing": 211,
-   "fail_rate": 0.361,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 1110,
-     "users": 385
-    },
-    {
-     "kind": "timeout",
-     "function": "search",
-     "events": 197,
-     "users": 129
-    },
-    {
-     "kind": "runtime",
-     "function": "home",
-     "events": 16,
-     "users": 15
-    }
-   ],
-   "rank": 61.8
+   "rank": 62.7
   },
   {
    "id": "iptv-org",
    "name": "TV+",
    "address": "ice-dev-x/kino-iptv-org-clean",
    "version": "1.7.0",
-   "score": 60.9,
+   "score": 60.8,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 2363,
-   "users_failing": 810,
-   "fail_rate": 0.3711,
+   "active_users": 2585,
+   "users_failing": 888,
+   "fail_rate": 0.3736,
    "trend": {
     "direction": "mejorando",
-    "delta": 49.6
+    "delta": 44.6
    },
    "top_failures": [
     {
      "kind": "timeout",
      "function": "home",
-     "events": 1085,
-     "users": 823
+     "events": 1245,
+     "users": 926
     },
     {
      "kind": "thrown",
      "function": "home",
-     "events": 1157,
-     "users": 758
+     "events": 1319,
+     "users": 841
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 30,
-     "users": 30
+     "events": 33,
+     "users": 33
     }
    ],
-   "rank": 61.4
+   "rank": 61.2
   },
   {
-   "id": "rblive",
-   "name": "RBLive Deportes",
-   "address": "xuper-plugin/kino-plugin-rblive",
-   "version": "0.9.5",
-   "score": 42.8,
-   "grade": "D",
-   "confidence": "media",
-   "active_users": 96,
-   "users_failing": 39,
-   "fail_rate": 0.4733,
+   "id": "peliculasflix",
+   "name": "PeliculasFlix",
+   "address": "xuper-plugin/kino-plugin-peliculasflix",
+   "version": "0.7.8",
+   "score": 55.6,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 907,
+   "users_failing": 167,
+   "fail_rate": 0.412,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6113,23 +6142,23 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 38,
-     "users": 34
+     "events": 313,
+     "users": 192
     },
     {
-     "kind": "network",
+     "kind": "runtime",
      "function": "home",
-     "events": 32,
-     "users": 28
+     "events": 8,
+     "users": 8
     },
     {
-     "kind": "network",
-     "function": "liveCategories",
-     "events": 2,
-     "users": 2
+     "kind": "load",
+     "function": "home",
+     "events": 6,
+     "users": 6
     }
    ],
-   "rank": 61.1
+   "rank": 60.2
   },
   {
    "id": "own-server",
@@ -6150,13 +6179,13 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 26,
+     "events": 33,
      "users": 8
     },
     {
      "kind": "network",
      "function": "liveCategories",
-     "events": 17,
+     "events": 22,
      "users": 5
     },
     {
@@ -6166,19 +6195,19 @@
      "users": 5
     }
    ],
-   "rank": 61.0
+   "rank": 60.1
   },
   {
-   "id": "peliculasflix",
-   "name": "PeliculasFlix",
-   "address": "xuper-plugin/kino-plugin-peliculasflix",
-   "version": "0.7.8",
-   "score": 56.1,
+   "id": "anijing",
+   "name": "AniJing",
+   "address": "Susejing/AniJing",
+   "version": "0.9.28",
+   "score": 57.3,
    "grade": "C",
    "confidence": "alta",
-   "active_users": 871,
-   "users_failing": 151,
-   "fail_rate": 0.406,
+   "active_users": 463,
+   "users_failing": 248,
+   "fail_rate": 0.3821,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6187,35 +6216,146 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 283,
-     "users": 177
+     "events": 1279,
+     "users": 422
+    },
+    {
+     "kind": "timeout",
+     "function": "search",
+     "events": 225,
+     "users": 141
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 8,
-     "users": 8
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 5,
-     "users": 5
+     "events": 18,
+     "users": 17
     }
    ],
-   "rank": 60.8
+   "rank": 59.8
+  },
+  {
+   "id": "rblive",
+   "name": "RBLive Deportes",
+   "address": "xuper-plugin/kino-plugin-rblive",
+   "version": "0.9.5",
+   "score": 42.0,
+   "grade": "D",
+   "confidence": "media",
+   "active_users": 105,
+   "users_failing": 44,
+   "fail_rate": 0.4861,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 44,
+     "users": 39
+    },
+    {
+     "kind": "network",
+     "function": "home",
+     "events": 40,
+     "users": 32
+    },
+    {
+     "kind": "network",
+     "function": "liveCategories",
+     "events": 2,
+     "users": 2
+    }
+   ],
+   "rank": 59.4
+  },
+  {
+   "id": "frikiseries",
+   "name": "Frikiseries",
+   "address": "stanpx/kino-plugin-frikiseries",
+   "version": "0.1.2",
+   "score": 56.0,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 512,
+   "users_failing": 178,
+   "fail_rate": 0.3968,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 295,
+     "users": 245
+    },
+    {
+     "kind": "network",
+     "function": "home",
+     "events": 191,
+     "users": 157
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 17,
+     "users": 14
+    }
+   ],
+   "rank": 58.5
+  },
+  {
+   "id": "jkanime",
+   "name": "JKAnime",
+   "address": "YumeminHotarunData/Kino-Jkanime",
+   "version": "1.5.6",
+   "score": 55.4,
+   "grade": "C",
+   "confidence": "alta",
+   "active_users": 466,
+   "users_failing": 166,
+   "fail_rate": 0.4007,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 243,
+     "users": 193
+    },
+    {
+     "kind": "thrown",
+     "function": "home",
+     "events": 167,
+     "users": 124
+    },
+    {
+     "kind": "timeout",
+     "function": "episodes",
+     "events": 27,
+     "users": 25
+    }
+   ],
+   "rank": 58.2
   },
   {
    "id": "cinejoy",
    "name": "CineJoy",
    "address": "Lenoxlkz/CineJoy-Plugin-",
    "version": "1.0.11",
-   "score": 55.6,
-   "grade": "C",
+   "score": 53.4,
+   "grade": "D",
    "confidence": "alta",
-   "active_users": 288,
-   "users_failing": 78,
-   "fail_rate": 0.3868,
+   "active_users": 306,
+   "users_failing": 91,
+   "fail_rate": 0.4098,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6224,14 +6364,14 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 136,
-     "users": 103
+     "events": 143,
+     "users": 108
     },
     {
      "kind": "network",
      "function": "home",
-     "events": 85,
-     "users": 68
+     "events": 99,
+     "users": 79
     },
     {
      "kind": "network",
@@ -6240,93 +6380,19 @@
      "users": 9
     }
    ],
-   "rank": 60.0
-  },
-  {
-   "id": "frikiseries",
-   "name": "Frikiseries",
-   "address": "stanpx/kino-plugin-frikiseries",
-   "version": "0.1.2",
-   "score": 56.4,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 468,
-   "users_failing": 159,
-   "fail_rate": 0.3912,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 268,
-     "users": 226
-    },
-    {
-     "kind": "network",
-     "function": "home",
-     "events": 158,
-     "users": 134
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 15,
-     "users": 13
-    }
-   ],
-   "rank": 59.3
-  },
-  {
-   "id": "jkanime",
-   "name": "JKAnime",
-   "address": "YumeminHotarunData/Kino-Jkanime",
-   "version": "1.5.6",
-   "score": 55.6,
-   "grade": "C",
-   "confidence": "alta",
-   "active_users": 434,
-   "users_failing": 153,
-   "fail_rate": 0.3969,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 220,
-     "users": 178
-    },
-    {
-     "kind": "thrown",
-     "function": "home",
-     "events": 147,
-     "users": 112
-    },
-    {
-     "kind": "timeout",
-     "function": "episodes",
-     "events": 25,
-     "users": 23
-    }
-   ],
-   "rank": 58.8
+   "rank": 57.9
   },
   {
    "id": "verpelis",
    "name": "VerPelis",
    "address": "xuper-plugin/kino-plugin-verpelis",
    "version": "0.1.13",
-   "score": 43.8,
+   "score": 42.9,
    "grade": "D",
    "confidence": "media",
-   "active_users": 146,
-   "users_failing": 60,
-   "fail_rate": 0.4818,
+   "active_users": 169,
+   "users_failing": 72,
+   "fail_rate": 0.4962,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6335,35 +6401,109 @@
     {
      "kind": "timeout",
      "function": "home",
-     "events": 114,
-     "users": 89
+     "events": 126,
+     "users": 101
     },
     {
      "kind": "network",
      "function": "search",
-     "events": 68,
-     "users": 56
+     "events": 83,
+     "users": 68
     },
     {
      "kind": "load",
      "function": "home",
-     "events": 1,
-     "users": 1
+     "events": 2,
+     "users": 2
     }
    ],
-   "rank": 58.5
+   "rank": 56.5
+  },
+  {
+   "id": "epic-tv",
+   "name": "Epic+ TV",
+   "address": "xuper-plugin/kino-plugin-epic-tv",
+   "version": "0.1.21",
+   "score": 34.8,
+   "grade": "F",
+   "confidence": "media",
+   "active_users": 116,
+   "users_failing": 76,
+   "fail_rate": 0.5655,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "thrown",
+     "function": "resolve",
+     "events": 67,
+     "users": 53
+    },
+    {
+     "kind": "timeout",
+     "function": "resolve",
+     "events": 36,
+     "users": 34
+    },
+    {
+     "kind": "thrown",
+     "function": "liveCategories",
+     "events": 59,
+     "users": 33
+    }
+   ],
+   "rank": 54.8
+  },
+  {
+   "id": "plataformas-catalogo",
+   "name": "Catálogo Plataformas",
+   "address": "mikiosh/kino-plataformas",
+   "version": "0.1.0",
+   "score": 50.7,
+   "grade": "D",
+   "confidence": "alta",
+   "active_users": 536,
+   "users_failing": 214,
+   "fail_rate": 0.4503,
+   "trend": {
+    "direction": "sin_datos",
+    "delta": null
+   },
+   "top_failures": [
+    {
+     "kind": "network",
+     "function": "home",
+     "events": 256,
+     "users": 192
+    },
+    {
+     "kind": "timeout",
+     "function": "home",
+     "events": 131,
+     "users": 109
+    },
+    {
+     "kind": "load",
+     "function": "home",
+     "events": 14,
+     "users": 13
+    }
+   ],
+   "rank": 54.0
   },
   {
    "id": "cine-lgbt-catalogo",
    "name": "Cine LGBT",
    "address": "mikiosh/kino-cine-lgbt",
    "version": "0.1.0",
-   "score": 38.4,
+   "score": 37.7,
    "grade": "D",
    "confidence": "media",
-   "active_users": 97,
-   "users_failing": 44,
-   "fail_rate": 0.5194,
+   "active_users": 111,
+   "users_failing": 52,
+   "fail_rate": 0.533,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6372,14 +6512,14 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 46,
-     "users": 41
+     "events": 57,
+     "users": 48
     },
     {
      "kind": "timeout",
      "function": "home",
-     "events": 5,
-     "users": 4
+     "events": 6,
+     "users": 5
     },
     {
      "kind": "load",
@@ -6388,93 +6528,19 @@
      "users": 4
     }
    ],
-   "rank": 55.8
-  },
-  {
-   "id": "plataformas-catalogo",
-   "name": "Catálogo Plataformas",
-   "address": "mikiosh/kino-plataformas",
-   "version": "0.1.0",
-   "score": 50.0,
-   "grade": "D",
-   "confidence": "alta",
-   "active_users": 491,
-   "users_failing": 199,
-   "fail_rate": 0.4559,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "network",
-     "function": "home",
-     "events": 235,
-     "users": 179
-    },
-    {
-     "kind": "timeout",
-     "function": "home",
-     "events": 114,
-     "users": 94
-    },
-    {
-     "kind": "load",
-     "function": "home",
-     "events": 13,
-     "users": 12
-    }
-   ],
-   "rank": 53.8
-  },
-  {
-   "id": "epic-tv",
-   "name": "Epic+ TV",
-   "address": "xuper-plugin/kino-plugin-epic-tv",
-   "version": "0.1.21",
-   "score": 28.5,
-   "grade": "F",
-   "confidence": "media",
-   "active_users": 100,
-   "users_failing": 72,
-   "fail_rate": 0.626,
-   "trend": {
-    "direction": "sin_datos",
-    "delta": null
-   },
-   "top_failures": [
-    {
-     "kind": "thrown",
-     "function": "resolve",
-     "events": 63,
-     "users": 53
-    },
-    {
-     "kind": "thrown",
-     "function": "liveCategories",
-     "events": 49,
-     "users": 28
-    },
-    {
-     "kind": "timeout",
-     "function": "resolve",
-     "events": 26,
-     "users": 24
-    }
-   ],
-   "rank": 53.6
+   "rank": 53.7
   },
   {
    "id": "kino-deportes",
    "name": "Kino Deportes",
    "address": "b7vzq9my8w-source/kino-plugin-deportes",
    "version": "0.1.12",
-   "score": 45.0,
+   "score": 43.9,
    "grade": "D",
    "confidence": "alta",
-   "active_users": 887,
-   "users_failing": 286,
-   "fail_rate": 0.5175,
+   "active_users": 920,
+   "users_failing": 313,
+   "fail_rate": 0.5294,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6483,35 +6549,35 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 428,
-     "users": 144
+     "events": 473,
+     "users": 157
     },
     {
      "kind": "timeout",
      "function": "home",
-     "events": 148,
-     "users": 108
+     "events": 170,
+     "users": 122
     },
     {
      "kind": "runtime",
      "function": "home",
-     "events": 11,
-     "users": 11
+     "events": 12,
+     "users": 12
     }
    ],
-   "rank": 47.8
+   "rank": 46.6
   },
   {
    "id": "events-from-alangulotv",
    "name": "Eventos de AlAnguloTV",
    "address": "gpibarra/events-from-alangulotv",
    "version": "0.8.3",
-   "score": 40.5,
+   "score": 39.6,
    "grade": "D",
    "confidence": "alta",
-   "active_users": 681,
-   "users_failing": 265,
-   "fail_rate": 0.5586,
+   "active_users": 714,
+   "users_failing": 288,
+   "fail_rate": 0.5682,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6520,35 +6586,35 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 238,
-     "users": 126
+     "events": 268,
+     "users": 139
     },
     {
      "kind": "timeout",
      "function": "home",
-     "events": 115,
-     "users": 84
+     "events": 127,
+     "users": 89
     },
     {
      "kind": "network",
      "function": "liveCategories",
-     "events": 66,
-     "users": 39
+     "events": 75,
+     "users": 41
     }
    ],
-   "rank": 44.6
+   "rank": 43.5
   },
   {
    "id": "torcino-player",
    "name": "Torcino Player",
    "address": "torcino/kino-plugin-torcino-player",
    "version": "1.1.0",
-   "score": 0.7,
+   "score": 1.0,
    "grade": "F",
    "confidence": "media",
-   "active_users": 75,
-   "users_failing": 73,
-   "fail_rate": 0.9742,
+   "active_users": 83,
+   "users_failing": 81,
+   "fail_rate": 0.9683,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6567,19 +6633,19 @@
      "users": 1
     }
    ],
-   "rank": 41.8
+   "rank": 39.5
   },
   {
    "id": "cablevisionhd",
    "name": "CablevisionHD",
    "address": "xuper-plugin/kino-plugin-cablevisionhd",
    "version": "0.5.0",
-   "score": 8.0,
+   "score": 8.5,
    "grade": "F",
    "confidence": "alta",
-   "active_users": 1035,
-   "users_failing": 937,
-   "fail_rate": 0.9039,
+   "active_users": 1092,
+   "users_failing": 983,
+   "fail_rate": 0.8987,
    "trend": {
     "direction": "sin_datos",
     "delta": null
@@ -6588,23 +6654,23 @@
     {
      "kind": "network",
      "function": "home",
-     "events": 4507,
-     "users": 894
+     "events": 5168,
+     "users": 935
     },
     {
      "kind": "network",
      "function": "liveChannels",
-     "events": 688,
-     "users": 133
+     "events": 779,
+     "users": 141
     },
     {
      "kind": "timeout",
      "function": "home",
-     "events": 122,
-     "users": 94
+     "events": 130,
+     "users": 102
     }
    ],
-   "rank": 16.7
+   "rank": 16.8
   }
  ]
 }
