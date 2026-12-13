@@ -3,6 +3,22 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
+## Kino 0.9.97: text streaming in screens and a vault validated at install { #v0997 }
+
+!!! note "Available from Kino 0.9.97"
+    No new `apiVersion`. `stream` is feature-detected with `caps?.includes("stream")`; an older Kino does not draw it, so
+    answer the usual way when it is missing. The vault copy is a Kino change that asks nothing of your plugin.
+
+- **`stream` in a screen's answer.** Kino makes an SSE request, paints the accumulated text into a `Text` (at most every 80 ms, up
+  to 20,000 characters) without calling `screen()`, and when it ends delivers the `done` event with `{ key, text, error?, status? }`.
+  Only in the answer to the person's own tap or submit; one stream per screen; no cookies.
+  [Text streaming](screens.md#stream). The kit validates it and, with `KINO_STREAM_SSE`, simulates it
+  ([Test locally](test-locally.md#stream)).
+- **Vault validated at install.** Kino keeps a 24 h encrypted copy of the secret of every plugin with `vault` approved, read in the
+  background on install or update and renewed by itself. `kino.vault.get()` from a protocol door, a job or a timer answers that
+  copy; someone leaving the group or a rotation shows up within ~24 h on a device not in use.
+  [The validated copy](vault.md#cache).
+
 ## Kino 0.9.96: `apiVersion` 37, image theme as a call and a start position { #v0996 }
 
 !!! note "Available from Kino 0.9.96"

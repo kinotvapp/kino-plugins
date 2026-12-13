@@ -84,6 +84,7 @@ cambia la ruta.
 | `config` | tus ajustes a escribir, como máximo 32 claves ([bind y config](screen-forms.md#bind-and-config)) | se conserva | se conserva | se conserva |
 | `ui` | operaciones locales (como máximo 8); un `open` espera al árbol que pide la respuesta | se descarta | se conserva, sin `open` ni `focus` | se conserva |
 | `share` | `{ key }`, apiVersion 17: ese nodo como imagen en la hoja de compartir del sistema ([Compartir una imagen](#share)); solo la respuesta al toque o envío de la persona | se descarta | se descarta | se descarta |
+| `stream` | texto que llega por partes, Kino 0.9.97 (`caps` con `"stream"`): `{ key, request, format: "sse", pick, done, timeoutMs? }` ([Streaming de texto](screens.md#stream)); solo la respuesta al toque o envío de la persona | se descarta | se descarta | se descarta |
 | `enableJob` | un id de tarea, apiVersion 17: enciende la fila propia de Kino de esa tarea ([Las filas de Kino en Ajustes](jobs-and-shared.md#jobs-rows)), solo después del toque de la persona; ninguna respuesta la apaga | se descarta | se descarta | se descarta |
 
 ### Compartir una imagen (`share`) { #share }
@@ -456,6 +457,10 @@ Kino más nuevo con `kino.screen.names.includes("DataTable")`, y las imágenes h
 | `gridColumns` | 12 | columnas de la fila de doce columnas |
 | `maxGoRouteChars` | 64 | caracteres del `route` de un `go.screen` |
 | `maxGoArgsBytes` | 4.096 (4 KB) | bytes de los `args` de un `go.screen`, como JSON |
+| `streamMaxChars` | 20.000 | caracteres del texto de un [`stream`](screens.md#stream) (pasado, `too_large`) |
+| `streamPublishMs` | 80 | ms mínimos entre dos pintados del texto de un `stream` |
+| `streamTimeoutMs` | 60.000 | `timeoutMs` por defecto de un `stream` |
+| `streamMinTimeoutMs` / `streamMaxTimeoutMs` | 5.000 / 120.000 | el rango de `timeoutMs` de un `stream` |
 
 ## Panel del reproductor { #player-panel }
 

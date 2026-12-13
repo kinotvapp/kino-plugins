@@ -472,13 +472,83 @@ Todos los campos son opcionales; `null` significa nada que hacer.
 | `close` | `true` cierra la pantalla. |
 | `config` | Tus ajustes para escribir ([Ajustes dentro de una pantalla](#settings-in-screen)). |
 | `enableJob` | Un id de tarea (apiVersion 17): enciende la fila propia de Kino de esa tarea, solo después del toque de la persona; véase [Las filas de Kino en Ajustes](jobs-and-shared.md#jobs-rows). |
+| `stream` | Texto que llega por partes (Kino 0.9.97, `caps` con `"stream"`): Kino hace la petición SSE y pinta el texto en un `Text`; al terminar manda el evento `done`. Solo después del toque o envío de la persona; véase [Streaming de texto](#stream). |
 | `share` | `{ key }` (apiVersion 17): Kino dibuja ese nodo como una imagen de 1080×1350, con su propia línea que nombra a tu plugin, y abre la hoja de compartir del sistema ([Compartir una imagen](screen-reference.md#share)). Solo después del toque o envío de la propia persona; una TV lo rechaza, con registro, así que oculta el botón según `device`. |
 
 Algunas respuestas no vienen de un toque de la persona, así que conservan menos: la respuesta al `open` reservado pierde su
 `go` (salvo `go.screen`), así que abrir una pantalla nunca reproduce ni abre nada por sí solo; la de un
 [temporizador](#timers) conserva solo `state`, `toast`, `close` y `config`; la de cargar más nunca cambia la ruta; la de
-un `onClose` de una ventana emergente no conserva ventanas emergentes, `focus`, `go`, `route`, `share` ni `enableJob`. Los campos descartados
+un `onClose` de una ventana emergente no conserva ventanas emergentes, `focus`, `go`, `route`, `share`, `stream` ni `enableJob`. Los campos descartados
 quedan en el registro.
+
+## Streaming de texto: `stream` { #stream }
+
+!!! note "Disponible desde Kino 0.9.97, aditivo"
+    No hay `apiVersion` nueva. Detecta con `caps?.includes("stream")` y, si falta, responde de la forma de siempre
+    (la respuesta completa de una vez), como con [`immersive`](screen-immersive.md#insets-caps).
+
+Una respuesta puede traer `stream`: Kino hace la petición, lee la respuesta como SSE y va pintando el texto acumulado en un
+`Text` de tu árbol, **sin llamar a `screen()` ni a tu plugin por cada trozo**. Al terminar te manda un evento con el texto
+completo.
+
+```js
+{ state, stream: {
+  key: "reply",                                              // la key de un Text del árbol
+  request: { url, method: "POST", headers, body },           // como kino.fetch (body es un string)
+  format: "sse",                                             // el único valor
+  pick: "data.content",                                      // ruta con puntos dentro del JSON de cada línea data:
+  done: "streamDone",                                        // el evento que recibes al terminar
+  timeoutMs: 60000                                           // opcional, de 5.000 a 120.000
+} }
+```
+
+| Regla | Detalle |
+| --- | --- |
+| Cuándo cuenta | Solo en la respuesta a un toque o envío de la propia persona. En un tic, `open`, cargar más, `change` u `onClose` se descarta (queda en el registro). |
+| Uno a la vez | Un stream por pantalla. Uno nuevo corta el anterior, que entrega `done` con `error: "cancelled"` y el texto parcial. |
+| Cerrar la pantalla | Cerrarla (o reiniciarla con `go.screen`) corta el stream **sin entregar nada**. |
+| La petición | Las reglas de hosts y https de [`kino.fetch`](kino-api.md#fetch), pero **sin cookies** y sin la pregunta de host no declarado: un host no declarado termina en `done` con `error: "bad_request"`. |
+| Secretos sellados | Una petición con un marcador de secreto sellado termina con `error: "sealed"`. |
+| La respuesta | Si no es 2xx o no es `text/event-stream`, termina con `error: "http"` y el `status`. |
+| `pick` | Una ruta con puntos dentro del JSON de cada línea `data:` (`data.content`, `choices.0.delta.content`). Un string se suma al texto; una línea que no es JSON o sin valor se ignora; `[DONE]` termina. |
+| Pintado | El texto acumulado se pinta en el `Text` con esa `key` como mucho cada 80 ms. Mientras corre, vive en `state.ui.stream.<key>`. |
+| Tamaño y tiempo | Máximo 20.000 caracteres (`too_large`); `timeoutMs` 60.000 por defecto, de 5.000 a 120.000 (`timeout`). |
+
+El evento `done` llega **como un toque de la persona**, con `value` y `arg` iguales a `{ key, text, error?, status? }`. `error`
+es uno de `http`, `timeout`, `network`, `cancelled`, `sealed`, `too_large` o `bad_request`. Al entregarlo, Kino borra
+`state.ui.stream.<key>`: guarda tú el texto en tu `state`.
+
+Un chat: el envío arranca el stream y `done` guarda la respuesta. Sin `"stream"` en `caps`, el mismo envío responde de una vez.
+
+```js
+async screenEvent(event, ctx) {
+  const st = ctx.state || {};
+  if (event.name === "send") {
+    const q = (st.inputs?.q || "").trim();
+    if (!q) return null;
+    const messages = [...(st.messages || []), { role: "user", text: q }];
+    const body = JSON.stringify({ messages: messages.map(m => ({ role: m.role, content: m.text })) });
+    const request = { url: "https://api.example.com/chatStream", method: "POST",
+      headers: { "content-type": "application/json" }, body };
+    if (ctx.caps?.includes("stream"))
+      return { state: { messages, inputs: { q: "" }, busy: true },
+        stream: { key: "reply", request, format: "sse", pick: "data.content", done: "streamDone" } };
+    // Sin stream: la respuesta completa de una vez.
+    const r = await kino.fetch(request.url, { method: "POST", headers: request.headers, body });
+    const text = JSON.parse(r.body).data.content;
+    return { state: { messages: [...messages, { role: "assistant", text }], inputs: { q: "" } } };
+  }
+  if (event.name === "streamDone") {
+    const { text, error } = event.value;       // value y arg son lo mismo
+    return { state: { busy: false,
+      messages: [...(st.messages || []), { role: "assistant", text: text || "(sin respuesta)", ...(error ? { error } : {}) }] } };
+  }
+  return null;
+}
+```
+
+En `screen`, un `Text` con `key: "reply"` visible mientras `busy` es verdadero muestra el texto que va llegando; al llegar `done`
+pasa a la lista de mensajes.
 
 ## Ventanas emergentes, avisos y banners { #popups }
 
@@ -850,6 +920,7 @@ extras a los que la persona también puede llegar de otra forma.
 | Diseño | `flex` de 1 a 12; `columns` de 1 a 8; la fila de doce columnas: 12 columnas |
 | Patrones (formularios) | un patrón de máximo 200 caracteres, una cuenta de máximo 1.000, 500 pasos con las cuentas expandidas (y 20.000 unidades de trabajo para leerlo); un envío corre máximo 16 patrones y 4.000.000 de pasos del motor (pasado cualquiera, el resto pasa) |
 | Temporizadores (`every`) | 3 por pantalla, cada 1.000 ms a 86.400.000 ms (un día); 3 fallas seguidas apagan uno; el `config` de un tic escribe un ajuste máximo una vez cada 60 s |
+| `stream` | máximo 20.000 caracteres, un stream por pantalla, `timeoutMs` de 5.000 a 120.000 (60.000 por defecto), pintado cada 80 ms como mucho ([Streaming de texto](#stream)) |
 | Avisos | se muestran de 2.000 a 8.000 ms (por defecto 3.500) |
 | `QrImage` | `value` de 1 a 1.000 caracteres |
 | `NumberStepper` | máximo 6 decimales; números de máximo 1.000.000.000.000.000 hacia cualquier lado |

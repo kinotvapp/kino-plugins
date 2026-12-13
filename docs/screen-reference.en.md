@@ -79,6 +79,7 @@ its `go` (except `go.screen`), a load-more's never changes the route.
 | `config` | your settings to write, at most 32 keys ([bind and config](screen-forms.md#bind-and-config)) | kept | kept | kept |
 | `ui` | local operations (at most 8); an `open` waits for the tree the answer asks for | dropped | kept, without `open` and `focus` | kept |
 | `share` | `{ key }`, apiVersion 17: that node as an image in the system share sheet ([Sharing an image](#share)); only the answer to the person's tap or submit | dropped | dropped | dropped |
+| `stream` | text that arrives in pieces, Kino 0.9.97 (`caps` with `"stream"`): `{ key, request, format: "sse", pick, done, timeoutMs? }` ([Text streaming](screens.md#stream)); only the answer to the person's own tap or submit | dropped | dropped | dropped |
 | `enableJob` | a job id, apiVersion 17: turns on Kino's own row of that job ([Kino's rows in Ajustes](jobs-and-shared.md#jobs-rows)), only after the person's tap; no answer turns it off | dropped | dropped | dropped |
 
 ### Sharing an image (`share`) { #share }
@@ -434,6 +435,10 @@ inputs. Feature-detect a widget a newer Kino adds with `kino.screen.names.includ
 | `gridColumns` | 12 | columns of the twelve-column row |
 | `maxGoRouteChars` | 64 | characters of a `go.screen` `route` |
 | `maxGoArgsBytes` | 4,096 (4 KB) | bytes of `go.screen` `args`, as JSON |
+| `streamMaxChars` | 20,000 | characters of a [`stream`](screens.md#stream)'s text (past it, `too_large`) |
+| `streamPublishMs` | 80 | minimum ms between two paints of a `stream`'s text |
+| `streamTimeoutMs` | 60,000 | default `timeoutMs` of a `stream` |
+| `streamMinTimeoutMs` / `streamMaxTimeoutMs` | 5,000 / 120,000 | the range of a `stream`'s `timeoutMs` |
 
 ## Player panel { #player-panel }
 

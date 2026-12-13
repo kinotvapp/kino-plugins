@@ -449,12 +449,81 @@ Every field is optional; `null` means nothing to do.
 | `close` | `true` closes the screen. |
 | `config` | Your settings to write ([Settings inside a screen](#settings-in-screen)). |
 | `enableJob` | A job id (apiVersion 17): turns on Kino's own row of that job, only after the person's tap, see [Kino's rows in Ajustes](jobs-and-shared.md#jobs-rows). |
+| `stream` | Text that arrives in pieces (Kino 0.9.97, `caps` with `"stream"`): Kino makes the SSE request and paints the text into a `Text`; when it ends it sends the `done` event. Only after the person's own tap or submit; see [Text streaming](#stream). |
 | `share` | `{ key }` (apiVersion 17): Kino draws that node as a 1080×1350 image, with its own line naming your plugin, and opens the system share sheet ([Sharing an image](screen-reference.md#share)). Only after the person's own tap or submit; a TV refuses it, logged, so hide the button by `device`. |
 
 Some answers are not the person's, so they keep less: the answer to the reserved `open` drops its `go` (except
 `go.screen`), so opening a screen never plays or pushes anything by itself; a [timer's](#timers) keeps only `state`,
 `toast`, `close` and `config`; a load-more's never changes the route; a pop-up's `onClose` keeps no pop-up, `focus`, `go`,
-`route`, `share` or `enableJob`. Dropped fields are logged.
+`route`, `share`, `stream` or `enableJob`. Dropped fields are logged.
+
+## Text streaming: `stream` { #stream }
+
+!!! note "Available from Kino 0.9.97, additive"
+    No new `apiVersion`. Feature-detect with `caps?.includes("stream")` and, if it is missing, answer the usual way
+    (the whole reply at once), as with [`immersive`](screen-immersive.md#insets-caps).
+
+An answer can carry `stream`: Kino makes the request, reads the response as SSE and paints the accumulated text into a `Text`
+of your tree, **without calling `screen()` or your plugin for each chunk**. When it ends it sends you an event with the full text.
+
+```js
+{ state, stream: {
+  key: "reply",                                              // the key of a Text in the tree
+  request: { url, method: "POST", headers, body },           // like kino.fetch (body is a string)
+  format: "sse",                                             // the only value
+  pick: "data.content",                                      // dotted path inside the JSON of each data: line
+  done: "streamDone",                                        // the event you get when it ends
+  timeoutMs: 60000                                           // optional, 5,000 to 120,000
+} }
+```
+
+| Rule | Detail |
+| --- | --- |
+| When it counts | Only in the answer to the person's own tap or submit. From a tick, `open`, a load-more, a `change` or an `onClose` it is dropped (logged). |
+| One at a time | One stream per screen. A new one cuts the old one, which delivers `done` with `error: "cancelled"` and the partial text. |
+| Closing the screen | Closing it (or restarting it with `go.screen`) cuts the stream **and delivers nothing**. |
+| The request | The host and https rules of [`kino.fetch`](kino-api.md#fetch), but **no cookies** and no undeclared-host prompt: an undeclared host ends in `done` with `error: "bad_request"`. |
+| Sealed secrets | A request carrying a sealed-secret marker ends with `error: "sealed"`. |
+| The response | A non-2xx response, or one that is not `text/event-stream`, ends with `error: "http"` and the `status`. |
+| `pick` | A dotted path inside the JSON of each `data:` line (`data.content`, `choices.0.delta.content`). A string is appended to the text; a line that is not JSON or has no value is ignored; `[DONE]` ends it. |
+| Painting | The accumulated text is painted into the `Text` with that `key` at most every 80 ms. While it runs, it lives in `state.ui.stream.<key>`. |
+| Size and time | At most 20,000 characters (`too_large`); `timeoutMs` 60,000 by default, 5,000 to 120,000 (`timeout`). |
+
+The `done` event arrives **as a tap by the person**, with `value` and `arg` equal to `{ key, text, error?, status? }`. `error` is
+one of `http`, `timeout`, `network`, `cancelled`, `sealed`, `too_large` or `bad_request`. When it is delivered, Kino clears
+`state.ui.stream.<key>`: keep the text in your own `state`.
+
+A chat: the submit starts the stream and `done` stores the reply. Without `"stream"` in `caps`, the same submit answers at once.
+
+```js
+async screenEvent(event, ctx) {
+  const st = ctx.state || {};
+  if (event.name === "send") {
+    const q = (st.inputs?.q || "").trim();
+    if (!q) return null;
+    const messages = [...(st.messages || []), { role: "user", text: q }];
+    const body = JSON.stringify({ messages: messages.map(m => ({ role: m.role, content: m.text })) });
+    const request = { url: "https://api.example.com/chatStream", method: "POST",
+      headers: { "content-type": "application/json" }, body };
+    if (ctx.caps?.includes("stream"))
+      return { state: { messages, inputs: { q: "" }, busy: true },
+        stream: { key: "reply", request, format: "sse", pick: "data.content", done: "streamDone" } };
+    // No stream: the whole reply at once.
+    const r = await kino.fetch(request.url, { method: "POST", headers: request.headers, body });
+    const text = JSON.parse(r.body).data.content;
+    return { state: { messages: [...messages, { role: "assistant", text }], inputs: { q: "" } } };
+  }
+  if (event.name === "streamDone") {
+    const { text, error } = event.value;       // value and arg are the same
+    return { state: { busy: false,
+      messages: [...(st.messages || []), { role: "assistant", text: text || "(no reply)", ...(error ? { error } : {}) }] } };
+  }
+  return null;
+}
+```
+
+In `screen`, a `Text` with `key: "reply"` shown while `busy` is true displays the text as it arrives; when `done` arrives it
+moves into the message list.
 
 ## Pop-ups, toasts and banners { #popups }
 
@@ -789,6 +858,7 @@ person can also reach another way.
 | Layout | `flex` 1 to 12; `columns` 1 to 8; the twelve-column row: 12 columns |
 | Patterns (forms) | a pattern at most 200 characters, a count at most 1,000, 500 steps once counts are expanded (and 20,000 units of work to read it); one submit runs at most 16 patterns and 4,000,000 matcher steps (past either, the rest pass) |
 | Timers (`every`) | 3 per screen, every 1,000 ms to 86,400,000 ms (a day); 3 failures in a row switch one off; a tick's `config` writes a setting at most once every 60 s |
+| `stream` | at most 20,000 characters, one stream per screen, `timeoutMs` 5,000 to 120,000 (60,000 by default), painted at most every 80 ms ([Text streaming](#stream)) |
 | Toasts | shown 2,000 to 8,000 ms (default 3,500) |
 | `QrImage` | `value` 1 to 1,000 characters |
 | `NumberStepper` | 6 decimals at most; numbers at most 1,000,000,000,000,000 either way |

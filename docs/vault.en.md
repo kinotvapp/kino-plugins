@@ -34,15 +34,36 @@ started, so there is nothing extra to approve. Your plugin does not declare the 
 
 ## When, and the errors { #errors }
 
-Only inside a call the person started from `screen`, `screenEvent` or `panelAction` (never a timer tick, a job, Home or
-search), 6 a minute. It rejects with:
+6 a minute. What `get()` answers depends on where you call it from ([the validated copy](#cache)):
+
+| Where you call from | What `get()` does |
+| --- | --- |
+| A call the person started (`screen`, `screenEvent` or `panelAction`) | Reads **live** and renews the copy. If the live read fails on the network or the service and a current copy exists, it answers the copy. |
+| A protocol door, a job or a timer | Answers the **current copy**. With no current copy it rejects with `permission_denied`, as before. |
+
+It rejects with:
 
 - `permission_denied` — not approved, or the call isn't an allowed one.
 - `not_member` — the person isn't in the Kino group, or the copy's scope doesn't match.
 - `not_found` — no secret is registered for your plugin yet.
 - `rate_limited` / `unavailable` / `not_available` — transient (no Telegram validation on this device, or the vault couldn't be reached).
 
-**Cache the secret yourself** (in `kino.storage`, ~1 h): each `get()` is a server round trip plus a live membership check.
+**Cache the secret yourself** (in `kino.storage`, ~1 h): each live `get()` is a server round trip plus a membership check.
+
+## The copy validated at install { #cache }
+
+!!! note "Available from Kino 0.9.97"
+    This is a Kino change, not a contract one: your plugin declares nothing new.
+
+Kino keeps an **encrypted copy** (with the device's Keystore) of the secret of every plugin with `vault` approved. It lasts **24 h**.
+
+- **On install or update** Kino reads the secret in the background: installing is the person's action, so the read counts as theirs.
+- **It renews itself.** Kino's background work (every 3 h) and opening or returning to Kino renew the copies older than 12 h.
+  With a network, the copy never expires.
+- **It is deleted** by a live `not_member` or `not_found`, and when the plugin is uninstalled.
+
+For plugin authors: someone leaving the group, or a rotation of the secret, shows up **within ~24 h** on a device that is not
+used (where nothing renews the copy); on one in use, on the person's next call.
 
 ## A real‑life example { #example }
 

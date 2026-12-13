@@ -3,6 +3,22 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 0.9.97: streaming de texto en pantallas y bóveda validada al instalar { #v0997 }
+
+!!! note "Disponible desde Kino 0.9.97"
+    Sin `apiVersion` nueva. El `stream` se detecta con `caps?.includes("stream")`; un Kino anterior no lo dibuja, así que
+    responde de la forma de siempre cuando falte. La copia de la bóveda es un cambio de Kino que no pide nada a tu plugin.
+
+- **`stream` en la respuesta de una pantalla.** Kino hace una petición SSE, pinta el texto acumulado en un `Text` (como mucho cada
+  80 ms, hasta 20.000 caracteres) sin llamar a `screen()`, y al terminar entrega el evento `done` con `{ key, text, error?, status? }`.
+  Solo en la respuesta a un toque o envío de la persona; un stream por pantalla; sin cookies.
+  [Streaming de texto](screens.md#stream). El kit lo valida y, con `KINO_STREAM_SSE`, lo simula
+  ([Probar en local](test-locally.md#stream)).
+- **Bóveda validada al instalar.** Kino guarda una copia cifrada de 24 h del secreto de cada plugin con `vault` aprobado, leída en
+  segundo plano al instalar o actualizar y renovada sola. `kino.vault.get()` desde una puerta del protocolo, un trabajo o un
+  temporizador responde esa copia; la salida del grupo o una rotación se notan en hasta ~24 h en un aparato sin uso.
+  [La copia validada](vault.md#cache).
+
 ## Kino 0.9.96: `apiVersion` 37, tema desde una imagen como llamada y posición de inicio { #v0996 }
 
 !!! note "Disponible desde Kino 0.9.96"

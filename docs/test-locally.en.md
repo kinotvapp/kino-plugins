@@ -412,6 +412,13 @@ node sdk/validate.mjs <folder>              # notes what "resolveAhead": true an
   `enhancements` key the kit applied.
 - `clockLive` is not modelled yet: `resolve` checks the plain `url` ([Live by clock](live-channels.md#clock-live-older)).
 
+## Text streaming (Kino 0.9.97) { #stream }
+
+`node sdk/run.mjs <folder> screenEvent <name> --trigger tap` validates the answer's `stream` field with Kino's rules (`key`,
+`request`, `format`, `pick`, `done`, `timeoutMs`) and prints what it would do. With `caps` that includes `"stream"`
+(`--context '{"caps":["stream"]}'`) and the environment variable `KINO_STREAM_SSE=<SSE text>`, it simulates the stream with that
+text and delivers the `done` event. [Text streaming](screens.md#stream).
+
 ## What the Node kit does not reproduce { #differences }
 
 Kino is the authority; the kit only approximates it so

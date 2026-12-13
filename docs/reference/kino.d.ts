@@ -1307,12 +1307,17 @@ interface KinoProtocolEventArg { alias: string; stream: string; items: unknown[]
  * A screen's timer: Kino sends `screenEvent { name: event }` every `ms` milliseconds (at least 1000: a shorter one is raised,
  * at most a day) while the screen is open, shown and the app in front (a pop-up does not stop it; the background does). At
  * most 3 timers per screen (the manifest's and the root's together). The next wait starts once a tick and the render it
- * asked for are done (twice what that took when longer); a tick never runs beside or ahead of the person's events. A timer
+ * asked for are done (twice what that took when longer, unless the timer is `steady`: then a quarter of it, never less than `ms`); a tick never runs beside or ahead of the person's events. A timer
  * whose ticks fail or time out 3 times in a row is switched off for that opening (logged). Timer calls never count toward
  * the plugin's "No responde". A tick's answer keeps only `state`, `toast`, `close` and `config` (its pop-ups, `focus`, `go`
  * and `route` are dropped), and its `config` writes each setting at most once a minute.
  */
-interface KinoScreenTimer { ms: number; event: string }
+interface KinoScreenTimer {
+  ms: number;
+  event: string;
+  /** Kino 0.9.97 (additive; send it only when `caps.includes("steadyTimers")`): after a slow tick the timer rests max(`ms`, took / 4) instead of twice what the tick took. For a plugin that works through a backlog in slices. Anything but `true` is not steady. */
+  steady?: boolean;
+}
 
 /** What a banner or a toast is about: Kino paints it with its own colour and icon for that role. */
 type KinoScreenRole = "info" | "warning" | "error" | "success";
@@ -2247,6 +2252,28 @@ interface KinoScreenDialog {
  * What `screenEvent` answers; every field optional, `null` means nothing to do. `state` is a patch merged key by key
  * (`null` removes a key; at most 64 KB) after which Kino calls `screen` again; `route` goes to another screen of this plugin.
  */
+/** An answer's `stream`. */
+interface KinoScreenStream {
+  /** The `key` of the Text that shows the growing text. */
+  key: string;
+  request: { url: string; method?: "GET" | "POST"; headers?: Record<string, string>; body?: string };
+  format: "sse";
+  /** Path with dots to the string in each data JSON, e.g. `"choices.0.delta.content"`. */
+  pick: string;
+  /** The event Kino sends when the stream ends. */
+  done: string;
+  /** Default 60000, from 5000 to 120000. */
+  timeoutMs?: number;
+}
+
+/** The `value` and `arg` of the `done` event of a `stream`. */
+interface KinoScreenStreamDone {
+  key: string;
+  text: string;
+  error?: "http" | "timeout" | "network" | "cancelled" | "sealed" | "too_large" | "bad_request";
+  status?: number;
+}
+
 interface KinoScreenAnswer {
   state?: Record<string, unknown> | null;
   /** One pop-up at a time: with more than one of dialog, sheet and menu, the dialog wins, then the sheet. */
@@ -2281,6 +2308,10 @@ interface KinoScreenAnswer {
    * tells them where to turn it on. Ask first with a line that says what runs; read `kino.jobOn` to know whether to ask.
    */
   enableJob?: string | null;
+  /**
+   * Additive (feature-detect with `caps.includes("stream")`): Kino makes the request with `kino.fetch`'s rules, reads its SSE and adds the string at `pick` of each `data:` JSON to the Text with that `key`, painted live (at most every 80 ms, 20000 characters). Ends with the event `done`, as `value` and `arg`: `KinoScreenStreamDone`. Only in the answer to the person's own tap or submit; dropped, logged, from `open`, a tick, a load-more, a change and inside a panel. A new stream cancels the old one (`done` with `error: "cancelled"`); closing the screen cancels and delivers nothing.
+   */
+  stream?: KinoScreenStream | null;
   /**
    * The plugin's own settings to write, by key, through Kino's settings (the same store and sync as its settings screen;
    * written before the `screen` call the answer asks for, so `kino.config` reads the new value). Only keys the manifest
@@ -2328,14 +2359,14 @@ type KinoScreenFn = (arg: {
   installed: KinoScreenInstalled;
   /** apiVersion 35 (Kino 0.9.94, additive): the safe area in whole dp a screen drawn edge to edge keeps clear of (the status bar, the notch, the gesture bar); all 0 on a TV. Missing on an older Kino. A change calls `screen` again. */
   insets?: KinoScreenInsets;
-  /** apiVersion 35 (Kino 0.9.94, additive): what this Kino draws, `"immersive"` (the root Scaffold's `immersive`) `"focusDetails"` (`focusData`/`focusSlot`), `"searchHere"` (`go.search` with an empty `q`), `"focusLogo"` (`focusData.logo` / `focusSlot: "logo"`), in that order; missing on an older Kino, so feature-detect with `caps?.includes("immersive")`. */
+  /** apiVersion 35 (Kino 0.9.94, additive): what this Kino draws, `"immersive"` (the root Scaffold's `immersive`) `"focusDetails"` (`focusData`/`focusSlot`), `"searchHere"` (`go.search` with an empty `q`), `"focusLogo"` (`focusData.logo` / `focusSlot: "logo"`), `"steadyTimers"` (a timer's `steady`, Kino 0.9.97), `"stream"` (an answer's `stream`), in that order; missing on an older Kino, so feature-detect with `caps?.includes("immersive")`. */
   caps?: KinoScreenCap[];
 }) => Promise<KinoScreenRoot>;
 
 /** apiVersion 35: the safe area in whole dp, 0 on a TV (the screen context's `insets`). */
 type KinoScreenInsets = { top: number; bottom: number; left: number; right: number };
 /** apiVersion 35: what this Kino draws (the screen context's `caps`). */
-type KinoScreenCap = "immersive" | "focusDetails" | "searchHere" | "focusLogo";
+type KinoScreenCap = "immersive" | "focusDetails" | "searchHere" | "focusLogo" | "steadyTimers" | "stream";
 
 /**
  * apiVersion 14, capability "schedule" (Task 8q): what `job(ctx)` receives. `id` is the manifest job's id; `reason` is
@@ -4642,6 +4673,41 @@ declare namespace kino {
      *   await kino.catalog.clear(); // then upsert everything again
      */
     function clear(): Promise<void>;
+    /**
+     * Kino 0.9.97 (additive, no apiVersion; feature-detect with `typeof kino.catalog.importFile === "function"`): Kino itself
+     * downloads a catalog file (`url`, through the same host, cookie and sealed-secret rules as `kino.fetch`; at most 32 MiB; 16 MiB when `decrypt` is set),
+     * checks its `sha256`, decrypts it (`decrypt`: AES-256-GCM, the tag is the last 16 bytes; `key` is a `kino.secret()` marker or
+     * a literal, the sealed key never reaches your code), inflates it (`gzip`, at most 64 MiB) and writes it into your catalog in
+     * ONE transaction (all or nothing). Returns at once; poll `importStatus`. One import at a time per plugin (`busy`).
+     *
+     * File format v1 (UTF-8 JSON): `{ "v": 1, "upsert": [{ id, title, sort, data }], "remove": [ids], "summary": any }`. `upsert`
+     * items follow `upsert`'s rules; `remove` ids are removed before the upserts; `summary` (any JSON, at most 256 KiB) comes
+     * back in `result.summary`. Unknown top-level keys are ignored; `v` other than 1 fails `bad_format`.
+     * Example:
+     *   const { job } = await kino.catalog.importFile({ url, sha256, gzip: true, decrypt: { alg: "aes-256-gcm", key: kino.secret("catalogKey"), iv } });
+     */
+    function importFile(options: {
+      url: string;
+      sha256: string;
+      decrypt?: { alg: "aes-256-gcm"; key: string; keyEncoding?: "hex" | "base64"; iv: string; ivEncoding?: "hex" | "base64" };
+      gzip?: boolean;
+    }): Promise<{ job: string }>;
+    /**
+     * The state of an import started by `importFile`. It resolves with the status of a known job, a failed one too (`state: "failed"`
+     * and `error`); an unknown or expired job (a finished one is kept 10 minutes) rejects with `not_found`.
+     * Failure codes: `busy`, `network`, `bad_hash`, `decrypt_failed`, `bad_format`, `limit`, `no_space`, `too_large`,
+     * `not_found`, `cancelled` (`clear()`, an update or the uninstall stopped it), `unavailable`.
+     * Example:
+     *   const s = await kino.catalog.importStatus(job);
+     *   if (s.state === "done") apply(s.result.summary);
+     */
+    function importStatus(job: string): Promise<{
+      state: "running" | "done" | "failed";
+      phase?: "download" | "verify" | "decrypt" | "inflate" | "write";
+      bytes?: number;
+      result?: { upserted: number; removed: number; summary: unknown };
+      error?: { code: string; message: string };
+    }>;
     /**
      * How many items the catalog holds.
      * @example

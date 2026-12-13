@@ -102,9 +102,10 @@ Respuesta **`200`**: `{ "secret": <tu JSON> }` —exactamente lo que guardaste e
 
 ## 3. Cuándo se puede leer, y el cupo { #limits }
 
-- **Solo en una llamada que la persona inició** (lo que abre una `screen`, un `screenEvent` o un `panelAction`), porque
-  `kino.identity` solo responde ahí. Nunca desde un temporizador, Inicio, la búsqueda, reproducir o un trabajo en segundo
-  plano. Mira [Cuándo se puede llamar](identity.md#when).
+- **La lectura en vivo, solo en una llamada que la persona inició** (lo que abre una `screen`, un `screenEvent` o un
+  `panelAction`), porque `kino.identity` solo responde ahí. Desde una puerta del protocolo, un trabajo o un temporizador,
+  `kino.vault.get()` responde la **copia cifrada de 24 h** que Kino validó al instalar y renueva solo (si no hay copia
+  vigente, `permission_denied`). Mira [La copia validada](vault.md#cache) y [Cuándo se puede llamar](identity.md#when).
 - **120 lecturas por hora por persona.** Más, y la bóveda responde `429`. Cada lectura gasta un desafío y un hit de cupo, así
   que **cachea** (en el ejemplo, `kino.storage` con TTL de ~1 h) y lee una vez por sesión, no en cada petición.
 - Ten siempre una salida si falla: la persona puede apagar la identidad cuando quiera, o no ser miembro. **No dejes un
@@ -113,7 +114,8 @@ Respuesta **`200`**: `{ "secret": <tu JSON> }` —exactamente lo que guardaste e
 ## 4. Rotación { #rotation }
 
 El secreto se guarda con un *upsert*: cuando lo editas en el panel, **la próxima lectura devuelve el valor nuevo** (del lado
-del servidor es inmediato; del lado del plugin, lo acota tu caché). Rotar es solo editar el panel. Es la palanca anti-copia
+del servidor es inmediato; del lado del plugin, lo acota tu caché y, en un aparato sin uso,
+la copia de 24 h de Kino). Rotar es solo editar el panel. Es la palanca anti-copia
 más fuerte: si rotas el valor, cualquier copia que lo haya quemado queda vieja.
 
 ## 5. Qué protege y qué no { #trust }

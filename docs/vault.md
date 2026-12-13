@@ -35,15 +35,37 @@ el host de la bóveda: la petición la hace Kino, no vos.
 
 ## Cuándo y los errores { #errors }
 
-Solo dentro de una llamada que la persona inició desde `screen`, `screenEvent` o `panelAction` (nunca un tick de temporizador,
-un trabajo, Inicio ni la búsqueda), 6 por minuto. Rechaza con:
+6 por minuto. Qué responde `get()` depende de desde dónde lo llames ([la copia validada](#cache)):
+
+| Desde dónde llamas | Qué hace `get()` |
+| --- | --- |
+| Una llamada que la persona inició (`screen`, `screenEvent` o `panelAction`) | Lee **en vivo** y renueva la copia. Si la lectura en vivo falla por red o por el servicio y hay una copia vigente, responde la copia. |
+| Una puerta del protocolo, un trabajo (`job`) o un temporizador | Responde la **copia vigente**. Sin copia vigente, rechaza con `permission_denied`, como antes. |
+
+Rechaza con:
 
 - `permission_denied` — no aprobado, o la llamada no es de las permitidas.
 - `not_member` — la persona no está en el grupo de Kino, o el ámbito de la copia no coincide.
 - `not_found` — todavía no hay un secreto registrado para tu plugin.
 - `rate_limited` / `unavailable` / `not_available` — transitorio (sin validación de Telegram en el dispositivo, o no se pudo contactar la bóveda).
 
-**Cachea el secreto vos mismo** (en `kino.storage`, ~1 h): cada `get()` es un viaje al servidor más un chequeo de membresía en vivo.
+**Cachea el secreto tú mismo** (en `kino.storage`, ~1 h): cada `get()` en vivo es un viaje al servidor más un chequeo de membresía.
+
+## La copia validada al instalar { #cache }
+
+!!! note "Disponible desde Kino 0.9.97"
+    Es un cambio de Kino, no del contrato: tu plugin no declara nada nuevo.
+
+Kino guarda una **copia cifrada** (con el Keystore del aparato) del secreto de cada plugin con `vault` aprobado. Vale **24 h**.
+
+- **Al instalar o actualizar** el plugin, Kino lee el secreto en segundo plano: instalar es una acción de la persona, así que
+  la lectura cuenta como suya.
+- **Se renueva sola.** El trabajo de fondo de Kino (cada 3 h) y abrir o volver a Kino renuevan las copias con más de 12 h. Con
+  red, la copia nunca vence.
+- **Se borra** con un `not_member` o un `not_found` en vivo, y al desinstalar el plugin.
+
+Para quien escribe un plugin: que la persona salga del grupo, o una rotación del secreto, se nota **en hasta ~24 h** en un
+aparato que no se usa (donde nada renueva la copia); en uno con uso, en la siguiente llamada de la persona.
 
 ## Ejemplo de la vida real { #example }
 

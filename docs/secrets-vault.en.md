@@ -103,9 +103,10 @@ Response **`200`**: `{ "secret": <your JSON> }` —exactly what you stored in th
 
 ## 3. When you can read it, and the quota { #limits }
 
-- **Only inside a call the person started** (what a `screen`, a `screenEvent` or a `panelAction` runs), because
-  `kino.identity` only answers there. Never from a timer, Home, search, play or a background job. See
-  [When you can call it](identity.md#when).
+- **The live read, only inside a call the person started** (what a `screen`, a `screenEvent` or a `panelAction` runs), because
+  `kino.identity` only answers there. From a protocol door, a job or a timer, `kino.vault.get()` answers the **24 h encrypted
+  copy** that Kino validated at install and renews by itself (with no current copy, `permission_denied`). See
+  [The validated copy](vault.md#cache) and [When you can call it](identity.md#when).
 - **120 reads an hour per person.** More, and the vault answers `429`. Every read spends a challenge and a quota hit, so
   **cache** (in the example, `kino.storage` with a ~1 h TTL) and read once per session, not on every request.
 - Always keep a way out if it fails: the person can switch identity off whenever they want, or not be a member. **Do not keep a
@@ -114,7 +115,7 @@ Response **`200`**: `{ "secret": <your JSON> }` —exactly what you stored in th
 ## 4. Rotation { #rotation }
 
 The secret is stored with an *upsert*: when you edit it in the panel, **the next read returns the new value** (server-side it is
-immediate; plugin-side your cache bounds it). Rotating is just editing the panel. It is the strongest anti-copy lever: if you
+immediate; plugin-side your cache bounds it and, on a device not in use, so does Kino's 24 h copy). Rotating is just editing the panel. It is the strongest anti-copy lever: if you
 rotate the value, any copy that burned it in goes stale.
 
 ## 5. What it protects and what it doesn't { #trust }
