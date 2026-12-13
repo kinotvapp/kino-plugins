@@ -24,6 +24,7 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 - **`bundles` from any author.** The install screen says "Also installs <name>, by <owner>, with these permissions:"; on updates
   too (a missing bundle is offered, and a silent update with a missing one asks for consent); one the person removed is offered
   again; at most 3. [`bundles`](manifest.md#bundles).
+- **`bundleVersions`.** Beside `bundles`, `{ "owner/name": "1.2.3" }` asks for a minimum version of the bundle: an installed one below it is updated on the same sheet ("Also updates <name> to version <v>"). On a silent update, the bundle's is applied first when it needs no approval; when it does, the main plugin asks for consent. An older Kino ignores it. [`bundleVersions`](manifest.md#bundleversions).
 
 ## Kino 0.9.97: text streaming in screens and a vault validated at install { #v0997 }
 

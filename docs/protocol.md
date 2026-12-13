@@ -661,7 +661,7 @@ Desinstalar de la persona).
 
 Un manifiesto también puede traer [`bundles`](manifest.md#bundles): otros plugins, de cualquier dueño, que se instalan junto con
 el tuyo (y se ofrecen también en una actualización) en la misma hoja de consentimiento («También instala <nombre>, de <dueño>, con estos permisos:»).
-Un consumidor que necesita un proveedor (por ejemplo `role: "resolver"`) lo pone ahí.
+Un consumidor que necesita un proveedor (por ejemplo `role: "resolver"`) lo pone ahí, y con [`bundleVersions`](manifest.md#bundleversions) pide una versión mínima de él.
 
 ## Cualquier resolutor (`role: "resolver"` y `embed`, apiVersion 34) { #resolver }
 

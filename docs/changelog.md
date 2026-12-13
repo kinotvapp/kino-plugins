@@ -23,6 +23,7 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
 - **`bundles` de cualquier autor.** La pantalla de instalación dice «También instala <nombre>, de <dueño>, con estos permisos:»;
   también en las actualizaciones (un incluido que falta se ofrece, y una actualización silenciosa con uno faltante pide
   consentimiento); uno que la persona quitó se vuelve a ofrecer; máximo 3. [`bundles`](manifest.md#bundles).
+- **`bundleVersions`.** Junto a `bundles`, `{ "owner/name": "1.2.3" }` pide una versión mínima del incluido: si el instalado es menor, se actualiza en la misma hoja («También actualiza <nombre> a la versión <v>»). En una actualización silenciosa, la del incluido se aplica primero si no pide aprobación; si la pide, el principal pide consentimiento. Un Kino anterior lo ignora. [`bundleVersions`](manifest.md#bundleversions).
 
 ## Kino 0.9.97: streaming de texto en pantallas y bóveda validada al instalar { #v0997 }
 

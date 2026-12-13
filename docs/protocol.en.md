@@ -648,7 +648,7 @@ Desinstalar).
 
 A manifest may also carry [`bundles`](manifest.md#bundles): other plugins, from any owner, that install together with yours
 (and are offered on an update too) on the same consent sheet ("Also installs <name>, by <owner>, with these permissions:").
-A consumer that needs a provider (for example `role: "resolver"`) lists it there.
+A consumer that needs a provider (for example `role: "resolver"`) lists it there, and asks for a minimum version of it with [`bundleVersions`](manifest.md#bundleversions).
 
 ## Any resolver plugin (`role: "resolver"` and `embed`, apiVersion 34) { #resolver }
 
