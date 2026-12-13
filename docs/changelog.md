@@ -3,6 +3,27 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 0.9.98: IA con herramientas, streaming por la puerta y `bundles` de cualquier autor { #v0998 }
+
+!!! note "Disponible desde Kino 0.9.98"
+    Sin `apiVersion` nueva: todo es aditivo. Detecta `kino.ai.tools === true` y `caps?.includes("doorStream")`; un Kino anterior
+    ignora `messages`, `tools` y `stream.door`, así que ten tu respaldo. `bundles` es un cambio de Kino que no pide nada a tu plugin.
+
+- **`kino.ai.ask` con herramientas.** `messages` (hasta 40, en lugar de `prompt`), `tools` (hasta 16), `toolChoice` y la respuesta
+  `toolCalls: [{ id, name, arguments }]`. Los modelos de Kilo se descartan al vuelo (429, fallo o más de 8 s) y, si no queda
+  ninguno, la pregunta falla en el acto con `rate_limited` y `retryAfterMs`. Límites nuevos: 30 por minuto, 500 al día y 2 a la
+  vez por plugin; 1500 al día y 3 a la vez en el aparato. [Herramientas y conversación](jobs-and-shared.md#ai-tools).
+- **`kino.ai.ask` desde más sitios.** Desde un tic de pantalla hasta 30 s después de un toque o envío en esa pantalla, y desde una
+  llamada de la puerta (`proto_*`) cuando la llamada del consumidor nace de una acción de la persona o de su trabajo; se cobra al
+  proveedor. [Cuándo se puede preguntar](jobs-and-shared.md#ai-when).
+- **Streaming por la puerta.** Una llamada de proveedor con `"out": "stream"` devuelve `{ request, format: "sse", pick }`; la
+  pantalla del consumidor usa `stream: { door: { alias, call, arg }, key, done }` (`caps` con `"doorStream"`). La petición del
+  proveedor nunca llega al consumidor; los errores terminan en `done` con `error: "door"` y `status` el código.
+  [Llamadas de texto en vivo](protocol.md#stream-calls), [`stream.door`](screens.md#stream-door).
+- **`bundles` de cualquier autor.** La pantalla de instalación dice «También instala <nombre>, de <dueño>, con estos permisos:»;
+  también en las actualizaciones (un incluido que falta se ofrece, y una actualización silenciosa con uno faltante pide
+  consentimiento); uno que la persona quitó se vuelve a ofrecer; máximo 3. [`bundles`](manifest.md#bundles).
+
 ## Kino 0.9.97: streaming de texto en pantallas y bóveda validada al instalar { #v0997 }
 
 !!! note "Disponible desde Kino 0.9.97"

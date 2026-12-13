@@ -2273,10 +2273,17 @@ interface KinoScreenDialog {
 interface KinoScreenStream {
   /** The `key` of the Text that shows the growing text. */
   key: string;
-  request: { url: string; method?: "GET" | "POST"; headers?: Record<string, string>; body?: string };
-  format: "sse";
+  /** Your own request (with `format` and `pick`); never together with `door`. */
+  request?: { url: string; method?: "GET" | "POST"; headers?: Record<string, string>; body?: string };
+  format?: "sse";
   /** Path with dots to the string in each data JSON, e.g. `"choices.0.delta.content"`. */
-  pick: string;
+  pick?: string;
+  /**
+   * Instead of `request`: another plugin's stream call (a `consumes` alias and a call its provider declares with `"out": "stream"`;
+   * feature-detect with `caps.includes("doorStream")`). Kino asks the provider for the request and runs it itself, under the
+   * provider's hosts: you only get the text. A refusal ends as `done` with `error: "door"` and `status` the broker's code.
+   */
+  door?: { alias: string; call: string; arg?: Record<string, unknown> };
   /** The event Kino sends when the stream ends. */
   done: string;
   /** Default 60000, from 5000 to 120000. */
@@ -2287,8 +2294,9 @@ interface KinoScreenStream {
 interface KinoScreenStreamDone {
   key: string;
   text: string;
-  error?: "http" | "timeout" | "network" | "cancelled" | "sealed" | "too_large" | "bad_request";
-  status?: number;
+  error?: "http" | "timeout" | "network" | "cancelled" | "sealed" | "too_large" | "bad_request" | "door";
+  /** The HTTP status, or with `error: "door"` the code: `provider_missing`, `not_declared`, `bad_input`, `bad_output`, `rate_limited`, `timeout` or `provider_failed`. */
+  status?: number | string;
 }
 
 interface KinoScreenAnswer {
@@ -3416,23 +3424,53 @@ interface CsLink {
 
 /** apiVersion 14, capability `"ai"` (Task 8r): what `kino.ai.ask` takes (contract.json `kinoAi`). */
 interface KinoAiAskOptions {
-  /** The text to send: a non-empty string of at most 8192 UTF-8 bytes. It leaves the device: say so in your own UI. */
-  prompt: string;
+  /** The text to send: a non-empty string of at most 8192 UTF-8 bytes. It leaves the device: say so in your own UI. Exactly one of `prompt` and `messages`. */
+  prompt?: string;
+  /** A conversation instead of `prompt`: 1 to 40 messages, the whole request at most 65536 characters. */
+  messages?: KinoAiMessage[];
   /** Your instructions to the model, at most 2048 UTF-8 bytes. Kino adds no persona of its own. */
   system?: string;
   /** true ASKS the model for JSON only; the reply still comes back as the model wrote it, parseable or not. */
   json?: boolean;
   /** The reply is cut at this many characters: a whole number from 1 to 4096 (default 2048). */
   maxChars?: number;
+  /** Functions the model may call: at most 16. Feature-detect with `kino.ai.tools === true`. Only models that support tools are tried. */
+  tools?: KinoAiTool[];
+  /** `"auto"` (default), `"none"`, `"required"`, or `{ name }` to force one tool. */
+  toolChoice?: "auto" | "none" | "required" | { name: string };
+}
+
+/** One turn of `messages`. A `tool` message answers one call (`toolCallId`); an `assistant` message may carry the `toolCalls` it asked for (and an empty `content`). */
+interface KinoAiMessage {
+  role: "user" | "assistant" | "tool";
+  content: string;
+  toolCallId?: string;
+  toolCalls?: KinoAiToolCall[];
+}
+
+/** A function the model may call: `name` is 1 to 64 of `A-Z a-z 0-9 _ -`; `parameters` a JSON Schema object of at most 8192 bytes once serialized. */
+interface KinoAiTool {
+  name: string;
+  description?: string;
+  parameters: Record<string, unknown>;
+}
+
+/** A call the model asked for. `arguments` is the JSON text exactly as the model wrote it: parse and validate it, it is untrusted. */
+interface KinoAiToolCall {
+  id: string;
+  name: string;
+  arguments: string;
 }
 
 /**
  * apiVersion 14, capability `"ai"`: what `kino.ai.ask` answers. Never thrown: a failure is `ok: false` with one of the codes;
  * `message` is Kino's English detail for you, never for the person. `model` is only the name of the model that answered.
+ * `toolCalls` is present only when the model asked for functions (then `text` is often empty). `rate_limited` may carry
+ * `retryAfterMs`: when every free model is paused Kino answers at once, so use your own fallback and try again after that.
  */
 type KinoAiAnswer =
-  | { ok: true; text: string; model: string }
-  | { ok: false; error: "unavailable" | "rate_limited" | "too_large" | "timeout" | "refused"; message: string };
+  | { ok: true; text: string; model: string; toolCalls?: KinoAiToolCall[] }
+  | { ok: false; error: "unavailable" | "rate_limited" | "too_large" | "timeout" | "refused"; message: string; retryAfterMs?: number };
 
 /** A notice for the Home bell (`kino.notifications.post`, apiVersion 15). */
 interface KinoNotice {
@@ -4189,7 +4227,10 @@ declare namespace kino {
    * summarized or classified; what it sends leaves your device". They can switch it off in your tab in Ajustes: every ask is then
    * `refused`. Only from the person's own press (a settings `action`, a `panelAction`, a `screenEvent` tap or submit; never a
    * screen's open, a timer tick, a load-more, a `playerEvent`, Home or search) or from your scheduled `job`, where each ask is one
-   * of the run's requests. At most 10 asks in any 60 s and 100 a day per plugin, one at a time, and 300 a day and 2 at once for
+   * of the run's requests. Also: a screen timer's `every` tick may ask when the person tapped or submitted in that same screen at most
+   * 30 s before the tick began (a tick without a recent tap stays `refused`), and a door provider's `proto_<door>_<call>` (streams
+   * included) may ask when the consumer's own call was the person's action or its job (never a tick or an `open`): that ask counts
+   * against the PROVIDER's quota and needs the PROVIDER's `ai` approval. At most 10 asks in any 60 s and 100 a day per plugin, one at a time, and 300 a day and 2 at once for
    * every plugin of the device together (`rate_limited`), 20 s each
    * (`timeout`). Ask once per screen event and batch items into one prompt: the screen's own 60 s still bounds the event.
    * `unavailable`: no model could answer now; keep a fallback.
@@ -4201,6 +4242,8 @@ declare namespace kino {
    */
   namespace ai {
     function ask(options: KinoAiAskOptions): Promise<KinoAiAnswer>;
+    /** `true` on a Kino that accepts `messages`, `tools` and `toolChoice` and answers `toolCalls`. */
+    const tools: true | undefined;
   }
 
   /**

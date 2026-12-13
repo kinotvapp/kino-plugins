@@ -646,8 +646,9 @@ signed update. The jobs of the manager and of every plugin it manages start on. 
 [`go.uninstallPlugin`](screen-forms.md#go-uninstall-plugin) (the uninstall question is Kino's own and nothing is removed without the person's
 Desinstalar).
 
-A manifest may also carry [`bundles`](manifest.md#bundles): other plugins of the same owner that install together with yours
-on the same consent sheet.
+A manifest may also carry [`bundles`](manifest.md#bundles): other plugins, from any owner, that install together with yours
+(and are offered on an update too) on the same consent sheet ("Also installs <name>, by <owner>, with these permissions:").
+A consumer that needs a provider (for example `role: "resolver"`) lists it there.
 
 ## Any resolver plugin (`role: "resolver"` and `embed`, apiVersion 34) { #resolver }
 
@@ -773,6 +774,36 @@ Good to know:
 - The provider's cursor is its own business: an offset, a date, the list of ids already delivered (TMDB keeps up to 200 ids).
   It must be JSON, and small: it is part of the provider's answer, which may be at most 64 KB **together with the items**, and
   it comes back with every poll. Never put the items themselves in it.
+
+## Live text calls: `"out": "stream"` { #stream-calls }
+
+!!! note "Available from Kino 0.9.98, additive"
+    No new `apiVersion`. The consumer feature-detects it with `caps?.includes("doorStream")`.
+
+A provider may declare a call with `"out": "stream"` (the literal), for example
+`"askStream": { "in": { "prompt": "string" }, "out": "stream" }`. Its export `proto_<door>_<call>(arg, ctx)` does not answer the
+text but **the request** for a live text:
+
+```js
+export async function proto_ai_askStream({ prompt }) {
+  return {
+    request: { url: "https://api.example.com/chat", method: "POST",
+      headers: { authorization: "Bearer " + key, "content-type": "application/json" }, body: JSON.stringify({ prompt }) },
+    format: "sse",
+    pick: "data.content",      // a dotted path or a list of names
+  };
+}
+```
+
+The rules are those of a [screen's `stream`](screens.md#stream) (https, GET or POST, text headers). The consumer **never** calls it
+with `kino.plugins.call` (that answers `not_declared`): the consumer's screen asks for it with
+[`stream.door`](screens.md#stream-door) and Kino runs the request, with the **provider's** `hosts` and request budget, painting
+the text live. **The request (url, headers, body) never reaches the consumer** and Kino never writes it in the log, so the
+provider may put its own key in a header. Every other rule of a call stands: `consumes`, installed provider, never itself, the
+18+ rule, `in` checked, 30 calls per 10 s and 10 s to answer.
+
+A `kino.ai.ask` from this export counts against the provider's quota and needs its `ai` approval
+([when it can ask](jobs-and-shared.md#ai-when)).
 
 ## Errors { #errors }
 

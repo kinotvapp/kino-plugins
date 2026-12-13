@@ -3,6 +3,28 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
+## Kino 0.9.98: AI with tools, streaming through the door and `bundles` from any author { #v0998 }
+
+!!! note "Available from Kino 0.9.98"
+    No new `apiVersion`: everything is additive. Feature-detect `kino.ai.tools === true` and `caps?.includes("doorStream")`; an
+    older Kino ignores `messages`, `tools` and `stream.door`, so keep your fallback. `bundles` is a Kino change that asks
+    nothing of your plugin.
+
+- **`kino.ai.ask` with tools.** `messages` (up to 40, instead of `prompt`), `tools` (up to 16), `toolChoice` and the answer
+  `toolCalls: [{ id, name, arguments }]`. Kilo's models are dropped on the fly (429, failure or over 8 s) and, when none is left,
+  the ask fails at once with `rate_limited` and `retryAfterMs`. New limits: 30 a minute, 500 a day and 2 at a time per plugin;
+  1,500 a day and 3 at a time on the device. [Tools and conversation](jobs-and-shared.md#ai-tools).
+- **`kino.ai.ask` from more places.** From a screen tick up to 30 s after a tap or submit in that screen, and from a door call
+  (`proto_*`) when the consumer's call comes from the person's action or its job; the provider is charged.
+  [When it can ask](jobs-and-shared.md#ai-when).
+- **Streaming through the door.** A provider call with `"out": "stream"` returns `{ request, format: "sse", pick }`; the
+  consumer's screen uses `stream: { door: { alias, call, arg }, key, done }` (`caps` with `"doorStream"`). The provider's request
+  never reaches the consumer; errors end in `done` with `error: "door"` and `status` the code.
+  [Live text calls](protocol.md#stream-calls), [`stream.door`](screens.md#stream-door).
+- **`bundles` from any author.** The install screen says "Also installs <name>, by <owner>, with these permissions:"; on updates
+  too (a missing bundle is offered, and a silent update with a missing one asks for consent); one the person removed is offered
+  again; at most 3. [`bundles`](manifest.md#bundles).
+
 ## Kino 0.9.97: text streaming in screens and a vault validated at install { #v0997 }
 
 !!! note "Available from Kino 0.9.97"

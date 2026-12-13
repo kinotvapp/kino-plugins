@@ -490,7 +490,7 @@ of your tree, **without calling `screen()` or your plugin for each chunk**. When
 | Size and time | At most 20,000 characters (`too_large`); `timeoutMs` 60,000 by default, 5,000 to 120,000 (`timeout`). |
 
 The `done` event arrives **as a tap by the person**, with `value` and `arg` equal to `{ key, text, error?, status? }`. `error` is
-one of `http`, `timeout`, `network`, `cancelled`, `sealed`, `too_large` or `bad_request`. When it is delivered, Kino clears
+one of `http`, `timeout`, `network`, `cancelled`, `sealed`, `too_large`, `bad_request` or `door` (only with [`stream.door`](#stream-door)). When it is delivered, Kino clears
 `state.ui.stream.<key>`: keep the text in your own `state`.
 
 A chat: the submit starts the stream and `done` stores the reply. Without `"stream"` in `caps`, the same submit answers at once.
@@ -524,6 +524,25 @@ async screenEvent(event, ctx) {
 
 In `screen`, a `Text` with `key: "reply"` shown while `busy` is true displays the text as it arrives; when `done` arrives it
 moves into the message list.
+
+### Another plugin's text: `stream.door` { #stream-door }
+
+!!! note "Available from Kino 0.9.98, additive"
+    Feature-detect with `caps?.includes("doorStream")`.
+
+Instead of `request`, `format` and `pick`, the stream may carry `door: { alias, call, arg? }`: another plugin's
+[live text call](protocol.md#stream-calls) (a provider in your `consumes`).
+
+```js
+return { state: { busy: true },
+  stream: { door: { alias: "ai", call: "askStream", arg: { prompt: q } }, key: "reply", done: "streamDone" } };
+```
+
+Kino asks the provider for the request and runs it with the **provider's** `hosts` and request budget: you never see the
+request, or its key. The text paints into the `Text` with that `key` and `done` arrives as usual. The same stream rules apply
+(only after the person's tap or submit, one stream per screen, 20,000 characters). If the door fails, `done` arrives with
+`error: "door"` and `status` the code: `provider_missing`, `not_declared`, `bad_input`, `bad_output`, `rate_limited`,
+`timeout` or `provider_failed`.
 
 ## Pop-ups, toasts and banners { #popups }
 

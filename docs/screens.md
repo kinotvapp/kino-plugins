@@ -515,7 +515,7 @@ completo.
 | Tamaño y tiempo | Máximo 20.000 caracteres (`too_large`); `timeoutMs` 60.000 por defecto, de 5.000 a 120.000 (`timeout`). |
 
 El evento `done` llega **como un toque de la persona**, con `value` y `arg` iguales a `{ key, text, error?, status? }`. `error`
-es uno de `http`, `timeout`, `network`, `cancelled`, `sealed`, `too_large` o `bad_request`. Al entregarlo, Kino borra
+es uno de `http`, `timeout`, `network`, `cancelled`, `sealed`, `too_large`, `bad_request` o `door` (solo con [`stream.door`](#stream-door)). Al entregarlo, Kino borra
 `state.ui.stream.<key>`: guarda tú el texto en tu `state`.
 
 Un chat: el envío arranca el stream y `done` guarda la respuesta. Sin `"stream"` en `caps`, el mismo envío responde de una vez.
@@ -549,6 +549,25 @@ async screenEvent(event, ctx) {
 
 En `screen`, un `Text` con `key: "reply"` visible mientras `busy` es verdadero muestra el texto que va llegando; al llegar `done`
 pasa a la lista de mensajes.
+
+### El texto de otro plugin: `stream.door` { #stream-door }
+
+!!! note "Disponible desde Kino 0.9.98, aditivo"
+    Detecta con `caps?.includes("doorStream")`.
+
+En lugar de `request`, `format` y `pick`, el stream puede traer `door: { alias, call, arg? }`: una
+[llamada de texto en vivo](protocol.md#stream-calls) de otro plugin (un proveedor de tu `consumes`).
+
+```js
+return { state: { busy: true },
+  stream: { door: { alias: "ai", call: "askStream", arg: { prompt: q } }, key: "reply", done: "streamDone" } };
+```
+
+Kino le pide la petición al proveedor y la ejecuta con los `hosts` y el presupuesto **del proveedor**: tú nunca ves la
+petición, ni su llave. El texto se pinta en el `Text` con esa `key` y `done` llega como siempre. Valen las mismas reglas del
+stream (solo tras un toque o envío de la persona, un stream por pantalla, 20.000 caracteres). Si la puerta falla, `done` llega con
+`error: "door"` y `status` con el código: `provider_missing`, `not_declared`, `bad_input`, `bad_output`, `rate_limited`,
+`timeout` o `provider_failed`.
 
 ## Ventanas emergentes, avisos y banners { #popups }
 

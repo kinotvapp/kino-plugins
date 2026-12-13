@@ -659,8 +659,9 @@ actualización firmada. Los trabajos del gestor y de cada plugin que gestiona qu
 del gestor responde [`go.uninstallPlugin`](screen-forms.md#go-uninstall-plugin) (la pregunta de desinstalar es de Kino y nada se quita sin el
 Desinstalar de la persona).
 
-Un manifiesto también puede traer [`bundles`](manifest.md#bundles): otros plugins del mismo dueño que se instalan junto con
-el tuyo en la misma hoja de consentimiento.
+Un manifiesto también puede traer [`bundles`](manifest.md#bundles): otros plugins, de cualquier dueño, que se instalan junto con
+el tuyo (y se ofrecen también en una actualización) en la misma hoja de consentimiento («También instala <nombre>, de <dueño>, con estos permisos:»).
+Un consumidor que necesita un proveedor (por ejemplo `role: "resolver"`) lo pone ahí.
 
 ## Cualquier resolutor (`role: "resolver"` y `embed`, apiVersion 34) { #resolver }
 
@@ -790,6 +791,36 @@ Bueno saberlo:
 - El cursor es asunto del proveedor: un desplazamiento, una fecha, la lista de ids ya entregados (TMDB guarda hasta 200 ids).
   Tiene que ser JSON, y pequeño: es parte de la respuesta del proveedor, que puede medir como mucho 64 KB **junto con los
   ítems**, y vuelve en cada consulta. Nunca guardes ahí los ítems mismos.
+
+## Llamadas de texto en vivo: `"out": "stream"` { #stream-calls }
+
+!!! note "Disponible desde Kino 0.9.98, aditivo"
+    Sin `apiVersion` nueva. El consumidor lo detecta con `caps?.includes("doorStream")`.
+
+Un proveedor puede declarar una llamada con `"out": "stream"` (el literal), por ejemplo
+`"askStream": { "in": { "prompt": "string" }, "out": "stream" }`. Su exportación `proto_<puerta>_<llamada>(arg, ctx)` no responde
+el texto sino **la petición** de un texto en vivo:
+
+```js
+export async function proto_ai_askStream({ prompt }) {
+  return {
+    request: { url: "https://api.example.com/chat", method: "POST",
+      headers: { authorization: "Bearer " + key, "content-type": "application/json" }, body: JSON.stringify({ prompt }) },
+    format: "sse",
+    pick: "data.content",      // una ruta con puntos o una lista de nombres
+  };
+}
+```
+
+Las reglas son las del [`stream` de una pantalla](screens.md#stream) (https, GET o POST, cabeceras de texto). El consumidor **nunca**
+la llama con `kino.plugins.call` (responde `not_declared`): la pantalla del consumidor la pide con
+[`stream.door`](screens.md#stream-door) y Kino ejecuta la petición, con los `hosts` y el presupuesto de peticiones **del
+proveedor**, pintando el texto en vivo. **La petición (url, cabeceras, cuerpo) nunca llega al consumidor** y Kino no la escribe
+en el registro, así que el proveedor puede poner su propia llave en una cabecera. Siguen valiendo las demás reglas de una llamada:
+`consumes`, proveedor instalado, nunca uno mismo, regla 18+, `in` revisado, 30 llamadas cada 10 s y 10 s para responder.
+
+Un `kino.ai.ask` desde esta exportación cuenta contra el cupo del proveedor y necesita su aprobación `ai`
+([cuándo se puede preguntar](jobs-and-shared.md#ai-when)).
 
 ## Errores { #errors }
 

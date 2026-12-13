@@ -311,13 +311,44 @@ const answer = await kino.ai.ask({
 if (!answer.ok) return fallback(); // unavailable, rate_limited, too_large, timeout or refused
 ```
 
-- One-shot: no memory between asks, no streaming, no tools, no images or files; Kino adds no persona and keeps nothing (its
+- No memory between asks (you send the whole conversation each time), no streaming, no images or files; Kino adds no persona and keeps nothing (its
   logs carry sizes and codes only).
 - `model` is only the name of the model that answered: never an address, a key or a header. `message` is Kino's English
   detail for you, never for the person.
 - `json: true` only **ASKS** for JSON (Kino adds an instruction to the system text); the text comes back as the model
   wrote it, parseable or not.
 - Feature-detect it with `typeof kino.ai === "object"`.
+
+### Tools and conversation { #ai-tools }
+
+!!! note "Kino 0.9.98, additive"
+    Same `apiVersion`. Feature-detect with `kino.ai.tools === true`.
+
+`kino.ai.ask({ messages, tools, toolChoice })` lets the model ask for functions of yours.
+
+- `messages` (instead of `prompt`: exactly one of the two) is 1 to 40 of `{ role: "user" | "assistant" | "tool", content, toolCallId?, toolCalls? }`.
+- `tools` is up to 16 of `{ name, description?, parameters }`: `name` 1 to 64 characters of `A-Z a-z 0-9 _ -`, `parameters` a JSON Schema object of at most 8192 bytes.
+- `toolChoice` is `"auto"`, `"none"`, `"required"` or `{ name }`.
+- When the model asks for functions the answer carries `toolCalls: [{ id, name, arguments }]`; `arguments` is the JSON text as the model wrote it: parse and validate it yourself.
+  Run the functions, append an `assistant` message with those `toolCalls` and one `tool` message per call (`toolCallId`, `content`), and ask again.
+
+```js
+const tools = [{ name: "search_movies", description: "Search the catalog", parameters: { type: "object", properties: { q: { type: "string" } }, required: ["q"] } }];
+const messages = [{ role: "user", content: "Something like Alien" }];
+const a = await kino.ai.ask({ messages, tools, toolChoice: "auto" });
+if (!a.ok) return fallback();
+if (a.toolCalls) {
+  const call = a.toolCalls[0];
+  const result = await mySearch(JSON.parse(call.arguments).q);          // validate the arguments
+  messages.push({ role: "assistant", content: a.text || "", toolCalls: a.toolCalls },
+                { role: "tool", toolCallId: call.id, content: JSON.stringify(result) });
+  const b = await kino.ai.ask({ messages, tools });
+}
+```
+
+**Models are dropped on the fly.** Each model gets 8 s: a slow or failing one is skipped and the next is tried inside the same
+ask, and a model that answers 429 is paused and skipped at once, never waited for. When no model is left the ask fails
+immediately with `rate_limited` and `retryAfterMs` (milliseconds): use your own fallback now and try again later.
 
 ### Limits { #ai-limits }
 
@@ -326,10 +357,11 @@ if (!answer.ok) return fallback(); // unavailable, rate_limited, too_large, time
 | `prompt` | non-empty, at most 8192 UTF-8 bytes |
 | `system` | at most 2048 UTF-8 bytes |
 | `maxChars` | 1 to 4096 (default 2048): the reply is cut there |
-| Per plugin | 10 asks in any minute, 100 a day (UTC), one at a time (the next is `rate_limited`, never queued), 20 s each |
-| The whole device | 300 a day and 2 at once for every plugin together, so plugins never starve Kino's own assistant (which shares Kilo's anonymous quota) |
+| `messages` / `tools` | up to 40 messages; up to 16 tools, `parameters` at most 8192 bytes each |
+| Per plugin | 30 asks in any minute, 500 a day (UTC), 2 at a time (the next is `rate_limited`, never queued), 20 s each |
+| The whole device | 1500 a day and 3 at once for every plugin together, so plugins never starve Kino's own assistant (which shares Kilo's anonymous quota) |
 
-The errors: `unavailable` (no model could answer: no internet, every free model busy), `rate_limited`, `too_large`,
+The errors: `unavailable` (no model could answer: no internet, every free model busy), `rate_limited` (with `retryAfterMs` when every model is paused), `too_large`,
 `timeout`, `refused` (anything else: not approved, switched off, the plugin disabled, the wrong origin, a malformed
 request).
 
@@ -338,6 +370,8 @@ request).
 - **Only after the person's own press**: a settings `action`, a `panelAction`, a `screenEvent` that follows a tap or a
   submit. Never from a screen's `open`, a tick, a load-more, a change, a `playerEvent`, Home, search or play.
 - **Or from your [job](#jobs)**: each ask is one of the run's 10 requests, and is refused once the run is over.
+- **A screen tick** (`every`) may ask up to 30 s after the person tapped or submitted in that same screen; a tick without a recent tap, or 31 s after it, is `refused`. That way you can answer live while it searches.
+- **A door call** (`proto_<door>_<call>`, and its stream call) may ask when the consumer's own call was the person's action (a `screenEvent` after a tap or submit, an `action`, a `panelAction`) or its scheduled job; never a tick, an `open` or a background call. That ask counts against the **provider's** quota and needs the **provider's** `ai` approval.
 - A screen event is still bounded by its session's own 60 s: ask once per event and batch items into one prompt.
 
 !!! warning "The reply is untrusted data"
@@ -359,4 +393,4 @@ The kit answers canned text. The variables `KINO_AI_REPLY` (the reply), `KINO_AI
 | --- | --- |
 | Jobs (`schedule`) | 1 to 3 jobs, every 15 to 1440 minutes; one run at most 20 s, 10 requests made one at a time, 2 MB of answers and 256 KB written to `kino.storage`; 96 runs a day per plugin; a failure waits 15 minutes, doubling up to 6 h, and 3 in a row pause the job; from apiVersion 17 a plugin with `ai` approved gets 60 s and 20 requests; from Kino 0.9.95 a `catalogLarge` plugin gets 60 s, 20 requests, 8 MB of answers and 4 MB written |
 | `kino.shared` | 4 keys of at most 40 characters per plugin; a value at most 64 KB and 16 levels, 128 KB in all; 30 writes a minute; a key's new value travels at most once every 60 s |
-| `kino.ai` | a `prompt` at most 8192 bytes, `system` 2048; the reply cut at `maxChars` (1 to 4096, default 2048); 10 asks in any minute, 100 a day and 1 at a time per plugin; 300 a day and 2 at a time for every plugin of the device together; 20 s an ask |
+| `kino.ai` | a `prompt` at most 8192 bytes, `system` 2048; the reply cut at `maxChars` (1 to 4096, default 2048); 30 asks in any minute, 500 a day and 2 at a time per plugin; 1500 a day and 3 at a time for every plugin of the device together; 20 s an ask |
