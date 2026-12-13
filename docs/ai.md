@@ -111,7 +111,8 @@ dibuja tu propia salida. Para recordar dónde se
 quedó la persona, usa kino.progress (apiVersion 22, Kino 0.9.83): el lugar exacto va en resume (opaco para
 Kino, máximo 1024 bytes), get(id) responde null cuando no hay nada, y Kino no dibuja ninguna fila: el plugin arma su propia
 fila "Seguir leyendo" con list() (https://kinotvapp.github.io/kino-plugins/progress/). Para algo pequeño que se queda
-en el reproductor de la TV (un reloj, un marcador, un botón que abre mi panel), usa el hueco del reproductor (apiVersion 23,
+en el reproductor de la TV (un reloj, un marcador, un botón que abre mi panel; con apiVersion 38 y "surfaces", también en los
+reproductores de video y de música del teléfono: necesita Kino 0.9.97 o posterior, todavía no publicado), usa el hueco del reproductor (apiVersion 23,
 Kino 0.9.83): la capacidad "playerSlot", un bloque "slot" de 1 a 3 elementos (text, icon, image, button;
 "overlay" con los controles o "fixed", que me pregunta en rojo) y los dos exports playerSlot(context) y
 playerSlotAction({ id, context }); el context puede venir sin kind, y refreshMs va de 2000 a 60000. Un text acepta size, weight,

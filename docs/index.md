@@ -188,7 +188,7 @@ campo una persona puede pegar la dirección del `manifest.json` de un addon de S
 | [Sección, categorías y colores](section-theme.md) | `section`, `categories` y `theme` (apiVersion 6) |
 | [Temas de la app](themes.md) | `appThemes` (apiVersion 18; superficies pintadas, una imagen de fondo, una fuente y capas de la TV desde apiVersion 26): tokens y rangos, `price` en kinos, `experience`, un `logo` vectorial, `go.useTheme` y `go.setExperience` |
 | [Panel del reproductor](player-panel.md) | `panel`, `panelAction` y `playerEvent`, acciones sobre el reproductor y `settingsLayout` (apiVersion 9); el panel en modo pantalla, las pestañas en el panel de otro plugin y en un canal en vivo, el panel fijo (apiVersion 14) |
-| [El hueco del reproductor](player-slot.md) | `playerSlot` y el bloque `slot` (apiVersion 23, Kino 0.9.83): hasta tres elementos pequeños en la esquina superior derecha del reproductor de la TV, el ejemplo del reloj, el consentimiento y el kit |
+| [El hueco del reproductor](player-slot.md) | `playerSlot` y el bloque `slot` (apiVersion 23, Kino 0.9.83): hasta tres elementos pequeños en la esquina superior derecha del reproductor de la TV (con apiVersion 38, también en los del teléfono: necesita Kino 0.9.97 o posterior, todavía no publicado), el ejemplo del reloj, el consentimiento y el kit |
 | [Registro y telemetría](diagnostics.md) | `debug`, la página Registro, `telemetry`, `kino.log.report`, logcat y las métricas de reproducción (apiVersion 6) |
 | [Límites y trampas del motor](engine-limits.md) | Todos los números en un solo lugar, cómo vive tu código, lo que le falta a QuickJS, la trampa del rechazo |
 | [Probar en local](test-locally.md) | El kit de Node: `run.mjs`, `validate.mjs`, grabar y reproducir, canales en vivo |

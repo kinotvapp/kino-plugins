@@ -1,13 +1,13 @@
 {
   "id": "player-clock",
   "name": "Reloj del reproductor",
-  "version": "1.1.0",
-  "apiVersion": 23,
+  "version": "1.2.0",
+  "apiVersion": 38,
   "entry": "plugin.js",
-  "description": "Ejemplo del hueco del reproductor: la hora y la fecha en la esquina de la imagen en la TV, con zona horaria, tamaño, color, fondo y posición a tu gusto, sin red",
+  "description": "Ejemplo del hueco del reproductor: la hora y la fecha en la esquina de la imagen en la TV y en el teléfono, con zona horaria, tamaño, color, fondo y posición a tu gusto, sin red",
+  "discoverable": false,
   "author": "kinotvapp",
   "homepage": "https://kinotvapp.github.io/kino-plugins/",
-  "discoverable": false,
   "hosts": [
     "kinotvapp.github.io"
   ],
@@ -15,6 +15,11 @@
     "playerSlot"
   ],
   "slot": {
+    "surfaces": [
+      "tv",
+      "phone",
+      "music"
+    ],
     "elements": [
       {
         "id": "clock",

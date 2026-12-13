@@ -104,7 +104,8 @@ has its own key. { ui: [{ fullscreen: true }] } (Kino 0.9.84) hides Kino's bar f
 out. To remember where the person stopped, use kino.progress (apiVersion 22, Kino 0.9.83): the
 exact place goes in resume (opaque to Kino, at most 1024 bytes), get(id) answers null when there is none, and Kino draws
 no row: the plugin builds its own "keep reading" row from list() (https://kinotvapp.github.io/kino-plugins/en/progress/).
-For something small that stays on the TV player (a clock, a score, a button that opens my panel), use the player slot
+For something small that stays on the TV player (a clock, a score, a button that opens my panel; with apiVersion 38 and "surfaces", also on the phone's
+video and music players: needs Kino 0.9.97 or later, not released yet), use the player slot
 (apiVersion 23, Kino 0.9.83): the "playerSlot" capability, a "slot" block of 1 to 3 elements (text, icon, image,
 button; "overlay" with the controls or "fixed", which asks me in red), and both exports playerSlot(context) and
 playerSlotAction({ id, context }); context may lack kind, and refreshMs is 2000 to 60000. A text accepts size, weight, color

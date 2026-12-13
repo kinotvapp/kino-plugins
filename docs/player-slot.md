@@ -32,8 +32,8 @@ Los números de esta página salen de [`contract.json`](reference/contract.json)
 
 ## Un primer hueco: un reloj { #example }
 
-El ejemplo completo es el **reloj del reproductor** (versión 1.1.0): la hora y la fecha en español o en inglés, en un único
-elemento de texto `overlay`, sin red. La persona lo viste en los ajustes del plugin: zona horaria (la del aparato por defecto),
+El ejemplo completo es el **reloj del reproductor** (versión 1.2.0, apiVersion 38): la hora y la fecha en español o en inglés, en un único
+elemento de texto `overlay`, sin red, en la TV y (con `surfaces`) en los reproductores de video y de música del teléfono. **Necesita Kino 0.9.97 o posterior (todavía no publicado)**; para la TV sola, quita `surfaces` y declara `"apiVersion": 23`. La persona lo viste en los ajustes del plugin: zona horaria (la del aparato por defecto),
 tamaño, grosor, color, fondo y posición (ver [Vestir un texto](#dress)). Sus módulos están en `src/` y `scripts/build.mjs` los
 junta en `plugin.js` (Kino carga un solo archivo).
 
@@ -46,12 +46,15 @@ Descargas: [`kino-plugin.json`](slot-examples/player-clock/kino-plugin.json) ·
 ```json
 {
   "id": "player-clock",
-  "version": "1.1.0",
-  "apiVersion": 23,
+  "version": "1.2.0",
+  "apiVersion": 38,
   "entry": "plugin.js",
   "hosts": ["kinotvapp.github.io"],
   "capabilities": ["playerSlot"],
-  "slot": { "elements": [{ "id": "clock", "kind": "text", "mode": "overlay" }] },
+  "slot": {
+    "surfaces": ["tv", "phone", "music"],
+    "elements": [{ "id": "clock", "kind": "text", "mode": "overlay" }]
+  },
   "settings": [
     { "key": "timezone", "label": "Zona horaria", "labelEn": "Time zone", "type": "select", "default": "auto",
       "options": [{ "value": "auto", "label": "La del aparato (por defecto)", "labelEn": "This device's own (default)" },
@@ -219,7 +222,7 @@ declarado que está en pantalla. Responde `null` o `{}` para no hacer nada, o:
 | Clave | Qué hace Kino |
 | --- | --- |
 | `openPanel` | `true` abre el panel del reproductor de tu plugin (el que dibuja tu export `panel`: necesita un bloque `panel`, o una [pestaña aportada](player-panel.md#contributed-tab)). Si el panel ya está abierto, no cambia a tu pestaña. Sin un panel tuyo en ese reproductor, se registra y se ignora. |
-| `play` (apiVersion 38; necesita Kino 0.9.97 o posterior, todavía no publicado) | `{ "ref", "kind", "id", "title", "adult"?, "positionMs"? }`: Kino reemplaza lo que suena por ese título **de tu propio plugin**, resuelto con tu `resolve` normal (las mismas aprobaciones de hosts y la misma compuerta 18+ que al abrirlo desde una pantalla). Sirve en cualquier superficie, también la TV. `ref`, `kind` (`movie`, `music` o `podcast`: una serie, un episodio o un canal en vivo no son un título que reproducir), `id` (obligatorio), `title` (obligatorio) y `adult` son los del go [`{ play }`](screens.md) de una pantalla; `positionMs` (un entero desde 0; un inicio en el último tramo del título, por la regla de casi al final de la política de reanudar, empieza en 0) lo arranca ahí, y sin él el título empieza donde empezaría al abrirlo normalmente. Solo lo dispara el toque de la persona. Con `play` y `player` en una respuesta, gana `play` y `player` se descarta (queda en el registro); un `play` mal formado se descarta (registro) y nada más cambia; con `play` y `openPanel`, `openPanel` se descarta. Un hueco dibujado sobre el título de otro plugin (o sobre una reproducción que no es de ningún plugin) no puede hacer `play`: se descarta (registro). Un `play` del título que ya suena no hace nada (su `positionMs` no se aplica: usa `player.seekToMs`). |
+| `play` (apiVersion 38; necesita Kino 0.9.97 o posterior, todavía no publicado) | `{ "ref", "kind", "id", "title", "adult"?, "positionMs"? }`: Kino reemplaza lo que suena por ese título **de tu propio plugin**, resuelto con tu `resolve` normal (las mismas aprobaciones de hosts y la misma compuerta 18+ que al abrirlo desde una pantalla). Sirve en cualquier superficie, también la TV. `ref`, `kind` (`movie`, `music` o `podcast`: una serie, un episodio o un canal en vivo no son un título que reproducir), `id` (obligatorio), `title` (obligatorio) y `adult` son los del go [`{ play }`](screen-forms.md#go-play) de una pantalla; `positionMs` (un entero desde 0; un inicio en el último tramo del título, por la regla de casi al final de la política de reanudar, empieza en 0) lo arranca ahí, y sin él el título empieza donde empezaría al abrirlo normalmente. Solo lo dispara el toque de la persona. Con `play` y `player` en una respuesta, gana `play` y `player` se descarta (queda en el registro); un `play` mal formado se descarta (registro) y nada más cambia; con `play` y `openPanel`, `openPanel` se descarta. Un hueco dibujado sobre el título de otro plugin (o sobre una reproducción que no es de ningún plugin) no puede hacer `play`: se descarta (registro). Un `play` del título que ya suena no hace nada (su `positionMs` no se aplica: usa `player.seekToMs`). |
 | `player` | Una [acción `player`](player-panel.md#player) normal del panel (`seekToMs`, `pause`, `speed`, `resize`...), leída por el lector del propio panel y después con las mismas reglas que un toque en un panel: el plugin del título que suena conserva sus campos, cualquier otro plugin solo un salto (con la capacidad [`playerControl`](rooms.md#player-control) aprobada: un salto, `pause` y `speed`). Se aplica la compuerta de Kino (un salto o una pausa por segundo, nada bajo un diálogo de Kino ni mientras la persona salta, 30 acciones controladas por minuto), y una acción controlada muestra un aviso con el nombre de tu plugin. |
 
 ## El contexto { #context }
