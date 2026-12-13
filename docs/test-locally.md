@@ -428,7 +428,8 @@ node sdk/validate.mjs <carpeta>              # anota qué significan "resolveAhe
 `node sdk/run.mjs <folder> screenEvent <nombre> --trigger tap` valida el campo `stream` de la respuesta con las reglas de Kino
 (`key`, `request`, `format`, `pick`, `done`, `timeoutMs`) e imprime qué haría. Con `caps` que incluya `"stream"`
 (`--context '{"caps":["stream"]}'`) y la variable de entorno `KINO_STREAM_SSE=<texto SSE>`, simula el stream con ese texto y
-entrega el evento `done`. [Streaming de texto](screens.md#stream).
+entrega el evento `done`. [Streaming de texto](screens.md#stream). `run.mjs` también lista los eventos de `lifecycle` del árbol
+([Ciclo de vida](screens.md#lifecycle)).
 
 ## Lo que el kit de Node no reproduce { #differences }
 

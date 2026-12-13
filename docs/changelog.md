@@ -14,6 +14,9 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
   Solo en la respuesta a un toque o envío de la persona; un stream por pantalla; sin cookies.
   [Streaming de texto](screens.md#stream). El kit lo valida y, con `KINO_STREAM_SSE`, lo simula
   ([Probar en local](test-locally.md#stream)).
+- **`lifecycle` en la raíz del árbol.** `ready`, `show`, `hide` y `close` (`caps` con `"lifecycle"`): Kino llama tu `screenEvent` al
+  terminar el primer render, al volver a verse o dejar de verse la pantalla y al cerrarla (2.000 ms, para guardar un borrador).
+  [Ciclo de vida](screens.md#lifecycle).
 - **Bóveda validada al instalar.** Kino guarda una copia cifrada de 24 h del secreto de cada plugin con `vault` aprobado, leída en
   segundo plano al instalar o actualizar y renovada sola. `kino.vault.get()` desde una puerta del protocolo, un trabajo o un
   temporizador responde esa copia; la salida del grupo o una rotación se notan en hasta ~24 h en un aparato sin uso.

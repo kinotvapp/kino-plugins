@@ -2235,7 +2235,24 @@ interface KinoScreenTableCell { type: "TableCell"; text?: string; textEn?: strin
 type KinoScreenLayout = "scroll" | "fill";
 
 /** `screen` may return its tree with `every` on the root (the screen's timers, KinoScreenTimer) and its `layout` (Task 14). */
-type KinoScreenRoot = KinoScreenNode & { every?: KinoScreenTimer | KinoScreenTimer[]; layout?: KinoScreenLayout };
+type KinoScreenRoot = KinoScreenNode & { every?: KinoScreenTimer | KinoScreenTimer[]; layout?: KinoScreenLayout; lifecycle?: KinoScreenLifecycle };
+
+/**
+ * Additive (feature-detect with `caps.includes("lifecycle")`): events Kino sends as the screen lives, each a `screenEvent` name
+ * (never `open`; another value is dropped, logged). Like the browser: `ready` ~ `window.onload`, `show`/`hide` ~ `visibilitychange`,
+ * `close` ~ `pagehide`; `open` stays as is. None is the person's tap: `ready` and `show` are answered as a timer's tick (state,
+ * toast, close, config), `hide` keeps only `state`, and `close`'s answer is ignored.
+ */
+interface KinoScreenLifecycle {
+  /** Once per opening, after the first render whose tree declares it. */
+  ready?: string;
+  /** Each time the screen is shown again with the app in front, after that first render (not at the opening). */
+  show?: string;
+  /** Each time the screen stops being shown (another page on top, the app in the background). */
+  hide?: string;
+  /** When the screen closes: one call within 2000 ms that outlives the closing; its answer is ignored. */
+  close?: string;
+}
 
 /** A title card's or rail's size. */
 type KinoScreenCardSize = "small" | "medium" | "large";
@@ -2359,14 +2376,14 @@ type KinoScreenFn = (arg: {
   installed: KinoScreenInstalled;
   /** apiVersion 35 (Kino 0.9.94, additive): the safe area in whole dp a screen drawn edge to edge keeps clear of (the status bar, the notch, the gesture bar); all 0 on a TV. Missing on an older Kino. A change calls `screen` again. */
   insets?: KinoScreenInsets;
-  /** apiVersion 35 (Kino 0.9.94, additive): what this Kino draws, `"immersive"` (the root Scaffold's `immersive`) `"focusDetails"` (`focusData`/`focusSlot`), `"searchHere"` (`go.search` with an empty `q`), `"focusLogo"` (`focusData.logo` / `focusSlot: "logo"`), `"steadyTimers"` (a timer's `steady`, Kino 0.9.97), `"stream"` (an answer's `stream`), in that order; missing on an older Kino, so feature-detect with `caps?.includes("immersive")`. */
+  /** apiVersion 35 (Kino 0.9.94, additive): what this Kino draws, `"immersive"` (the root Scaffold's `immersive`) `"focusDetails"` (`focusData`/`focusSlot`), `"searchHere"` (`go.search` with an empty `q`), `"focusLogo"` (`focusData.logo` / `focusSlot: "logo"`), `"steadyTimers"` (a timer's `steady`, Kino 0.9.97), `"stream"` (an answer's `stream`), `"lifecycle"` (the root's `lifecycle`), in that order; missing on an older Kino, so feature-detect with `caps?.includes("immersive")`. */
   caps?: KinoScreenCap[];
 }) => Promise<KinoScreenRoot>;
 
 /** apiVersion 35: the safe area in whole dp, 0 on a TV (the screen context's `insets`). */
 type KinoScreenInsets = { top: number; bottom: number; left: number; right: number };
 /** apiVersion 35: what this Kino draws (the screen context's `caps`). */
-type KinoScreenCap = "immersive" | "focusDetails" | "searchHere" | "focusLogo" | "steadyTimers" | "stream";
+type KinoScreenCap = "immersive" | "focusDetails" | "searchHere" | "focusLogo" | "steadyTimers" | "stream" | "lifecycle";
 
 /**
  * apiVersion 14, capability "schedule" (Task 8q): what `job(ctx)` receives. `id` is the manifest job's id; `reason` is

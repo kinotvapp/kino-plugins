@@ -417,7 +417,8 @@ node sdk/validate.mjs <folder>              # notes what "resolveAhead": true an
 `node sdk/run.mjs <folder> screenEvent <name> --trigger tap` validates the answer's `stream` field with Kino's rules (`key`,
 `request`, `format`, `pick`, `done`, `timeoutMs`) and prints what it would do. With `caps` that includes `"stream"`
 (`--context '{"caps":["stream"]}'`) and the environment variable `KINO_STREAM_SSE=<SSE text>`, it simulates the stream with that
-text and delivers the `done` event. [Text streaming](screens.md#stream).
+text and delivers the `done` event. [Text streaming](screens.md#stream). `run.mjs` also lists the tree's `lifecycle` events
+([Lifecycle](screens.md#lifecycle)).
 
 ## What the Node kit does not reproduce { #differences }
 

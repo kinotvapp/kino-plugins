@@ -14,6 +14,9 @@ What changed in Kino that matters when you write a plugin, by app version. Every
   Only in the answer to the person's own tap or submit; one stream per screen; no cookies.
   [Text streaming](screens.md#stream). The kit validates it and, with `KINO_STREAM_SSE`, simulates it
   ([Test locally](test-locally.md#stream)).
+- **`lifecycle` on the tree's root.** `ready`, `show`, `hide` and `close` (`caps` with `"lifecycle"`): Kino calls your `screenEvent`
+  after the first render, when the screen is seen again or stops being seen, and when it closes (2,000 ms, to save a draft).
+  [Lifecycle](screens.md#lifecycle).
 - **Vault validated at install.** Kino keeps a 24 h encrypted copy of the secret of every plugin with `vault` approved, read in the
   background on install or update and renewed by itself. `kino.vault.get()` from a protocol door, a job or a timer answers that
   copy; someone leaving the group or a rotation shows up within ~24 h on a device not in use.

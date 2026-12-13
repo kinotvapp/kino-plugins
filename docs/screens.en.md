@@ -749,6 +749,42 @@ repository whose screen or search Kino opens); anything else is dropped. Each sh
 - **From the screen opened over the player** (a panel's `go.screen`): `close` closes it; any other `go` closes it first and
   goes on; the video then does what it does when any Kino page covers it (the TV pauses, a live stream stops).
 
+## Screen lifecycle: `lifecycle` { #lifecycle }
+
+!!! note "Available from Kino 0.9.97, additive"
+    No new `apiVersion`. Feature-detect with `caps?.includes("lifecycle")`. Without `lifecycle` in the tree, Kino calls nothing.
+
+The tree's root may carry `lifecycle: { ready?, show?, hide?, close? }`. Each value is a valid event name and cannot be `open`;
+otherwise that entry is dropped (logged).
+
+| Event | Like | When | What its answer keeps |
+| --- | --- | --- | --- |
+| `ready` | `window.onload` | Once per opening, after the first render whose tree declares it. `open` (≈ `DOMContentLoaded`) stays as it was. | Like a [timer's](#timers): `state`, `toast`, `close` and `config`. |
+| `show` | `visibilitychange` | Every time the screen becomes visible with the app in front, after the first render; never at opening. | Like a timer's. |
+| `hide` | `visibilitychange` | Every time it stops being seen: another page or the player on top, or the app in the background. | Only `state`. |
+| `close` | `pagehide` | One call when the screen closes, 2,000 ms at most (`lifecycleCloseBudgetMs`), in a scope that outlives the closing. Good for saving a draft. Not called if the screen had failed. | Ignored. |
+
+None is a tap by the person. They are not dropped because of the person's events (they queue in order) and their `state` does
+not overwrite keys the person changed later. The player panel has no `lifecycle`.
+
+```js
+screen(ctx) {
+  return { type: "Scaffold", lifecycle: { show: "refresh", close: "saveDraft" },
+    body: { type: "TextField", key: "note", bind: "note" } };
+},
+async screenEvent(event, ctx) {
+  if (event.name === "refresh") {                       // when it is seen again: fresh data
+    const r = await kino.fetch("https://api.example.com/items");
+    return { state: { items: JSON.parse(r.body) } };
+  }
+  if (event.name === "saveDraft") {                     // on close: the answer is ignored
+    await kino.storage.set("draft", ctx.state?.inputs?.note || "");
+    return null;
+  }
+  return null;
+}
+```
+
 ## Timers: `every` { #timers }
 
 The root of a tree (or the manifest's `screen.every`) may carry `{ ms, event }` or a list of them: Kino sends `screenEvent {

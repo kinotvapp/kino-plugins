@@ -117,6 +117,12 @@ screenEvent(event) {
 
 <a id="every"></a>
 
+### Lifecycle (`lifecycle`) { #lifecycle }
+
+The tree's root may carry `lifecycle: { ready?, show?, hide?, close? }` (Kino 0.9.97, `caps` with `"lifecycle"`). The answer to
+`ready` and `show` is filtered like a timer's; from `hide` only `state` applies; `close`'s (2,000 ms,
+`lifecycleCloseBudgetMs`) is ignored. Details in [Screen lifecycle](screens.md#lifecycle).
+
 ### Timers (`every`) { #timers }
 
 The root of a tree (or the manifest's `screen.every`) may carry `{ ms, event }` or a list of them: Kino sends that event
@@ -435,6 +441,7 @@ inputs. Feature-detect a widget a newer Kino adds with `kino.screen.names.includ
 | `gridColumns` | 12 | columns of the twelve-column row |
 | `maxGoRouteChars` | 64 | characters of a `go.screen` `route` |
 | `maxGoArgsBytes` | 4,096 (4 KB) | bytes of `go.screen` `args`, as JSON |
+| `lifecycleCloseBudgetMs` | 2,000 | ms of the `close` call of [`lifecycle`](screens.md#lifecycle) |
 | `streamMaxChars` | 20,000 | characters of a [`stream`](screens.md#stream)'s text (past it, `too_large`) |
 | `streamPublishMs` | 80 | minimum ms between two paints of a `stream`'s text |
 | `streamTimeoutMs` | 60,000 | default `timeoutMs` of a `stream` |

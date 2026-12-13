@@ -796,6 +796,42 @@ cualquier otra cosa se descarta. Cada forma tiene su entrada en la referencia, d
   `go` primero la cierra y sigue; el video hace entonces lo que hace cuando cualquier página de Kino lo tapa (la TV pausa,
   una transmisión en vivo se detiene).
 
+## Ciclo de vida de la pantalla: `lifecycle` { #lifecycle }
+
+!!! note "Disponible desde Kino 0.9.97, aditivo"
+    No hay `apiVersion` nueva. Detecta con `caps?.includes("lifecycle")`. Sin `lifecycle` en el árbol, Kino no llama nada.
+
+La raíz del árbol puede llevar `lifecycle: { ready?, show?, hide?, close? }`. Cada valor es un nombre de evento válido y no
+puede ser `open`; si no, esa entrada se descarta (queda en el registro).
+
+| Evento | Equivale a | Cuándo | Qué conserva su respuesta |
+| --- | --- | --- | --- |
+| `ready` | `window.onload` | Una vez por apertura, tras el primer render cuyo árbol lo declara. `open` (≈ `DOMContentLoaded`) sigue igual. | Como un [temporizador](#timers): `state`, `toast`, `close` y `config`. |
+| `show` | `visibilitychange` | Cada vez que la pantalla pasa a ser visible con la app al frente, después del primer render; nunca en la apertura. | Como un temporizador. |
+| `hide` | `visibilitychange` | Cada vez que deja de verse: otra página o el reproductor encima, o la app en segundo plano. | Solo `state`. |
+| `close` | `pagehide` | Una llamada al cerrar la pantalla, de 2.000 ms como máximo (`lifecycleCloseBudgetMs`), en un ámbito que sobrevive al cierre. Sirve para guardar un borrador. No se llama si la pantalla había fallado. | Se ignora. |
+
+Ninguno es un toque de la persona. No se descartan por sus eventos (se encolan en orden) y su `state` no pisa claves que la
+persona cambió después. El panel del reproductor no tiene `lifecycle`.
+
+```js
+screen(ctx) {
+  return { type: "Scaffold", lifecycle: { show: "refresh", close: "saveDraft" },
+    body: { type: "TextField", key: "note", bind: "note" } };
+},
+async screenEvent(event, ctx) {
+  if (event.name === "refresh") {                       // al volver a verla: datos frescos
+    const r = await kino.fetch("https://api.example.com/items");
+    return { state: { items: JSON.parse(r.body) } };
+  }
+  if (event.name === "saveDraft") {                     // al cerrar: la respuesta se ignora
+    await kino.storage.set("draft", ctx.state?.inputs?.note || "");
+    return null;
+  }
+  return null;
+}
+```
+
 ## Temporizadores: `every` { #timers }
 
 La raíz de un árbol (o el `screen.every` del manifiesto) puede traer `{ ms, event }` o una lista de ellos: Kino manda

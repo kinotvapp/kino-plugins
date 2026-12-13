@@ -127,6 +127,12 @@ screenEvent(event) {
 
 <a id="every"></a>
 
+### Ciclo de vida (`lifecycle`) { #lifecycle }
+
+La raíz del árbol puede llevar `lifecycle: { ready?, show?, hide?, close? }` (Kino 0.9.97, `caps` con `"lifecycle"`). La respuesta de
+`ready` y `show` se filtra como la de un temporizador; de `hide` solo se aplica `state`; la de `close` (2.000 ms,
+`lifecycleCloseBudgetMs`) se ignora. Detalle en [Ciclo de vida de la pantalla](screens.md#lifecycle).
+
 ### Temporizadores (`every`) { #timers }
 
 La raíz de un árbol (o el `screen.every` del manifiesto) puede llevar `{ ms, event }` o una lista de ellos: Kino envía ese
@@ -457,6 +463,7 @@ Kino más nuevo con `kino.screen.names.includes("DataTable")`, y las imágenes h
 | `gridColumns` | 12 | columnas de la fila de doce columnas |
 | `maxGoRouteChars` | 64 | caracteres del `route` de un `go.screen` |
 | `maxGoArgsBytes` | 4.096 (4 KB) | bytes de los `args` de un `go.screen`, como JSON |
+| `lifecycleCloseBudgetMs` | 2.000 | ms de la llamada `close` de [`lifecycle`](screens.md#lifecycle) |
 | `streamMaxChars` | 20.000 | caracteres del texto de un [`stream`](screens.md#stream) (pasado, `too_large`) |
 | `streamPublishMs` | 80 | ms mínimos entre dos pintados del texto de un `stream` |
 | `streamTimeoutMs` | 60.000 | `timeoutMs` por defecto de un `stream` |
