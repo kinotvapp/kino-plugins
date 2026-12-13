@@ -97,7 +97,7 @@ an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `backgrou
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 37 (37 is the maximum today, Kino 0.9.96).** apiVersion 28 (Kino 0.9.90) adds the
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 38 (38 is the maximum today, Kino 0.9.97 or later, NOT RELEASED YET: the latest published is 0.9.95).** apiVersion 28 (Kino 0.9.90) adds the
 `vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
 `go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
 `author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
@@ -111,8 +111,8 @@ new apiVersion Kino 0.9.95 adds `kino.crypto.xor` and the `"sha256-ctr"` algorit
 (`kino.fetchConnectTo`), `kino.catalog` in background jobs with bigger caps for `catalogLarge`, and `ass`/`ssa` subtitles. apiVersion 37
 (Kino 0.9.96) adds `kino.theme.applyFromUrl` / `applyFromImage` (an image as the person's theme, behind Kino's own sheet, from a press)
 and `startAtMs` on a live channel's `resolve` answer; with no new apiVersion Kino 0.9.96 adds per-word lyrics timing (`endMs`, `words`)
-and lets the visual browser reach any public https host under an approved `"fetchHosts": "any"`. Each is
-summarised in the section "apiVersion 28 to 37 at a glance" before the checklist; the pages are listed in
+and lets the visual browser reach any public https host under an approved `"fetchHosts": "any"`. apiVersion 38 (Kino 0.9.97 or later, not released yet) adds `slot.surfaces` (`tv`, `phone`, `music`: the player slot on the phone's video and music players), `surface` in the slot context and `play` in a slot press's answer. Each is
+summarised in the section "apiVersion 28 to 38 at a glance" before the checklist; the pages are listed in
 [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/). Kino 0.9.82 also adds,
 with no new apiVersion, `onSwipeLeft`/`onSwipeRight`, `data:` images, `divider: false` on `AppBar`/`TabBar`, `logo`/`h` on
 `heroCard` and optional borders in app themes. See
@@ -2037,7 +2037,7 @@ people. See
 `headers` (see [What people see](https://kinotvapp.github.io/kino-plugins/en/what-people-see/#cast)).
 
 <a id="api28-36"></a>
-## apiVersion 28 to 37 at a glance
+## apiVersion 28 to 38 at a glance
 
 Read the linked page before you use one; declare the lowest `apiVersion` you need (or use `enhancements["N"]`), because an
 older Kino refuses a higher number.
@@ -2052,6 +2052,7 @@ older Kino refuses a higher number.
 | 33 (0.9.93) | `go.applyImageTheme` (the person's own yes) | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-apply-image-theme |
 | 34 (0.9.93) | `role: "resolver"` in `consumes`, `embed` in a `resolve()` answer | https://kinotvapp.github.io/kino-plugins/en/resolver/ |
 | 35 (0.9.94) | `job.plugins`, `go.episode`, `go.addShortcut`, `homeWidget` + `widget()`, `go.searchHere` (`go.search` with an empty `q`), `screen.insets`, `screen.caps`, `scaffold.immersive`, `focusDetails`, `focusData.id` / `logo`, `focusSlot` `"logo"` | https://kinotvapp.github.io/kino-plugins/en/home-widget/, https://kinotvapp.github.io/kino-plugins/en/screen-immersive/, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-episode, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/ |
+| 38 (0.9.97 or later, not released yet) | `slot.surfaces` (`tv`, `phone`, `music`: the player slot on the phone's video and music players, every element as `overlay` there), `surface` in the slot context, `play { ref, kind, id, title, adult?, positionMs? }` in a slot press's answer | https://kinotvapp.github.io/kino-plugins/en/player-slot/#phone |
 | 37 (0.9.96) | `kino.theme.applyFromUrl({ url, name, colors?, fit?, dim? })` / `applyFromImage({ base64, mime?, name, ... })` resolve `{ applied }` or `{ applied: false, error }` (only from a press; never in a job; feature-detect `typeof kino.theme?.applyFromUrl === "function"`) | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#kino-theme |
 | 37 (0.9.96) | `startAtMs` (1 to 86,400,000) in a live channel's `resolve` answer: a VOD-as-channel starts there | https://kinotvapp.github.io/kino-plugins/en/live-channels/#start-at-ms |
 | none (0.9.96) | synced lyrics lines may carry `endMs` and `words: [{ ms, endMs?, text }]` (at most 120, their texts spell the line); the visual browser under an approved `"fetchHosts": "any"` reaches any public https host | https://kinotvapp.github.io/kino-plugins/en/contract/#lyrics-words, https://kinotvapp.github.io/kino-plugins/en/visual-browser/#rules |
