@@ -3,6 +3,23 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
+## apiVersion 38 (Kino 0.9.97 or later, not released yet): the player slot on the phone and `play` in a press { #v0997-slot }
+
+!!! warning "Needs Kino 0.9.97 or later (not released yet)"
+    The latest published Kino is 0.9.95. 0.9.97 is the number Kino's contract gives (`apiVersionFromApp["38"]`) and may change
+    until it ships: do not publish a plugin that depends on this yet. Declare `apiVersion: 38` only if you use something from
+    this list.
+
+- **`slot.surfaces`.** `["tv", "phone", "music"]` puts the slot also on the phone's video player (VOD only) and on the phone's
+  music player, only while the controls are visible; without it, the TV only. On the phone every element behaves as `overlay`,
+  the row is at most 45 % (portrait) or 35 % (landscape) of the screen width wide and a `text` is one line.
+  [Phone surfaces](player-slot.md#phone).
+- **`surface` in the context.** `playerSlot` and `playerSlotAction` (the bare context too) receive `surface`: `"tv"`, `"phone"`
+  or `"music"`. [The context](player-slot.md#context).
+- **`play` in a press's answer.** `playerSlotAction` may answer `{ play: { ref, kind, id, title, adult?, positionMs? } }` on any
+  surface: Kino plays that title of your own plugin, starting at `positionMs` if you give it. It wins over `player` and
+  `openPanel`. [A press's answer](player-slot.md#action).
+
 ## Kino 0.9.98: AI with tools, streaming through the door and `bundles` from any author { #v0998 }
 
 !!! note "Available from Kino 0.9.98"

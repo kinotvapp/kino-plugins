@@ -1,5 +1,10 @@
 # El hueco del reproductor (`playerSlot`, apiVersion 23) { #player-slot }
 
+!!! warning "Lo de apiVersion 38 necesita Kino 0.9.97 o posterior (todavía no publicado)"
+    Las superficies del teléfono (`surfaces`), `surface` en el contexto y `play` en la respuesta a un toque son del apiVersion 38.
+    Esa versión de Kino aún no está publicada (la última es la 0.9.95): no las uses todavía en un plugin que vayas a publicar. El
+    número 0.9.97 es el que da el contrato de Kino (`apiVersionFromApp["38"]`) y puede cambiar hasta que salga.
+
 !!! note "Disponible desde Kino 0.9.83"
     El apiVersion 23 llega con Kino 0.9.83. Un Kino
     que no lo tiene rechaza un manifiesto con la capacidad `playerSlot` o el bloque `slot` ("Este plugin necesita una versión
@@ -12,7 +17,9 @@ marcador, un logo, un botón que abre el [panel del reproductor](player-panel.md
 dibuja lo que respondes con su propio aspecto. Como en una [pantalla](screens.md), tú describes y Kino dibuja: nada de vistas,
 colores ni píxeles.
 
-- **Solo en la TV.** El reproductor del teléfono no cambia: ningún elemento, ninguna llamada.
+- **Por defecto, solo en la TV.** Sin `surfaces` el reproductor del teléfono no cambia: ningún elemento, ninguna llamada. Desde
+  apiVersion 38 el bloque puede pedir también el reproductor de video y el de música del teléfono: ver
+  [Superficies del teléfono](#phone).
 - **Películas, series y canales de En vivo.** Lo que cambia en un canal está [más abajo](#live).
 - **Tres elementos en pantalla en total, entre todos los plugins.** Primero los `fixed`, después los que salen con los
   controles; el orden de plugins de la persona (Ajustes, "Paneles del reproductor", la misma lista que las pestañas del panel)
@@ -80,6 +87,29 @@ node sdk/run.mjs --context '{"lang":"en-US"}' player-clock playerSlot  # en ingl
 node sdk/validate.mjs player-clock                                     # un hueco solo `overlay` no muestra línea de consentimiento
 node sdk/run.mjs --config timezone=-5 player-clock playerSlot          # probar un ajuste
 ```
+
+## Superficies del teléfono: `surfaces` (apiVersion 38) { #phone }
+
+!!! warning "Necesita Kino 0.9.97 o posterior (todavía no publicado)"
+
+`surfaces` (opcional, dentro de `slot`) lista dónde se dibuja el hueco: `"slot": { "surfaces": ["tv", "phone", "music"], "elements": [ ... ] }`.
+Por debajo de apiVersion 38 Kino lo ignora (solo la TV), y un Kino anterior ignora la clave.
+
+| Superficie | Dónde |
+| --- | --- |
+| `tv` | El reproductor de la TV, de video y de música: exactamente como antes. |
+| `phone` | El reproductor de video del teléfono (solo VOD; un canal en vivo en el teléfono no tiene hueco por ahora): en el extremo derecho de la barra superior, justo a la izquierda de los botones propios de Kino de panel y de transmitir, solo mientras los controles están a la vista (se desvanece con ellos). |
+| `music` | El reproductor de música del teléfono: en la fila de arriba, justo después del título y antes de los botones de Kino, solo mientras los controles están a la vista. |
+
+- Ausente o vacío significa `["tv"]`; un valor desconocido se ignora y los repetidos se juntan.
+- En una superficie del teléfono **todos los elementos se comportan como `overlay`**: uno `fixed` también se dibuja, pero solo con
+  los controles a la vista y sin reservar espacio en pantalla (su línea de consentimiento no cambia).
+- El contrato es el mismo en todas: de 1 a 3 elementos, los mismos tipos, exports, reglas de actualización y tiempos, y tres
+  elementos en total entre todos los plugins (primero los `fixed`).
+- En el teléfono los botones se tocan (no hay foco con el control remoto) y un `text` muestra como mucho una línea. Toda la fila
+  tiene tope para que los botones de Kino y el título conserven su sitio: como máximo el 45 % del ancho de la pantalla en vertical
+  y el 35 % en horizontal. Kino no dibuja ningún contenedor alrededor de tu contenido.
+- El contexto trae `surface` (ver [El contexto](#context)) para que el plugin se adapte.
 
 ## El bloque `slot` del manifiesto { #manifest }
 
@@ -179,7 +209,7 @@ Un elemento `text` también puede decir cómo se ve, y cualquier elemento puede 
 
 ## `playerSlotAction({ id, context })`: un toque { #action }
 
-Corre cuando la persona aprieta un botón (OK en el control remoto); `id` es el id del elemento. Kino solo la llama para un botón
+Corre cuando la persona aprieta un botón (OK en el control remoto, o un toque en una superficie del teléfono); `id` es el id del elemento. Kino solo la llama para un botón
 declarado que está en pantalla. Responde `null` o `{}` para no hacer nada, o:
 
 ```json
@@ -189,18 +219,19 @@ declarado que está en pantalla. Responde `null` o `{}` para no hacer nada, o:
 | Clave | Qué hace Kino |
 | --- | --- |
 | `openPanel` | `true` abre el panel del reproductor de tu plugin (el que dibuja tu export `panel`: necesita un bloque `panel`, o una [pestaña aportada](player-panel.md#contributed-tab)). Si el panel ya está abierto, no cambia a tu pestaña. Sin un panel tuyo en ese reproductor, se registra y se ignora. |
+| `play` (apiVersion 38; necesita Kino 0.9.97 o posterior, todavía no publicado) | `{ "ref", "kind", "id", "title", "adult"?, "positionMs"? }`: Kino reemplaza lo que suena por ese título **de tu propio plugin**, resuelto con tu `resolve` normal (las mismas aprobaciones de hosts y la misma compuerta 18+ que al abrirlo desde una pantalla). Sirve en cualquier superficie, también la TV. `ref`, `kind` (`movie`, `music` o `podcast`: una serie, un episodio o un canal en vivo no son un título que reproducir), `id` (obligatorio), `title` (obligatorio) y `adult` son los del go [`{ play }`](screens.md) de una pantalla; `positionMs` (un entero desde 0; un inicio en el último tramo del título, por la regla de casi al final de la política de reanudar, empieza en 0) lo arranca ahí, y sin él el título empieza donde empezaría al abrirlo normalmente. Solo lo dispara el toque de la persona. Con `play` y `player` en una respuesta, gana `play` y `player` se descarta (queda en el registro); un `play` mal formado se descarta (registro) y nada más cambia; con `play` y `openPanel`, `openPanel` se descarta. Un hueco dibujado sobre el título de otro plugin (o sobre una reproducción que no es de ningún plugin) no puede hacer `play`: se descarta (registro). Un `play` del título que ya suena no hace nada (su `positionMs` no se aplica: usa `player.seekToMs`). |
 | `player` | Una [acción `player`](player-panel.md#player) normal del panel (`seekToMs`, `pause`, `speed`, `resize`...), leída por el lector del propio panel y después con las mismas reglas que un toque en un panel: el plugin del título que suena conserva sus campos, cualquier otro plugin solo un salto (con la capacidad [`playerControl`](rooms.md#player-control) aprobada: un salto, `pause` y `speed`). Se aplica la compuerta de Kino (un salto o una pausa por segundo, nada bajo un diálogo de Kino ni mientras la persona salta, 30 acciones controladas por minuto), y una acción controlada muestra un aviso con el nombre de tu plugin. |
 
 ## El contexto { #context }
 
 `context` es el contexto del panel del reproductor para el título que suena (mira [`panel(context)`](player-panel.md#context))
-más `live: true | false`. Cuál recibes depende de qué suena y de quién puede saberlo:
+más `live: true | false` y, desde apiVersion 38 (Kino 0.9.97 o posterior, todavía no publicado), `surface: "tv" | "phone" | "music"`, la superficie en la que se dibuja el hueco (para que el plugin se adapte). Cuál recibes depende de qué suena y de quién puede saberlo:
 
 | Qué suena | `context` |
 | --- | --- |
 | Un título de **tu propio** plugin | El contexto completo del panel: `kind`, `ref`, `title`, ids, posición, tus valores guardados... y `live: false`. |
 | Un título de **otro** plugin (nunca 18+) | El contexto de una pestaña aportada: un `ref` opaco, `foreign: true`, `source: { pluginId, name }` y `live: false`. |
-| Un título que no llega a ningún otro plugin (18+, un título que no es de ningún plugin, como una de las fuentes propias de Kino, o un título que Kino no puede confirmar que es el que suena) | El contexto **mínimo**: solo `live`, `foreign: true`, `device`, `lang` y `features`. **Sin `kind`**, ni siquiera película o serie: el código que lee `context.kind` tiene que soportar que falte. |
+| Un título que no llega a ningún otro plugin (18+, un título que no es de ningún plugin, como una de las fuentes propias de Kino, o un título que Kino no puede confirmar que es el que suena) | El contexto **mínimo**: solo `live`, `foreign: true`, `device`, `lang`, `features` y `surface`. **Sin `kind`**, ni siquiera película o serie: el código que lee `context.kind` tiene que soportar que falte. |
 | Un canal de En vivo que su proveedor confirmó | El contexto del panel en vivo (`kind: "live"`, `live: true`, `channel`, `foreign`, `source`...), mira [Tu pestaña en un canal en vivo](player-panel.md#live-kinds). |
 | Cualquier otro canal de En vivo | El contexto mínimo con `live: true`. |
 
@@ -264,7 +295,7 @@ encabezados siguen en negrita.
 
 ```bash
 node sdk/run.mjs <carpeta> playerSlot [ref]                         # el cuadro: elementos en orden declarado, refreshMs ajustado; lo descartado va a stderr
-node sdk/run.mjs <carpeta> playerSlotAction <ref> <id del botón>    # el pedido: { openPanel, player, controlled }
+node sdk/run.mjs <carpeta> playerSlotAction <ref> <id del botón>    # el pedido: { openPanel, player, controlled, play }
 node sdk/run.mjs --foreign <id del plugin>[:<nombre>] <carpeta> playerSlot <ref>   # un título de otro plugin
 node sdk/run.mjs --bare <carpeta> playerSlot                        # el contexto de un título privado (sin kind)
 node sdk/run.mjs --live-channel tdt:la1:La 1 <carpeta> playerSlot - # el de un canal de En vivo

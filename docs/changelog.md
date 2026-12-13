@@ -3,6 +3,23 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## apiVersion 38 (Kino 0.9.97 o posterior, todavía no publicado): el hueco del reproductor en el teléfono y `play` en un toque { #v0997-slot }
+
+!!! warning "Necesita Kino 0.9.97 o posterior (todavía no publicado)"
+    La última Kino publicada es la 0.9.95. El número 0.9.97 es el que da el contrato de Kino (`apiVersionFromApp["38"]`) y puede
+    cambiar hasta que salga: no publiques un plugin que dependa de esto todavía. Declara `apiVersion: 38` solo si usas algo de
+    esta lista.
+
+- **`slot.surfaces`.** `["tv", "phone", "music"]` pone el hueco también en el reproductor de video del teléfono (solo VOD) y en el
+  de música del teléfono, solo con los controles a la vista; sin él, solo la TV. En el teléfono todo elemento se comporta como
+  `overlay`, la fila ocupa como máximo el 45 % del ancho (vertical) o el 35 % (horizontal) y un `text` una línea.
+  [Superficies del teléfono](player-slot.md#phone).
+- **`surface` en el contexto.** `playerSlot` y `playerSlotAction` (también el contexto mínimo) reciben `surface`: `"tv"`,
+  `"phone"` o `"music"`. [El contexto](player-slot.md#context).
+- **`play` en la respuesta a un toque.** `playerSlotAction` puede responder `{ play: { ref, kind, id, title, adult?, positionMs? } }`
+  en cualquier superficie: Kino reproduce ese título de tu propio plugin, empezando en `positionMs` si lo das. Gana a `player` y a
+  `openPanel`. [La respuesta a un toque](player-slot.md#action).
+
 ## Kino 0.9.98: IA con herramientas, streaming por la puerta y `bundles` de cualquier autor { #v0998 }
 
 !!! note "Disponible desde Kino 0.9.98"

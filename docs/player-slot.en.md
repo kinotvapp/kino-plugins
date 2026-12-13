@@ -1,5 +1,10 @@
 # The player slot (`playerSlot`, apiVersion 23) { #player-slot }
 
+!!! warning "What is new in apiVersion 38 needs Kino 0.9.97 or later (not released yet)"
+    The phone surfaces (`surfaces`), `surface` in the context and `play` in a press's answer are apiVersion 38. That Kino is not
+    released yet (the latest is 0.9.95): do not use them yet in a plugin you are going to publish. 0.9.97 is the number Kino's
+    contract gives (`apiVersionFromApp["38"]`) and may change until it ships.
+
 !!! note "Available from Kino 0.9.83"
     apiVersion 23 arrives with Kino 0.9.83. A Kino that does not
     have it refuses a manifest with the `playerSlot` capability or the `slot` block ("Este plugin necesita una versión más
@@ -11,7 +16,8 @@ that opens the plugin's [player panel](player-panel.md). Kino calls two function
 elements and `playerSlotAction({ id, context })` when the person presses a button, and draws what you answer with its own look.
 Like a [screen](screens.md), you describe and Kino draws: no views, no colours, no pixels.
 
-- **TV only.** The phone's player is unchanged: no element, no call.
+- **The TV only by default.** Without `surfaces` the phone's player is unchanged: no element, no call. From apiVersion 38 the
+  block may also ask for the phone's video player and music player: see [Phone surfaces](#phone).
 - **Movies, series and En vivo channels.** What changes on a channel is [below](#live).
 - **Three elements on screen in all, across every plugin.** `fixed` ones first, then the ones that show with the controls;
   the person's plugin order (Ajustes, "Paneles del reproductor", the same list as the panel tabs) breaks ties and the rest are
@@ -78,6 +84,29 @@ node sdk/run.mjs --context '{"lang":"en-US"}' player-clock playerSlot  # in Engl
 node sdk/validate.mjs player-clock                                     # an overlay-only slot shows no consent line
 node sdk/run.mjs --config timezone=-5 player-clock playerSlot          # try a setting
 ```
+
+## Phone surfaces: `surfaces` (apiVersion 38) { #phone }
+
+!!! warning "Needs Kino 0.9.97 or later (not released yet)"
+
+`surfaces` (optional, inside `slot`) lists where the slot is drawn: `"slot": { "surfaces": ["tv", "phone", "music"], "elements": [ ... ] }`.
+Below apiVersion 38 Kino ignores it (the TV only), and an older Kino ignores the key.
+
+| Surface | Where |
+| --- | --- |
+| `tv` | The TV player, video and music: exactly as before. |
+| `phone` | The phone's video player (VOD only; a live channel on the phone has no slot for now): at the right end of the top bar, just left of Kino's own panel and cast buttons, only while the controls are visible (it fades with them). |
+| `music` | The phone's music player: in the top row, right after the title and before Kino's own buttons, only while the controls are visible. |
+
+- Absent or empty means `["tv"]`; an unknown value is ignored and duplicates collapse.
+- On a phone surface **every element behaves as `overlay`**: a `fixed` element is drawn too, but only while the controls are
+  visible, and never reserves screen space (its consent line is unchanged).
+- The contract is the same everywhere: 1 to 3 elements, the same kinds, exports, refresh rules and timeouts, and three elements in
+  all across plugins (fixed first).
+- On the phone buttons are tapped (no D-pad focus) and a `text` shows one line at most. The whole row is capped so Kino's own
+  buttons and the title keep room: at most 45 % of the screen width in portrait, 35 % in landscape. Kino draws no container
+  around your content.
+- The context carries `surface` (see [The context](#context)) so the plugin can adapt.
 
 ## The manifest's `slot` block { #manifest }
 
@@ -174,7 +203,7 @@ A `text` item may also say how it looks, and any item may say where it sits. The
 
 ## `playerSlotAction({ id, context })`: a press { #action }
 
-It runs when the person presses a button (OK on the remote); `id` is the element's id. Kino calls it only for a declared button
+It runs when the person presses a button (OK on the remote, or a tap on a phone surface); `id` is the element's id. Kino calls it only for a declared button
 that is on screen. Answer `null` or `{}` to do nothing, or:
 
 ```json
@@ -184,18 +213,19 @@ that is on screen. Answer `null` or `{}` to do nothing, or:
 | Key | What Kino does |
 | --- | --- |
 | `openPanel` | `true` opens your plugin's player panel (the one your `panel` export draws: it needs a `panel` block, or a [contributed tab](player-panel.md#contributed-tab)). If the panel is already open it is not switched to your tab. Without a panel of yours in that player it is logged and ignored. |
+| `play` (apiVersion 38; needs Kino 0.9.97 or later, not released yet) | `{ "ref", "kind", "id", "title", "adult"?, "positionMs"? }`: Kino replaces what is playing with that title **of your own plugin**, resolved through your normal `resolve` (the same host approvals and 18+ gate as opening it from a screen). Works on any surface, the TV too. `ref`, `kind` (`movie`, `music` or `podcast`: a series, an episode or a live channel is not a title to play), `id` (required), `title` (required) and `adult` are those of a screen's [`{ play }` go](screens.md); `positionMs` (a whole number from 0; a start in the title's last stretch, by the resume policy's near-end rule, starts at 0 instead) starts it there, and without it the title starts where it would when opened normally. Only the person's press triggers it. With `play` and `player` in one answer, `play` wins and `player` is dropped (logged); a malformed `play` is dropped (logged) and nothing else changes; with `play` and `openPanel`, `openPanel` is dropped. A slot that draws on another plugin's title (or on a playback no plugin owns) may not `play`: it is dropped (logged). A `play` of the title already playing does nothing (its `positionMs` is not applied: use `player.seekToMs`). |
 | `player` | An ordinary panel [`player` action](player-panel.md#player) (`seekToMs`, `pause`, `speed`, `resize`...), read by the panel's own reader and then by the same rules as a press in a panel: the plugin of the title playing keeps its fields, any other plugin only a seek (with the approved [`playerControl`](rooms.md#player-control) capability: a seek, `pause` and `speed`). Kino's gate applies (one seek or pause a second, nothing under a Kino dialog or while the person seeks, 30 controlled actions a minute), and a controlled action shows a notice naming your plugin. |
 
 ## The context { #context }
 
 `context` is the player panel's context for the title playing (see [`panel(context)`](player-panel.md#context)) plus
-`live: true | false`. Which one you get depends on what plays and who may know it:
+`live: true | false` and, from apiVersion 38 (Kino 0.9.97 or later, not released yet), `surface: "tv" | "phone" | "music"`, the surface the slot is drawn on (so the plugin can adapt). Which one you get depends on what plays and who may know it:
 
 | What plays | `context` |
 | --- | --- |
 | A title of **your own** plugin | The panel's full context: `kind`, `ref`, `title`, ids, position, your saved values... and `live: false`. |
 | A title of **another** plugin (never 18+) | The contributed-panel context: an opaque `ref`, `foreign: true`, `source: { pluginId, name }`, and `live: false`. |
-| A title that reaches no other plugin (18+, a title no plugin owns such as one of Kino's own sources, or a title Kino cannot confirm is the one playing) | The **bare** context: only `live`, `foreign: true`, `device`, `lang` and `features`. **No `kind`**, not even movie or series: code that reads `context.kind` must cope with it missing. |
+| A title that reaches no other plugin (18+, a title no plugin owns such as one of Kino's own sources, or a title Kino cannot confirm is the one playing) | The **bare** context: only `live`, `foreign: true`, `device`, `lang`, `features` and `surface`. **No `kind`**, not even movie or series: code that reads `context.kind` must cope with it missing. |
 | An En vivo channel its provider confirmed | The live panel's context (`kind: "live"`, `live: true`, `channel`, `foreign`, `source`...), see [Your tab on a live channel](player-panel.md#live-kinds). |
 | Any other En vivo channel | The bare context with `live: true`. |
 
@@ -255,7 +285,7 @@ Kino's own type changed in the same release (lighter weights in its own screens)
 
 ```bash
 node sdk/run.mjs <folder> playerSlot [ref]                         # the frame: items in declared order, refreshMs clamped; drops on stderr
-node sdk/run.mjs <folder> playerSlotAction <ref> <button id>       # the request: { openPanel, player, controlled }
+node sdk/run.mjs <folder> playerSlotAction <ref> <button id>       # the request: { openPanel, player, controlled, play }
 node sdk/run.mjs --foreign <plugin id>[:<name>] <folder> playerSlot <ref>   # a title another plugin owns
 node sdk/run.mjs --bare <folder> playerSlot                        # a private title's context (no kind)
 node sdk/run.mjs --live-channel tdt:la1:La 1 <folder> playerSlot - # an En vivo channel's
