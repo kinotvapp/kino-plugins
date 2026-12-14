@@ -190,7 +190,7 @@ File format v1 (after decrypting and inflating, UTF-8 JSON): `{ "v": 1, "upsert"
 
 One import at a time per plugin (`busy`). A finished job stays readable for 10 minutes, then `importStatus` says `not_found`; if
 the app dies mid-import nothing was written, so start it again. `kino.catalog.clear()`, an update or the uninstall cancel a
-running import (`cancelled`). In a background job the downloaded bytes count against the run's answer budget. Failure
+running import (`cancelled`), and a part from before a `clear()` never lands in the cleared catalog. In a background job the downloaded bytes count against the run's answer budget. Failure
 `error.code`s (messages never carry the key or file contents):
 
 | `code` | When |
@@ -208,7 +208,7 @@ running import (`cancelled`). In a background job the downloaded bytes count aga
 
 A malformed call (a `url` that is not `https`, a non-hex `sha256`, a non-boolean `gzip`...) is `invalid_request`, like
 `upsert`. `importStatus` always **resolves** with the status of a known job, a failed one included (`{ state: "failed", error:
-{ code, message } }`); only an unknown or expired job **rejects**, with `not_found`.
+{ code, message } }`); only an unknown or expired job **rejects**, with `not_found`. If the plugin is uninstalled while an import is writing, it may end `unavailable` instead of `cancelled` (the plugin is gone anyway).
 
 ## How search matches { #search }
 

@@ -194,7 +194,7 @@ de ítems se comprueban una sola vez, antes de confirmar.
 
 Una importación a la vez por plugin (`busy`). Un trabajo terminado se puede leer 10 minutos; luego `importStatus` dice
 `not_found`; si la app muere a mitad de una importación no se escribió nada, así que empiézala de nuevo. `kino.catalog.clear()`,
-una actualización o la desinstalación cancelan una importación en curso (`cancelled`). En un trabajo en segundo plano, los
+una actualización o la desinstalación cancelan una importación en curso (`cancelled`), y una parte anterior a un `clear()` nunca llega al catálogo ya vaciado. En un trabajo en segundo plano, los
 bytes descargados cuentan contra el presupuesto de respuestas de la ejecución. Los `error.code` de fallo (los mensajes nunca
 llevan la llave ni el contenido del archivo):
 
@@ -214,7 +214,7 @@ llevan la llave ni el contenido del archivo):
 Una llamada mal formada (una `url` que no es `https`, un `sha256` que no es hexadecimal, un `gzip` que no es booleano...) es
 `invalid_request`, como en `upsert`. `importStatus` siempre **se resuelve** con el estado de un trabajo conocido, también uno
 fallido (`{ state: "failed", error: { code, message } }`); solo un trabajo desconocido o vencido **se rechaza**, con
-`not_found`.
+`not_found`. Si el plugin se desinstala mientras una importación está escribiendo, puede terminar en `unavailable` en lugar de `cancelled` (el plugin ya no existe de todos modos).
 
 ## Cómo busca { #search }
 
