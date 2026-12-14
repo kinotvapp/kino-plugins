@@ -52,7 +52,7 @@ most `MAX_HELD_FRAMES`), tells Kino each frame's time from `dequeueFrame`, and d
 completes at the target; `dropFrame` frees a frame unseen.
 
 FFmpeg is LGPL: a codec app that links it statically into an APK it distributes must let people relink it (ship the object
-files or build it as shared libraries, and include the LGPL text).
+files or build it as shared libraries, and include the LGPL text), as the public codec packs do.
 
 ## What the person sees { #person }
 

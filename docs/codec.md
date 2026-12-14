@@ -52,7 +52,7 @@ cuando Kino llama a `renderFrame(timeUs, targetUptimeNanos)`: publica el cuadro 
 propio hilo, para que se complete en el instante objetivo; `dropFrame` libera un cuadro sin mostrarlo.
 
 FFmpeg es LGPL: una app de códec que lo enlaza de forma estática en un APK que distribuye debe permitir que se vuelva a
-enlazar (entrega los archivos objeto o constrúyelo como bibliotecas compartidas, e incluye el texto de la LGPL).
+enlazar (entrega los archivos objeto o constrúyelo como bibliotecas compartidas, e incluye el texto de la LGPL), como hacen los paquetes de códec públicos.
 
 ## Lo que ve la persona { #person }
 
