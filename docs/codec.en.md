@@ -41,7 +41,7 @@ codec plugins run.
   to a format (category "Códecs", `codecs` in [`categories`](manifest.md)).
 - Only the package declared by an **active** `codec` plugin **in the active profile** is ever bound. The codec app's service
   declares `CodecWire.ACTION_CODEC` and `CodecWire.META_MIME_TYPES`, as described in the wire-level reference
-  ([PROTOCOL.md](https://github.com/kinotvapp/kino-codec-audio/blob/main/contract/PROTOCOL.md); the repo's `contract/` also holds the `aidl/` to copy and `kotlin/`).
+  ([PROTOCOL.md](https://github.com/kinotvapp/kino-codec-video/blob/main/contract/PROTOCOL.md); the repo's `contract/` also holds the `aidl/` to copy and `kotlin/`).
 
 ## Video codec apps { #video }
 
@@ -75,6 +75,6 @@ Complete public references, plugin and companion app source:
 
 - [kino-codec-audio](https://github.com/kinotvapp/kino-codec-audio): the audio pack (ALAC, FLAC, Opus, Vorbis), with the
   manifest `codec` block (`package`, `mimeTypes` and an `apk` with `url`, `sha256` and `label`).
-- [kino-codec-video](https://github.com/kinotvapp/kino-codec-video): the video pack.
+- [kino-codec-video](https://github.com/kinotvapp/kino-codec-video): the video pack and complete wire reference (audio and video): VC-1 `video/wvc1`, MPEG-2 `video/mpeg2` and MPEG-4 Part 2 `video/mp4v-es` through FFmpeg and its own JNI, drawing as YV12.
 - [`examples/codec-alac`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/codec-alac) in the plugin kit: a
   minimal plugin (`"capabilities": ["codec"]`, a `codec` block and an empty `plugin.js`).

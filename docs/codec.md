@@ -41,7 +41,7 @@ corren los plugins de códec.
   filtrar por formato (categoría "Códecs", `codecs` en [`categories`](manifest.md)).
 - Solo se enlaza el paquete declarado por un plugin `codec` **activo** **en el perfil activo**. El servicio de la app de códec
   declara `CodecWire.ACTION_CODEC` y `CodecWire.META_MIME_TYPES`, como describe la referencia a nivel de cable
-  ([PROTOCOL.md](https://github.com/kinotvapp/kino-codec-audio/blob/main/contract/PROTOCOL.md); el `contract/` del repositorio también trae el `aidl/` para copiar y `kotlin/`).
+  ([PROTOCOL.md](https://github.com/kinotvapp/kino-codec-video/blob/main/contract/PROTOCOL.md); el `contract/` del repositorio también trae el `aidl/` para copiar y `kotlin/`).
 
 ## Apps de códec de video { #video }
 
@@ -77,6 +77,6 @@ Referencias públicas completas, con el código del plugin y de la app acompaña
 
 - [kino-codec-audio](https://github.com/kinotvapp/kino-codec-audio): el paquete de audio (ALAC, FLAC, Opus, Vorbis), con el
   bloque `codec` del manifiesto (`package`, `mimeTypes` y un `apk` con `url`, `sha256` y `label`).
-- [kino-codec-video](https://github.com/kinotvapp/kino-codec-video): el paquete de video.
+- [kino-codec-video](https://github.com/kinotvapp/kino-codec-video): el paquete de video y la referencia completa del cable (audio y video): VC-1 `video/wvc1`, MPEG-2 `video/mpeg2` y MPEG-4 Parte 2 `video/mp4v-es` con FFmpeg y su propio JNI, dibujando como YV12.
 - [`examples/codec-alac`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/codec-alac) en el kit de plugins: un
   plugin mínimo (`"capabilities": ["codec"]`, un bloque `codec` y un `plugin.js` vacío).
