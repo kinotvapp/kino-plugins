@@ -3,12 +3,17 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## apiVersion 38 (Kino 0.9.97 or later, not released yet): the player slot on the phone and `play` in a press { #v0997-slot }
+## apiVersion 38 and 39 (Kino 0.9.99): codec plugins, the player slot on the phone and `play` in a press { #v0999 }
 
-!!! warning "Needs Kino 0.9.97 or later (not released yet)"
-    The latest published Kino is 0.9.95. 0.9.97 is the number Kino's contract gives (`apiVersionFromApp["38"]`) and may change
-    until it ships: do not publish a plugin that depends on this yet. Declare `apiVersion: 38` only if you use something from
-    this list.
+!!! note "Available from Kino 0.9.99"
+    Kino 0.9.99 brings `apiVersion` 38 and 39. Versions 0.9.97 and 0.9.98 went up to 37 at most. Declare `apiVersion: 38` or `39`
+    only if you use something from this list.
+
+- **Codec plugins (apiVersion 39).** The `codec` capability and its manifest block (`package`, `mimeTypes`, `apk`, `fdroid`,
+  `downloader`, `signer`): a separate Android app decodes an audio (or video) format that the device and Kino's FFmpeg cannot.
+  [Codec plugins](codec.md).
+
+### apiVersion 38: the player slot on the phone and `play` in a press { #v0999-slot }
 
 - **`slot.surfaces`.** `["tv", "phone", "music"]` puts the slot also on the phone's video player (VOD only) and on the phone's
   music player, only while the controls are visible; without it, the TV only. On the phone every element behaves as `overlay`,

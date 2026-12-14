@@ -1,9 +1,8 @@
 # The player slot (`playerSlot`, apiVersion 23) { #player-slot }
 
-!!! warning "What is new in apiVersion 38 needs Kino 0.9.97 or later (not released yet)"
-    The phone surfaces (`surfaces`), `surface` in the context and `play` in a press's answer are apiVersion 38. That Kino is not
-    released yet (the latest is 0.9.95): do not use them yet in a plugin you are going to publish. 0.9.97 is the number Kino's
-    contract gives (`apiVersionFromApp["38"]`) and may change until it ships.
+!!! note "What is new in apiVersion 38 is available from Kino 0.9.99"
+    The phone surfaces (`surfaces`), `surface` in the context and `play` in a press's answer are apiVersion 38, which Kino 0.9.99
+    brings.
 
 !!! note "Available from Kino 0.9.83"
     apiVersion 23 arrives with Kino 0.9.83. A Kino that does not
@@ -31,7 +30,7 @@ The numbers on this page come from [`contract.json`](reference/contract.json) (`
 ## A first slot: a clock { #example }
 
 The complete example is the **player clock** (version 1.2.0, apiVersion 38): the time and the date in Spanish or English, in one `overlay` text
-element, with no network, on the TV and (with `surfaces`) on the phone's video and music players. **It needs Kino 0.9.97 or later (not released yet)**; for the TV only, drop `surfaces` and declare `"apiVersion": 23`. The person dresses it in the plugin's settings: time zone (the device's own by default), size, weight,
+element, with no network, on the TV and (with `surfaces`) on the phone's video and music players. **It needs Kino 0.9.99 or later**; for the TV only, drop `surfaces` and declare `"apiVersion": 23`. The person dresses it in the plugin's settings: time zone (the device's own by default), size, weight,
 colour, background and position (see [Dressing a text](#dress)). Its modules live in `src/` and are bundled into `plugin.js` by
 `scripts/build.mjs` (Kino loads one file).
 
@@ -90,7 +89,7 @@ node sdk/run.mjs --config timezone=-5 player-clock playerSlot          # try a s
 
 ## Phone surfaces: `surfaces` (apiVersion 38) { #phone }
 
-!!! warning "Needs Kino 0.9.97 or later (not released yet)"
+!!! note "Available from Kino 0.9.99"
 
 `surfaces` (optional, inside `slot`) lists where the slot is drawn: `"slot": { "surfaces": ["tv", "phone", "music"], "elements": [ ... ] }`.
 Below apiVersion 38 Kino ignores it (the TV only), and an older Kino ignores the key.
@@ -216,13 +215,13 @@ that is on screen. Answer `null` or `{}` to do nothing, or:
 | Key | What Kino does |
 | --- | --- |
 | `openPanel` | `true` opens your plugin's player panel (the one your `panel` export draws: it needs a `panel` block, or a [contributed tab](player-panel.md#contributed-tab)). If the panel is already open it is not switched to your tab. Without a panel of yours in that player it is logged and ignored. |
-| `play` (apiVersion 38; needs Kino 0.9.97 or later, not released yet) | `{ "ref", "kind", "id", "title", "adult"?, "positionMs"? }`: Kino replaces what is playing with that title **of your own plugin**, resolved through your normal `resolve` (the same host approvals and 18+ gate as opening it from a screen). Works on any surface, the TV too. `ref`, `kind` (`movie`, `music` or `podcast`: a series, an episode or a live channel is not a title to play), `id` (required), `title` (required) and `adult` are those of a screen's [`{ play }` go](screen-forms.md#go-play); `positionMs` (a whole number from 0; a start in the title's last stretch, by the resume policy's near-end rule, starts at 0 instead) starts it there, and without it the title starts where it would when opened normally. Only the person's press triggers it. With `play` and `player` in one answer, `play` wins and `player` is dropped (logged); a malformed `play` is dropped (logged) and nothing else changes; with `play` and `openPanel`, `openPanel` is dropped. A slot that draws on another plugin's title (or on a playback no plugin owns) may not `play`: it is dropped (logged). A `play` of the title already playing does nothing (its `positionMs` is not applied: use `player.seekToMs`). |
+| `play` (apiVersion 38; needs Kino 0.9.99 or later) | `{ "ref", "kind", "id", "title", "adult"?, "positionMs"? }`: Kino replaces what is playing with that title **of your own plugin**, resolved through your normal `resolve` (the same host approvals and 18+ gate as opening it from a screen). Works on any surface, the TV too. `ref`, `kind` (`movie`, `music` or `podcast`: a series, an episode or a live channel is not a title to play), `id` (required), `title` (required) and `adult` are those of a screen's [`{ play }` go](screen-forms.md#go-play); `positionMs` (a whole number from 0; a start in the title's last stretch, by the resume policy's near-end rule, starts at 0 instead) starts it there, and without it the title starts where it would when opened normally. Only the person's press triggers it. With `play` and `player` in one answer, `play` wins and `player` is dropped (logged); a malformed `play` is dropped (logged) and nothing else changes; with `play` and `openPanel`, `openPanel` is dropped. A slot that draws on another plugin's title (or on a playback no plugin owns) may not `play`: it is dropped (logged). A `play` of the title already playing does nothing (its `positionMs` is not applied: use `player.seekToMs`). |
 | `player` | An ordinary panel [`player` action](player-panel.md#player) (`seekToMs`, `pause`, `speed`, `resize`...), read by the panel's own reader and then by the same rules as a press in a panel: the plugin of the title playing keeps its fields, any other plugin only a seek (with the approved [`playerControl`](rooms.md#player-control) capability: a seek, `pause` and `speed`). Kino's gate applies (one seek or pause a second, nothing under a Kino dialog or while the person seeks, 30 controlled actions a minute), and a controlled action shows a notice naming your plugin. |
 
 ## The context { #context }
 
 `context` is the player panel's context for the title playing (see [`panel(context)`](player-panel.md#context)) plus
-`live: true | false` and, from apiVersion 38 (Kino 0.9.97 or later, not released yet), `surface: "tv" | "phone" | "music"`, the surface the slot is drawn on (so the plugin can adapt). Which one you get depends on what plays and who may know it:
+`live: true | false` and, from apiVersion 38 (Kino 0.9.99 or later), `surface: "tv" | "phone" | "music"`, the surface the slot is drawn on (so the plugin can adapt). Which one you get depends on what plays and who may know it:
 
 | What plays | `context` |
 | --- | --- |

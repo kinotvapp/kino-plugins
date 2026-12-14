@@ -3,12 +3,17 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## apiVersion 38 (Kino 0.9.97 o posterior, todavía no publicado): el hueco del reproductor en el teléfono y `play` en un toque { #v0997-slot }
+## apiVersion 38 y 39 (Kino 0.9.99): plugins de códec, el hueco del reproductor en el teléfono y `play` en un toque { #v0999 }
 
-!!! warning "Necesita Kino 0.9.97 o posterior (todavía no publicado)"
-    La última Kino publicada es la 0.9.95. El número 0.9.97 es el que da el contrato de Kino (`apiVersionFromApp["38"]`) y puede
-    cambiar hasta que salga: no publiques un plugin que dependa de esto todavía. Declara `apiVersion: 38` solo si usas algo de
-    esta lista.
+!!! note "Disponible desde Kino 0.9.99"
+    Kino 0.9.99 trae `apiVersion` 38 y 39. Las versiones 0.9.97 y 0.9.98 llegaron como máximo hasta la 37. Declara `apiVersion: 38`
+    o `39` solo si usas algo de esta lista.
+
+- **Plugins de códec (apiVersion 39).** La capacidad `codec` y su bloque del manifiesto (`package`, `mimeTypes`, `apk`, `fdroid`,
+  `downloader`, `signer`): una app de Android aparte decodifica un formato de audio (o de video) que el dispositivo y el FFmpeg
+  de Kino no pueden. [Plugins de códec](codec.md).
+
+### apiVersion 38: el hueco del reproductor en el teléfono y `play` en un toque { #v0999-slot }
 
 - **`slot.surfaces`.** `["tv", "phone", "music"]` pone el hueco también en el reproductor de video del teléfono (solo VOD) y en el
   de música del teléfono, solo con los controles a la vista; sin él, solo la TV. En el teléfono todo elemento se comporta como

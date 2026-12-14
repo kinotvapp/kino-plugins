@@ -179,7 +179,8 @@ a plugin for it. Nothing in this guide changes for your plugin.
 | [Section, categories and colors](section-theme.md) | `section`, `categories` and `theme` (apiVersion 6) |
 | [App themes](themes.md) | `appThemes` (apiVersion 18; painted surfaces, a background picture, a font and TV layouts from apiVersion 26): tokens and ranges, `price` in kinos, `experience`, a vector `logo`, `go.useTheme` and `go.setExperience` |
 | [The player panel](player-panel.md) | `panel`, `panelAction` and `playerEvent`, player actions and `settingsLayout` (apiVersion 9); the panel in screen mode, tabs in another plugin's panel and on a live channel, the pinned panel (apiVersion 14) |
-| [The player slot](player-slot.md) | `playerSlot` and the `slot` block (apiVersion 23, Kino 0.9.83): up to three small elements in the top-right corner of the TV player (with apiVersion 38, the phone's players too: needs Kino 0.9.97 or later, not released yet), the clock example, consent and the kit |
+| [The player slot](player-slot.md) | `playerSlot` and the `slot` block (apiVersion 23, Kino 0.9.83): up to three small elements in the top-right corner of the TV player (with apiVersion 38, the phone's players too: needs Kino 0.9.99 or later), the clock example, consent and the kit |
+| [Codec plugins](codec.md) | the `codec` capability and its manifest block (apiVersion 39, Kino 0.9.99): a separate Android app decodes an audio (or video) format the device cannot; what the person sees and when Kino uses it. |
 | [Logs and telemetry](diagnostics.md) | `debug`, the Registro page, `telemetry`, `kino.log.report`, logcat and playback metrics (apiVersion 6) |
 | [Limits and engine quirks](engine-limits.md) | Every number in one place, how your code lives, what QuickJS lacks, the rejection trap |
 | [Test it locally](test-locally.md) | The Node kit: `run.mjs`, `validate.mjs`, record and replay, live channels |
