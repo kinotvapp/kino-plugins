@@ -472,7 +472,7 @@ Todos los campos son opcionales; `null` significa nada que hacer.
 | `close` | `true` cierra la pantalla. |
 | `config` | Tus ajustes para escribir ([Ajustes dentro de una pantalla](#settings-in-screen)). |
 | `enableJob` | Un id de tarea (apiVersion 17): enciende la fila propia de Kino de esa tarea, solo después del toque de la persona; véase [Las filas de Kino en Ajustes](jobs-and-shared.md#jobs-rows). |
-| `stream` | Texto que llega por partes (Kino 0.9.97, `caps` con `"stream"`): Kino hace la petición SSE y pinta el texto en un `Text`; al terminar manda el evento `done`. Solo después del toque o envío de la persona; véase [Streaming de texto](#stream). |
+| `stream` | Texto que llega por partes (Kino 0.9.99, `caps` con `"stream"`): Kino hace la petición SSE y pinta el texto en un `Text`; al terminar manda el evento `done`. Solo después del toque o envío de la persona; véase [Streaming de texto](#stream). |
 | `share` | `{ key }` (apiVersion 17): Kino dibuja ese nodo como una imagen de 1080×1350, con su propia línea que nombra a tu plugin, y abre la hoja de compartir del sistema ([Compartir una imagen](screen-reference.md#share)). Solo después del toque o envío de la propia persona; una TV lo rechaza, con registro, así que oculta el botón según `device`. |
 
 Algunas respuestas no vienen de un toque de la persona, así que conservan menos: la respuesta al `open` reservado pierde su
@@ -483,7 +483,7 @@ quedan en el registro.
 
 ## Streaming de texto: `stream` { #stream }
 
-!!! note "Disponible desde Kino 0.9.97, aditivo"
+!!! note "Disponible desde Kino 0.9.99, aditivo"
     No hay `apiVersion` nueva. Detecta con `caps?.includes("stream")` y, si falta, responde de la forma de siempre
     (la respuesta completa de una vez), como con [`immersive`](screen-immersive.md#insets-caps).
 
@@ -552,7 +552,7 @@ pasa a la lista de mensajes.
 
 ### El texto de otro plugin: `stream.door` { #stream-door }
 
-!!! note "Disponible desde Kino 0.9.98, aditivo"
+!!! note "Disponible desde Kino 0.9.99, aditivo"
     Detecta con `caps?.includes("doorStream")`.
 
 En lugar de `request`, `format` y `pick`, el stream puede traer `door: { alias, call, arg? }`: una
@@ -817,7 +817,7 @@ cualquier otra cosa se descarta. Cada forma tiene su entrada en la referencia, d
 
 ## Ciclo de vida de la pantalla: `lifecycle` { #lifecycle }
 
-!!! note "Disponible desde Kino 0.9.97, aditivo"
+!!! note "Disponible desde Kino 0.9.99, aditivo"
     No hay `apiVersion` nueva. Detecta con `caps?.includes("lifecycle")`. Sin `lifecycle` en el árbol, Kino no llama nada.
 
 La raíz del árbol puede llevar `lifecycle: { ready?, show?, hide?, close? }`. Cada valor es un nombre de evento válido y no
@@ -862,6 +862,10 @@ manifiesto; un evento nombrado dos veces conserva el primero).
 - Los tics nunca le cuestan nada a la persona: un tic corre solo mientras ningún evento de la persona espera o corre, un
   tic en espera se descarta cuando llega uno, y la siguiente espera empieza cuando el tic y su dibujo terminaron (el doble
   de tiempo cuando tardó más que `ms`).
+- **`steady: true`** (aditivo, Kino 0.9.97; envíalo solo cuando `caps.includes("steadyTimers")`): para un temporizador que
+  avanza por tandas sobre una cola pendiente, la siguiente espera es la cuarta parte de lo que tardó el tic (nunca menos que
+  `ms`) en vez del doble. `{ ms: 1000, event: "catchUp", steady: true }`. Cualquier valor distinto de `true` no es steady; uno
+  que no sea booleano se descarta y queda en el registro.
 - **Un tic no es un toque de nadie.** Su respuesta conserva solo `state`, `toast`, `close` y `config` (cada ajuste máximo
   una vez por minuto); sus ventanas emergentes, `focus`, `go`, `route` y `ui` se descartan, con una línea en el registro.
   No puede abrir el escáner de QR, preguntarle a la IA, ni abrir o entrar a una sala.

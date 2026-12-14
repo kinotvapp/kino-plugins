@@ -166,6 +166,56 @@ El `id` de un `Item` de Kino tiene que cumplir `^[A-Za-z0-9._~-]{1,128}$`; el `i
 cualquier texto de 1 a 128 caracteres, así que conviértelo cuando el tuyo tenga otros caracteres o pase de 128 con el
 prefijo (el ejemplo se salta esos videos; un hash del id también sirve).
 
+## Importar un archivo entero: `importFile` { #import-file }
+
+!!! note "Disponible desde Kino 0.9.97, aditivo"
+    Sin `apiVersion` nuevo. Detéctalo con `typeof kino.catalog.importFile === "function"`.
+
+El trabajo pesado que Kino puede hacer, lo hace Kino. `kino.catalog.importFile(opts)` le entrega a Kino un archivo: lo descarga
+(`url`, con las mismas reglas de host, redirecciones, cookies y secretos sellados que `kino.fetch`; como máximo 32 MiB, o 16
+MiB si va cifrado: el cifrado mantiene todo el archivo en memoria), comprueba el `sha256`, lo descifra (`decrypt`: `{ alg:
+"aes-256-gcm", key, keyEncoding?, iv, ivEncoding? }`, la etiqueta son los últimos 16 bytes; `key` es un marcador
+`kino.secret(name)` o un valor literal, y la llave sellada nunca llega a tu código), lo descomprime (`gzip: true`, máximo 64
+MiB) y lo escribe en **una** transacción: todo o nada. Tu JavaScript solo inicia el trabajo y lo consulta, así que el límite de
+20 s por llamada no aplica.
+
+```js
+const { job } = await kino.catalog.importFile({ url, sha256, gzip: true, decrypt: { alg: "aes-256-gcm", key: kino.secret("catalogKey"), iv } });
+// más tarde, desde un temporizador o un paso:
+const s = await kino.catalog.importStatus(job); // { state: "running"|"done"|"failed", phase?, bytes?, result?, error? }
+if (s.state === "done") apply(s.result.summary); // result: { upserted, removed, summary }
+```
+
+Formato v1 del archivo (ya descifrado y descomprimido, JSON en UTF-8): `{ "v": 1, "upsert": [{ "id", "title", "sort", "data" }],
+"remove": ["id"], "summary": <cualquier JSON> }`. Los ítems de `upsert` siguen exactamente las reglas de `kino.catalog.upsert`
+(`data` es un objeto JSON); los ids de `remove` van primero; `summary` (hasta 256 KiB) vuelve tal cual en `result.summary`; las
+claves de primer nivel desconocidas se ignoran; una `v` distinta de 1 falla con `bad_format`. Los límites de cantidad y tamaño
+de ítems se comprueban una sola vez, antes de confirmar.
+
+Una importación a la vez por plugin (`busy`). Un trabajo terminado se puede leer 10 minutos; luego `importStatus` dice
+`not_found`; si la app muere a mitad de una importación no se escribió nada, así que empiézala de nuevo. `kino.catalog.clear()`,
+una actualización o la desinstalación cancelan una importación en curso (`cancelled`). En un trabajo en segundo plano, los
+bytes descargados cuentan contra el presupuesto de respuestas de la ejecución. Los `error.code` de fallo (los mensajes nunca
+llevan la llave ni el contenido del archivo):
+
+| `code` | Cuándo |
+| --- | --- |
+| `busy` | otra importación de este plugin sigue en marcha, o una que cancelaste (`clear()`, una actualización) aún no se detuvo del todo |
+| `network` | falló la descarga (una respuesta no 2xx nombra su estado HTTP) |
+| `bad_hash` | el sha256 de los bytes descargados no es `sha256` |
+| `decrypt_failed` | llave, iv o datos incorrectos (la etiqueta no coincidió) |
+| `bad_format` | no es gzip o JSON válido, `v` no es 1, o un ítem no es válido (el mensaje nombra su índice y campo) |
+| `limit` / `no_space` | el catálogo superaría sus ítems o bytes, o (`catalogLarge`) el aparato tiene poco espacio; no se escribió nada |
+| `too_large` | el archivo pasa de 32 MiB (16 MiB si hay `decrypt`), descomprimido pasa de 64 MiB, o `summary` pasa de 256 KiB |
+| `not_found` | `importStatus` de un trabajo desconocido o vencido |
+| `cancelled` | `clear()`, una actualización o la desinstalación lo detuvieron |
+| `unavailable` | Kino no pudo abrir o escribir el catálogo |
+
+Una llamada mal formada (una `url` que no es `https`, un `sha256` que no es hexadecimal, un `gzip` que no es booleano...) es
+`invalid_request`, como en `upsert`. `importStatus` siempre **se resuelve** con el estado de un trabajo conocido, también uno
+fallido (`{ state: "failed", error: { code, message } }`); solo un trabajo desconocido o vencido **se rechaza**, con
+`not_found`.
+
 ## Cómo busca { #search }
 
 - **Las mayúsculas y las tildes no importan.** Kino guarda cada título en minúsculas y sin tildes (Unicode NFD sin las

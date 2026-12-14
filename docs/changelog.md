@@ -3,12 +3,22 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## apiVersion 38 (Kino 0.9.97 o posterior, todavía no publicado): el hueco del reproductor en el teléfono y `play` en un toque { #v0997-slot }
+## Kino 0.9.99: apiVersion 38 y 39, streaming, ciclo de vida, IA con herramientas y `codec` { #v0999 }
 
-!!! warning "Necesita Kino 0.9.97 o posterior (todavía no publicado)"
-    La última Kino publicada es la 0.9.95. El número 0.9.97 es el que da el contrato de Kino (`apiVersionFromApp["38"]`) y puede
-    cambiar hasta que salga: no publiques un plugin que dependa de esto todavía. Declara `apiVersion: 38` solo si usas algo de
-    esta lista.
+<a id="v0997-slot"></a><a id="v0998"></a>
+
+!!! note "Disponible desde Kino 0.9.99"
+    Los `apiVersion` 38 y 39 llegan con Kino 0.9.99: un Kino anterior rechaza `"apiVersion": 38` o `39`. Declara el número más bajo
+    que tenga lo que usas. Todo lo demás de abajo es aditivo y sin `apiVersion` nuevo: `stream` se detecta con
+    `caps?.includes("stream")`, `lifecycle` con `caps?.includes("lifecycle")`, `kino.ai.tools === true` y
+    `caps?.includes("doorStream")`; un Kino anterior los ignora, así que ten tu respaldo. `bundles`, la copia de la bóveda y
+    ASS/SSA no piden nada a tu plugin.
+
+### apiVersion 39
+
+- **Capacidad `codec` (apiVersion 39).** Una app de códec acompañante decodifica audio o video que Kino no puede, declarada en el bloque `codec` del manifiesto; Kino recomienda sus propios paquetes de códec. [Plugins de códec](codec.md).
+
+### apiVersion 38: el hueco del reproductor en el teléfono y `play` en un toque
 
 - **`slot.surfaces`.** `["tv", "phone", "music"]` pone el hueco también en el reproductor de video del teléfono (solo VOD) y en el
   de música del teléfono, solo con los controles a la vista; sin él, solo la TV. En el teléfono todo elemento se comporta como
@@ -20,12 +30,20 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
   en cualquier superficie: Kino reproduce ese título de tu propio plugin, empezando en `positionMs` si lo das. Gana a `player` y a
   `openPanel`. [La respuesta a un toque](player-slot.md#action).
 
-## Kino 0.9.98: IA con herramientas, streaming por la puerta y `bundles` de cualquier autor { #v0998 }
+### Sin `apiVersion` nuevo
 
-!!! note "Disponible desde Kino 0.9.98"
-    Sin `apiVersion` nueva: todo es aditivo. Detecta `kino.ai.tools === true` y `caps?.includes("doorStream")`; un Kino anterior
-    ignora `messages`, `tools` y `stream.door`, así que ten tu respaldo. `bundles` es un cambio de Kino que no pide nada a tu plugin.
-
+- **`stream` en la respuesta de una pantalla.** Kino hace una petición SSE, pinta el texto acumulado en un `Text` (como mucho cada
+  80 ms, hasta 20.000 caracteres) sin llamar a `screen()`, y al terminar entrega el evento `done` con `{ key, text, error?, status? }`.
+  Solo en la respuesta a un toque o envío de la persona; un stream por pantalla; sin cookies.
+  [Streaming de texto](screens.md#stream). El kit lo valida y, con `KINO_STREAM_SSE`, lo simula
+  ([Probar en local](test-locally.md#stream)).
+- **`lifecycle` en la raíz del árbol.** `ready`, `show`, `hide` y `close` (`caps` con `"lifecycle"`): Kino llama tu `screenEvent` al
+  terminar el primer render, al volver a verse o dejar de verse la pantalla y al cerrarla (2.000 ms, para guardar un borrador).
+  [Ciclo de vida](screens.md#lifecycle).
+- **Bóveda validada al instalar.** Kino guarda una copia cifrada de 24 h del secreto de cada plugin con `vault` aprobado, leída en
+  segundo plano al instalar o actualizar y renovada sola. `kino.vault.get()` desde una puerta del protocolo, un trabajo o un
+  temporizador responde esa copia; la salida del grupo o una rotación se notan en hasta ~24 h en un aparato sin uso.
+  [La copia validada](vault.md#cache).
 - **`kino.ai.ask` con herramientas.** `messages` (hasta 40, en lugar de `prompt`), `tools` (hasta 16), `toolChoice` y la respuesta
   `toolCalls: [{ id, name, arguments }]`. Los modelos de Kilo se descartan al vuelo (429, fallo o más de 8 s) y, si no queda
   ninguno, la pregunta falla en el acto con `rate_limited` y `retryAfterMs`. Límites nuevos: 30 por minuto, 500 al día y 2 a la
@@ -41,25 +59,24 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
   también en las actualizaciones (un incluido que falta se ofrece, y una actualización silenciosa con uno faltante pide
   consentimiento); uno que la persona quitó se vuelve a ofrecer; máximo 3. [`bundles`](manifest.md#bundles).
 - **`bundleVersions`.** Junto a `bundles`, `{ "owner/name": "1.2.3" }` pide una versión mínima del incluido: si el instalado es menor, se actualiza en la misma hoja («También actualiza <nombre> a la versión <v>»). En una actualización silenciosa, la del incluido se aplica primero si no pide aprobación; si la pide, el principal pide consentimiento. Un Kino anterior lo ignora. [`bundleVersions`](manifest.md#bundleversions).
+- **Los subtítulos ASS/SSA conservan su composición.** Una `url` de subtítulos en `ass`/`ssa` dibuja los letreros como los escribió el autor y muestra el diálogo con el estilo de la persona. No hay nada que cambiar en tu plugin. [Subtítulos](contract.md#subtitles).
+- **El selector de servidores descarta las copias exactamente duplicadas** y solo el plugin resolvedor se instala en silencio: cambios de Kino que no piden nada a tu plugin.
+- **Estilo de `TextField` y `TextArea`.** `borderRadius`, `border` y `background` se aplican a su caja. [Componentes](screen-reference.md).
 
-## Kino 0.9.97: streaming de texto en pantallas y bóveda validada al instalar { #v0997 }
+## Kino 0.9.98: sin cambios en la API de plugins { #v0998-none }
+
+Kino 0.9.98 no cambió nada que use quien escribe plugins (filas del Inicio por categorías y arreglos de la importación del catálogo).
+
+## Kino 0.9.97: `kino.catalog.importFile` y temporizadores `steady` { #v0997 }
 
 !!! note "Disponible desde Kino 0.9.97"
-    Sin `apiVersion` nueva. El `stream` se detecta con `caps?.includes("stream")`; un Kino anterior no lo dibuja, así que
-    responde de la forma de siempre cuando falte. La copia de la bóveda es un cambio de Kino que no pide nada a tu plugin.
+    Sin `apiVersion` nuevo; ambos son aditivos.
 
-- **`stream` en la respuesta de una pantalla.** Kino hace una petición SSE, pinta el texto acumulado en un `Text` (como mucho cada
-  80 ms, hasta 20.000 caracteres) sin llamar a `screen()`, y al terminar entrega el evento `done` con `{ key, text, error?, status? }`.
-  Solo en la respuesta a un toque o envío de la persona; un stream por pantalla; sin cookies.
-  [Streaming de texto](screens.md#stream). El kit lo valida y, con `KINO_STREAM_SSE`, lo simula
-  ([Probar en local](test-locally.md#stream)).
-- **`lifecycle` en la raíz del árbol.** `ready`, `show`, `hide` y `close` (`caps` con `"lifecycle"`): Kino llama tu `screenEvent` al
-  terminar el primer render, al volver a verse o dejar de verse la pantalla y al cerrarla (2.000 ms, para guardar un borrador).
-  [Ciclo de vida](screens.md#lifecycle).
-- **Bóveda validada al instalar.** Kino guarda una copia cifrada de 24 h del secreto de cada plugin con `vault` aprobado, leída en
-  segundo plano al instalar o actualizar y renovada sola. `kino.vault.get()` desde una puerta del protocolo, un trabajo o un
-  temporizador responde esa copia; la salida del grupo o una rotación se notan en hasta ~24 h en un aparato sin uso.
-  [La copia validada](vault.md#cache).
+- **`kino.catalog.importFile` / `importStatus`.** Kino descarga, comprueba, descifra, descomprime y escribe un archivo entero en tu
+  catálogo en una sola transacción, y tú consultas el trabajo. Detéctalo con `typeof kino.catalog.importFile === "function"`.
+  [Importar un archivo entero](catalog.md#import-file).
+- **`steady: true` en un temporizador de pantalla.** Tras un tic lento, el temporizador descansa la cuarta parte del tic en lugar
+  del doble; envíalo solo cuando `caps` tenga `"steadyTimers"`. [Temporizadores](screens.md#timers).
 
 ## Kino 0.9.96: `apiVersion` 37, tema desde una imagen como llamada y posición de inicio { #v0996 }
 

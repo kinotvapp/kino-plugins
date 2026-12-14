@@ -777,7 +777,7 @@ Good to know:
 
 ## Live text calls: `"out": "stream"` { #stream-calls }
 
-!!! note "Available from Kino 0.9.98, additive"
+!!! note "Available from Kino 0.9.99, additive"
     No new `apiVersion`. The consumer feature-detects it with `caps?.includes("doorStream")`.
 
 A provider may declare a call with `"out": "stream"` (the literal), for example

@@ -449,7 +449,7 @@ Every field is optional; `null` means nothing to do.
 | `close` | `true` closes the screen. |
 | `config` | Your settings to write ([Settings inside a screen](#settings-in-screen)). |
 | `enableJob` | A job id (apiVersion 17): turns on Kino's own row of that job, only after the person's tap, see [Kino's rows in Ajustes](jobs-and-shared.md#jobs-rows). |
-| `stream` | Text that arrives in pieces (Kino 0.9.97, `caps` with `"stream"`): Kino makes the SSE request and paints the text into a `Text`; when it ends it sends the `done` event. Only after the person's own tap or submit; see [Text streaming](#stream). |
+| `stream` | Text that arrives in pieces (Kino 0.9.99, `caps` with `"stream"`): Kino makes the SSE request and paints the text into a `Text`; when it ends it sends the `done` event. Only after the person's own tap or submit; see [Text streaming](#stream). |
 | `share` | `{ key }` (apiVersion 17): Kino draws that node as a 1080×1350 image, with its own line naming your plugin, and opens the system share sheet ([Sharing an image](screen-reference.md#share)). Only after the person's own tap or submit; a TV refuses it, logged, so hide the button by `device`. |
 
 Some answers are not the person's, so they keep less: the answer to the reserved `open` drops its `go` (except
@@ -459,7 +459,7 @@ Some answers are not the person's, so they keep less: the answer to the reserved
 
 ## Text streaming: `stream` { #stream }
 
-!!! note "Available from Kino 0.9.97, additive"
+!!! note "Available from Kino 0.9.99, additive"
     No new `apiVersion`. Feature-detect with `caps?.includes("stream")` and, if it is missing, answer the usual way
     (the whole reply at once), as with [`immersive`](screen-immersive.md#insets-caps).
 
@@ -527,7 +527,7 @@ moves into the message list.
 
 ### Another plugin's text: `stream.door` { #stream-door }
 
-!!! note "Available from Kino 0.9.98, additive"
+!!! note "Available from Kino 0.9.99, additive"
     Feature-detect with `caps?.includes("doorStream")`.
 
 Instead of `request`, `format` and `pick`, the stream may carry `door: { alias, call, arg? }`: another plugin's
@@ -770,7 +770,7 @@ repository whose screen or search Kino opens); anything else is dropped. Each sh
 
 ## Screen lifecycle: `lifecycle` { #lifecycle }
 
-!!! note "Available from Kino 0.9.97, additive"
+!!! note "Available from Kino 0.9.99, additive"
     No new `apiVersion`. Feature-detect with `caps?.includes("lifecycle")`. Without `lifecycle` in the tree, Kino calls nothing.
 
 The tree's root may carry `lifecycle: { ready?, show?, hide?, close? }`. Each value is a valid event name and cannot be `open`;
@@ -814,6 +814,9 @@ player on top, or the background, pauses it). `ms` at least 1,000 (a shorter one
 - Ticks never cost the person anything: a tick runs only while none of the person's events waits or runs, a waiting tick is
   dropped when one arrives, and the next wait starts once the tick and its render are done (twice that time when it took
   longer than `ms`).
+- **`steady: true`** (additive, Kino 0.9.97; send it only when `caps.includes("steadyTimers")`): for a timer that works
+  through a backlog in slices, the next wait is a quarter of what the tick took (never less than `ms`) instead of twice.
+  `{ ms: 1000, event: "catchUp", steady: true }`. Anything but `true` is not steady; a non-boolean is logged, ignored.
 - **A tick is nobody's press.** Its answer keeps only `state`, `toast`, `close` and `config` (each setting at most once a
   minute); its pop-ups, `focus`, `go`, `route` and `ui` are dropped, logged. It cannot open the QR scanner, ask the AI, open
   or join a room.

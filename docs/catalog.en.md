@@ -164,6 +164,52 @@ A Kino `Item`'s `id` must match `^[A-Za-z0-9._~-]{1,128}$`; a catalog `id` can b
 map it when yours has other characters or would pass 128 once prefixed (the example skips such videos; a hash of the id
 works too).
 
+## Importing a whole file: `importFile` { #import-file }
+
+!!! note "Available from Kino 0.9.97, additive"
+    No new `apiVersion`. Feature-detect with `typeof kino.catalog.importFile === "function"`.
+
+Heavy work Kino can do, Kino does. `kino.catalog.importFile(opts)` hands Kino one file: it downloads it (`url`, the same host,
+redirect, cookie and sealed-secret rules as `kino.fetch`; at most 32 MiB, or 16 MiB when it is encrypted: the cipher holds the
+whole file in memory), checks `sha256`, decrypts it (`decrypt`: `{ alg: "aes-256-gcm", key, keyEncoding?, iv, ivEncoding? }`,
+tag = the last 16 bytes; `key` is a `kino.secret(name)` marker or a literal, and the sealed key never reaches your code),
+inflates it (`gzip: true`, at most 64 MiB) and writes it in **one** transaction: all or nothing. Your JavaScript only starts the
+job and polls it, so the 20 s call clock does not apply.
+
+```js
+const { job } = await kino.catalog.importFile({ url, sha256, gzip: true, decrypt: { alg: "aes-256-gcm", key: kino.secret("catalogKey"), iv } });
+// later, from a timer or a step:
+const s = await kino.catalog.importStatus(job); // { state: "running"|"done"|"failed", phase?, bytes?, result?, error? }
+if (s.state === "done") apply(s.result.summary); // result: { upserted, removed, summary }
+```
+
+File format v1 (after decrypting and inflating, UTF-8 JSON): `{ "v": 1, "upsert": [{ "id", "title", "sort", "data" }], "remove":
+["id"], "summary": <any JSON> }`. `upsert` items follow `kino.catalog.upsert`'s rules exactly (`data` is a JSON object);
+`remove` ids go first; `summary` (up to 256 KiB) comes back verbatim in `result.summary`; unknown top-level keys are ignored; a
+`v` other than 1 fails `bad_format`. Item count and size limits are checked once, before the commit.
+
+One import at a time per plugin (`busy`). A finished job stays readable for 10 minutes, then `importStatus` says `not_found`; if
+the app dies mid-import nothing was written, so start it again. `kino.catalog.clear()`, an update or the uninstall cancel a
+running import (`cancelled`). In a background job the downloaded bytes count against the run's answer budget. Failure
+`error.code`s (messages never carry the key or file contents):
+
+| `code` | When |
+| --- | --- |
+| `busy` | another import of this plugin is still running, or one you cancelled (`clear()`, an update) has not really stopped yet |
+| `network` | the download failed (a non-2xx answer names its HTTP status) |
+| `bad_hash` | the downloaded bytes' sha256 is not `sha256` |
+| `decrypt_failed` | wrong key, iv or data (the tag did not check) |
+| `bad_format` | not valid gzip or JSON, `v` is not 1, or an item is invalid (the message names its index and field) |
+| `limit` / `no_space` | the catalog would exceed its items or bytes, or (`catalogLarge`) the device is low on space; nothing was written |
+| `too_large` | the file is over 32 MiB (16 MiB if `decrypt` is set), inflated over 64 MiB, or `summary` over 256 KiB |
+| `not_found` | `importStatus` of an unknown or expired job |
+| `cancelled` | `clear()`, an update or the uninstall stopped it |
+| `unavailable` | Kino could not open or write the catalog |
+
+A malformed call (a `url` that is not `https`, a non-hex `sha256`, a non-boolean `gzip`...) is `invalid_request`, like
+`upsert`. `importStatus` always **resolves** with the status of a known job, a failed one included (`{ state: "failed", error:
+{ code, message } }`); only an unknown or expired job **rejects**, with `not_found`.
+
 ## How search matches { #search }
 
 - **Case and accents do not matter.** Kino keeps each title lower-cased with its accents removed (Unicode NFD without

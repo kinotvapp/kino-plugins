@@ -79,7 +79,7 @@ its `go` (except `go.screen`), a load-more's never changes the route.
 | `config` | your settings to write, at most 32 keys ([bind and config](screen-forms.md#bind-and-config)) | kept | kept | kept |
 | `ui` | local operations (at most 8); an `open` waits for the tree the answer asks for | dropped | kept, without `open` and `focus` | kept |
 | `share` | `{ key }`, apiVersion 17: that node as an image in the system share sheet ([Sharing an image](#share)); only the answer to the person's tap or submit | dropped | dropped | dropped |
-| `stream` | text that arrives in pieces, Kino 0.9.97 (`caps` with `"stream"`): `{ key, request, format: "sse", pick, done, timeoutMs? }` ([Text streaming](screens.md#stream)); from Kino 0.9.98 it may carry `door: { alias, call, arg? }` instead of `request`/`format`/`pick` (`caps` with `"doorStream"`, [`stream.door`](screens.md#stream-door)); only the answer to the person's own tap or submit | dropped | dropped | dropped |
+| `stream` | text that arrives in pieces, Kino 0.9.99 (`caps` with `"stream"`): `{ key, request, format: "sse", pick, done, timeoutMs? }` ([Text streaming](screens.md#stream)); from Kino 0.9.99 it may carry `door: { alias, call, arg? }` instead of `request`/`format`/`pick` (`caps` with `"doorStream"`, [`stream.door`](screens.md#stream-door)); only the answer to the person's own tap or submit | dropped | dropped | dropped |
 | `enableJob` | a job id, apiVersion 17: turns on Kino's own row of that job ([Kino's rows in Ajustes](jobs-and-shared.md#jobs-rows)), only after the person's tap; no answer turns it off | dropped | dropped | dropped |
 
 ### Sharing an image (`share`) { #share }
@@ -119,7 +119,7 @@ screenEvent(event) {
 
 ### Lifecycle (`lifecycle`) { #lifecycle }
 
-The tree's root may carry `lifecycle: { ready?, show?, hide?, close? }` (Kino 0.9.97, `caps` with `"lifecycle"`). The answer to
+The tree's root may carry `lifecycle: { ready?, show?, hide?, close? }` (Kino 0.9.99, `caps` with `"lifecycle"`). The answer to
 `ready` and `show` is filtered like a timer's; from `hide` only `state` applies; `close`'s (2,000 ms,
 `lifecycleCloseBudgetMs`) is ignored. Details in [Screen lifecycle](screens.md#lifecycle).
 
@@ -341,7 +341,7 @@ Style properties, every one per size, each a token or a colour role, never a fre
 | --- | --- | --- |
 | `alignSelf` | a child of a `Row`, `Column`, `Card`, `Form` or scroll | `start`, `center`, `end`, `stretch` across its parent, over the parent's `crossAxisAlignment`; in a row `stretch` draws as `start` (Kino measures no intrinsic heights); elsewhere, a wrapping row's cell too, ignored, logged |
 | `textAlign` | `Text`, a button's label, `Chips`, `TextField`, `ListTile` | `start`, `center`, `end`, `justify`; on a `Text` it wins over the older paragraph reading of `crossAxisAlignment`. The TV draws its own field and action entries, sized to their text: there it shows on a `Text` |
-| `border` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView` | `{ width?, color? }`: 0 to 8 dp (default 1, out of range clamped), a colour role (default Kino's outline); follows `borderRadius`; a selected card keeps Kino's primary outline |
+| `border` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView`, a `TextField` or `TextArea` (its box; with `borderRadius` and `background` too, Kino 0.9.99) | `{ width?, color? }`: 0 to 8 dp (default 1, out of range clamped), a colour role (default Kino's outline); follows `borderRadius`; a selected card keeps Kino's primary outline |
 | `elevation` | `Card`, `Stack` | 0 to 24 (clamped): Kino's shadow, following the shape; a plain card is also lifted tonally. No free shadows |
 | `background` | a box | a colour role: the fill (over `color`, which a box still reads as its fill); text and icons inside read in the role's on-colour, and a `Text` or `Icon` coloured with a role that would not read on that fill is drawn in the fill's readable colour |
 | `minWidth`, `maxWidth`, `maxHeight` | any node | the size scale, beside `minHeight`; a minimum above its maximum drops the maximum, logged |

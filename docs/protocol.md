@@ -794,7 +794,7 @@ Bueno saberlo:
 
 ## Llamadas de texto en vivo: `"out": "stream"` { #stream-calls }
 
-!!! note "Disponible desde Kino 0.9.98, aditivo"
+!!! note "Disponible desde Kino 0.9.99, aditivo"
     Sin `apiVersion` nueva. El consumidor lo detecta con `caps?.includes("doorStream")`.
 
 Un proveedor puede declarar una llamada con `"out": "stream"` (el literal), por ejemplo

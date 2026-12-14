@@ -355,7 +355,11 @@ no aplican a él, y sus propias reglas están en [Sockets y bytes del plugin](by
   caracteres sin saltos de línea; `Host`, `Content-Length`, `Transfer-Encoding` y `Connection` se
   ignoran.
 - `subtitles`: máximo 30, cada uno `{ lang, url, format? }`. `lang` es un código de idioma corto como
-  `"es"` (hasta 20 caracteres; vacío se vuelve `"und"`), `format` es `"vtt"`, `"srt"`, `"ass"` o `"ssa"` (`ass` y `ssa` solo con `url`, no con `text` en línea).
+  `"es"` (hasta 20 caracteres; vacío se vuelve `"und"`), `format` es `"vtt"`, `"srt"`, `"ass"` o `"ssa"` (`ass` y `ssa` solo con `url`, no con `text` en línea). Desde Kino 0.9.99 un archivo `ass`/`ssa` conserva su composición: los
+  letreros se dibujan donde y como los coloca el archivo (posición, desvanecimientos, movimientos, rotaciones, animación de
+  color y tamaño, recortes, desenfoque, dibujos `\p`), mientras que el diálogo normal de abajo se muestra con el estilo de
+  subtítulos de la persona y se apila en vez de superponerse; "Sincronizar subtítulos" mueve ambos. Las versiones anteriores
+  de Kino muestran solo el texto.
 - `audioTracks`: máximo 8, cada una `{ lang, url, label? }` -- un doblaje o una mezcla alterna que tu
   fuente sirve como archivo propio, aparte del video. Se revisa exactamente como un subtítulo: `url`
   tiene que ser `https` en un host declarado, o el servidor propio de la persona exactamente como lo

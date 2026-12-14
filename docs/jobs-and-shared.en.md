@@ -321,7 +321,7 @@ if (!answer.ok) return fallback(); // unavailable, rate_limited, too_large, time
 
 ### Tools and conversation { #ai-tools }
 
-!!! note "Kino 0.9.98, additive"
+!!! note "Kino 0.9.99, additive"
     Same `apiVersion`. Feature-detect with `kino.ai.tools === true`.
 
 `kino.ai.ask({ messages, tools, toolChoice })` lets the model ask for functions of yours.

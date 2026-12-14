@@ -52,7 +52,7 @@ It rejects with:
 
 ## The copy validated at install { #cache }
 
-!!! note "Available from Kino 0.9.97"
+!!! note "Available from Kino 0.9.99"
     This is a Kino change, not a contract one: your plugin declares nothing new.
 
 Kino keeps an **encrypted copy** (with the device's Keystore) of the secret of every plugin with `vault` approved. It lasts **24 h**.

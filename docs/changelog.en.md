@@ -3,12 +3,22 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## apiVersion 38 (Kino 0.9.97 or later, not released yet): the player slot on the phone and `play` in a press { #v0997-slot }
+## Kino 0.9.99: apiVersion 38 and 39, streaming, lifecycle, AI with tools and `codec` { #v0999 }
 
-!!! warning "Needs Kino 0.9.97 or later (not released yet)"
-    The latest published Kino is 0.9.95. 0.9.97 is the number Kino's contract gives (`apiVersionFromApp["38"]`) and may change
-    until it ships: do not publish a plugin that depends on this yet. Declare `apiVersion: 38` only if you use something from
-    this list.
+<a id="v0997-slot"></a><a id="v0998"></a>
+
+!!! note "Available from Kino 0.9.99"
+    `apiVersion` 38 and 39 ship with Kino 0.9.99: an older Kino refuses `"apiVersion": 38` or `39`. Declare the lowest number that
+    has what you use. Everything else below is additive and no new `apiVersion`: `stream` is feature-detected with
+    `caps?.includes("stream")`, `lifecycle` with `caps?.includes("lifecycle")`, `kino.ai.tools === true` and
+    `caps?.includes("doorStream")`; an older Kino ignores them, so keep your fallback. `bundles`, the vault copy and ASS/SSA ask
+    nothing of your plugin.
+
+### apiVersion 39
+
+- **`codec` capability (apiVersion 39).** A companion codec app decodes audio or video that Kino cannot, declared in the manifest's `codec` block; Kino recommends its own codec packs. [Codec plugins](codec.md).
+
+### apiVersion 38: the player slot on the phone and `play` in a press
 
 - **`slot.surfaces`.** `["tv", "phone", "music"]` puts the slot also on the phone's video player (VOD only) and on the phone's
   music player, only while the controls are visible; without it, the TV only. On the phone every element behaves as `overlay`,
@@ -20,13 +30,20 @@ What changed in Kino that matters when you write a plugin, by app version. Every
   surface: Kino plays that title of your own plugin, starting at `positionMs` if you give it. It wins over `player` and
   `openPanel`. [A press's answer](player-slot.md#action).
 
-## Kino 0.9.98: AI with tools, streaming through the door and `bundles` from any author { #v0998 }
+### Without a new `apiVersion`
 
-!!! note "Available from Kino 0.9.98"
-    No new `apiVersion`: everything is additive. Feature-detect `kino.ai.tools === true` and `caps?.includes("doorStream")`; an
-    older Kino ignores `messages`, `tools` and `stream.door`, so keep your fallback. `bundles` is a Kino change that asks
-    nothing of your plugin.
-
+- **`stream` in a screen's answer.** Kino makes an SSE request, paints the accumulated text into a `Text` (at most every 80 ms, up
+  to 20,000 characters) without calling `screen()`, and when it ends delivers the `done` event with `{ key, text, error?, status? }`.
+  Only in the answer to the person's own tap or submit; one stream per screen; no cookies.
+  [Text streaming](screens.md#stream). The kit validates it and, with `KINO_STREAM_SSE`, simulates it
+  ([Test locally](test-locally.md#stream)).
+- **`lifecycle` on the tree's root.** `ready`, `show`, `hide` and `close` (`caps` with `"lifecycle"`): Kino calls your `screenEvent`
+  after the first render, when the screen is seen again or stops being seen, and when it closes (2,000 ms, to save a draft).
+  [Lifecycle](screens.md#lifecycle).
+- **Vault validated at install.** Kino keeps a 24 h encrypted copy of the secret of every plugin with `vault` approved, read in the
+  background on install or update and renewed by itself. `kino.vault.get()` from a protocol door, a job or a timer answers that
+  copy; someone leaving the group or a rotation shows up within ~24 h on a device not in use.
+  [The validated copy](vault.md#cache).
 - **`kino.ai.ask` with tools.** `messages` (up to 40, instead of `prompt`), `tools` (up to 16), `toolChoice` and the answer
   `toolCalls: [{ id, name, arguments }]`. Kilo's models are dropped on the fly (429, failure or over 8 s) and, when none is left,
   the ask fails at once with `rate_limited` and `retryAfterMs`. New limits: 30 a minute, 500 a day and 2 at a time per plugin;
@@ -42,25 +59,24 @@ What changed in Kino that matters when you write a plugin, by app version. Every
   too (a missing bundle is offered, and a silent update with a missing one asks for consent); one the person removed is offered
   again; at most 3. [`bundles`](manifest.md#bundles).
 - **`bundleVersions`.** Beside `bundles`, `{ "owner/name": "1.2.3" }` asks for a minimum version of the bundle: an installed one below it is updated on the same sheet ("Also updates <name> to version <v>"). On a silent update, the bundle's is applied first when it needs no approval; when it does, the main plugin asks for consent. An older Kino ignores it. [`bundleVersions`](manifest.md#bundleversions).
+- **ASS/SSA subtitles keep their typesetting.** A subtitle `url` in `ass`/`ssa` draws signs as the file authors them and shows dialogue in the person's own style. Nothing to change in your plugin. [Subtitles](contract.md#subtitles).
+- **The server picker drops exact duplicate copies** and only the resolver plugin installs silently: Kino changes that ask nothing of your plugin.
+- **`TextField` and `TextArea` styling.** `borderRadius`, `border` and `background` apply to their box. [Components](screen-reference.md).
 
-## Kino 0.9.97: text streaming in screens and a vault validated at install { #v0997 }
+## Kino 0.9.98: no plugin API change { #v0998-none }
+
+Kino 0.9.98 changed nothing a plugin author uses (Home by categories rows and catalog import fixes).
+
+## Kino 0.9.97: `kino.catalog.importFile` and steady timers { #v0997 }
 
 !!! note "Available from Kino 0.9.97"
-    No new `apiVersion`. `stream` is feature-detected with `caps?.includes("stream")`; an older Kino does not draw it, so
-    answer the usual way when it is missing. The vault copy is a Kino change that asks nothing of your plugin.
+    No new `apiVersion`; both are additive.
 
-- **`stream` in a screen's answer.** Kino makes an SSE request, paints the accumulated text into a `Text` (at most every 80 ms, up
-  to 20,000 characters) without calling `screen()`, and when it ends delivers the `done` event with `{ key, text, error?, status? }`.
-  Only in the answer to the person's own tap or submit; one stream per screen; no cookies.
-  [Text streaming](screens.md#stream). The kit validates it and, with `KINO_STREAM_SSE`, simulates it
-  ([Test locally](test-locally.md#stream)).
-- **`lifecycle` on the tree's root.** `ready`, `show`, `hide` and `close` (`caps` with `"lifecycle"`): Kino calls your `screenEvent`
-  after the first render, when the screen is seen again or stops being seen, and when it closes (2,000 ms, to save a draft).
-  [Lifecycle](screens.md#lifecycle).
-- **Vault validated at install.** Kino keeps a 24 h encrypted copy of the secret of every plugin with `vault` approved, read in the
-  background on install or update and renewed by itself. `kino.vault.get()` from a protocol door, a job or a timer answers that
-  copy; someone leaving the group or a rotation shows up within ~24 h on a device not in use.
-  [The validated copy](vault.md#cache).
+- **`kino.catalog.importFile` / `importStatus`.** Kino downloads, checks, decrypts, inflates and writes a whole file into your
+  catalog in one transaction, and you poll the job. Feature-detect with `typeof kino.catalog.importFile === "function"`.
+  [Importing a whole file](catalog.md#import-file).
+- **`steady: true` on a screen timer.** After a slow tick the timer rests a quarter of the tick instead of twice it; send it only
+  when `caps` has `"steadyTimers"`. [Timers](screens.md#timers).
 
 ## Kino 0.9.96: `apiVersion` 37, image theme as a call and a start position { #v0996 }
 

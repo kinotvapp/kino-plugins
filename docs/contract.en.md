@@ -346,7 +346,10 @@ do not apply to it, and its own rules are in [Sockets and plugin-served bytes](b
   hyphens; values are at most 4096 characters with no line breaks; `Host`, `Content-Length`,
   `Transfer-Encoding` and `Connection` are ignored.
 - `subtitles`: at most 30, each `{ lang, url, format? }`. `lang` is a short language code such as
-  `"es"` (up to 20 characters; blank becomes `"und"`), `format` is `"vtt"`, `"srt"`, `"ass"` or `"ssa"` (`ass`/`ssa` only with `url`, not inline `text`).
+  `"es"` (up to 20 characters; blank becomes `"und"`), `format` is `"vtt"`, `"srt"`, `"ass"` or `"ssa"` (`ass`/`ssa` only with `url`, not inline `text`). From Kino 0.9.99 an `ass`/`ssa` file keeps its typesetting: signs are drawn
+  where and how the file places them (position, fades, moves, rotations, colour and size animation, clips, blur, `\p`
+  drawings), while plain dialogue at the bottom is shown in the person's own subtitle style and stacks instead of overlapping;
+  "Sincronizar subtítulos" moves both. Older Kino builds show the text only.
 - `audioTracks`: at most 8, each `{ lang, url, label? }` -- a dub or an alternate mix your source
   serves as its own file, separate from the video. Checked exactly like a subtitle: `url` must be
   `https` on a declared host, or the person's own server exactly as typed; a bad entry is dropped and

@@ -84,7 +84,7 @@ cambia la ruta.
 | `config` | tus ajustes a escribir, como máximo 32 claves ([bind y config](screen-forms.md#bind-and-config)) | se conserva | se conserva | se conserva |
 | `ui` | operaciones locales (como máximo 8); un `open` espera al árbol que pide la respuesta | se descarta | se conserva, sin `open` ni `focus` | se conserva |
 | `share` | `{ key }`, apiVersion 17: ese nodo como imagen en la hoja de compartir del sistema ([Compartir una imagen](#share)); solo la respuesta al toque o envío de la persona | se descarta | se descarta | se descarta |
-| `stream` | texto que llega por partes, Kino 0.9.97 (`caps` con `"stream"`): `{ key, request, format: "sse", pick, done, timeoutMs? }` ([Streaming de texto](screens.md#stream)); con Kino 0.9.98 puede traer `door: { alias, call, arg? }` en lugar de `request`/`format`/`pick` (`caps` con `"doorStream"`, [`stream.door`](screens.md#stream-door)); solo la respuesta al toque o envío de la persona | se descarta | se descarta | se descarta |
+| `stream` | texto que llega por partes, Kino 0.9.99 (`caps` con `"stream"`): `{ key, request, format: "sse", pick, done, timeoutMs? }` ([Streaming de texto](screens.md#stream)); con Kino 0.9.99 puede traer `door: { alias, call, arg? }` en lugar de `request`/`format`/`pick` (`caps` con `"doorStream"`, [`stream.door`](screens.md#stream-door)); solo la respuesta al toque o envío de la persona | se descarta | se descarta | se descarta |
 | `enableJob` | un id de tarea, apiVersion 17: enciende la fila propia de Kino de esa tarea ([Las filas de Kino en Ajustes](jobs-and-shared.md#jobs-rows)), solo después del toque de la persona; ninguna respuesta la apaga | se descarta | se descarta | se descarta |
 
 ### Compartir una imagen (`share`) { #share }
@@ -129,7 +129,7 @@ screenEvent(event) {
 
 ### Ciclo de vida (`lifecycle`) { #lifecycle }
 
-La raíz del árbol puede llevar `lifecycle: { ready?, show?, hide?, close? }` (Kino 0.9.97, `caps` con `"lifecycle"`). La respuesta de
+La raíz del árbol puede llevar `lifecycle: { ready?, show?, hide?, close? }` (Kino 0.9.99, `caps` con `"lifecycle"`). La respuesta de
 `ready` y `show` se filtra como la de un temporizador; de `hide` solo se aplica `state`; la de `close` (2.000 ms,
 `lifecycleCloseBudgetMs`) se ignora. Detalle en [Ciclo de vida de la pantalla](screens.md#lifecycle).
 
@@ -360,7 +360,7 @@ Propiedades de estilo, todas por tamaño, cada una un token o un rol de color, n
 | --- | --- | --- |
 | `alignSelf` | un hijo de un `Row`, `Column`, `Card`, `Form` o desplazamiento | `start`, `center`, `end`, `stretch` a lo ancho de su padre, por encima del `crossAxisAlignment` del padre; en una fila `stretch` se dibuja como `start` (Kino no mide alturas intrínsecas); en otro lado, también la celda de una fila que se ajusta, se ignora y queda en el registro |
 | `textAlign` | `Text`, la etiqueta de un botón, `Chips`, `TextField`, `ListTile` | `start`, `center`, `end`, `justify`; en un `Text` gana sobre la lectura anterior de `crossAxisAlignment` como párrafo. La TV dibuja sus propias entradas de campos y acciones, ajustadas a su texto: ahí se nota en un `Text` |
-| `border` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView` | `{ width?, color? }`: de 0 a 8 dp (por defecto 1; fuera de rango se ajusta al límite), un rol de color (por defecto el contorno de Kino); sigue `borderRadius`; una tarjeta seleccionada conserva el contorno primario de Kino |
+| `border` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView`, un `TextField` o `TextArea` (su caja; también con `borderRadius` y `background`, Kino 0.9.99) | `{ width?, color? }`: de 0 a 8 dp (por defecto 1; fuera de rango se ajusta al límite), un rol de color (por defecto el contorno de Kino); sigue `borderRadius`; una tarjeta seleccionada conserva el contorno primario de Kino |
 | `elevation` | `Card`, `Stack` | de 0 a 24 (ajustado al límite): la sombra de Kino, que sigue la forma; una tarjeta simple además se eleva tonalmente. Sin sombras libres |
 | `background` | una caja | un rol de color: el relleno (por encima de `color`, que una caja sigue leyendo como su relleno); el texto y los iconos de adentro se leen en el color «sobre» de ese rol, y un `Text` o `Icon` coloreado con un rol que no se leería sobre ese relleno se dibuja en el color legible del relleno |
 | `minWidth`, `maxWidth`, `maxHeight` | cualquier nodo | la escala de tamaños, junto a `minHeight`; un mínimo mayor que su máximo descarta el máximo y queda en el registro |

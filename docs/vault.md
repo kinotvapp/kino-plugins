@@ -53,7 +53,7 @@ Rechaza con:
 
 ## La copia validada al instalar { #cache }
 
-!!! note "Disponible desde Kino 0.9.97"
+!!! note "Disponible desde Kino 0.9.99"
     Es un cambio de Kino, no del contrato: tu plugin no declara nada nuevo.
 
 Kino guarda una **copia cifrada** (con el Keystore del aparato) del secreto de cada plugin con `vault` aprobado. Vale **24 h**.
