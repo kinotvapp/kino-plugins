@@ -75,6 +75,8 @@ Kino 0.9.98 no cambió nada que use quien escribe plugins (filas del Inicio por 
 - **`kino.catalog.importFile` / `importStatus`.** Kino descarga, comprueba, descifra, descomprime y escribe un archivo entero en tu
   catálogo en una sola transacción, y tú consultas el trabajo. Detéctalo con `typeof kino.catalog.importFile === "function"`.
   [Importar un archivo entero](catalog.md#import-file).
+- **Direcciones del navegador visual.** Las páginas a las que pasa la ventana pueden tener direcciones de hasta 8192 caracteres
+  (la `url` inicial sigue en 2048). [Largo de las direcciones](visual-browser.md).
 - **`steady: true` en un temporizador de pantalla.** Tras un tic lento, el temporizador descansa la cuarta parte del tic en lugar
   del doble; envíalo solo cuando `caps` tenga `"steadyTimers"`. [Temporizadores](screens.md#timers).
 

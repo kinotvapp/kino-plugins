@@ -41,7 +41,7 @@ corren los plugins de códec.
   filtrar por formato (categoría "Códecs", `codecs` en [`categories`](manifest.md)).
 - Solo se enlaza el paquete declarado por un plugin `codec` **activo** **en el perfil activo**. El servicio de la app de códec
   declara `CodecWire.ACTION_CODEC` y `CodecWire.META_MIME_TYPES`, como describe la referencia a nivel de cable
-  (`codec-contract/PROTOCOL.md` en las fuentes de Kino, que también trae el AIDL para copiar).
+  ([PROTOCOL.md](https://github.com/kinotvapp/kino-codec-audio/blob/main/contract/PROTOCOL.md); el `contract/` del repositorio también trae el `aidl/` para copiar y `kotlin/`).
 
 ## Apps de códec de video { #video }
 

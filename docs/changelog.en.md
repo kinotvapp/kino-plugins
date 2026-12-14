@@ -75,6 +75,8 @@ Kino 0.9.98 changed nothing a plugin author uses (Home by categories rows and ca
 - **`kino.catalog.importFile` / `importStatus`.** Kino downloads, checks, decrypts, inflates and writes a whole file into your
   catalog in one transaction, and you poll the job. Feature-detect with `typeof kino.catalog.importFile === "function"`.
   [Importing a whole file](catalog.md#import-file).
+- **Visual browser addresses.** The pages the window moves to may have addresses up to 8192 characters (the starting `url` stays
+  at 2048). [Address length](visual-browser.md).
 - **`steady: true` on a screen timer.** After a slow tick the timer rests a quarter of the tick instead of twice it; send it only
   when `caps` has `"steadyTimers"`. [Timers](screens.md#timers).
 

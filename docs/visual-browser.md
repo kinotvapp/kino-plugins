@@ -63,6 +63,9 @@ que no puedes cambiar. Decir que No, Cerrar y Atrás te dan `{ status: "closed" 
 - **Solo desde un toque de la persona**: una `action` de ajustes, una `panelAction` o un `screenEvent` que sigue a un toque o a un
   envío de la persona (la misma puerta que el [escáner QR](qr.md)). Desde cualquier otra cosa (una búsqueda, el Home, un temporizador,
   un trabajo, la apertura o el "cargar más" de una pantalla, una llamada en segundo plano) la llamada lanza `forbidden`.
+- **Largo de las direcciones.** La `url` inicial tiene como máximo 2048 caracteres; desde Kino 0.9.97 las páginas a las que
+  pasa después la ventana pueden tener direcciones de hasta 8192 caracteres (un salto de inicio de sesión como el de Google
+  a YouTube ronda los 2.900), con las mismas reglas de https, puerto 443 y host.
 - **Solo tus hosts.** La primera `url` y cada página a la que pase la ventana deben ser https en el puerto por defecto y de un host
   de los `hosts` de tu manifest (con comodines como allí). Cualquier otra se detiene y Kino lo dice; la red local nunca es
   alcanzable. Un inicio de sesión que pasa por `accounts.google.com` necesita declararlo. Con `"fetchHosts": "any"` aprobado por la

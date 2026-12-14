@@ -63,6 +63,9 @@ change. Saying No, Cerrar and Back all give you `{ status: "closed" }`.
 - **Only from the person's own press**: a settings `action`, a `panelAction` or a `screenEvent` that follows the person's tap or
   submit (the same gate as the [QR scanner](qr.md)). From anything else (a search, Home, a timer, a job, a screen's open or
   load-more, a background call) the call throws `forbidden`.
+- **Address length.** The starting `url` is at most 2048 characters; from Kino 0.9.97 the pages the window then moves to may
+  have addresses up to 8192 characters (a sign-in hop such as Google's to YouTube runs about 2,900), under the same https,
+  port 443 and host rules.
 - **Your hosts only.** The first `url` and every page the window moves to must be https on the default port on a host of your
   manifest `hosts` (wildcards as there). Anything else is stopped and Kino says so; the local network is never reachable. A
   sign-in that goes through `accounts.google.com` needs it declared. With `"fetchHosts": "any"` approved by the person (Kino

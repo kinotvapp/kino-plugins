@@ -41,7 +41,7 @@ codec plugins run.
   to a format (category "Códecs", `codecs` in [`categories`](manifest.md)).
 - Only the package declared by an **active** `codec` plugin **in the active profile** is ever bound. The codec app's service
   declares `CodecWire.ACTION_CODEC` and `CodecWire.META_MIME_TYPES`, as described in the wire-level reference
-  (`codec-contract/PROTOCOL.md` in Kino's sources, which also holds the AIDL to copy).
+  ([PROTOCOL.md](https://github.com/kinotvapp/kino-codec-audio/blob/main/contract/PROTOCOL.md); the repo's `contract/` also holds the `aidl/` to copy and `kotlin/`).
 
 ## Video codec apps { #video }
 
