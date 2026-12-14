@@ -40,7 +40,7 @@ Public references:
 | `mimeTypes` | Required. The MIME types it decodes (for example `audio/alac`). |
 | `apk` | Optional. `{ url, sha256, label? }`: where to download the APK. The `url` must be a GitHub release asset (`https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`) or an archive.org file (`https://archive.org/download/<item>/<file>`): any other host is refused. |
 | `fdroid` | Optional. Offers to install the app from F-Droid. |
-| `downloader` | Optional. `{ code }`: the Downloader app code to install it on a TV. |
+| `downloader` | Optional. `{ code }`: a code (3 to 10 digits) of the Downloader app to install it on a TV; Kino only shows it and installs nothing on that path. |
 | `signer` | Optional. The lowercase hex SHA-256 (exactly 64 characters, no colons) of the codec app's signing certificate. When set, Kino binds the app only if one of its current signers matches: an app installed under your package name but signed with another key counts as not installed (Kino offers your install, and the system installer refuses the conflicting signature). A manifest with a malformed `signer` is refused. |
 
 `apk`, `fdroid` and `downloader` are optional ways to get the app installed; with none of them the person is told which app to
