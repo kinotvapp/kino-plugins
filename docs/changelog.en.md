@@ -8,7 +8,7 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 <a id="v0997-slot"></a><a id="v0998"></a>
 
 !!! note "Available from Kino 0.9.99"
-    `apiVersion` 38 and 39 ship with Kino 0.9.99: an older Kino refuses `"apiVersion": 38` or `39`. Declare the lowest number that
+    `apiVersion` 38 and 39 ship with Kino 0.9.99 (versions 0.9.97 and 0.9.98 went up to 37 at most): an older Kino refuses `"apiVersion": 38` or `39`. Declare the lowest number that
     has what you use. Everything else below is additive and no new `apiVersion`: `stream` is feature-detected with
     `caps?.includes("stream")`, `lifecycle` with `caps?.includes("lifecycle")`, `kino.ai.tools === true` and
     `caps?.includes("doorStream")`; an older Kino ignores them, so keep your fallback. `bundles`, the vault copy and ASS/SSA ask
@@ -18,7 +18,7 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 
 - **`codec` capability (apiVersion 39).** A companion codec app decodes audio or video that Kino cannot, declared in the manifest's `codec` block; Kino recommends its own codec packs. [Codec plugins](codec.md).
 
-### apiVersion 38: the player slot on the phone and `play` in a press
+### apiVersion 38: the player slot on the phone and `play` in a press { #v0999-slot }
 
 - **`slot.surfaces`.** `["tv", "phone", "music"]` puts the slot also on the phone's video player (VOD only) and on the phone's
   music player, only while the controls are visible; without it, the TV only. On the phone every element behaves as `overlay`,

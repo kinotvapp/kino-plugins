@@ -30,7 +30,7 @@ codec plugins run.
 ```
 
 - `package` and `mimeTypes` are required. `apk`, `fdroid` and `downloader` are optional ways to get the app installed; with
-  none of them the person is told which app to look for. The `apk` url must be a GitHub release asset
+  none of them the person is told which app to look for. `fdroid: true` offers to install the app from F-Droid; `downloader.code` is a code (3 to 10 digits) of the Downloader app to install it on a TV, which Kino only shows and installs nothing on that path. The `apk` url must be a GitHub release asset
   (`https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`) or an archive.org file
   (`https://archive.org/download/<item>/<file>`): any other host is refused. A codec plugin does not use `desktop`.
 - `signer` is optional: the lowercase hex SHA-256 (exactly 64 characters, no colons) of the codec app's signing certificate.
@@ -56,6 +56,7 @@ files or build it as shared libraries, and include the LGPL text), as the public
 
 ## What the person sees { #person }
 
+- The app's texts are in Spanish.
 - At install, a consent line says the plugin lets Kino send audio to another app on the device.
 - If the plugin is installed but its app is not, a "Falta el códec" sheet offers to install it (once per title).
 - If no plugin declares a format a title needs, a "Buscar códec" button opens the store filtered to that format.

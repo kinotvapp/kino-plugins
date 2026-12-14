@@ -30,7 +30,7 @@ corren los plugins de códec.
 ```
 
 - `package` y `mimeTypes` son obligatorios. `apk`, `fdroid` y `downloader` son formas opcionales de conseguir la app
-  instalada; sin ninguna, a la persona se le dice qué app buscar. La `url` del `apk` debe ser un asset de un release de GitHub
+  instalada; sin ninguna, a la persona se le dice qué app buscar. `fdroid: true` ofrece instalar la app desde F-Droid; `downloader.code` es un código (de 3 a 10 dígitos) de la app Downloader para instalarla en una TV, que Kino solo muestra y no instala nada por ese camino. La `url` del `apk` debe ser un asset de un release de GitHub
   (`https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`) o un archivo de archive.org
   (`https://archive.org/download/<item>/<file>`): cualquier otro host se rechaza. Un plugin de códec no usa `desktop`.
 - `signer` es opcional: el SHA-256 en hexadecimal minúscula (exactamente 64 caracteres, sin dos puntos) del certificado de
@@ -56,6 +56,7 @@ enlazar (entrega los archivos objeto o constrúyelo como bibliotecas compartidas
 
 ## Lo que ve la persona { #person }
 
+- Los textos de la app están en español.
 - Al instalar, una línea de consentimiento dice que el plugin deja a Kino enviar audio a otra app del aparato.
 - Si el plugin está instalado pero su app no, una hoja "Falta el códec" ofrece instalarla (una vez por título).
 - Si ningún plugin declara un formato que un título necesita, un botón "Buscar códec" abre la tienda filtrada por ese formato.

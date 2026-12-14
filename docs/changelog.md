@@ -8,7 +8,7 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
 <a id="v0997-slot"></a><a id="v0998"></a>
 
 !!! note "Disponible desde Kino 0.9.99"
-    Los `apiVersion` 38 y 39 llegan con Kino 0.9.99: un Kino anterior rechaza `"apiVersion": 38` o `39`. Declara el número más bajo
+    Los `apiVersion` 38 y 39 llegan con Kino 0.9.99 (las versiones 0.9.97 y 0.9.98 llegaron como mucho a 37): un Kino anterior rechaza `"apiVersion": 38` o `39`. Declara el número más bajo
     que tenga lo que usas. Todo lo demás de abajo es aditivo y sin `apiVersion` nuevo: `stream` se detecta con
     `caps?.includes("stream")`, `lifecycle` con `caps?.includes("lifecycle")`, `kino.ai.tools === true` y
     `caps?.includes("doorStream")`; un Kino anterior los ignora, así que ten tu respaldo. `bundles`, la copia de la bóveda y
@@ -18,7 +18,7 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
 
 - **Capacidad `codec` (apiVersion 39).** Una app de códec acompañante decodifica audio o video que Kino no puede, declarada en el bloque `codec` del manifiesto; Kino recomienda sus propios paquetes de códec. [Plugins de códec](codec.md).
 
-### apiVersion 38: el hueco del reproductor en el teléfono y `play` en un toque
+### apiVersion 38: el hueco del reproductor en el teléfono y `play` en un toque { #v0999-slot }
 
 - **`slot.surfaces`.** `["tv", "phone", "music"]` pone el hueco también en el reproductor de video del teléfono (solo VOD) y en el
   de música del teléfono, solo con los controles a la vista; sin él, solo la TV. En el teléfono todo elemento se comporta como
