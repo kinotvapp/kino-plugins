@@ -37,6 +37,8 @@ todos: no puedes dirigirlo a una persona y no hay estadísticas de lectura ni de
 
 Si el repo no tiene `id`, el panel dice "El repo no tiene un kino-plugin.json con id.".
 
+![Lista de tus plugins en el panel, después de entrar con GitHub](assets/push-notices/panel-plugins.png)
+
 ## Paso 2: envía uno a mano { #by-hand }
 
 La pestaña empieza con "Avisos a quienes tienen tu plugin instalado · 1 al día y 3 por semana". Rellena:
@@ -52,6 +54,8 @@ Una línea te dice tu cupo: "Te queda N aviso hoy (llevas M esta semana)." o "Si
 **"Enviar aviso"**; el botón responde "Enviado ✓" o el error. Más abajo, **"Últimos avisos"** lista tus últimos 10 envíos con
 fecha, título y resultado: "enviado (es + en)", "enviado en es, falló en en" o "no salió (...)".
 
+![La pestaña Avisos con un aviso listo para enviar, el cupo, los últimos avisos y la sección de la llave](assets/push-notices/panel-avisos.png)
+
 ## Paso 3: genera tu llave { #key }
 
 Para enviar desde un servidor o un CI necesitas una llave. En la misma pestaña, sección **"Llave para tu servidor o tu CI"**:
@@ -65,6 +69,8 @@ Para enviar desde un servidor o un CI necesitas una llave. En la misma pestaña,
 Hay **una llave activa por plugin**. **Rota** con "Generar llave" (la anterior deja de funcionar al instante). **"Revocar"** la
 desactiva sin reemplazarla ("Llave revocada."). La llave recuerda el `id`, el nombre y el ícono de tu plugin **en el momento de
 generarla**: si cambias el `id` en `kino-plugin.json`, genera una llave nueva. Los envíos desde el panel siempre leen el archivo actual.
+
+![La llave recién generada: se muestra una sola vez](assets/push-notices/panel-llave.png)
 
 ## Paso 4: envía desde tu servidor o tu CI { #api }
 

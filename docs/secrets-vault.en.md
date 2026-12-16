@@ -43,6 +43,9 @@ Challenge  https://secrets.kinoverse.app/session/challenge
 The secret is stored **encrypted** (never in the clear in the database or the repository). To **rotate** it, edit it in the
 panel: the next read returns the new value (see [Rotation](#rotation)).
 
+
+![The panel's Secreto tab: the JSON and the addresses for your plugin](assets/push-notices/panel-secreto.png)
+
 ## 2. Read it from your plugin (with a challenge) { #read }
 
 The read is the same pattern as [Identity with a challenge](identity.md#challenge), but against the vault: your plugin asks for

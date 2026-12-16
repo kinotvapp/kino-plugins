@@ -37,6 +37,8 @@ person, and there are no read or delivery statistics.
 
 If the repo has no `id`, the panel says "El repo no tiene un kino-plugin.json con id.".
 
+![Your plugins in the panel, after signing in with GitHub](assets/push-notices/panel-plugins.png)
+
 ## Step 2: send one by hand { #by-hand }
 
 The tab starts with "Avisos a quienes tienen tu plugin instalado · 1 al día y 3 por semana". Fill in:
@@ -52,6 +54,8 @@ A line tells you your quota: "Te queda N aviso hoy (llevas M esta semana)." or "
 **"Enviar aviso"**; the button answers "Enviado ✓" or the error. Below, **"Últimos avisos"** lists your last 10 sends with date,
 title and result: "enviado (es + en)", "enviado en es, falló en en" or "no salió (...)".
 
+![The Avisos tab with a notice ready to send, the quota, the latest notices and the key section](assets/push-notices/panel-avisos.png)
+
 ## Step 3: generate your key { #key }
 
 To send from a server or CI you need a key. In the same tab, section **"Llave para tu servidor o tu CI"**:
@@ -65,6 +69,8 @@ To send from a server or CI you need a key. In the same tab, section **"Llave pa
 There is **one active key per plugin**. **Rotate** with "Generar llave" (the old one stops at once). **"Revocar"** disables it
 without replacing it ("Llave revocada."). The key remembers your plugin's `id`, name and icon **at the moment you generate it**:
 if you change the `id` in `kino-plugin.json`, generate a new key. Sends from the panel always read the current file.
+
+![The newly generated key: shown only once](assets/push-notices/panel-llave.png)
 
 ## Step 4: send from your server or CI { #api }
 

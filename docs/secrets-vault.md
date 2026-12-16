@@ -42,6 +42,9 @@ Challenge  https://secrets.kinoverse.app/session/challenge
 El secreto se guarda **cifrado** (nunca en claro en la base ni en el repositorio). Para **rotarlo**, lo editas en el panel:
 la próxima lectura devuelve el valor nuevo (mira [Rotación](#rotation)).
 
+
+![La pestaña Secreto del panel: el JSON y las direcciones para tu plugin](assets/push-notices/panel-secreto.png)
+
 ## 2. Léelo desde tu plugin (con un desafío) { #read }
 
 La lectura es el mismo patrón de [Identidad con desafío](identity.md#challenge), pero contra la bóveda: tu plugin pide un
