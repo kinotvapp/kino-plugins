@@ -3,6 +3,10 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 1.0.0: avisos push de plugins { #v100 }
+
+- **Avisos push de plugins (Kino 1.0.0).** Envías un aviso a quienes tienen tu plugin instalado desde el panel o con una llave desde tu servidor o CI; al tocarlo, tu plugin recibe `route.args.dest`. [Avisos push de tu plugin](push-notices.md).
+
 ## Kino 0.9.99: apiVersion 38 y 39, streaming, ciclo de vida, IA con herramientas y `codec` { #v0999 }
 
 <a id="v0997-slot"></a><a id="v0998"></a>

@@ -18,6 +18,8 @@ no puedes— levantar un servidor. Si ya tienes servidor propio, no la necesitas
     decidido (mira [Qué protege y qué no](#trust)). Guarda en ella secretos **moderados** —mejor que dejarlos en el
     `plugin.js` público— no claves que, filtradas, hagan daño serio.
 
+También puedes enviar [avisos push](push-notices.md) a quienes tienen tu plugin desde el mismo panel (pestaña "Avisos").
+
 ## 1. Guarda el secreto (el panel) { #store }
 
 Entra a **<https://secrets.kinoverse.app>** con tu cuenta de GitHub. Vas a ver tus repositorios con el topic `kino-plugin`

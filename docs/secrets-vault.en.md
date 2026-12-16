@@ -19,6 +19,8 @@ yourself.
     [What it protects and what it doesn't](#trust)). Keep **moderate** secrets in it —better than leaving them in the public
     `plugin.js`— not keys that, leaked, do serious harm.
 
+From the same panel you can also send [push notices](push-notices.md) to the people who have your plugin (the "Avisos" tab).
+
 ## 1. Store the secret (the panel) { #store }
 
 Go to **<https://secrets.kinoverse.app>** with your GitHub account. You will see your repositories with the `kino-plugin`

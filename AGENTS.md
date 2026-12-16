@@ -1262,6 +1262,11 @@ through `enhancements`)**. Each has its own page, read it whole before using it:
   kept, 30 days. Not synced between devices. Plain consent line ("Podrá mostrarte avisos en la campanita"), switchable in
   Ajustes. Kit: `node sdk/run.mjs . notifications` (it keeps `.kino-notices.json`), `KINO_NOTIFICATIONS_REVOKED=1`.
   <https://kinotvapp.github.io/kino-plugins/en/notifications/>
+- Plugin push notices (Kino 1.0.0, not a capability): send from the panel (<https://secrets.kinoverse.app/admin>, tab "Avisos") or
+  `POST https://secrets.kinoverse.app/push/plugin` with `Authorization: Bearer kpn_...` and `{ es?:{title,body}, en?:{title,body}, dest? }`
+  (title <= 65, body <= 240, dest `"home"` or <= 200 chars; 1 notice per 24 h and 3 per 7x24 h). A tap opens the plugin's
+  start screen with `route.args = { dest }` (none for `home`); route it in `screen`/`open`. Kit example `notice-dest`.
+  <https://kinotvapp.github.io/kino-plugins/en/push-notices/>
 - `kino.library.watched()` also carries `season` and `episode` (the latest chapter played) on a watched series, never on a
   movie.
 
