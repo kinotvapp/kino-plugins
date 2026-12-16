@@ -138,7 +138,7 @@ Your plugin decides where to go: a known `dest` (say `series:mi-serie`) shows th
 **unknown** `dest` must also **show your home**, never a blank screen (the plugin may be older than the notice).
 
 A working example is in the kit: **kit example `notice-dest`**, at
-[`docs/plugins/examples/notice-dest`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/docs/plugins/examples/notice-dest)
+[`examples/notice-dest`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/notice-dest)
 in `kinotvapp/kino-plugin-sdk`. For the screens themselves, see [Plugin screens](screens.md).
 
 ## Good practice and privacy { #practice }

@@ -139,7 +139,7 @@ inicio; un `dest` **desconocido** también debe **mostrar tu inicio**, nunca una
 viejo que el aviso).
 
 Hay un ejemplo funcionando en el kit: **el ejemplo `notice-dest` del kit**, en
-[`docs/plugins/examples/notice-dest`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/docs/plugins/examples/notice-dest)
+[`examples/notice-dest`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/notice-dest)
 de `kinotvapp/kino-plugin-sdk`. Para las pantallas en sí, mira [Pantallas del plugin](screens.md).
 
 ## Buenas prácticas y privacidad { #practice }
