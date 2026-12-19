@@ -17,9 +17,9 @@ your side**. It is the easiest way to [build a plugin with AI](ai.md).
 | --- | --- | --- |
 | `kino_docs_search` | Searches these docs (the site's [`llms-full.txt`](https://kinotvapp.github.io/kino-plugins/llms-full.txt), cached a day) and returns the best matching sections with their URLs. | `query` (required), `limit` (1 to 20) |
 | `kino_docs_read` | Reads a section by heading or by URL (a section URL or a whole page URL). | `section` or `url` |
-| `kino_contract` | The kit's contract (`contract.json`): no `topic` gives an overview (the `apiVersion` range, capabilities, topics); a `topic` gives that block plus the matching `kino.d.ts` declarations. | `topic`, `folder` (uses that plugin's own `sdk/`) |
+| `kino_contract` | The kit's contract (`contract.json`): no `topic` gives an overview (the `apiVersion` range, capabilities, topics); a `topic` gives that block plus the matching `kino.d.ts` declarations (the topic `games`, or `screen.web`, gives the Kino Games blocks: `manifest.screen.web` and `kinoWeb`). | `topic`, `folder` (uses that plugin's own `sdk/`) |
 | `kino_examples` | Lists the kit's example plugins, or reads every file of one. | `name` |
-| `kino_create_plugin` | Scaffolds a new plugin with `init.mjs`, copies the kit into it (`sdk/`, `contract.json`, `kino.d.ts`) without overwriting anything, and validates it. | `folder` (required), `id`, `name`, `host`, `with`, `store`, `bundle`, `kind`… |
+| `kino_create_plugin` | Scaffolds a new plugin with `init.mjs`, copies the kit into it (`sdk/`, `contract.json`, `kino.d.ts`) without overwriting anything, and validates it. With `kind: "game"` it creates a [Kino Games](games-start.md) game (apiVersion 41; `with` then takes `rigid` and `raycast`). | `folder` (required), `id`, `name`, `host`, `with`, `store`, `bundle`, `kind`… |
 | `kino_validate` | Checks a plugin the way Kino does (manifest, entry, exports), optionally running one function (`run`) with fixtures (`replay`) and settings (`config`). | `folder` (required), `run`, `args`, `config`, `replay`, `repo` |
 | `kino_run` | Runs one function of the plugin under Node with the same `kino` API the app provides and prints what Kino would keep (any `run.mjs` command: `search`, `home`, `browse`, `resolve`, `screen`, `job`, `proto`…). | `folder`, `fn` (required), `args`, `within`, `env` |
 | `kino_sign` | Author key, signature and sealed secrets: `keygen` creates the key, `sign` signs the plugin's entry for `owner/repo`, `seal` seals the secret `name` for `owner/repo`. | `action` (required: `keygen`, `sign` or `seal`), `folder`, `key`, `repo`, `name`, `use`, `encoding` |
@@ -55,15 +55,16 @@ Does **one push**, the same as `node sdk/dev.mjs push` (it reads the plugin's ki
 | `kino://contract.json` | The plugin contract of the server's kit. |
 | `kino://kino.d.ts` | The TypeScript declarations of the runtime API. |
 
-### 3 prompts { #prompts }
+### 4 prompts { #prompts }
 
 | Prompt | What for | Arguments |
 | --- | --- | --- |
 | `new-plugin` | Build a new plugin for a site, from scaffold to validated and run. | `site` (required), `content` ("movies and series", "live TV", "music" or "podcasts") |
 | `debug-plugin` | Find and fix why a function returns nothing or drops entries. | `folder`, `fn` (required) |
 | `upgrade-api-version` | Move a plugin to a newer `apiVersion` and apply what changed (it reads [What's new](changelog.md)). | `folder`, `target` (required) |
+| `new-game` | Make a [Kino Games](games-start.md) game, from the idea to trying it on the device: it reads the guide and the contract's `games` topic, creates it with `kino_create_plugin` (`kind: "game"`), uses art MCP servers if you have them, and validates it. | `idea` (required), `genre` (e.g. "platformer", "puzzle"), `dimension` (`2D`, the default, or `3D`) |
 
-Each prompt renders numbered steps naming the tools above, so the assistant follows them instead of improvising. `new-plugin` and `debug-plugin` end with an optional step: try the plugin on the device with `kino_push`.
+Each prompt renders numbered steps naming the tools above, so the assistant follows them instead of improvising. `new-plugin`, `debug-plugin` and `new-game` end with an optional step: try the plugin on the device with `kino_push`.
 
 ## Install (from a clone) { #install }
 
@@ -126,7 +127,8 @@ fixes every dropped entry until none is left. To try it on your phone or TV, go 
 
 ## A Kino Games game { #games }
 
-For a game, ask the assistant to create it with `kino_create_plugin` and `kind: "game"` (the same as
+For a game, use the `new-game` prompt (`idea`, and optionally `genre` and `dimension`), or ask the assistant to create it
+with `kino_create_plugin` and `kind: "game"` (the same as
 `node sdk/init.mjs <folder> --kind game`; `with: ["rigid"]`, `["raycast"]` or both add the kit's opt-in modules). Keep
 `npm run push -- --watch` running in a terminal inside the game's folder: every file the assistant saves reloads the game on
 your TV or phone. For art, levels and 3D models, pair this server with the MCP servers in

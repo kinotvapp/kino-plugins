@@ -40,7 +40,7 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 - **Plugin developer mode.** With **Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins** on
   and adb debugging, `npm run push -- --watch` (or `node sdk/dev.mjs push --watch`) installs your plugin on the device and
   pushes it again every time you save; the open screen or game reloads by itself. [Plugin developer mode](dev-mode.md).
-- **The kit's MCP server.** `sdk/mcp/server.mjs`: 9 tools, 3 resources and 3 prompts so your AI assistant searches this
+- **The kit's MCP server.** `sdk/mcp/server.mjs`: 9 tools, 3 resources and 4 prompts (`new-game` makes a [Kino Games](games-start.md) game) so your AI assistant searches this
   guide, looks up the contract and creates, validates, runs and signs plugins, and with `kino_push` installs them on your device (the CLI has `push` too). [The SDK MCP server](mcp.md).
 - **Telegram is linked only when needed.** Kino no longer asks for Telegram when it opens: it asks when installing a plugin
   with `identity` or `vault` (or a bundle that brings one), and over the open screen of a plugin whose call found no

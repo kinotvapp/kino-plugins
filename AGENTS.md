@@ -41,9 +41,9 @@ plugin protocol, the one-page summary is <https://kinotvapp.github.io/kino-plugi
 | 2003 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
 | 2048 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
 | 2103 | [Kino Games (apiVersion 41): a game inside Kino](#kino-games) |
-| 2224 | [5. Checklist before publishing](#5-checklist-before-publishing) |
-| 2365 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
-| 2418 | [7. Common mistakes](#7-common-mistakes) |
+| 2227 | [5. Checklist before publishing](#5-checklist-before-publishing) |
+| 2368 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
+| 2421 | [7. Common mistakes](#7-common-mistakes) |
 
 
 **Start here, in this order:**
@@ -2127,7 +2127,10 @@ npm run build            # writes kino-files.json: every file of game/ (and pack
 node sdk/validate.mjs .
 ```
 
-Through the kit's MCP server: `kino_create_plugin` with `kind: "game"` (and `with` for the opt-in modules). The template is
+Through the kit's MCP server: the `new-game` prompt (`idea` required, `genre` and `dimension` `2D`/`3D` optional) walks
+you from the idea to `kino_push`; `kino_create_plugin` with `kind: "game"` (and `with` for the opt-in modules) scaffolds
+it; `kino_contract` with `topic: "games"` (alias `screen.web`) returns `manifest.screen.web` and `kinoWeb` (every cap and
+the allowed extensions). The template is
 already a game (a title menu and a box that jumps): replace `game/main.js`.
 
 **The manifest essentials** (`kino-plugin.json`):

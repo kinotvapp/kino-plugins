@@ -63,6 +63,9 @@ configuration (`mcpServers`).
 The one that ties the others together. It ships with the kit (`sdk/mcp/server.mjs`, no dependencies, Node 18 or newer) and
 gives your assistant these docs, the contract and the kit's tools:
 
+- The **`new-game`** prompt (`idea`, and optionally `genre` and `dimension`, `2D` or `3D`) guides the assistant from the
+  idea to `kino_push`, and tells it to use this page's art servers if it has them.
+- `kino_contract` with `topic: "games"` gives the Kino Games caps (`manifest.screen.web` and `kinoWeb`).
 - `kino_create_plugin` with `kind: "game"` creates the game from the template (the same as
   `node sdk/init.mjs <folder> --kind game`; `with: ["rigid"]`, `["raycast"]` or both add the opt-in modules) and copies the
   kit into it.
@@ -209,7 +212,7 @@ loads three.js from another site does not work in the page.
 **downloadable** models and returns, for each, its name, its author, its page and its formats with their sizes.
 `threejs_get_gltf_model_url` gives the address of a model's glTF file, and for that it needs a **Sketchfab account** with
 OAuth2 credentials (`SKETCHFAB_ACCESS_TOKEN`, `SKETCHFAB_REFRESH_TOKEN`, `SKETCHFAB_CLIENT_ID` and
-`SKETCHFAB_CLIENT_SECRET`; you register an app at <https://sketchfab.com/developers/apps>). Searching needs no account.
+`SKETCHFAB_CLIENT_SECRET`; you register an app at <https://sketchfab.com/developers/oauth>). Searching needs no account.
 
 **Install** from source (Python 3):
 
@@ -242,7 +245,8 @@ On Windows, the environment's Python is `.venv\Scripts\python.exe`. Its README a
     ([Performance on TV boxes](games-canvas.md#three-d)).
 
 **How it gets into the kit.** Download the model (`.glb`, or `.gltf` with its `.bin` and textures in the same folder) to
-`game/models/`, run `npm run build` and load it with the three.js `GLTFLoader` you copied into `game/lib/`.
+`game/models/`, run `npm run build` and load it with the three.js `GLTFLoader` you copied into `game/lib/`. How, and under
+which terms, Sketchfab downloads work: <https://sketchfab.com/developers/download-api>.
 
 ## An AI workflow, from the idea to your TV { #ai-workflow }
 

@@ -62,6 +62,9 @@ configuración JSON (`mcpServers`).
 El que une a los demás. Viene en el kit (`sdk/mcp/server.mjs`, sin dependencias, Node 18 o más nuevo) y le da a tu
 asistente esta documentación, el contrato y las herramientas del kit:
 
+- El prompt **`new-game`** (`idea`, y si quieres `genre` y `dimension`, `2D` o `3D`) guía al asistente de la idea a
+  `kino_push`, y le dice que use los servidores de arte de esta página si los tiene.
+- `kino_contract` con `topic: "games"` da los topes de Kino Juegos (`manifest.screen.web` y `kinoWeb`).
 - `kino_create_plugin` con `kind: "game"` crea el juego desde la plantilla (lo mismo que
   `node sdk/init.mjs <carpeta> --kind game`; `with: ["rigid"]`, `["raycast"]` o los dos agregan los módulos opcionales) y
   copia el kit dentro.
@@ -212,7 +215,7 @@ sitio no funciona en la página.
 y devuelve, de cada uno, su nombre, su autor, su página y los formatos con su tamaño. `threejs_get_gltf_model_url` da la
 dirección del archivo glTF de un modelo, y para eso necesita una **cuenta de Sketchfab** con credenciales OAuth2
 (`SKETCHFAB_ACCESS_TOKEN`, `SKETCHFAB_REFRESH_TOKEN`, `SKETCHFAB_CLIENT_ID` y `SKETCHFAB_CLIENT_SECRET`; registras una app
-en <https://sketchfab.com/developers/apps>). Buscar no pide cuenta.
+en <https://sketchfab.com/developers/oauth>). Buscar no pide cuenta.
 
 **Instalar** desde el código (Python 3):
 
@@ -245,7 +248,8 @@ En Windows, el Python del entorno es `.venv\Scripts\python.exe`. Su README tambi
     polígonos ([Rendimiento en TV boxes](games-canvas.md#three-d)).
 
 **Cómo entra al kit.** Descarga el modelo (`.glb`, o `.gltf` con su `.bin` y sus texturas en la misma carpeta) a
-`game/models/`, corre `npm run build` y cárgalo con el `GLTFLoader` de three.js que copiaste en `game/lib/`.
+`game/models/`, corre `npm run build` y cárgalo con el `GLTFLoader` de three.js que copiaste en `game/lib/`. Cómo y con
+qué condiciones se descarga de Sketchfab: <https://sketchfab.com/developers/download-api>.
 
 ## Un flujo con IA, de la idea a tu TV { #ai-workflow }
 

@@ -14,8 +14,8 @@ you what to do at each step. This site publishes the rules in the shapes those t
 !!! tip "Does your assistant speak MCP? Give it the kit as tools"
     Claude Code, Claude Desktop, Cursor, VS Code and any MCP client can use the **kit's MCP server**
     (`sdk/mcp/server.mjs`, zero dependencies): 9 tools to search and read these docs, look up the contract, create, validate,
-    run and sign a plugin, and install it on your device (`kino_push`), 3 resources (`AGENTS.md`, `contract.json`, `kino.d.ts`) and 3 prompts (`new-plugin`,
-    `debug-plugin`, `upgrade-api-version`). With it you need not paste this prompt: ask "build a Kino plugin for …". How to
+    run and sign a plugin, and install it on your device (`kino_push`), 3 resources (`AGENTS.md`, `contract.json`, `kino.d.ts`) and 4 prompts (`new-plugin`,
+    `debug-plugin`, `upgrade-api-version`, `new-game`). With it you need not paste this prompt: ask "build a Kino plugin for …". How to
     install it: [The SDK MCP server](mcp.md).
 
 !!! tip "Try it on your phone or TV while it writes"
@@ -660,8 +660,8 @@ a terminal, and you can do one push with kino_push. When you finish, tell me how
 
 **With the MCP servers, pasting nothing.** If your assistant has the [kit's MCP server](mcp.md), ask it "make a Kino Games
 game: …" and it creates the folder with `kino_create_plugin` (`kind: "game"`), validates it and installs it with
-`kino_push`. Kit versions that ship the server's **`new-game`** prompt guide the assistant step by step, from the idea to
-`kino_push`: pick it from your client's list of prompts. For the art, add the servers in
+`kino_push`. The server's **`new-game`** prompt guides the assistant step by step, from the idea to
+`kino_push`: pick it from your client's list of prompts and give it the `idea` (and optionally `genre` and `dimension`, `2D` or `3D`). For the art, add the servers in
 [Tools and MCP servers](games-tools.md#mcp): Piskel MCP draws the sprites (`export_atlas`), TiledMCP or `tiled-mcp` build
 the levels (`.tmj`), and the three.js ones look up the API and find 3D models (check each one's licence). The whole flow,
 step by step: [An AI workflow](games-tools.md#ai-workflow).

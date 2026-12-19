@@ -15,8 +15,8 @@ esas herramientas:
 !!! tip "¿Tu asistente usa MCP? Dale el kit como herramientas"
     Claude Code, Claude Desktop, Cursor, VS Code y cualquier cliente MCP pueden usar el **servidor MCP del kit**
     (`sdk/mcp/server.mjs`, sin dependencias): 9 herramientas para buscar y leer esta documentación, consultar el contrato,
-    crear, validar, ejecutar y firmar un plugin, e instalarlo en tu aparato (`kino_push`), 3 recursos (`AGENTS.md`, `contract.json`, `kino.d.ts`) y 3 prompts
-    (`new-plugin`, `debug-plugin`, `upgrade-api-version`). Con él no tienes que pegar este prompt: pídele «crea un plugin de
+    crear, validar, ejecutar y firmar un plugin, e instalarlo en tu aparato (`kino_push`), 3 recursos (`AGENTS.md`, `contract.json`, `kino.d.ts`) y 4 prompts
+    (`new-plugin`, `debug-plugin`, `upgrade-api-version`, `new-game`). Con él no tienes que pegar este prompt: pídele «crea un plugin de
     Kino para …». Cómo instalarlo: [Servidor MCP del SDK](mcp.md).
 
 !!! tip "Pruébalo en tu teléfono o tu TV mientras lo escribe"
@@ -675,8 +675,8 @@ en una terminal, y tú puedes hacer un empuje con kino_push. Al terminar, dime c
 
 **Con los servidores MCP, sin pegar nada.** Si tu asistente tiene el [servidor MCP del kit](mcp.md), pídele «haz un juego
 de Kino Juegos: …» y él crea la carpeta con `kino_create_plugin` (`kind: "game"`), la valida y la instala con
-`kino_push`. Las versiones del kit que traen el prompt **`new-game`** del servidor guían al asistente paso a paso, desde la
-idea hasta `kino_push`: elígelo en la lista de prompts de tu cliente. Para el arte, agrega los servidores de
+`kino_push`. El prompt **`new-game`** del servidor guía al asistente paso a paso, desde la idea hasta
+`kino_push`: elígelo en la lista de prompts de tu cliente y dale la `idea` (y si quieres `genre` y `dimension`, `2D` o `3D`). Para el arte, agrega los servidores de
 [Herramientas y servidores MCP](games-tools.md#mcp): Piskel MCP dibuja los sprites (`export_atlas`), TiledMCP o `tiled-mcp`
 arman los niveles (`.tmj`), y los de three.js consultan la API y buscan modelos 3D (revisa la licencia de cada uno). El
 flujo completo, paso a paso: [Un flujo con IA](games-tools.md#ai-workflow).
