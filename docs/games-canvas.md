@@ -1,7 +1,7 @@
 # El lienzo web y el kit de juegos { #games-canvas }
 
 !!! note "Disponible con Kino 1.1.0"
-    Todo lo de esta página es de apiVersion 41 (Kino 1.1.0). Empieza por [Juegos y páginas web](games.md) si todavía no
+    Todo lo de esta página es de apiVersion 41 (Kino 1.1.0). Empieza por [Kino Juegos](games-start.md) si todavía no
     tienes un juego; los números y lo que la página no puede hacer están en [Límites, red, salas y publicación](games-limits.md).
 
 Esta página tiene dos partes: **el puente**, el objeto `kino` que Kino pone dentro de tu página, con cada llamada y sus
@@ -616,7 +616,8 @@ keys.endFrame();                       // call once at the end of each update
 
 Kino no trae arte. Tú traes los sprites en la forma que exporta tu herramienta y una sola API, `Sheet`, los carga todos.
 Pon los archivos en `game/sprites/` (letras, dígitos, `.`, `_` y `-` en los nombres; PNG, WebP, JPG, GIF o SVG; JSON para
-los atlas), corre `npm run build` y cárgalos:
+los atlas), corre `npm run build` y cárgalos. Con qué dibujarlos (Piskel, LibreSprite, Aseprite) y el servidor MCP que
+los dibuja con tu asistente: [Herramientas y servidores MCP](games-tools.md#editors).
 
 ```js
 import { Sheet, loadAssets } from "./kit/index.mjs";
@@ -881,7 +882,8 @@ Los eventos corren justo **después** de cada paso fijo: ahí es seguro crear o 
 ### Mapas de Tiled { #tiled }
 
 `loadTiled` importa mapas del editor [Tiled](https://www.mapeditor.org/) a las capas y colisionadores de `world()`.
-**Exporta el mapa como `.json`** (el `.tmx`/`.tsx` de XML no se soporta). Solo mapas ortogonales; las imágenes de los
+**Guarda o exporta el mapa en JSON** (`.tmj` o `.json`, con tilesets dentro del mapa o en `.tsj`; el `.tmx`/`.tsx` de XML no se
+soporta). Solo mapas ortogonales; las imágenes de los
 tilesets y cualquier tileset JSON externo tienen que estar entre tus archivos.
 
 ```js
@@ -906,6 +908,8 @@ const map = await loadTiled("maps/level1.json", {
   polígono (cajas envolventes) y tiles no cuadrados (un aviso; los colisionadores usan el ancho del tile).
 - `map.tileAt(layer, col, row)`, `map.objects`, `map.layers`, `map.cols`, `map.rows`, `map.width`, `map.height`,
   `map.world`.
+- Para armar los niveles con tu asistente de IA (TiledMCP o el liviano `tiled-mcp`), mira
+  [Herramientas y servidores MCP](games-tools.md#tiledmcp).
 
 ### Caminos { #path }
 
@@ -1358,6 +1362,9 @@ red y amurallada, así que todo lo que la biblioteca bajaría de un CDN tiene qu
 - **Las reglas de la página siguen valiendo**: nada de elementos `<link>` (el `index.html` de ejemplo de una biblioteca
   suele tener una hoja de estilos enlazada: pásala a `<style>`), nada de `on*` en línea, nada de `document.write` y nada de
   otro host ([reglas de la página](games-limits.md#page-rules)).
+
+Para hacer modelos (Blender) o buscarlos con tu asistente, y revisar su licencia, mira
+[Herramientas y servidores MCP](games-tools.md#threejs-models).
 
 La [comprobación del motor](games.md#engine-check) tiene un mosaico «3D (three.js)»: three.js r185 copiado en
 `game/lib/`, cargado con un import map, mostrando un modelo glTF hecho por su `make-model.mjs`.

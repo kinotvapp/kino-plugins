@@ -161,7 +161,7 @@ campo una persona puede pegar la dirección del `manifest.json` de un addon de S
 | [Servidor MCP del SDK](mcp.md) | El servidor MCP del kit (Kino 1.1.0): tu asistente de IA busca en esta guía, consulta el contrato y crea, valida, ejecuta y firma plugins con el kit |
 | [Modo desarrollador de plugins](dev-mode.md) | Kino 1.1.0: `npm run push -- --watch` instala tu plugin en el teléfono o la TV por adb y lo recarga cada vez que guardas |
 | [Tráiler del título](trailer.md) | `trailer` (apiVersion 40, Kino 1.0.0): un tráiler para la página de tus títulos, con un botón que lo reproduce |
-| [Juegos web](games.md) | `screen.web` (apiVersion 41, Kino 1.1.0): juegos y páginas HTML locales a pantalla completa y sin conexión, el kit de juegos, los límites, la red y las salas |
+| [Kino Juegos](games-start.md) | `screen.web` (apiVersion 41, Kino 1.1.0): juegos y páginas HTML locales a pantalla completa y sin conexión, el kit de juegos, los límites, la red, las salas, y las herramientas y servidores MCP para hacerlos |
 | [Manifiesto](manifest.md) | Cada campo y regla de `kino-plugin.json`, ajustes, `streamHosts`, secretos sellados, los servidores propios de la persona, `insecureHttp`, descargas |
 | [Contrato](contract.md) | Las funciones que exportas, sus argumentos, lo que devuelves, las preguntas de host y el permiso amplio de video, dejar listo un título por adelantado (`resolveAhead`, `prepare`), y los errores que la gente entiende |
 | [API kino](kino-api.md) | `fetch`, cookies, `secret`, crypto, sleep, config, HTML, storage, log, rank |

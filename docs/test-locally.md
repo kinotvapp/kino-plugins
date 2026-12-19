@@ -8,7 +8,7 @@ leídas de `contract.json`), `seal.mjs` (sella un [secreto](manifest.md#secrets)
 `guide-tables.mjs` (regenera las tablas de la guía) y `ui-tables.mjs` (regenera las tablas de los componentes de pantalla). No hay nada que
 instalar. Necesita Node 18 o más nuevo (probado en 18.20, 20.11 y 24.14);
 `node --test sdk/test/kit.test.mjs` ejecuta sus propias pruebas. El kit de juegos tiene las suyas:
-`node --test sdk/test/game-*.test.mjs` (mira [Juegos web](games.md)). Desde Kino 1.1.0 el kit trae además `dev.mjs`, que empuja
+`node --test sdk/test/game-*.test.mjs` (mira [Kino Juegos](games.md#kit-tests)). Desde Kino 1.1.0 el kit trae además `dev.mjs`, que empuja
 tu plugin a un aparato por adb, y `mcp/`, un [servidor MCP](mcp.md) para tu asistente de IA.
 
 !!! tip "Pruébalo también en el aparato: el modo desarrollador (Kino 1.1.0)"

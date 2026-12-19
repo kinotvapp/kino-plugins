@@ -3,19 +3,20 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## Kino 1.1.0: `apiVersion` 41 and 42, web games, platforms, developer mode and the MCP server { #v110 }
+## Kino 1.1.0: `apiVersion` 41 and 42, Kino Games, platforms, developer mode and the MCP server { #v110 }
 
 !!! note "Available from Kino 1.1.0"
     `apiVersion` 41 and 42 arrive with Kino 1.1.0: an older Kino refuses `"apiVersion": 41` or `42`. `devices` also goes in
     `enhancements["42"]`, which an older Kino ignores (and shows the plugin everywhere), and a `screen` with `web` in
     `enhancements["41"]`. Everything else below is a Kino or kit change and needs no new `apiVersion`.
 
-### apiVersion 41: web games (`screen.web`) { #v110-web }
+### apiVersion 41: Kino Games (`screen.web`) { #v110-web }
 
 - **A local HTML page, full screen.** `screen.web` declares a page (canvas, WebGL, a game) the plugin's screen runs full
   screen and **offline**, with no `screen` export: the page's `kino` bridge, the `web_<name>` exports of your `plugin.js`,
   downloadable packs, rooms, the person's picture and the protocol's doors. The kit ships a game kit
-  (`node sdk/init.mjs my-game --kind game`). [Web games](games.md), [Canvas and the game kit](games-canvas.md).
+  (`node sdk/init.mjs my-game --kind game`). [Kino Games](games-start.md), [Canvas and the game kit](games-canvas.md),
+  [Tools and MCP servers](games-tools.md).
 - **Caps.** Up to 200 files, 64 MB a file and 128 MB in all; it needs WebView 124 or newer; the page never reaches the
   network. [Limits, the network wall and rooms](games-limits.md).
 - **The `v2` signature.** A plugin with `screen.web` signs `kino-signed-entry:v2`, which also covers its web files.

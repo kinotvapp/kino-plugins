@@ -1,20 +1,22 @@
-# Games and web pages (`screen.web`, apiVersion 41) { #games }
+# Kino Games: your first game and the manifest (`screen.web`, apiVersion 41) { #games }
 
 !!! note "Available with Kino 1.1.0"
     `screen.web` is apiVersion 41 and shipped with Kino 1.1.0, as did `devices` (apiVersion 42, choosing which platforms
     a plugin appears on). An older Kino refuses the plugin with "Este plugin necesita una versión más nueva de Kino".
 
-A plugin can ship a **local HTML page** (a `<canvas>`, JavaScript, CSS, sprites, sounds, fonts) and Kino opens it **full
+With **Kino Games**, a plugin can ship a **local HTML page** (a `<canvas>`, JavaScript, CSS, sprites, sounds, fonts) and Kino opens it **full
 screen, offline, on the TV and on the phone**, drawing at the display's frame rate. The page talks to Kino through a small
 `kino` object (input, lifecycle, saving, haptics, rooms) and has **no network at all, by design**.
 
-This guide has three pages:
+Kino Games has five pages:
 
 | Page | What is there |
 | --- | --- |
+| [Kino Games: what it is](games-start.md) | The way in: what you can and cannot do, and the recommended path from zero to a published game. |
 | **This one** | What a game plugin is, when to use it, a first game, the manifest, how Kino loads the page, downloadable chapters, signing, testing on a device and the engine check. |
 | [The canvas and the game kit](games-canvas.md) | The page's `kino` bridge with every call and its types, input (remote, touch, motion), sound, saving, and every module of the game kit with short examples; also 3D and WebAssembly engines. |
 | [Limits, network, rooms and publishing](games-limits.md) | Every number, the rules for the page, the network wall (what a page may and may not do), rooms and multiplayer, and publishing. |
+| [Tools and MCP servers](games-tools.md) | What to make sprites, levels and 3D models with, how each file gets into the kit, and the MCP servers that give them to your AI assistant. |
 
 ## What a game plugin is { #what }
 
@@ -383,3 +385,4 @@ The rest of the kit's run with `node --test sdk/test/kit.test.mjs` ([Test locall
 
 - [The canvas and the game kit](games-canvas.md): the whole `kino` bridge and every kit module.
 - [Limits, network, rooms and publishing](games-limits.md): the numbers, the network wall, rooms and how to publish.
+- [Tools and MCP servers](games-tools.md): editors, how each file gets into the kit and the MCP servers for making games with AI.

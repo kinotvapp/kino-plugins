@@ -3,20 +3,20 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## Kino 1.1.0: `apiVersion` 41 y 42, juegos web, plataformas, modo desarrollador y el servidor MCP { #v110 }
+## Kino 1.1.0: `apiVersion` 41 y 42, Kino Juegos, plataformas, modo desarrollador y el servidor MCP { #v110 }
 
 !!! note "Disponible desde Kino 1.1.0"
     Los `apiVersion` 41 y 42 llegan con Kino 1.1.0: un Kino anterior rechaza `"apiVersion": 41` o `42`. `devices` también va en
     `enhancements["42"]`, que un Kino anterior ignora (y muestra el plugin en todas partes), y un `screen` con `web` en
     `enhancements["41"]`. Lo demás de abajo es un cambio de Kino o del kit y no pide `apiVersion` nuevo.
 
-### apiVersion 41: juegos web (`screen.web`) { #v110-web }
+### apiVersion 41: Kino Juegos (`screen.web`) { #v110-web }
 
 - **Una página HTML local a pantalla completa.** `screen.web` declara una página (canvas, WebGL, un juego) que la pantalla del
   plugin corre a pantalla completa y **sin conexión**, sin export `screen`: el puente `kino` de la página, los exports
   `web_<nombre>` de tu `plugin.js`, paquetes descargables, las salas, la imagen de la persona y las puertas del protocolo. El
-  kit trae un kit de juegos (`node sdk/init.mjs mi-juego --kind game`). [Juegos web](games.md),
-  [Lienzo y kit de juegos](games-canvas.md).
+  kit trae un kit de juegos (`node sdk/init.mjs mi-juego --kind game`). [Kino Juegos](games-start.md),
+  [Lienzo y kit de juegos](games-canvas.md), [Herramientas y servidores MCP](games-tools.md).
 - **Topes.** Hasta 200 archivos, 64 MB por archivo y 128 MB en total; necesita WebView 124 o más nuevo; la página no sale a
   la red. [Límites, el muro de red y salas](games-limits.md).
 - **La firma `v2`.** Un plugin con `screen.web` firma `kino-signed-entry:v2`, que además cubre sus archivos web.

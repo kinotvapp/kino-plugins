@@ -7,7 +7,7 @@ a new one), `kino-shim.mjs` (the `kino` API in Node), `contract.mjs` (the rules,
 `contract.json`), `seal.mjs` (seals a [secret](manifest.md#secrets) for your manifest, and `--keygen`/`--sign` for a [signed plugin](signed.md)) and
 `guide-tables.mjs` (regenerates the guide's tables) and `ui-tables.mjs` (regenerates the screen components' tables). There is nothing to
 install. It needs Node 18 or newer (checked on 18.20, 20.11 and 24.14); `node --test sdk/test/kit.test.mjs`
-runs its own tests. The game kit has its own: `node --test sdk/test/game-*.test.mjs` (see [Web games](games.md)). From Kino
+runs its own tests. The game kit has its own: `node --test sdk/test/game-*.test.mjs` (see [Kino Games](games.md#kit-tests)). From Kino
 1.1.0 the kit also ships `dev.mjs`, which pushes your plugin to a device over adb, and `mcp/`, an [MCP server](mcp.md) for
 your AI assistant.
 

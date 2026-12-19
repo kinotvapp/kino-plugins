@@ -59,8 +59,9 @@ test with the Node kit, and how to be found in the app's "De la comunidad" list.
   for authors, by Kino version: [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/).
 - **Title trailers** (apiVersion 40, Kino 1.0.0): a `trailer(ref)` export gives your titles' page a trailer button:
   [Title trailer](https://kinotvapp.github.io/kino-plugins/en/trailer/).
-- **Web games** (apiVersion 41, Kino 1.1.0): `screen.web`, a local HTML page (canvas, WebGL) that runs full screen and
-  offline, with a game kit: [Web games](https://kinotvapp.github.io/kino-plugins/en/games/).
+- **Kino Games** (apiVersion 41, Kino 1.1.0): `screen.web`, a local HTML page (canvas, WebGL) that runs full screen and
+  offline, with a game kit: [Kino Games](https://kinotvapp.github.io/kino-plugins/en/games-start/), and the
+  [tools and MCP servers](https://kinotvapp.github.io/kino-plugins/en/games-tools/) to make them.
 - **Platforms** (apiVersion 42, Kino 1.1.0): the manifest's `devices` (`phone`, `tv`, `desktop`) chooses where a plugin
   appears: [Choosing platforms](https://kinotvapp.github.io/kino-plugins/en/manifest/#devices).
 - **Try it on a device** (Kino 1.1.0): plugin developer mode, `npm run push -- --watch` over adb:

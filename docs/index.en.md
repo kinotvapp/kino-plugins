@@ -152,7 +152,7 @@ a plugin for it. Nothing in this guide changes for your plugin.
 | [The SDK MCP server](mcp.md) | The kit's MCP server (Kino 1.1.0): your AI assistant searches this guide, looks up the contract and creates, validates, runs and signs plugins with the kit |
 | [Plugin developer mode](dev-mode.md) | Kino 1.1.0: `npm run push -- --watch` installs your plugin on the phone or TV over adb and reloads it every time you save |
 | [Title trailer](trailer.md) | `trailer` (apiVersion 40, Kino 1.0.0): a trailer for your titles' page, with a button that plays it |
-| [Web games](games.md) | `screen.web` (apiVersion 41, Kino 1.1.0): games and local HTML pages full screen and offline, the game kit, the limits, the network and rooms |
+| [Kino Games](games-start.md) | `screen.web` (apiVersion 41, Kino 1.1.0): games and local HTML pages full screen and offline, the game kit, the limits, the network, rooms, and the tools and MCP servers to make them |
 | [The manifest](manifest.md) | Every field and rule of `kino-plugin.json`, settings, `streamHosts`, sealed secrets, the person's own servers, `insecureHttp`, downloads |
 | [The contract](contract.md) | The functions you export, their arguments, what you return, host questions and the broad video permission, getting a title ready ahead (`resolveAhead`, `prepare`), and the errors people understand |
 | [The `kino` API](kino-api.md) | `fetch`, cookies, `secret`, crypto, sleep, config, HTML, storage, log, rank |

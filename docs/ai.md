@@ -52,6 +52,12 @@ esas herramientas:
     trivia de cine que saca sus películas del plugin TMDB, por ejemplo). Un asistente lo hace bien si lee
     [Protocolo entre plugins](protocol.md). Usa [el prompt corto del protocolo](#protocol-prompt).
 
+!!! tip "¿Quieres hacer un juego de Kino Juegos?"
+    Desde Kino 1.1.0 un plugin puede traer su propio juego: una página HTML local que Kino abre a pantalla completa y sin
+    internet, en la TV y en el celular. Un asistente lo hace bien si lee [Kino Juegos](games-start.md) y la sección «Kino
+    Games» de `AGENTS.md`. Usa [el prompt corto de un juego](#game-prompt), y dale los servidores MCP de
+    [Herramientas y servidores MCP](games-tools.md#mcp) para que dibuje los sprites, arme los niveles y busque modelos 3D.
+
 ## Antes de empezar { #before }
 
 Necesitas cinco cosas. Todas son gratis salvo, a veces, el asistente.
@@ -204,7 +210,7 @@ Antes de escribir nada:
     `timeoutsMs.upNext`: https://kinotvapp.github.io/kino-plugins/engine-limits/.
     La capacidad `codec` y su bloque del manifiesto (39, Kino 0.9.99; una app de códec acompañante para audio o video): https://kinotvapp.github.io/kino-plugins/codec/; sin apiVersion nuevo, Kino 0.9.99 agrega `stream` y `lifecycle` en pantallas (https://kinotvapp.github.io/kino-plugins/screens/#stream), `kino.ai.ask` con `messages` y `tools` (https://kinotvapp.github.io/kino-plugins/jobs-and-shared/#ai-tools) y `bundleVersions`, y Kino 0.9.97 `kino.catalog.importFile` (https://kinotvapp.github.io/kino-plugins/catalog/#import-file) y el temporizador `steady`.
     De Kino 1.0.0: la capacidad `trailer` (40, también en `enhancements["40"]`; un tráiler para la página del título): https://kinotvapp.github.io/kino-plugins/trailer/; sin apiVersion nuevo, `hide` y `collect.cookiePaths` en `kino.visualBrowser.open` (https://kinotvapp.github.io/kino-plugins/visual-browser/#hide), las referencias de imagen del plugin en las imágenes de una pantalla (https://kinotvapp.github.io/kino-plugins/images/#screens) y `adultsUnlocked` con `go.adultUnlock` (https://kinotvapp.github.io/kino-plugins/screen-forms/#go-adult-unlock).
-    De Kino 1.1.0: `screen.web` (41), juegos y páginas HTML locales a pantalla completa y sin conexión: https://kinotvapp.github.io/kino-plugins/games/, https://kinotvapp.github.io/kino-plugins/games-canvas/ y https://kinotvapp.github.io/kino-plugins/games-limits/; `devices` en el manifiesto (42, también en `enhancements["42"]`; en qué plataformas aparece el plugin): https://kinotvapp.github.io/kino-plugins/manifest/#devices; el modo desarrollador (`npm run push -- --watch` lo instala en mi aparato por adb): https://kinotvapp.github.io/kino-plugins/dev-mode/; Telegram se vincula solo para plugins con `identity` o `vault` (https://kinotvapp.github.io/kino-plugins/identity/#linking) y los kinos están apagados (`kino.coins` responde `disabled`). Todo esto está resumido en https://kinotvapp.github.io/kino-plugins/changelog/.
+    De Kino 1.1.0: `screen.web` (41), Kino Juegos, juegos y páginas HTML locales a pantalla completa y sin conexión: https://kinotvapp.github.io/kino-plugins/games-start/, https://kinotvapp.github.io/kino-plugins/games/, https://kinotvapp.github.io/kino-plugins/games-canvas/ y https://kinotvapp.github.io/kino-plugins/games-limits/ (con las herramientas y servidores MCP para hacerlos en https://kinotvapp.github.io/kino-plugins/games-tools/); `devices` en el manifiesto (42, también en `enhancements["42"]`; en qué plataformas aparece el plugin): https://kinotvapp.github.io/kino-plugins/manifest/#devices; el modo desarrollador (`npm run push -- --watch` lo instala en mi aparato por adb): https://kinotvapp.github.io/kino-plugins/dev-mode/; Telegram se vincula solo para plugins con `identity` o `vault` (https://kinotvapp.github.io/kino-plugins/identity/#linking) y los kinos están apagados (`kino.coins` responde `disabled`). Todo esto está resumido en https://kinotvapp.github.io/kino-plugins/changelog/.
 
 Lo que quiero:
 - Fuente: <<< el sitio o la API, p. ej. https://example.com >>>
@@ -612,6 +618,68 @@ la vuelta. El kit no revisa la regla 18+, los secretos sellados en las respuesta
 terminar, dime cómo probarlo en Kino 0.9.81 o más nuevo con los dos plugins instalados, y después con el
 proveedor apagado y quitado, con los clics exactos.
 ```
+
+## Prompt corto: un juego de Kino Juegos { #game-prompt }
+
+Para un juego que se juega dentro de Kino ([Kino Juegos](games-start.md), `screen.web`, apiVersion 41): el juego solo se
+instalará en Kino 1.1.0 o más nuevo. Llena lo que va entre `<<< >>>`:
+
+```text
+Vas a hacer un juego de Kino Juegos: un plugin de Kino con screen.web (apiVersion 41, Kino 1.1.0),
+una página HTML local que Kino abre a pantalla completa y sin internet, en la TV y en el celular.
+
+Puede que yo no sepa programar: explícame cada paso en español sencillo, ejecuta tú los comandos
+(antes dime cuál y para qué) y pregúntame antes de cualquier cosa que no se pueda deshacer.
+
+Lee, en este orden:
+1. https://kinotvapp.github.io/kino-plugins/AGENTS.md (tus instrucciones, sobre todo su sección "Kino Games").
+2. https://kinotvapp.github.io/kino-plugins/games-start/ (lo que se puede y lo que no, y la ruta recomendada).
+3. https://kinotvapp.github.io/kino-plugins/games/, https://kinotvapp.github.io/kino-plugins/games-canvas/ y
+   https://kinotvapp.github.io/kino-plugins/games-limits/ (el manifiesto, el puente kino y el kit, los límites,
+   las reglas de la página y el muro de red).
+4. https://kinotvapp.github.io/kino-plugins/games-tools/ (cómo entran los sprites, los mapas y los modelos al kit).
+
+Lo que quiero:
+- El juego: <<< p. ej. un plataformas de pixel art donde una gata salta entre tejados >>>
+- 2D o 3D: <<< 2D con el kit de juegos / 3D con three.js >>>
+- Dónde se juega: <<< la TV con el control remoto / el celular con el dedo / los dos >>>
+- El arte: <<< lo dibujas tú con el MCP de Piskel / te paso mis PNG / cuadrados de color por ahora >>>
+- Con otras personas: <<< no / salas para comparar puntajes >>>
+- Nombre en el menú de Kino (máximo 20 caracteres): <<< p. ej. "Gata en los tejados" >>>
+- Mi usuario de GitHub: <<< p. ej. mi-usuario >>>
+
+Reglas:
+- Parte de la plantilla, nunca de un archivo en blanco: `node sdk/init.mjs mi-juego --kind game --id mi-juego
+  --name "Mi juego"` (`--with rigid`, `--with raycast` o `--with rigid,raycast` si hacen falta; `--devices tv` o
+  `--devices phone` si es para una sola plataforma), y copia junto a él sdk/ sin sdk/test/ y contract.json. Con el
+  servidor MCP del kit es kino_create_plugin con kind "game".
+- La página no tiene red: nada de fetch, XMLHttpRequest ni WebSocket a otro sitio, nada de CDN ni de scripts de
+  otro host, nada de <iframe>, <frame>, <object>, <embed>, <link>, onclick="...", javascript: ni document.write.
+  Cada biblioteca, sprite, sonido y fuente va copiado en game/. Lo que necesite internet lo hace plugin.js con sus
+  hosts, y la página se lo pide con kino.script.
+- "hosts": [] con "capabilities": ["screen"]; cualquier otra capacidad (una sala necesita "room") vuelve a pedir hosts.
+- Usa el kit de juegos (loop, input, fitScreen, loadAssets, Sheet, loadTiled, menu...) y pasa cada texto visible por
+  t({ es, en }).
+- En la TV todo se juega con las flechas y OK; en el celular, con el dedo. Atrás es de Kino: pausa en kino.app.onPause.
+- Guarda con kino.storage; nunca declares storageLarge.
+- Topes: 200 archivos, 64 MB por archivo, 128 MB en total. Mapas de Tiled ortogonales en .tmj. Un .wasm, sin hilos.
+- En una sala, el código lo escribe la persona en el diálogo de Kino: kino.room.join solo recibe { words }.
+- Después de cada cambio en game/: `npm run build` y `node sdk/validate.mjs .` (ningún ✗, y lee cada !).
+- Cada recurso de terceros con su licencia y su crédito en CREDITS.md.
+
+Para verlo en mi aparato, dime cómo encender el Modo desarrollador de plugins
+(https://kinotvapp.github.io/kino-plugins/dev-mode/#step-by-step); yo dejo corriendo `npm run push -- --watch`
+en una terminal, y tú puedes hacer un empuje con kino_push. Al terminar, dime cómo publicarlo
+(https://kinotvapp.github.io/kino-plugins/games-limits/#publish).
+```
+
+**Con los servidores MCP, sin pegar nada.** Si tu asistente tiene el [servidor MCP del kit](mcp.md), pídele «haz un juego
+de Kino Juegos: …» y él crea la carpeta con `kino_create_plugin` (`kind: "game"`), la valida y la instala con
+`kino_push`. Las versiones del kit que traen el prompt **`new-game`** del servidor guían al asistente paso a paso, desde la
+idea hasta `kino_push`: elígelo en la lista de prompts de tu cliente. Para el arte, agrega los servidores de
+[Herramientas y servidores MCP](games-tools.md#mcp): Piskel MCP dibuja los sprites (`export_atlas`), TiledMCP o `tiled-mcp`
+arman los niveles (`.tmj`), y los de three.js consultan la API y buscan modelos 3D (revisa la licencia de cada uno). El
+flujo completo, paso a paso: [Un flujo con IA](games-tools.md#ai-workflow).
 
 ## Que Kino encuentre tu plugin { #listed }
 

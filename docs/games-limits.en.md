@@ -2,7 +2,8 @@
 
 !!! note "Available with Kino 1.1.0"
     Everything on this page is apiVersion 41 (Kino 1.1.0), except `devices`, which is apiVersion 42 (also Kino 1.1.0).
-    The other two pages: [Games and web pages](games.md) and [The canvas and the game kit](games-canvas.md).
+    The other Kino Games pages: [Kino Games: what it is](games-start.md), [Your first game and the manifest](games.md),
+    [The canvas and the game kit](games-canvas.md) and [Tools and MCP servers](games-tools.md).
 
 ## Every number { #limits }
 
@@ -43,7 +44,8 @@ The values come from `contract.json` (`manifest.screen.web` and `kinoWeb`); the 
 | A file | not empty |
 
 Any other extension refuses the install with a clear author error; `npm run build` says it too, before you publish. A
-`.md` next to the game is skipped, not refused. Ship a Tiled map as `.json` (the kit does not read `.tmj`/`.tsj` yet).
+`.md` next to the game is skipped, not refused. Ship a Tiled map as JSON, `.tmj` or `.json`
+(with its tilesets in `.tsj` or inside the map); the kit does not read the XML `.tmx`/`.tsx`.
 
 ## Rules for the page { #page-rules }
 

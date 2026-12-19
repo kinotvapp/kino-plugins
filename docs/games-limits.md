@@ -2,7 +2,8 @@
 
 !!! note "Disponible con Kino 1.1.0"
     Todo lo de esta página es de apiVersion 41 (Kino 1.1.0), salvo `devices`, que es de apiVersion 42 (también Kino
-    1.1.0). Las otras dos páginas: [Juegos y páginas web](games.md) y [El lienzo y el kit de juegos](games-canvas.md).
+    1.1.0). Las demás páginas de Kino Juegos: [Kino Juegos: qué es](games-start.md), [Tu primer juego y el manifiesto](games.md),
+    [El lienzo y el kit de juegos](games-canvas.md) y [Herramientas y servidores MCP](games-tools.md).
 
 ## Todos los números { #limits }
 
@@ -43,8 +44,8 @@ Los valores salen de `contract.json` (`manifest.screen.web` y `kinoWeb`); el kit
 | Un archivo | no vacío |
 
 Cualquier otra extensión rechaza la instalación con un error claro para el autor; `npm run build` también lo dice, antes de
-que publiques. Un `.md` junto al juego se salta, no se rechaza. Un mapa de Tiled se entrega como `.json` (el kit no lee
-`.tmj`/`.tsj` todavía).
+que publiques. Un `.md` junto al juego se salta, no se rechaza. Un mapa de Tiled se entrega en JSON, como `.tmj` o `.json`
+(con sus tilesets en `.tsj` o dentro del mapa); el kit no lee el `.tmx`/`.tsx` de XML.
 
 ## Las reglas de la página { #page-rules }
 

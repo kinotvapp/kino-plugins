@@ -1,22 +1,24 @@
-# Juegos y páginas web (`screen.web`, apiVersion 41) { #games }
+# Kino Juegos: tu primer juego y el manifiesto (`screen.web`, apiVersion 41) { #games }
 
 !!! note "Disponible con Kino 1.1.0"
     `screen.web` es de apiVersion 41 y llegó con Kino 1.1.0, igual que `devices` (apiVersion 42, elegir en qué plataformas
     aparece un plugin). Una versión anterior de Kino rechaza el plugin con «Este plugin necesita una versión más nueva de
     Kino».
 
-Un plugin puede traer una **página HTML local** (un `<canvas>`, JavaScript, CSS, sprites, sonidos, fuentes) y Kino la abre
+Con **Kino Juegos**, un plugin puede traer una **página HTML local** (un `<canvas>`, JavaScript, CSS, sprites, sonidos, fuentes) y Kino la abre
 **a pantalla completa, sin internet, en la TV y en el celular**, dibujando a la frecuencia de la pantalla. La página habla
 con Kino a través de un objeto `kino` pequeño (controles, ciclo de vida, guardado, vibración, salas) y **no tiene red,
 por diseño**.
 
-Esta guía tiene tres páginas:
+Kino Juegos tiene cinco páginas:
 
 | Página | Qué hay |
 | --- | --- |
+| [Kino Juegos: qué es](games-start.md) | La entrada: lo que sí y lo que no puedes hacer, y la ruta recomendada de cero a un juego publicado. |
 | **Esta** | Qué es un plugin de juego, cuándo usarlo, el primer juego, el manifiesto, cómo carga Kino la página, los capítulos descargables, la firma, probar en un aparato y la comprobación del motor. |
 | [El lienzo y el kit de juegos](games-canvas.md) | El puente `kino` de la página con cada llamada y sus tipos, los controles (control remoto, toque, movimiento), el sonido, el guardado, y cada módulo del kit de juegos con ejemplos cortos; también 3D y motores en WebAssembly. |
 | [Límites, red, salas y publicación](games-limits.md) | Todos los números, las reglas de la página, el muro de red (lo que una página puede y no puede hacer), las salas y el multijugador, y publicar. |
+| [Herramientas y servidores MCP](games-tools.md) | Con qué hacer sprites, niveles y modelos 3D, cómo entra cada archivo al kit, y los servidores MCP que se las dan a tu asistente de IA. |
 
 ## Qué es un plugin de juego { #what }
 
@@ -391,3 +393,4 @@ Las del resto del kit se corren con `node --test sdk/test/kit.test.mjs` ([Probar
 
 - [El lienzo y el kit de juegos](games-canvas.md): el puente `kino` completo y cada módulo del kit.
 - [Límites, red, salas y publicación](games-limits.md): los números, el muro de red, las salas y cómo publicar.
+- [Herramientas y servidores MCP](games-tools.md): editores, cómo entra cada archivo al kit y los servidores MCP para hacer juegos con IA.

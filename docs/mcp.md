@@ -123,3 +123,12 @@ El asistente lee `kino://AGENTS.md`, busca la guía con `kino_docs_search`, crea
 `plugin.js` y `kino-plugin.json`, llama `kino_validate` y `kino_run` para cada export y corrige cada entrada descartada hasta
 que no quede ninguna. Para probarlo en tu teléfono o tu TV, sigue con el [modo desarrollador](dev-mode.md):
 `npm run push -- --watch` en una terminal, o pídele al asistente un empuje único con `kino_push`.
+
+## Un juego de Kino Juegos { #games }
+
+Para un juego, pídele al asistente que lo cree con `kino_create_plugin` y `kind: "game"` (lo mismo que
+`node sdk/init.mjs <carpeta> --kind game`; `with: ["rigid"]`, `["raycast"]` o los dos agregan los módulos opcionales del kit).
+Deja corriendo `npm run push -- --watch` en una terminal dentro de la carpeta del juego: cada archivo que el asistente guarda
+recarga el juego en tu TV o tu celular. Para el arte, los niveles y los modelos 3D, junta este servidor con los servidores MCP
+de [Herramientas y servidores MCP](games-tools.md#mcp) (Piskel, Tiled, three.js); todo lo demás de los juegos está en
+[Kino Juegos](games-start.md).
