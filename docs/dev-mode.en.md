@@ -10,8 +10,203 @@ device and asks Kino to install it; with `--watch` it pushes again every time yo
 open it reloads by itself.
 
 ```
-npm run push -- --watch        # or: node sdk/dev.mjs push --watch
+node sdk/dev.mjs push --watch  # or, if your package.json has the script: npm run push -- --watch
 ```
+
+Never used Node or adb? Start with the [step by step](#step-by-step). If you already have them, skip to [the reference](#adb).
+
+## Step by step: from zero to `--watch` running { #step-by-step }
+
+For someone who has never used Node or adb. At the end you will have a terminal open that installs your plugin on the phone
+or TV every time you save a file. Commands go in a terminal: **PowerShell** on Windows, **Terminal** on macOS, your desktop's
+terminal on Linux. Where a command differs by system, there is one per system.
+
+### Step 1. Install Node.js 20 or later { #sbs-node }
+
+`--watch` needs Node 20 or later (the rest of the kit runs on Node 18). Install the **LTS** release:
+
+- **Windows:** the installer from [nodejs.org](https://nodejs.org/), or in PowerShell:
+
+    ```
+    winget install OpenJS.NodeJS.LTS
+    ```
+
+- **macOS:** the installer from [nodejs.org](https://nodejs.org/), or with [Homebrew](https://brew.sh/):
+
+    ```
+    brew install node
+    ```
+
+- **Linux:** your distribution's package is often old; check the version it ships. On Debian or Ubuntu,
+  [NodeSource](https://github.com/nodesource/distributions)'s repository gives you the LTS:
+
+    ```
+    curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+    sudo apt install -y nodejs
+    ```
+
+Close the terminal, open a new one (so it finds what you just installed) and check:
+
+```
+node -v
+```
+
+It must say `v20` or a higher number (for example `v22.12.0`).
+
+### Step 2. Install adb { #sbs-adb }
+
+adb comes in Google's **Android SDK Platform-Tools**. You don't need Android Studio.
+
+- **Windows:**
+
+    ```
+    winget install Google.PlatformTools
+    ```
+
+- **macOS:**
+
+    ```
+    brew install --cask android-platform-tools
+    ```
+
+- **Linux (Debian or Ubuntu):**
+
+    ```
+    sudo apt install adb
+    ```
+
+- **Without a package manager (any system):** download the ZIP from
+  [developer.android.com/tools/releases/platform-tools](https://developer.android.com/tools/releases/platform-tools),
+  unzip it (for example to `C:\platform-tools` or `~/platform-tools`) and add that folder to the `PATH`. On Windows:
+  **Edit the system environment variables ▸ Environment Variables ▸ Path ▸ New**. On macOS or Linux, add
+  `export PATH="$HOME/platform-tools:$PATH"` at the end of `~/.zshrc` or `~/.bashrc`.
+
+Open a new terminal and check:
+
+```
+adb version
+```
+
+It must say `Android Debug Bridge version …`. If you would rather not touch the `PATH`, the kit takes the full path with
+`--adb <path>` or in the `ADB` variable (for example `--adb C:\platform-tools\adb.exe`).
+
+### Step 3. Get a plugin { #sbs-plugin }
+
+The command runs **inside the plugin's folder**, which must hold `kino-plugin.json` and the kit's `sdk/` folder. The easiest
+start is a template, which already has the kit:
+
+- [kinotvapp/kino-plugin-archive](https://github.com/kinotvapp/kino-plugin-archive): the simplest (archive.org search and
+  videos).
+- [kinotvapp/kino-plugin-own-server](https://github.com/kinotvapp/kino-plugin-own-server): the complete example.
+
+```
+git clone https://github.com/kinotvapp/kino-plugin-archive.git
+cd kino-plugin-archive
+```
+
+`git clone` needs [Git](https://git-scm.com/downloads). Without Git, on the template's page press **Code ▸ Download ZIP**,
+unzip it and enter that folder with `cd`. For a real plugin of your own, create your own repository from the template with
+**Use this template** ([Where the `sdk/` comes from](first-plugin.md#get-the-sdk)). You can also ask the kit for a skeleton
+with `node sdk/init.mjs my-plugin` and copy `sdk/` and `contract.json` into it ([Your first plugin](first-plugin.md)).
+
+The templates have no `package.json`, so in them the command is always `node sdk/dev.mjs push`. `npm run push` exists only
+where a `package.json` defines the `push` script (`init.mjs`'s game and bundle skeletons have it).
+
+### Step 4. Prepare the device { #sbs-device }
+
+First turn on Android's **Developer options**: in **Settings ▸ About phone** (or **Device information**; on a TV,
+**Settings ▸ System ▸ About**), tap **Build number** seven times in a row. The exact name changes by brand.
+
+- **Phone, over a cable:**
+    1. **Developer options ▸ USB debugging**: turn it on.
+    2. Plug the phone into the computer with a USB cable that carries data.
+    3. The phone shows **Allow USB debugging?**: tick **Always allow from this computer** and tap **Allow**.
+- **TV or TV box, over the network:**
+    1. **Developer options ▸ Network debugging** (or "ADB debugging", or "USB debugging" on Google TV): turn it on.
+    2. Find the TV's IP in its network settings (something like `192.168.1.50`). The TV and the computer must be on the same
+       network.
+    3. On the computer:
+
+        ```
+        adb connect 192.168.1.50:5555
+        ```
+
+    4. The TV shows **Allow debugging?**: tick **Always allow** and accept. If `adb connect` said `failed to authenticate`,
+       accept on the TV and run `adb connect` again.
+
+Check that adb sees it:
+
+```
+adb devices
+```
+
+The device must show with the word `device` next to it (for example `R58M123ABC  device` or `192.168.1.50:5555  device`).
+If it says `unauthorized`, the prompt on the device is still waiting; if nothing shows, check the cable or the IP.
+
+### Step 5. Turn on the switch in Kino { #sbs-switch }
+
+You need **Kino 1.1.0 or later** on the device (the community build or the Play Store one). In Kino:
+**Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins** (*Settings ▸ Settings for all
+profiles ▸ Plugins ▸ Plugin developer mode*), and turn it on. A **DEV** chip shows on every screen while it is on.
+[More about the switch](#switch).
+
+### Step 6. First push, without `--watch` { #sbs-first-push }
+
+From the plugin's folder:
+
+```
+node sdk/dev.mjs push
+```
+
+With the Play Store build add `--play` (`node sdk/dev.mjs push --play`). The kit packs the plugin, copies it to the
+device and prints one line with Kino's answer:
+
+- The first time it prints `needs consent on the device: archive-org 1.6.4`: the usual install sheet opens on the device;
+  tap **Instalar**. This happens on the first push of each plugin and whenever the plugin asks for something new
+  ([When Kino asks](#consent)).
+- Run `node sdk/dev.mjs push` again: now it prints `installed: archive-org 1.6.4`, without asking anything. The plugin is in
+  Kino, marked **DEV** in Plugins.
+
+Any other line is in [the answers table](#what-it-does) and in [Common problems](#troubleshooting).
+
+If you use an AI assistant with the [kit's MCP server](mcp.md), it can do this single push for you (the `kino_push` tool, on
+its way); `--watch` always runs in your terminal.
+
+### Step 7. Leave it running with `--watch` { #sbs-watch }
+
+```
+node sdk/dev.mjs push --watch
+```
+
+(`npm run push -- --watch` only if your `package.json` defines the `push` script.) It pushes once right away, then prints
+`watching <folder> (Ctrl+C to stop)` and waits. Leave that terminal open and work in your editor: every time you save a file
+that changed, about 0.4 s later it pushes again and prints another `installed: …` line. If the plugin's screen or game is open
+in Kino, it reloads by itself; otherwise, open it to see the change. An error never stops the watch: fix it and save again.
+
+- **Several devices connected:** say which one with `--device` and the name `adb devices` shows:
+  `node sdk/dev.mjs push --watch --device 192.168.1.50:5555`. For two devices at once, open one terminal per device.
+- **The Play Store build:** add `--play`.
+- **Your logs:** in another terminal, `adb logcat -s KinoPlugin/archive-org KinoDev` (replace `archive-org` with your
+  plugin's `id`; [more](#logcat)).
+
+### Step 8. Stop it { #sbs-stop }
+
+In the `--watch` terminal, press **Ctrl+C**. When you are done testing, turn **Modo desarrollador de plugins** off in Kino.
+
+### Step 9. If something fails { #sbs-problems }
+
+| What you see | What to do |
+| --- | --- |
+| `node` is not recognized / `command not found` | Node is not installed or the terminal predates the install: open a new one ([step 1](#sbs-node)). |
+| `spawnSync adb ENOENT` | The kit cannot find adb: add it to the `PATH` or pass it with `--adb <path>` ([step 2](#sbs-adb)). |
+| `no kino-plugin.json in <folder>` | You are not inside the plugin's folder: enter it with `cd` ([step 3](#sbs-plugin)). |
+| `Command failed: adb … shell mkdir …` | adb did not reach the device. Run `adb devices`: if nothing shows, connect it ([step 4](#sbs-device)); if it says `unauthorized`, accept the prompt on the device; if several show, use `--device <serial>`. |
+| `devmode off` | Turn on the switch ([step 5](#sbs-switch)). |
+| `no answer from Kino in 60 s …` | That Kino is not installed or is older than 1.1.0; with the Play Store build use `--play`. |
+| `refused: <why>` | Kino refused the plugin; the reason says what to fix. Run `node sdk/validate.mjs .` ([the answers table](#what-it-does)). |
+| `--watch` does nothing on save | Check `node -v` (it needs 20 or later), that you save inside that folder and not in `node_modules/`, `.git/` or `packs/`, and that the file really changed. |
+
+Everything else is in [Common problems](#troubleshooting).
 
 ## 1. Turn on adb debugging on the device { #adb }
 
