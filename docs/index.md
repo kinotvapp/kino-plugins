@@ -38,7 +38,8 @@ a él), y `kino.d.ts` declara toda la API `kino` para tu editor
 3. **Escribe las funciones** en `plugin.js`: `search` o `home` (o las dos), y como mínimo `resolve`
    ([Contrato](contract.md), [API `kino`](kino-api.md)).
 4. **Revísalo como lo hace Kino:** `node sdk/validate.mjs .` y luego
-   `node sdk/run.mjs . search "algo"` ([Probar en local](test-locally.md)).
+   `node sdk/run.mjs . search "algo"` ([Probar en local](test-locally.md)). Con Kino 1.1.0, pruébalo además en tu teléfono o tu
+   TV con `npm run push -- --watch` ([Modo desarrollador de plugins](dev-mode.md)).
 5. **Publícalo** como repositorio público con el topic `kino-plugin` (obligatorio: sin él Kino no lo encuentra), e instálalo en Kino desde
    Ajustes > Plugins escribiendo `owner/repo` o pegando la URL de su `kino-plugin.json`
    ([Publicar](publish.md)).
@@ -46,7 +47,8 @@ a él), y `kino.d.ts` declara toda la API `kino` para tu editor
    comprobarlo, en [Aparecer en Kino](listed.md).
 
 ¿Usas un asistente de IA? Dale [el prompt listo](ai.md): lee toda esta guía desde `llms-full.txt` y
-sigue `AGENTS.md`.
+sigue `AGENTS.md`. Si tu asistente habla MCP (Claude Code, Claude Desktop, Cursor, VS Code), instala el
+[servidor MCP del kit](mcp.md) y tendrá esta documentación, el contrato y el kit como herramientas.
 
 ## Qué es un plugin { #what-a-plugin-is }
 
@@ -156,6 +158,10 @@ campo una persona puede pegar la dirección del `manifest.json` de un addon de S
 | [Primer plugin](first-plugin.md) | Dos archivos que buscan y reproducen, y cómo ejecutarlos |
 | [Plugins firmados](signed.md) | **Firma tu plugin con tu propia clave** para que la gente sepa que cada actualización es tuya (apiVersion 5, Kino 0.9.45+) |
 | [Novedades](changelog.md) | Qué cambió para quienes escriben plugins, por versión de Kino |
+| [Servidor MCP del SDK](mcp.md) | El servidor MCP del kit (Kino 1.1.0): tu asistente de IA busca en esta guía, consulta el contrato y crea, valida, ejecuta y firma plugins con el kit |
+| [Modo desarrollador de plugins](dev-mode.md) | Kino 1.1.0: `npm run push -- --watch` instala tu plugin en el teléfono o la TV por adb y lo recarga cada vez que guardas |
+| [Tráiler del título](trailer.md) | `trailer` (apiVersion 40, Kino 1.0.0): un tráiler para la página de tus títulos, con un botón que lo reproduce |
+| [Juegos web](games.md) | `screen.web` (apiVersion 41, Kino 1.1.0): juegos y páginas HTML locales a pantalla completa y sin conexión, el kit de juegos, los límites, la red y las salas |
 | [Manifiesto](manifest.md) | Cada campo y regla de `kino-plugin.json`, ajustes, `streamHosts`, secretos sellados, los servidores propios de la persona, `insecureHttp`, descargas |
 | [Contrato](contract.md) | Las funciones que exportas, sus argumentos, lo que devuelves, las preguntas de host y el permiso amplio de video, dejar listo un título por adelantado (`resolveAhead`, `prepare`), y los errores que la gente entiende |
 | [API kino](kino-api.md) | `fetch`, cookies, `secret`, crypto, sleep, config, HTML, storage, log, rank |

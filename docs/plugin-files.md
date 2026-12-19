@@ -42,5 +42,5 @@ responde como para un nombre no declarado.
 Edita los archivos, vuelve a calcular cada sha256 de `kino-export.json` (Kino rechaza un archivo cuyo contenido no
 coincide) y quita el bloque `signature`, que ya no se verifica sobre código cambiado: el resultado es un plugin local sin
 firma. Kino rechaza nombres fuera de esa lista, `..`, rutas absolutas, enlaces simbólicos, duplicados, archivos que pasan
-los topes del instalador (script de 1 MB, manifiesto de 16 KB, archivo entero de 8 MB) y un `apiVersion` que este Kino
+los topes del instalador (script de 1 MB, manifiesto de 16 KB, archivo entero de 8 MB; el archivo de un juego `screen.web` también lleva los archivos de su página, hasta 128.000.000 bytes más) y un `apiVersion` que este Kino
 no soporta. El id de un plugin recomendado solo lo toma un archivo firmado con la llave de autor de ese plugin.

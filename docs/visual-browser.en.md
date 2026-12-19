@@ -42,6 +42,7 @@ if (kino.visualBrowser?.available) {                   // undefined on a Kino wi
     collect: { cookies: ["SID", "HSID", "SAPISID"], storeAs: { setting: "cookieHeader", format: "header" } },
     userAgent: "browser",                                // or your own string
     timeoutMs: 600000,                                   // at most 10 minutes
+    hide: [".banner", ".legal-text"],                    // optional (Kino 1.0.0): CSS selectors Kino hides on every page of the window
   });
   // r = { status: "done" | "closed" | "timeout", finalUrl?, cookies?, localStorage?, html?, stored?, storedNames?, userAgent? }
 }
@@ -73,6 +74,21 @@ change. Saying No, Cerrar and Back all give you `{ status: "closed" }`.
   network; `collect` then reads from every host the window was on.
 - **Cookies.** `collect.cookies` names (at most 32) are read from the hosts the window was on (the ones you declare, plus any public host with an approved `"fetchHosts": "any"`), HttpOnly ones
   included, at most 64 cookies and 16,384 characters of names and values together; they come back with `done` only.
+  Kino also reads cookies scoped to a path the page requested (e.g. a cookie with `Path=/api/x` set while the page called
+  `/api/x/...`).
+- **`collect.cookiePaths`** <a id="cookie-paths"></a>(optional, Kino 1.0.0). A cookie with `Path=/api/x` that the server sets
+  **before** the page ever calls `/api/x/...` is invisible until then, so a `doneWhen.cookies` waiting for it would never
+  match. Declare `collect: { cookies: ["sess"], cookiePaths: ["/api/x"] }` (up to 8 paths) and Kino also reads, and expires on
+  open and close, that path on your declared hosts, so `doneWhen.cookies` sees it as soon as it exists. Additive within
+  apiVersion 20: an older Kino ignores the option and sees only the cookies of `/` and of the paths the page requested.
+
+  ```js
+  const r = await kino.visualBrowser.open({
+    url: "https://account.example.com/login",
+    doneWhen: { cookies: ["sess"] },
+    collect: { cookies: ["sess"], cookiePaths: ["/api/v2"], storeAs: { setting: "session", format: "header" } },
+  });
+  ```
   `collect.html` is the page's DOM (at most 2,000,000 characters), `collect.finalUrl` its last address.
 - **localStorage.** Many sites keep the session token in the page's `localStorage`, not in a cookie. `collect.localStorage` names keys
   (at most 32, each 1 to 256 characters, no control character); Kino reads **only those keys** from the page the window ends on (which
@@ -105,7 +121,8 @@ change. Saying No, Cerrar and Back all give you `{ status: "closed" }`.
   `go.titleByIds`, `go.installPlugin`, `share` and `enableJob` are dropped; `state`, `config` and a toast work, with the
   normal event time budget.
 - **A clean jar.** The window starts with the cookies of your hosts expired and expires them again when it closes (Android has
-  one cookie jar for the app, so a cookie scoped to a path other than `/` survives; it is not your `kino.fetch` jar).
+  one cookie jar for the app, so a cookie scoped to a path other than `/` survives, except on the paths you name in
+  `collect.cookiePaths`; it is not your `kino.fetch` jar).
 - **Nothing else.** No script of yours in the page, no keystroke exposed, no pop-ups, downloads, file chooser, camera,
   microphone, location or prompts. One window at a time in the whole app (`busy`), at most 10 minutes (`timeoutMs`, brought
   down to 600,000 or up to 5,000), closed when the app is left in the background for a minute or the screen goes.
@@ -116,6 +133,28 @@ change. Saying No, Cerrar and Back all give you `{ status: "closed" }`.
 - **`doneWhen`** closes the window by itself: `cookies` (every named cookie exists), `localStorage` (every named key exists in the
   page's localStorage, checked about every 0.7 s) and/or `urlMatches` (the address matches the pattern, where `*` is any run of
   characters and the rest is literal; at most 200 characters). Any one of them is enough.
+- **`hide`** <a id="hide"></a>(optional, Kino 1.0.0): a list of CSS selectors (at most 32, each 1 to 200 characters) for
+  parts of the page you want out of the way, so the person sees only what they must act on (a challenge box without the
+  site's banner and text). Kino builds the CSS itself, one `selector{display:none!important}` rule per selector in a
+  `<style>` it appends to the page, **on every page the window shows**; your plugin runs no script and no free CSS in the
+  page.
+    - A selector that is empty, longer than 200 characters or holds a control character, any of `{ } ; < @` or `/*` is
+      refused with `bad_args` (`hide: "..." is not a CSS selector ...`); more than 32 gives `bad_args` too, and so does
+      anything that is not a list of strings. Duplicates collapse.
+    - A selector the page's engine does not understand is skipped and the others still apply.
+    - On a page whose Content-Security-Policy forbids inline styles, nothing is hidden and the person sees the whole page.
+    - Kino's sheet adds a line ("It will hide parts of the pages it opens (N). Kino's bar still shows the site.").
+    - Additive within apiVersion 20: an older Kino ignores `hide` and shows the whole page, so **never** rely on it to keep
+      something from the person.
+
+  ```js
+  await kino.visualBrowser.open({
+    url: "https://www.example.com/verify",
+    doneWhen: { cookies: ["cf_clearance"] },
+    collect: { cookies: ["cf_clearance"] },
+    hide: ["header", "footer", ".cookie-banner", "#promo"],
+  });
+  ```
 - **`userAgent`**: `"browser"` is the phone's Chrome string, kept up to date by Kino; or your own, 1 to 300 printable ASCII
   characters, so a site that changes what it accepts is fixed by a plugin update. Either way the WebView marker (`; wv`) is
   removed and `X-Requested-With` is not sent (on a WebView that lets Kino remove it). Absent: the WebView's own.

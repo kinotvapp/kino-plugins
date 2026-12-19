@@ -42,6 +42,7 @@ if (kino.visualBrowser?.available) {                   // undefined en un Kino s
     collect: { cookies: ["SID", "HSID", "SAPISID"], storeAs: { setting: "cookieHeader", format: "header" } },
     userAgent: "browser",                                // o tu propio texto
     timeoutMs: 600000,                                   // 10 minutos como máximo
+    hide: [".banner", ".legal-text"],                    // opcional (Kino 1.0.0): selectores CSS que Kino oculta en cada página de la ventana
   });
   // r = { status: "done" | "closed" | "timeout", finalUrl?, cookies?, localStorage?, html?, stored?, storedNames?, userAgent? }
 }
@@ -73,6 +74,21 @@ que no puedes cambiar. Decir que No, Cerrar y Atrás te dan `{ status: "closed" 
   punto, nunca la red local; `collect` lee entonces de todos los hosts por los que pasó la ventana.
 - **Cookies.** Los nombres de `collect.cookies` (32 como máximo) se leen de los hosts por los que pasó la ventana (los que declaras, más cualquier host público con un `"fetchHosts": "any"` aprobado),
   también las HttpOnly, con 64 cookies como máximo y 16.384 caracteres entre nombres y valores; llegan solo con `done`.
+  Kino también lee las cookies limitadas a una ruta que la página pidió (por ejemplo una cookie con `Path=/api/x` que llegó
+  mientras la página llamaba a `/api/x/...`).
+- **`collect.cookiePaths`** <a id="cookie-paths"></a>(opcional, Kino 1.0.0). Una cookie con `Path=/api/x` que el servidor pone
+  **antes** de que la página llame nunca a `/api/x/...` es invisible hasta entonces, así que un `doneWhen.cookies` que la espera
+  no se cumpliría. Declara `collect: { cookies: ["sess"], cookiePaths: ["/api/x"] }` (hasta 8 rutas) y Kino también lee, y
+  vence al abrir y al cerrar, esa ruta en tus hosts declarados, así que `doneWhen.cookies` la ve en cuanto existe. Es aditivo
+  dentro de apiVersion 20: un Kino anterior ignora la opción y solo ve las cookies de `/` y de las rutas que la página pidió.
+
+  ```js
+  const r = await kino.visualBrowser.open({
+    url: "https://cuenta.example.com/login",
+    doneWhen: { cookies: ["sess"] },
+    collect: { cookies: ["sess"], cookiePaths: ["/api/v2"], storeAs: { setting: "session", format: "header" } },
+  });
+  ```
   `collect.html` es el DOM de la página (2.000.000 de caracteres como máximo) y `collect.finalUrl` su última dirección.
 - **localStorage.** Muchos sitios guardan el token de sesión en el `localStorage` de la página y no en una cookie. `collect.localStorage`
   nombra claves (hasta 32, de 1 a 256 caracteres, sin caracteres de control); Kino lee **solo esas claves** de la página donde termina
@@ -107,7 +123,8 @@ que no puedes cambiar. Decir que No, Cerrar y Atrás te dan `{ status: "closed" 
   seguimiento, no un toque: de su respuesta se descartan `go.url`, `go.copy`, `go.titleByIds`, `go.installPlugin`, `share` y
   `enableJob`; `state`, `config` y un toast funcionan, con el presupuesto de tiempo normal de un evento.
 - **Un almacén limpio.** La ventana empieza con las cookies de tus hosts vencidas y las vuelve a vencer al cerrarse (Android tiene un
-  solo almacén de cookies para la app, así que una cookie de una ruta distinta de `/` sobrevive; no es el de tu `kino.fetch`).
+  solo almacén de cookies para la app, así que una cookie de una ruta distinta de `/` sobrevive, salvo las rutas que nombres en
+  `collect.cookiePaths`; no es el de tu `kino.fetch`).
 - **Nada más.** Ningún script tuyo en la página, ninguna tecla expuesta, sin ventanas emergentes, descargas, selector de archivos,
   cámara, micrófono, ubicación ni avisos. Una sola ventana a la vez en toda la app (`busy`), 10 minutos como máximo (`timeoutMs`, que
   se baja a 600.000 o se sube a 5.000), y se cierra cuando la app queda un minuto en segundo plano o se apaga la pantalla.
@@ -118,6 +135,30 @@ que no puedes cambiar. Decir que No, Cerrar y Atrás te dan `{ status: "closed" 
 - **`doneWhen`** cierra la ventana solo: `cookies` (existen todas las cookies nombradas), `localStorage` (existen todas las claves
   nombradas en el `localStorage` de la página, comprobado más o menos cada 0,7 s) y/o `urlMatches` (la dirección coincide con el
   patrón, donde `*` es cualquier tramo de caracteres y el resto es literal; 200 caracteres como máximo). Basta con una.
+- **`hide`** <a id="hide"></a>(opcional, Kino 1.0.0): una lista de selectores CSS (hasta 32, cada uno de 1 a 200
+  caracteres) de las partes de la página que quieres quitar del medio, para que la persona vea solo lo que debe hacer (la caja
+  de una verificación sin el banner ni el texto del sitio). Kino arma el CSS él mismo, una regla
+  `selector{display:none!important}` por selector en un `<style>` que agrega a la página, **en cada página que muestra la
+  ventana**; tu plugin no ejecuta ningún script ni CSS libre en la página.
+    - Un selector vacío, de más de 200 caracteres o con un carácter de control, cualquiera de `{ } ; < @` o `/*` se rechaza
+      con `bad_args` (`hide: "..." is not a CSS selector ...`); más de 32 también da `bad_args`, y lo mismo cualquier cosa
+      que no sea una lista de textos. Los repetidos se juntan.
+    - Un selector que el motor de la página no entiende se salta y los demás se aplican igual.
+    - En una página cuya Content-Security-Policy prohíbe los estilos en línea no se oculta nada: la persona ve la página
+      entera.
+    - La hoja de Kino agrega una línea: «Ocultará partes de las páginas que abre (N). La barra de Kino sigue mostrando el
+      sitio.»
+    - Es aditivo dentro de apiVersion 20: un Kino anterior ignora `hide` y muestra la página entera, así que **nunca** te
+      apoyes en él para que la persona no vea algo.
+
+  ```js
+  await kino.visualBrowser.open({
+    url: "https://www.example.com/verificar",
+    doneWhen: { cookies: ["cf_clearance"] },
+    collect: { cookies: ["cf_clearance"] },
+    hide: ["header", "footer", ".cookie-banner", "#promo"],
+  });
+  ```
 - **`userAgent`**: `"browser"` es el texto del Chrome del teléfono, que Kino mantiene al día; o el tuyo, de 1 a 300 caracteres ASCII
   imprimibles, para que un sitio que cambia lo que acepta se arregle con una actualización del plugin. De cualquier forma se quita
   la marca del WebView (`; wv`) y no se envía `X-Requested-With` (en un WebView que deja a Kino quitarlo). Sin él: el del WebView.

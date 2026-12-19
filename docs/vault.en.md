@@ -46,7 +46,7 @@ It rejects with:
 - `permission_denied` — not approved, or the call isn't an allowed one.
 - `not_member` — the person isn't in the Kino group, or the copy's scope doesn't match.
 - `not_found` — no secret is registered for your plugin yet.
-- `rate_limited` / `unavailable` / `not_available` — transient (no Telegram validation on this device, or the vault couldn't be reached).
+- `rate_limited` / `unavailable` / `not_available` — transient (no Telegram validation on this device, or the vault couldn't be reached). From Kino 1.1.0, a `get()` the person started on a device with no Telegram linked makes Kino offer to link it over your screen, and reload the screen after linking: see [Linking Telegram](identity.md#linking). Installing a plugin with `vault` already asks to link Telegram when needed.
 
 **Cache the secret yourself** (in `kino.storage`, ~1 h): each live `get()` is a server round trip plus a membership check.
 

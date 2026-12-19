@@ -31,7 +31,7 @@ obtiene nada; y **rotar** el secreto en la bóveda mata las copias que cachearon
 Como la lectura está gateada por quién es la persona igual que `identity`, `vault` **se monta sobre el consentimiento de
 `identity` y no agrega ninguna aprobación propia** — declara ambas capacidades; Kino incluso prende el switch de identidad
 por la persona en una llamada de pantalla que ella inició, así que no hay nada extra que aprobar. Tu plugin tampoco declara
-el host de la bóveda: la petición la hace Kino, no vos.
+el host de la bóveda: la petición la hace Kino, no tú.
 
 ## Cuándo y los errores { #errors }
 
@@ -47,7 +47,7 @@ Rechaza con:
 - `permission_denied` — no aprobado, o la llamada no es de las permitidas.
 - `not_member` — la persona no está en el grupo de Kino, o el ámbito de la copia no coincide.
 - `not_found` — todavía no hay un secreto registrado para tu plugin.
-- `rate_limited` / `unavailable` / `not_available` — transitorio (sin validación de Telegram en el dispositivo, o no se pudo contactar la bóveda).
+- `rate_limited` / `unavailable` / `not_available` — transitorio (sin validación de Telegram en el dispositivo, o no se pudo contactar la bóveda). Desde Kino 1.1.0, un `get()` que la persona inició en un aparato sin Telegram vinculado hace que Kino ofrezca vincularlo encima de tu pantalla, y tras vincular la recarga: mira [Vincular Telegram](identity.md#linking). Al instalar un plugin con `vault`, Kino ya pide vincular Telegram si hace falta.
 
 **Cachea el secreto tú mismo** (en `kino.storage`, ~1 h): cada `get()` en vivo es un viaje al servidor más un chequeo de membresía.
 

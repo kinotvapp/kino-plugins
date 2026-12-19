@@ -735,6 +735,13 @@ A plugin that is a store does not call `kino`: it exports `storeSync` ([Plugin s
 
 ## `kino.coins` (apiVersion 16, Kino 0.9.78) { #coins }
 
+!!! warning "Kino coins are switched off from Kino 1.1.0"
+    From Kino 1.1.0 coins are **switched off for now** (not deleted): Kino shows nothing about coins, earns none while
+    watching and never asks the service. For your plugin, `kino.coins.balance()` and `kino.coins.give()` always reject with
+    `disabled` (message "kino.coins is switched off in Kino's settings"), as when the person switched them off in Ajustes, and
+    **every app theme is free** (a [`price`](themes.md#price) is not charged). Catch `disabled` and show nothing about coins;
+    the contract and the capability stay the same, so a plugin that already handles it needs no change.
+
 `coins` (apiVersion 16, a declarative capability that never stands alone and is not offered through `enhancements`) lets your
 plugin show the person's Kino coins and give them away. Kino coins are a free currency shared by all of Kino: the person earns 1
 coin every 10 minutes watched, at most 20 a UTC day, and gives them one at a time. `await kino.coins.balance()` answers

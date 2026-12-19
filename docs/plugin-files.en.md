@@ -40,5 +40,5 @@ undeclared name.
 Edit the files, recompute every sha256 in `kino-export.json` (Kino refuses a file whose content does not match it) and
 drop the `signature` block, which no longer verifies over changed code: the result is an unsigned local plugin. Kino
 refuses names outside that list, `..`, absolute paths, symlinks, duplicates, files past the installer's caps (script
-1 MB, manifest 16 KB, whole file 8 MB) and an `apiVersion` this Kino does not support. The id of a recommended plugin is
+1 MB, manifest 16 KB, whole file 8 MB; a `screen.web` game's file also holds its page files, up to 128,000,000 bytes more) and an `apiVersion` this Kino does not support. The id of a recommended plugin is
 taken only by a file signed with that plugin's author key.

@@ -167,6 +167,11 @@ la última palabra: Apariencia muestra un interruptor **Colores de los plugins**
 
 ## Temas con precio (`price`) { #price }
 
+!!! warning "Desde Kino 1.1.0 todos los temas son gratis"
+    Los kinos están apagados por ahora ([`kino.coins`](kino-api.md#coins)): Kino no muestra la hoja de compra y **cualquier tema
+    se usa gratis**, tenga o no `price`. El campo sigue siendo válido en el manifiesto, pero hoy no
+    cobra nada.
+
 Un tema puede costar **kinos**, la moneda gratuita de Kino (la persona los gana viendo contenido: 1 cada 10 minutos, como
 máximo 20 por día UTC).
 

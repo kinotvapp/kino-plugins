@@ -83,12 +83,52 @@ plugin.
 | `code` | When |
 | --- | --- |
 | `permission_denied` | The person did not approve it or switched it off, the plugin is disabled, the owner's switch, or the call is not one of the allowed ones; on Kino 0.9.87 and older also a plugin not signed with Kino's key. |
-| `not_available` | This device holds no token (the person must validate again in Kino) or the key could not sign. From apiVersion 29 your screen can answer `go.relinkTelegram`, which opens Kino's own «Reautenticar Telegram» screen. |
+| `not_available` | This device holds no token (the person has not linked Telegram on this device yet: from Kino 1.1.0 Kino offers it over your screen, see [Linking Telegram](#linking)) or the key could not sign. From apiVersion 29 your screen can answer `go.relinkTelegram`, which opens Kino's own «Reautenticar Telegram» screen. |
 | `rate_limited` | More than 10 calls in a minute. |
 | `bad_request` | Options that are not an object, an unknown key or a `challenge` that does not match the pattern. |
 
 Detect it with `typeof kino.identity === "object"` and **still** catch the errors. Always keep another way in without it (or
 say what is missing): the person can switch it off whenever they want.
+
+## Linking Telegram: when Kino asks (Kino 1.1.0) { #linking }
+
+!!! note "A Kino 1.1.0 change"
+    It is a Kino change, not a contract one: your plugin declares nothing new. What changes is **when** the person has a
+    Telegram token on the device.
+
+Up to Kino 1.0.0, Kino asked to validate Telegram when it opened. **From Kino 1.1.0 it no longer asks when the app opens**:
+the person links Telegram (joins the Kino group on Telegram; the bot gives them the invite and links them, only once per
+device) only when a plugin that declares `identity` or [`vault`](vault.md) needs it. Kino asks in three places:
+
+1. **On install.** If the plugin, or one it brings in [`bundles`](manifest.md#bundles), declares `identity` or `vault` and this
+   device holds no token naming a Telegram account, the install stops on a Kino sheet before installing anything, wherever
+   the plugin comes from (a store, a repository, a URL, a file):
+    - the plugin itself: «Para usar este plugin debes unirte al grupo de Kino en Telegram» ("To use this plugin you need to
+      join the Kino group on Telegram") — «Solo una vez en este aparato: el bot te da la invitación y te vincula.» ("Only once
+      on this device: the bot gives you the invite and links you.");
+    - only a bundled one: "To use &lt;name&gt; you need to join the Kino group on Telegram" — "&lt;name&gt;, which is
+      installed too, needs it.", with an **Install without &lt;name&gt;** option that installs the rest without that plugin;
+    - Cancel installs nothing.
+
+    An update asks only when it **adds** `identity` or `vault` (its own or a bundled one's); one that already had them does
+    not ask again.
+2. **Over your open screen.** An installed plugin that reaches a device without a token (synced from another device, with an
+   old token, or installed before Kino 1.1.0) and calls `kino.identity.telegram()` or `kino.vault.get()` from a call the person
+   started: the call rejects with `not_available` as always, and Kino shows its Telegram sheet **over that plugin's open
+   screen** (phone, TV, canvas or web page). **Never over the player**: from a `panelAction` nothing is shown. When the person
+   links, Kino **reloads your screen**, so your `screen` asks again and gets the identity this time. «Ahora no» (Not now) or
+   Back: Kino does not ask for your plugin again until its screen opens again, even if you ask on every press.
+3. **In Ajustes ▸ Comunidad ▸ Grupo de Kino** (Settings ▸ Community ▸ Kino group). "Join the Kino group on Telegram", or
+   "Linked as @username" once it is. [`go.relinkTelegram`](screen-forms.md#go-relink-telegram) (apiVersion 29) opens that same Kino screen.
+
+What your plugin should do:
+
+- **Keep catching `not_available`** and say what is missing ("Link Telegram to keep your progress"): Kino's sheet comes up by
+  itself over it, and after linking your screen reloads. You need no button of your own, though a `go.relinkTelegram` in your
+  message still helps when the person said «Ahora no».
+- **Call `kino.identity` from the screen** (`screen`, `screenEvent`), not only from a `panelAction`: Kino never shows the
+  sheet over the player.
+- A plugin **without** `identity` or `vault` never makes Kino ask for Telegram.
 
 ## Consent { #consent }
 

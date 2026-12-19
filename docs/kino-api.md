@@ -779,6 +779,13 @@ Un plugin que es una tienda no llama a `kino`: exporta `storeSync` ([Tiendas de 
 
 ## `kino.coins` (apiVersion 16, Kino 0.9.78) { #coins }
 
+!!! warning "Los kinos están apagados desde Kino 1.1.0"
+    Desde Kino 1.1.0 los kinos están **apagados por ahora** (no borrados): Kino no muestra nada de kinos, no los cuenta al ver
+    y no le pregunta nada al servicio. Para tu plugin, `kino.coins.balance()` y `kino.coins.give()` rechazan siempre con
+    `disabled` (mensaje "kino.coins is switched off in Kino's settings"), igual que cuando la persona los apagaba en Ajustes, y
+    **todos los temas de la app son gratis** (un [`price`](themes.md#price) no se cobra). Atrapa `disabled` y no muestres nada
+    sobre kinos; el contrato y la capacidad siguen iguales, así que un plugin que ya los maneja no necesita cambios.
+
 `coins` (apiVersion 16, una capacidad declarativa que nunca va sola y no se ofrece con `enhancements`) deja que tu plugin muestre
 los kinos de la persona y los regale. Los kinos son una moneda gratuita compartida por todo Kino: la persona gana 1 kino cada 10
 minutos vistos, como máximo 20 por día UTC, y los regala de uno en uno. `await kino.coins.balance()` responde

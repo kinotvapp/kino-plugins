@@ -1032,7 +1032,7 @@ shows a hole.
 
 | Property | Type | Default | Per size | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | URL | required without `fallback` | no | a public https host (no declaration needed), http on a public host where `kino.screen.httpImages` ([http pictures](#http-pictures)), or `data:image/png\|jpeg\|webp\|gif;base64,…` of at most 200,000 characters (a picture you hold yourself, such as a book's cover; never svg; an older Kino draws the `fallback`); with a `fallback`, no `url` draws the fallback (an empty or refused one too, logged) |
+| `url` | URL | required without `fallback` | no | a public https host (no declaration needed), http on a public host where `kino.screen.httpImages` ([http pictures](#http-pictures)), or `data:image/png\|jpeg\|webp\|gif;base64,…` of at most 200,000 characters (a picture you hold yourself, such as a book's cover; never svg; an older Kino draws the `fallback`); with a `fallback`, no `url` draws the fallback (an empty or refused one too, logged) From Kino 1.0.0 (with `imageSource`) it also accepts a [plugin image reference](images.md#screens); an older Kino drops the whole node when it has no `fallback`, so give it one. |
 | `alt` | string | none | no | what a screen reader says (`altEn` the English one) |
 | `aspect` | `16:9` \| `2:3` \| `1:1` \| `banner` \| `w:h` | the picture's own | yes | the box's shape; `w:h` is any width over height from 0.2 to 5, like `1.4:1` or `900:1300` |
 | `fit` | `cover` \| `contain` \| `width` | `cover` | yes | how the picture sits in its box: `cover` fills and crops, `contain` shows all of it, `width` takes the width and the picture's own height (the `aspect`, or 2:3, holds its place until it loads) |
@@ -1599,7 +1599,7 @@ event, a `go` or `ui` operations; an item's `open: { screen }` starts your scree
 
 | Property | Type | Default | Per size | Notes |
 | --- | --- | --- | --- | --- |
-| `item` | `KinoItem` | required | no | the shape a `home` row returns (`id`, `ref`, `title`, `kind`, `poster`...); a series needs your `episodes` capability; `poster` and `backdrop` https, or http on a public host where `kino.screen.httpImages` ([http pictures](#http-pictures)) |
+| `item` | `KinoItem` | required | no | the shape a `home` row returns (`id`, `ref`, `title`, `kind`, `poster`...); a series needs your `episodes` capability; `poster` and `backdrop` https, or http on a public host where `kino.screen.httpImages` ([http pictures](#http-pictures)) From Kino 1.0.0 (with `imageSource`) it also accepts a [plugin image reference](images.md#screens): the same rules as a classic row, and the node's `headers` do not apply to it. |
 | `size` | `small` \| `medium` \| `large` | `medium` | yes | one of Kino's three sizes |
 | `headers` | `{ Referer?, User-Agent? }` | none | no | additive, no new apiVersion (Kino 0.9.83): the request headers every https picture of the node is asked with (each item's poster and backdrop, the hero's image and logo; never an http one), the same rules as an `Image`'s [headers](#image-headers) |
 
@@ -1631,7 +1631,7 @@ screen the look of Kino's own Home.
 | Property | Type | Default | Per size | Notes |
 | --- | --- | --- | --- | --- |
 | `title` | string | required | no | the row's heading (`titleEn`) |
-| `items` | `KinoItem[]` | required | no | 1 to 500 (60 when drawn all at once) |
+| `items` | `KinoItem[]` | required | no | 1 to 500 (60 when drawn all at once) From Kino 1.0.0 (with `imageSource`) it also accepts a [plugin image reference](images.md#screens): the same rules as a classic row, and the node's `headers` do not apply to it. |
 | `ref` | string | none | no | with it, the row's «Ver más» opens your `browse` (at most 4,096 characters) |
 | `size` | `small` \| `medium` \| `large` | `medium` | yes | one of Kino's three sizes |
 | `headers` | `{ Referer?, User-Agent? }` | none | no | additive, no new apiVersion (Kino 0.9.83): the request headers every https picture of the node is asked with (each item's poster and backdrop, the hero's image and logo; never an http one), the same rules as an `Image`'s [headers](#image-headers) |
@@ -1666,7 +1666,7 @@ Home cards in a grid of `columns` (default 3): a catalogue page, search results.
 
 | Property | Type | Default | Per size | Notes |
 | --- | --- | --- | --- | --- |
-| `items` | `KinoItem[]` | required | no | 1 to 500 (60 when drawn all at once) |
+| `items` | `KinoItem[]` | required | no | 1 to 500 (60 when drawn all at once) From Kino 1.0.0 (with `imageSource`) it also accepts a [plugin image reference](images.md#screens): the same rules as a classic row, and the node's `headers` do not apply to it. |
 | `columns` | 1 to 8 | `3` | yes |  |
 | `headers` | `{ Referer?, User-Agent? }` | none | no | additive, no new apiVersion (Kino 0.9.83): the request headers every https picture of the node is asked with (each item's poster and backdrop, the hero's image and logo; never an http one), the same rules as an `Image`'s [headers](#image-headers) |
 | `onEndReached` | `{ event, arg? }` | none | no | sent once when the last item comes into view, again only after your answer drew a longer list (or `loadingMore` went from true to false); never more than once a second |
@@ -1702,8 +1702,8 @@ A section's banner: a big picture, a title, a line and at most two buttons. The 
 | --- | --- | --- | --- | --- |
 | `title` | string | required | no | `titleEn` the English one |
 | `text` | string | none | no | `textEn` |
-| `image` | URL | none | no | a public https picture, or http on a public host where `kino.screen.httpImages` ([http pictures](#http-pictures)) |
-| `logo` | URL | none | no | additive, no new apiVersion: a title's logo (a public picture, as `image`) drawn where the title's text is, when it loads; the text still names it for a screen reader and shows when the logo cannot |
+| `image` | URL | none | no | a public https picture, or http on a public host where `kino.screen.httpImages` ([http pictures](#http-pictures)) From Kino 1.0.0 (with `imageSource`) it also accepts a [plugin image reference](images.md#screens): the same rules as a classic row, and the node's `headers` do not apply to it. |
+| `logo` | URL | none | no | additive, no new apiVersion: a title's logo (a public picture, as `image`) drawn where the title's text is, when it loads; the text still names it for a screen reader and shows when the logo cannot From Kino 1.0.0 (with `imageSource`) it also accepts a [plugin image reference](images.md#screens): the same rules as a classic row, and the node's `headers` do not apply to it. |
 | `headers` | `{ Referer?, User-Agent? }` | none | no | additive, no new apiVersion (Kino 0.9.83): the request headers every https picture of the node is asked with (each item's poster and backdrop, the hero's image and logo; never an http one), the same rules as an `Image`'s [headers](#image-headers) |
 | `h` | a size of the scale | Kino's (240 dp, 320 on a TV) | yes | additive, no new apiVersion: the banner's height; a per-size map works (`{ "compact": 200, "expanded": 240 }`) |
 | `buttons` | button nodes | none | no | at most 2 |
@@ -1789,9 +1789,10 @@ export async function screenEvent({ name }) {
 
 ### Busy and slow presses (`loading`, `timeoutMs`) { #busy }
 
-A press whose call takes long shows Kino's own pending cue: once the call of the person's press runs past 400 ms, the
-button, `FloatingActionButton`, card or `ListTile` pressed is drawn in Kino's busy look (a spinner in its icon's place,
-no press, read as busy) until your answer. `loading: true` on such a node draws the same look from your tree (a sign-in
+A press whose call takes long shows Kino's own pending cue: once the call of the person's press runs past 150 ms (400 ms
+before Kino 1.0.0), the button, `FloatingActionButton`, card or `ListTile` pressed is drawn in Kino's busy look (a spinner
+in its icon's place, no press, read as busy) until your answer or, when your answer redraws the screen, until the redrawn
+screen is shown; a second press of the same node meanwhile is ignored. `loading: true` on such a node draws the same look from your tree (a sign-in
 you keep waiting on, say); on the TV the node keeps its focus.
 
 An action object may give its event's call its own budget, `timeoutMs` (1,000 to 30,000 ms; the default stays 20,000):

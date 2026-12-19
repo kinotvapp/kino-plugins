@@ -84,12 +84,13 @@ list (`full: true`) and not assume it has a saved cursor.
 | `id` | The plugin's `id` (its `kino-plugin.json`'s). Required. |
 | `name` | 1 to 60 characters. Required. |
 | `description`, `longDescription` | Up to 300 and up to 4000 characters. |
-| `categories` | `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `themes`, `adult`, or a new type (`manga`, `audio-books`: 2 to 24 lowercase letters, digits and hyphens, starting with a letter; its chip is the id with hyphens as spaces and a capital first letter). |
+| `categories` | `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `codecs`, `themes`, `games` (Kino 1.1.0), `adult`, or a new type (`manga`, `audio-books`: 2 to 24 lowercase letters, digits and hyphens, starting with a letter; its chip is the id with hyphens as spaces and a capital first letter). |
 | `tags`, `icon`, `screenshots` | Up to 10 tags of 30 characters; the icon and up to 8 screenshots, `https` only and from a public host (never an IP address, `localhost`, a name without a dot or a local-network name). |
 | `version`, `author` | Short text (40 and 60 characters). |
 | `popularity`, `updatedAt` | Numbers: for the «Populares» and «Recientes» sorts of "Community" (`updatedAt` in ms). |
 | `stremio`, `requires`, `needsSetup` | A Stremio addon installs through Kino's Stremio flow (then `address` may be absent); `requires` lists capabilities this Kino must be able to run, or the entry is hidden; `needsSetup` says it asks for configuration. |
 | `signed`, `authorKey` | **Hints**: the card says «Firmado», and an installed plugin with that id pinned to that author key (64 lowercase hex characters) reads as installed. Kino re-checks at install. |
+| `devices` | **Hint** (Kino 1.1.0): the platforms the plugin is for, any of `"phone"`, `"tv"` and `"desktop"` without repeats, as its manifest's [`devices`](manifest.md#devices). Kino hides the card on another platform; a bad value is dropped (the card then shows everywhere, and the install still checks the manifest). Kino Plugins' index copies it from each manifest, and an entry without it falls back to the installed manifest's when the plugin is installed. An older Kino ignores the key. |
 | `recommended` | Kino honours it **only** from Kino Plugins, and it is what puts the entry in "From Kino"; from any other store it is ignored. |
 
 An entry with no `address` and no `stremio`, no valid `id` or no `name` is dropped; long texts are cut; an icon or screenshot that is not `https` on a public host (an IP address, `localhost`, a name

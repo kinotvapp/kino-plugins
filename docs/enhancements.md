@@ -38,7 +38,7 @@ Otro ejemplo, con un trabajo en segundo plano:
   `"27"` para lo de más abajo. Un Kino que conoce la clave mezcla su bloque sobre el manifiesto, en orden numérico de claves.
   Una clave por encima del apiVersion de ese Kino se ignora.
 - **`capabilities` se suman.** Solo se pueden agregar así `screen`, `library`, `playerPanelTab`, `playerControl`, `room`,
-  `schedule`, `shared`, `ai`, [`files`](files.md) (clave `"21"`), [`progress`](progress.md) (clave `"22"`) y [`playerSlot`](player-slot.md) (clave `"23"`, con su bloque `slot`, que reemplaza el del manifiesto).
+  `schedule`, `shared`, `ai`, [`files`](files.md) (clave `"21"`), [`progress`](progress.md) (clave `"22"`), [`playerSlot`](player-slot.md) (clave `"23"`, con su bloque `slot`, que reemplaza el del manifiesto), `queue` (clave `"32"`), [`homeWidget`](home-widget.md) (clave `"35"`) y [`trailer`](trailer.md) (clave `"40"`).
 - **`screen`, `settings` (la lista entera), `panel` y `jobs` reemplazan** los del manifiesto. `playerPanelTab` y un `panel`
   con `"contributes": true` van juntos en el mismo bloque, y también `schedule` y sus `jobs` (cada uno necesita al otro).
   Los `jobs` solo los trae un bloque: un `jobs` en el nivel de arriba por debajo de apiVersion 14 nunca se lee.
@@ -61,6 +61,13 @@ Otro ejemplo, con un trabajo en segundo plano:
   [`clockLive`](live-channels.md#clock-live) de tus streams en vivo; un Kino anterior ignora la clave y reproduce la `url` que
   envías a su lado. Revisa `kino.pluginApiVersion >= 27` antes de enviar una `url` vacía
   ([Conserva tu apiVersion](live-channels.md#clock-live-older)).
+- **Clave `"40"` (Kino 1.0.0): `trailer`.** `"enhancements": { "40": { "capabilities": ["trailer"] } }` le da a tus títulos un
+  [tráiler](trailer.md) en un Kino 1.0.0 o posterior; tu script debe exportar `trailer` (si no, el bloque se descarta).
+- **Clave `"41"` (Kino 1.1.0): `screen` con `web`.** Un bloque que trae un `screen` con [`web`](games.md) ofrece una página HTML
+  local (un juego) a un Kino 1.1.0 o posterior; la firma de un plugin así es la `v2` ([Plugins firmados](signed.md)).
+- **Clave `"42"` (Kino 1.1.0): `devices`.** `"enhancements": { "42": { "devices": ["tv"] } }` limita las plataformas donde
+  aparece tu plugin ([Elegir plataformas](manifest.md#devices)); un Kino anterior lo ignora y muestra el plugin en todas partes.
+  `devices` en un bloque con clave menor que `42` descarta ese bloque entero.
 
 ### Cuándo se descarta un bloque { #dropped }
 

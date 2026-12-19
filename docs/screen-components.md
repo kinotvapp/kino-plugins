@@ -1072,7 +1072,7 @@ feed roto nunca muestra un hueco.
 
 | Propiedad | Tipo | Por defecto | Por tamaño | Notas |
 | --- | --- | --- | --- | --- |
-| `url` | URL | obligatorio sin `fallback` | no | un host https público (no hace falta declararlo), http en un host público donde `kino.screen.httpImages` ([imágenes http](#http-pictures)), o `data:image/png\|jpeg\|webp\|gif;base64,…` de 200.000 caracteres como máximo (una imagen que tú tienes, como la portada de un libro; nunca svg; un Kino anterior dibuja el `fallback`); con un `fallback`, sin `url` se dibuja el fallback (también con una vacía o rechazada, con registro) |
+| `url` | URL | obligatorio sin `fallback` | no | un host https público (no hace falta declararlo), http en un host público donde `kino.screen.httpImages` ([imágenes http](#http-pictures)), o `data:image/png\|jpeg\|webp\|gif;base64,…` de 200.000 caracteres como máximo (una imagen que tú tienes, como la portada de un libro; nunca svg; un Kino anterior dibuja el `fallback`); con un `fallback`, sin `url` se dibuja el fallback (también con una vacía o rechazada, con registro) Desde Kino 1.0.0 (con `imageSource`) también acepta una [referencia de imagen del plugin](images.md#screens); un Kino anterior descarta el nodo entero si no tiene `fallback`, así que dale uno. |
 | `alt` | string | ninguno | no | lo que dice un lector de pantalla (`altEn` el de inglés) |
 | `aspect` | `16:9` \| `2:3` \| `1:1` \| `banner` \| `w:h` | el de la imagen | sí | la forma de la caja; `w:h` es cualquier ancho sobre alto de 0,2 a 5, como `1.4:1` o `900:1300` |
 | `fit` | `cover` \| `contain` \| `width` | `cover` | sí | cómo se acomoda la imagen en su caja: `cover` llena y recorta, `contain` la muestra entera, `width` toma el ancho y el alto propio de la imagen (el `aspect`, o 2:3, guarda su lugar hasta que carga) |
@@ -1656,7 +1656,7 @@ vuelve a abrir tu pantalla en su lugar.
 
 | Propiedad | Tipo | Por defecto | Por tamaño | Notas |
 | --- | --- | --- | --- | --- |
-| `item` | `KinoItem` | obligatorio | no | la forma que devuelve una fila de `home` (`id`, `ref`, `title`, `kind`, `poster`...); una serie necesita tu capacidad `episodes`; `poster` y `backdrop` https, o http en un host público donde `kino.screen.httpImages` ([imágenes http](#http-pictures)) |
+| `item` | `KinoItem` | obligatorio | no | la forma que devuelve una fila de `home` (`id`, `ref`, `title`, `kind`, `poster`...); una serie necesita tu capacidad `episodes`; `poster` y `backdrop` https, o http en un host público donde `kino.screen.httpImages` ([imágenes http](#http-pictures)) Desde Kino 1.0.0 (con `imageSource`) también acepta una [referencia de imagen del plugin](images.md#screens): mismas reglas que una fila clásica y los `headers` del nodo no se le aplican. |
 | `size` | `small` \| `medium` \| `large` | `medium` | sí | uno de los tres tamaños de Kino |
 | `headers` | `{ Referer?, User-Agent? }` | ninguno | no | aditivo, sin apiVersion nuevo (Kino 0.9.83): los encabezados con los que se pide cada imagen https del nodo (el póster y el fondo de cada elemento, la imagen y el logo del héroe; nunca una http), con las mismas reglas que los [headers](#image-headers) de una `Image` |
 
@@ -1689,7 +1689,7 @@ La forma de darle a una pantalla el aspecto del Inicio propio de Kino.
 | Propiedad | Tipo | Por defecto | Por tamaño | Notas |
 | --- | --- | --- | --- | --- |
 | `title` | string | obligatorio | no | el encabezado de la fila (`titleEn`) |
-| `items` | `KinoItem[]` | obligatorio | no | de 1 a 500 (60 cuando se dibuja todo de una vez) |
+| `items` | `KinoItem[]` | obligatorio | no | de 1 a 500 (60 cuando se dibuja todo de una vez) Desde Kino 1.0.0 (con `imageSource`) también acepta una [referencia de imagen del plugin](images.md#screens): mismas reglas que una fila clásica y los `headers` del nodo no se le aplican. |
 | `ref` | string | ninguno | no | con él, el «Ver más» de la fila abre tu `browse` (como mucho 4.096 caracteres) |
 | `size` | `small` \| `medium` \| `large` | `medium` | sí | uno de los tres tamaños de Kino |
 | `headers` | `{ Referer?, User-Agent? }` | ninguno | no | aditivo, sin apiVersion nuevo (Kino 0.9.83): los encabezados con los que se pide cada imagen https del nodo (el póster y el fondo de cada elemento, la imagen y el logo del héroe; nunca una http), con las mismas reglas que los [headers](#image-headers) de una `Image` |
@@ -1724,7 +1724,7 @@ Tarjetas del Inicio en una rejilla de `columns` (3 por defecto): una página de 
 
 | Propiedad | Tipo | Por defecto | Por tamaño | Notas |
 | --- | --- | --- | --- | --- |
-| `items` | `KinoItem[]` | obligatorio | no | de 1 a 500 (60 cuando se dibuja todo de una vez) |
+| `items` | `KinoItem[]` | obligatorio | no | de 1 a 500 (60 cuando se dibuja todo de una vez) Desde Kino 1.0.0 (con `imageSource`) también acepta una [referencia de imagen del plugin](images.md#screens): mismas reglas que una fila clásica y los `headers` del nodo no se le aplican. |
 | `columns` | de 1 a 8 | `3` | sí |  |
 | `headers` | `{ Referer?, User-Agent? }` | ninguno | no | aditivo, sin apiVersion nuevo (Kino 0.9.83): los encabezados con los que se pide cada imagen https del nodo (el póster y el fondo de cada elemento, la imagen y el logo del héroe; nunca una http), con las mismas reglas que los [headers](#image-headers) de una `Image` |
 | `onEndReached` | `{ event, arg? }` | ninguno | no | se envía una vez cuando el último elemento entra en la vista, y de nuevo solo después de que tu respuesta dibujó una lista más larga (o `loadingMore` pasó de true a false); nunca más de una vez por segundo |
@@ -1762,8 +1762,8 @@ página de inicio.
 | --- | --- | --- | --- | --- |
 | `title` | string | obligatorio | no | `titleEn` el de inglés |
 | `text` | string | ninguno | no | `textEn` |
-| `image` | URL | ninguno | no | una imagen https pública, o http en un host público donde `kino.screen.httpImages` ([imágenes http](#http-pictures)) |
-| `logo` | URL | ninguno | no | aditivo, sin apiVersion nuevo: el logo del título (una imagen pública, como `image`) dibujado donde va el texto del título cuando carga; el texto sigue nombrándolo para un lector de pantalla y se ve si el logo no carga |
+| `image` | URL | ninguno | no | una imagen https pública, o http en un host público donde `kino.screen.httpImages` ([imágenes http](#http-pictures)) Desde Kino 1.0.0 (con `imageSource`) también acepta una [referencia de imagen del plugin](images.md#screens): mismas reglas que una fila clásica y los `headers` del nodo no se le aplican. |
+| `logo` | URL | ninguno | no | aditivo, sin apiVersion nuevo: el logo del título (una imagen pública, como `image`) dibujado donde va el texto del título cuando carga; el texto sigue nombrándolo para un lector de pantalla y se ve si el logo no carga Desde Kino 1.0.0 (con `imageSource`) también acepta una [referencia de imagen del plugin](images.md#screens): mismas reglas que una fila clásica y los `headers` del nodo no se le aplican. |
 | `headers` | `{ Referer?, User-Agent? }` | ninguno | no | aditivo, sin apiVersion nuevo (Kino 0.9.83): los encabezados con los que se pide cada imagen https del nodo (el póster y el fondo de cada elemento, la imagen y el logo del héroe; nunca una http), con las mismas reglas que los [headers](#image-headers) de una `Image` |
 | `h` | un tamaño de la escala | el de Kino (240 dp, 320 en TV) | sí | aditivo, sin apiVersion nuevo: la altura del banner; sirve un mapa por tamaño (`{ "compact": 200, "expanded": 240 }`) |
 | `buttons` | nodos de botón | ninguno | no | como mucho 2 |
@@ -1856,8 +1856,10 @@ export async function screenEvent({ name }) {
 ### Pulsaciones ocupadas y lentas (`loading`, `timeoutMs`) { #busy }
 
 Una pulsación cuya llamada tarda muestra la señal de espera propia de Kino: cuando la llamada de la pulsación de la
-persona pasa de 400 ms, el botón, `FloatingActionButton`, tarjeta o `ListTile` pulsado se dibuja con el aspecto ocupado
-de Kino (un indicador de carga en lugar de su icono, sin pulsación, leído como ocupado) hasta tu respuesta.
+persona pasa de 150 ms (400 ms antes de Kino 1.0.0), el botón, `FloatingActionButton`, tarjeta o `ListTile` pulsado se
+dibuja con el aspecto ocupado de Kino (un indicador de carga en lugar de su icono, sin pulsación, leído como ocupado) hasta tu
+respuesta o, cuando tu respuesta vuelve a dibujar la pantalla, hasta que se muestra la pantalla nueva; mientras tanto, una
+segunda pulsación del mismo nodo se ignora.
 `loading: true` en uno de esos nodos dibuja el mismo aspecto desde tu árbol (un inicio de sesión que sigues esperando,
 por ejemplo); en la TV el nodo conserva su foco.
 

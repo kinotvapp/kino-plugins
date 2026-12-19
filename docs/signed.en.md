@@ -115,6 +115,31 @@ the **`version`**. Two consequences:
 
 The branch or tag is *not* part of it: a signed plugin installs from any branch or tag.
 
+### A plugin with a web page (`screen.web`): the `v2` signature { #v2 }
+
+A plugin that declares [`screen.web`](games.md) (apiVersion 41, Kino 1.1.0) signs `kino-signed-entry:v2`: the same text as
+above plus a line with the **digest of its web files**:
+
+```
+kino-signed-entry:v2
+<owner/repo[/folder], lowercase>
+<id>
+<version>
+<sha256 of plugin.js>
+<files digest>
+```
+
+The digest is the sha256 hex of the UTF-8 text made of its resolved web file list sorted by `path`, each as
+`path\nbytes\nsha256\n`: the game files plus every downloadable pack's files as `packs/<id>/<path>` (a leading `./`
+dropped), whether the manifest lists them inline or through its `screen.web.index` file (the digest covers the list the index
+holds).
+
+- Kino accepts only `v2` for such a plugin (a `v1` signature is refused) and only `v1` for the rest.
+- A plugin counts as having web files when Kino reads its `screen.web`: apiVersion 41 or newer, its own or through an
+  `enhancements` block that carries the `screen`. `node sdk/seal.mjs --sign` applies the same rule.
+- The digest covers the file list (paths, sizes, hashes), not `entry`, `orientation` or `offline`, just as `v1` does not cover
+  the rest of the manifest. **Sign again after changing any web file.**
+
 Kino checks the signature **when installing and updating**, never while the plugin runs, so it
 costs nothing at runtime. Kino 0.9.44 and older refuse an `apiVersion` 5 manifest ("Este plugin
 necesita una versión más nueva de Kino"). Below apiVersion 5 a `signature` field is ignored.

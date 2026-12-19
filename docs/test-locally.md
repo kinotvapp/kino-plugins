@@ -7,7 +7,15 @@ el esqueleto de uno nuevo), `kino-shim.mjs` (la API `kino` en Node), `contract.m
 leídas de `contract.json`), `seal.mjs` (sella un [secreto](manifest.md#secrets) para tu manifiesto, y con `--keygen`/`--sign` firma un [plugin firmado](signed.md)) y
 `guide-tables.mjs` (regenera las tablas de la guía) y `ui-tables.mjs` (regenera las tablas de los componentes de pantalla). No hay nada que
 instalar. Necesita Node 18 o más nuevo (probado en 18.20, 20.11 y 24.14);
-`node --test sdk/test/kit.test.mjs` ejecuta sus propias pruebas.
+`node --test sdk/test/kit.test.mjs` ejecuta sus propias pruebas. El kit de juegos tiene las suyas:
+`node --test sdk/test/game-*.test.mjs` (mira [Juegos web](games.md)). Desde Kino 1.1.0 el kit trae además `dev.mjs`, que empuja
+tu plugin a un aparato por adb, y `mcp/`, un [servidor MCP](mcp.md) para tu asistente de IA.
+
+!!! tip "Pruébalo también en el aparato: el modo desarrollador (Kino 1.1.0)"
+    `npm run push -- --watch` (o `node sdk/dev.mjs push --watch`) empaqueta tu plugin, lo instala en el teléfono o la TV
+    conectados por adb y lo vuelve a empujar cada vez que guardas; la pantalla o el juego abiertos se recargan solos. Se
+    enciende en **Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins**. Todo el detalle:
+    [Modo desarrollador de plugins](dev-mode.md).
 
 ```
 node sdk/run.mjs ./plugin.js search "metropolis"

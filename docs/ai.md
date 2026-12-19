@@ -12,6 +12,18 @@ esas herramientas:
 | [`llms-full.txt`](https://kinotvapp.github.io/kino-plugins/llms-full.txt) | Toda esta guía en un solo archivo de texto (en inglés), más `AGENTS.md`, `contract.json` y `kino.d.ts`. Se genera con el sitio, así que siempre es la misma versión de estas páginas. |
 | [`llms.txt`](https://kinotvapp.github.io/kino-plugins/llms.txt) | El índice corto, en el formato [llms.txt](https://llmstxt.org/). |
 
+!!! tip "¿Tu asistente usa MCP? Dale el kit como herramientas"
+    Claude Code, Claude Desktop, Cursor, VS Code y cualquier cliente MCP pueden usar el **servidor MCP del kit**
+    (`sdk/mcp/server.mjs`, sin dependencias): 8 herramientas para buscar y leer esta documentación, consultar el contrato,
+    crear, validar, ejecutar y firmar un plugin, 3 recursos (`AGENTS.md`, `contract.json`, `kino.d.ts`) y 3 prompts
+    (`new-plugin`, `debug-plugin`, `upgrade-api-version`). Con él no tienes que pegar este prompt: pídele «crea un plugin de
+    Kino para …». Cómo instalarlo: [Servidor MCP del SDK](mcp.md).
+
+!!! tip "Pruébalo en tu teléfono o tu TV mientras lo escribe"
+    Con Kino 1.1.0 o posterior, enciende **Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de
+    plugins** y la depuración por adb, y el asistente ejecuta `npm run push -- --watch`: el plugin se instala en el aparato y
+    se recarga cada vez que cambia. Mira [Modo desarrollador de plugins](dev-mode.md).
+
 !!! tip "¿Quieres usar un scraper de Nuvio?"
     Para **agregar** scrapers a Kino no necesitas este prompt: Kino instala directamente los scrapers de un repositorio de Nuvio,
     convirtiéndolos en el dispositivo. Mira [Scrapers de Nuvio](nuvio.md).
@@ -63,7 +75,8 @@ Necesitas cinco cosas. Todas son gratis salvo, a veces, el asistente.
 
     Un chat en el navegador, sin terminal, también sirve, pero ahí te toca a ti copiar cada comando,
     ejecutarlo y pegarle al chat lo que responda.
-5. **Kino en un celular o un televisor**, para probar el plugin de verdad antes de compartirlo.
+5. **Kino en un celular o un televisor**, para probar el plugin de verdad antes de compartirlo. Con Kino 1.1.0 o posterior y
+   la depuración por adb, el [modo desarrollador](dev-mode.md) lo instala desde tu computador cada vez que guardas.
 
 Y una cosa más: **el derecho a usar la fuente.** Un plugin solo puede llegar a lo que la persona
 igual podría ver; no le pidas a un asistente que se salte un muro de pago, un login ajeno o un DRM.
@@ -177,7 +190,7 @@ Antes de escribir nada:
 9. Para el botón Compartir (va en todo plugin, mira las reglas), lee https://kinotvapp.github.io/kino-plugins/share/ y
    copia la forma de Megaplay (su repositorio kino-plugin-megaplay, src/browse/share.js y
    test/share.test.mjs).
-10. Desde apiVersion 28 hasta 39 (el máximo es 39, Kino 0.9.99; los apiVersion válidos van de 1 a 39) lee solo lo que uses y
+10. Desde apiVersion 28 hasta 42 (el máximo es 42, Kino 1.1.0; los apiVersion válidos van de 1 a 42) lee solo lo que uses y
     nunca subas tu apiVersion de más. Qué leer: la bóveda `kino.vault` (28, Kino 0.9.90, requiere identity): https://kinotvapp.github.io/kino-plugins/vault/;
     `go.searchScreen` y `go.relinkTelegram` (29), y `go.uninstallPlugin` y el color `success` (31): https://kinotvapp.github.io/kino-plugins/screen-forms/;
     `kino.plugins.setup`/`setupStatus` (30, Kino 0.9.91), federación (`consumes` por autor, `kino.plugins.callAll`/`providers`,
@@ -189,7 +202,9 @@ Antes de escribir nada:
     `job.plugins` (una tarea llama a otros plugins): https://kinotvapp.github.io/kino-plugins/jobs-and-shared/; `shareCatalog` (manifiesto): https://kinotvapp.github.io/kino-plugins/manifest/;
     `catalogLarge` (1.000.000 de ítems y 512 MiB, sin apiVersion nuevo): https://kinotvapp.github.io/kino-plugins/catalog/; desde Kino 0.9.95: el nodo de pantalla `video` (36, un reproductor dentro de tu pantalla para tu propio canal o ítem, máximo 1 por pantalla): https://kinotvapp.github.io/kino-plugins/screen-components/#video; `kino.crypto.xor` y el algoritmo `sha256-ctr`: https://kinotvapp.github.io/kino-plugins/kino-api/#crypto; la opción `connectTo` de `kino.fetch` (`kino.fetchConnectTo`): https://kinotvapp.github.io/kino-plugins/kino-api/#fetch; `kino.catalog` en tareas: https://kinotvapp.github.io/kino-plugins/jobs-and-shared/#jobs-caps; desde Kino 0.9.96 (37): `kino.theme.applyFromUrl`/`applyFromImage` (una imagen como tema, desde una pulsación): https://kinotvapp.github.io/kino-plugins/screen-forms/#kino-theme; `startAtMs` en un canal en vivo: https://kinotvapp.github.io/kino-plugins/live-channels/#start-at-ms; letras con tiempo por palabra (sin apiVersion nuevo): https://kinotvapp.github.io/kino-plugins/contract/#lyrics-words; desde Kino 0.9.99 (38): el hueco del reproductor en el teléfono (`slot.surfaces` `tv`/`phone`/`music`), `surface` en el contexto del hueco y `play` en la respuesta a un toque: https://kinotvapp.github.io/kino-plugins/player-slot/#phone; `gunzip` hasta 15 MB y
     `timeoutsMs.upNext`: https://kinotvapp.github.io/kino-plugins/engine-limits/.
-    La capacidad `codec` y su bloque del manifiesto (39, Kino 0.9.99; una app de códec acompañante para audio o video): https://kinotvapp.github.io/kino-plugins/codec/; sin apiVersion nuevo, Kino 0.9.99 agrega `stream` y `lifecycle` en pantallas (https://kinotvapp.github.io/kino-plugins/screens/#stream), `kino.ai.ask` con `messages` y `tools` (https://kinotvapp.github.io/kino-plugins/jobs-and-shared/#ai-tools) y `bundleVersions`, y Kino 0.9.97 `kino.catalog.importFile` (https://kinotvapp.github.io/kino-plugins/catalog/#import-file) y el temporizador `steady`. Todo esto está resumido en https://kinotvapp.github.io/kino-plugins/changelog/.
+    La capacidad `codec` y su bloque del manifiesto (39, Kino 0.9.99; una app de códec acompañante para audio o video): https://kinotvapp.github.io/kino-plugins/codec/; sin apiVersion nuevo, Kino 0.9.99 agrega `stream` y `lifecycle` en pantallas (https://kinotvapp.github.io/kino-plugins/screens/#stream), `kino.ai.ask` con `messages` y `tools` (https://kinotvapp.github.io/kino-plugins/jobs-and-shared/#ai-tools) y `bundleVersions`, y Kino 0.9.97 `kino.catalog.importFile` (https://kinotvapp.github.io/kino-plugins/catalog/#import-file) y el temporizador `steady`.
+    De Kino 1.0.0: la capacidad `trailer` (40, también en `enhancements["40"]`; un tráiler para la página del título): https://kinotvapp.github.io/kino-plugins/trailer/; sin apiVersion nuevo, `hide` y `collect.cookiePaths` en `kino.visualBrowser.open` (https://kinotvapp.github.io/kino-plugins/visual-browser/#hide), las referencias de imagen del plugin en las imágenes de una pantalla (https://kinotvapp.github.io/kino-plugins/images/#screens) y `adultsUnlocked` con `go.adultUnlock` (https://kinotvapp.github.io/kino-plugins/screen-forms/#go-adult-unlock).
+    De Kino 1.1.0: `screen.web` (41), juegos y páginas HTML locales a pantalla completa y sin conexión: https://kinotvapp.github.io/kino-plugins/games/, https://kinotvapp.github.io/kino-plugins/games-canvas/ y https://kinotvapp.github.io/kino-plugins/games-limits/; `devices` en el manifiesto (42, también en `enhancements["42"]`; en qué plataformas aparece el plugin): https://kinotvapp.github.io/kino-plugins/manifest/#devices; el modo desarrollador (`npm run push -- --watch` lo instala en mi aparato por adb): https://kinotvapp.github.io/kino-plugins/dev-mode/; Telegram se vincula solo para plugins con `identity` o `vault` (https://kinotvapp.github.io/kino-plugins/identity/#linking) y los kinos están apagados (`kino.coins` responde `disabled`). Todo esto está resumido en https://kinotvapp.github.io/kino-plugins/changelog/.
 
 Lo que quiero:
 - Fuente: <<< el sitio o la API, p. ej. https://example.com >>>
@@ -214,6 +229,9 @@ Lo que quiero:
 - Lo que cuesta cada reproducción en la fuente (decide entre resolveAhead y prepare, Kino 0.9.88): <<< nada / cuenta una reproducción / gasta un cupo (cuántas llamadas por hora y por cuenta) / gasta una prueba o una reproducción gratis / abre una página oculta >>>
 - Canales en vivo de un CDN cuyas direcciones de segmento terminan en un número de reloj que crece (en vivo por reloj, apiVersion 27, Kino 0.9.88): <<< no / sí: una dirección de segmento real, las duraciones de las líneas #EXTINF de la lista y cómo conseguir un instante con el segmento que empezó entonces >>>
 - Compartir en Kino Social (recomendado en todo plugin): <<< sí, desde la página de cada título y desde la barra / solo desde la barra (solo texto) / no >>>
+- Un tráiler en la página de cada título (apiVersion 40, Kino 1.0.0): <<< no / sí: de dónde sale (la API del sitio, su página), en qué formato (mp4 o HLS) y en qué alturas >>>
+- Un juego o una página HTML propia a pantalla completa (screen.web, apiVersion 41, Kino 1.1.0): <<< no / sí: qué juego, si es 2D o 3D, si usa el kit de juegos y si habla con mi plugin.js o con salas >>>
+- Plataformas (devices, apiVersion 42, Kino 1.1.0): <<< todas / solo TV / solo teléfono / teléfono y computador... >>>
 - Firmar el plugin con mi propia clave, para que la gente sepa que cada actualización es mía: <<< sí / no >>>
 - Mi usuario de GitHub: <<< p. ej. mi-usuario >>>
 

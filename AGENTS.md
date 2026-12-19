@@ -97,7 +97,7 @@ an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `backgrou
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 39 (39 is the maximum today, Kino 0.9.99).** apiVersion 28 (Kino 0.9.90) adds the
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 42 (42 is the maximum today, Kino 1.1.0).** apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**web games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read <https://kinotvapp.github.io/kino-plugins/en/games/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
 `vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
 `go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
 `author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
@@ -112,7 +112,7 @@ new apiVersion Kino 0.9.95 adds `kino.crypto.xor` and the `"sha256-ctr"` algorit
 (Kino 0.9.96) adds `kino.theme.applyFromUrl` / `applyFromImage` (an image as the person's theme, behind Kino's own sheet, from a press)
 and `startAtMs` on a live channel's `resolve` answer; with no new apiVersion Kino 0.9.96 adds per-word lyrics timing (`endMs`, `words`)
 and lets the visual browser reach any public https host under an approved `"fetchHosts": "any"`. apiVersion 38 (Kino 0.9.99) adds `slot.surfaces` (`tv`, `phone`, `music`: the player slot on the phone's video and music players), `surface` in the slot context and `play` in a slot press's answer. apiVersion 39 (Kino 0.9.99) adds the `codec` capability and its manifest `codec` block: a companion codec app decodes audio or video Kino cannot (https://kinotvapp.github.io/kino-plugins/en/codec/). With no new apiVersion Kino 0.9.99 also adds text streaming in screens (`stream`, `stream.door`, `caps` "stream"/"doorStream"), the screen `lifecycle` (ready/show/hide/close), `borderRadius`/`border`/`background` on `TextField`/`TextArea`, `kino.ai.ask` with `messages`/`tools`/`toolCalls` (also after a press and through a protocol door), `bundles` from any author with `bundleVersions`, a vault validated at install with a 24 h copy, and `ass`/`ssa` subtitles that keep their typesetting; Kino 0.9.97 adds `kino.catalog.importFile` and the `steady` screen timer. Each is
-summarised in the section "apiVersion 28 to 39 at a glance" before the checklist; the pages are listed in
+summarised in the section "apiVersion 28 to 42 at a glance" before the checklist; the pages are listed in
 [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/). Kino 0.9.82 also adds,
 with no new apiVersion, `onSwipeLeft`/`onSwipeRight`, `data:` images, `divider: false` on `AppBar`/`TabBar`, `logo`/`h` on
 `heroCard` and optional borders in app themes. See
@@ -202,6 +202,16 @@ turns the theme on with `go.useTheme`. See section 4, "apiVersion 18: app themes
    [Logs and telemetry](https://kinotvapp.github.io/kino-plugins/en/diagnostics/),
    [Hidden browser](https://kinotvapp.github.io/kino-plugins/en/browser/). For a plugin that finds its links through Nuvio scrapers (apiVersion 11, Kino 0.9.71):
    [Plugins that use Nuvio scrapers](https://kinotvapp.github.io/kino-plugins/en/nuvio-plugins/) -- the manifest, the four `kino.nuvio` calls, the limits and a complete example plugin to copy.
+   For a **web game** or any local HTML page (apiVersion 41, Kino 1.1.0):
+   [Web games](https://kinotvapp.github.io/kino-plugins/en/games/),
+   [Canvas and the game kit](https://kinotvapp.github.io/kino-plugins/en/games-canvas/) and
+   [Limits, the network wall and rooms](https://kinotvapp.github.io/kino-plugins/en/games-limits/). For a **title trailer**
+   (apiVersion 40, Kino 1.0.0): [Title trailer](https://kinotvapp.github.io/kino-plugins/en/trailer/). To choose the
+   **platforms** a plugin appears on (apiVersion 42, Kino 1.1.0):
+   [`devices`](https://kinotvapp.github.io/kino-plugins/en/manifest/#devices). To **try it on a real device** while you
+   write it: [Plugin developer mode](https://kinotvapp.github.io/kino-plugins/en/dev-mode/). If your client speaks MCP, the
+   kit's [MCP server](https://kinotvapp.github.io/kino-plugins/en/mcp/) gives you these docs, the contract and the kit as
+   tools.
 3. The machine-readable contract: `contract.json` (every number and rule) and `kino.d.ts` (every
    shape and the whole `kino` API), at <https://kinotvapp.github.io/kino-plugins/reference/contract.json>
    and <https://kinotvapp.github.io/kino-plugins/reference/kino.d.ts>, and also in the template.
@@ -446,6 +456,11 @@ exact message Kino shows, never a summary.
    (delete it: step 1). The kit's tests are only for someone changing the kit (you should not).
 7. **Check what Node hides** (the kit is more permissive than Kino): grep `plugin.js` for the
    missing globals (section 4) and for any `throw` before the first `await` of an async function.
+   Then, if the person has a phone or TV with Kino 1.1.0 or later at hand, **try it inside Kino**: they switch on Ajustes ▸
+   Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins and adb debugging, and you run
+   `node sdk/dev.mjs push --watch` (or `npm run push -- --watch`): the first push asks for consent on the device, later ones
+   install by themselves and reload the open screen or game; read the logs with `adb logcat -s KinoPlugin/<id> KinoDev`.
+   Signatures are not checked on a push. <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>
 8. **Publish**: public repository, `kino-plugin.json` and `plugin.js` at the root, `.gitignore` with
    `.kino-storage.json`, `.kino-cookies.json`, `.kino-secrets.json`, `sdk/config.json`; tag a release (`v1.0.0`);
    add the topic and a one-line GitHub description:
@@ -1249,6 +1264,12 @@ through `enhancements`)**. Each has its own page, read it whole before using it:
   server cannot check the `id` against the bot, only the attestation, so a community plugin never relies on the token. Only inside a call the person started (`screen`, `screenEvent`, `panelAction`), 10 a minute. Red consent line
   ("Podrá saber tu usuario de Telegram y enviarlo a sus servicios"), switchable in Ajustes. Kit: `KINO_IDENTITY_TG`,
   `KINO_IDENTITY_TOKEN`, `KINO_IDENTITY_AUTHOR`, `KINO_IDENTITY_REVOKED=1`. <https://kinotvapp.github.io/kino-plugins/en/identity/>
+  **Kino 1.1.0: Telegram is linked on demand.** Kino no longer asks for Telegram when it opens: installing a plugin that
+  declares `identity` or `vault` (or bundles one) first asks the person to join the Kino group on Telegram (the sheet offers
+  "Install without <name>" for a bundled one), and an installed plugin whose `kino.identity` / `kino.vault` call (started by
+  the person, from the screen) finds no identity still gets `not_available` while Kino shows its link sheet over that plugin's
+  open screen (never over the player) and reloads the screen after linking. Keep handling `not_available`.
+  <https://kinotvapp.github.io/kino-plugins/en/identity/#linking>
 - **Secrets vault** (a hosted Kino service, not a `kino.*` capability; built on `identity`) → store one JSON secret
   per repo from a web panel (<https://secrets.kinoverse.app>) and read it at runtime gated by Kino group membership, so a
   value your plugin needs (an API key, a config recipe) never lives in the public repo. Read with a challenge, then `POST
@@ -1281,6 +1302,8 @@ through `enhancements`)**. Each has its own page, read it whole before using it:
   this device never validated: keep working without coins), `rate_limited`, `bad_request`, `disabled` (the person switched
   Kinos off: show nothing about kinos at all), and `no_balance`, `self_gift`, `unknown_account`. Feature-detect
   `typeof kino.coins === "object"`. Your plugin never learns the service's address or session.
+  **From Kino 1.1.0 coins are switched off for now**: both calls always reject with `disabled`, Kino shows nothing about
+  coins and every app theme is free (a `price` charges nothing). Handle `disabled` and build nothing that needs coins.
   <https://kinotvapp.github.io/kino-plugins/en/kino-api/#coins>
 - `kino.sync.active()` and `kino.sync.setActive(on)` (Kino 0.9.78, no apiVersion, `syncProvider` only): read or change whether
   this plugin is the device's sync provider; `true` asks the person in Kino's own dialog (a decline answers `false`), `false`
@@ -2042,13 +2065,18 @@ people. See
 `headers` (see [What people see](https://kinotvapp.github.io/kino-plugins/en/what-people-see/#cast)).
 
 <a id="api28-36"></a>
-## apiVersion 28 to 39 at a glance
+## apiVersion 28 to 42 at a glance
 
 Read the linked page before you use one; declare the lowest `apiVersion` you need (or use `enhancements["N"]`), because an
 older Kino refuses a higher number.
 
 | apiVersion (Kino) | What it adds | Read |
 | --- | --- | --- |
+| 42 (1.1.0) | the manifest's `devices`: `["phone"]`, `["tv"]`, `["desktop"]` or any mix without repeats (absent = everywhere; empty or unknown refuses the manifest); also in `enhancements["42"]`, which an older Kino ignores. On a platform left out Kino hides the plugin from the store, refuses a first install, skips it as a bundle and keeps an installed copy hidden. `node sdk/init.mjs <folder> --devices tv,phone` writes it | https://kinotvapp.github.io/kino-plugins/en/manifest/#devices |
+| 41 (1.1.0) | `screen.web`: a local HTML page (canvas, WebGL, a game) the screen runs full screen and offline, no `screen` export; the page's `kino` bridge, the `web_<name>` exports, packs, rooms; 64 MB a file, 128 MB in all, WebView 124+; signs with `kino-signed-entry:v2`; always filed under the `games` category | https://kinotvapp.github.io/kino-plugins/en/games/, https://kinotvapp.github.io/kino-plugins/en/games-canvas/, https://kinotvapp.github.io/kino-plugins/en/games-limits/, https://kinotvapp.github.io/kino-plugins/en/signed/#v2 |
+| 40 (1.0.0) | the `trailer` capability and its `trailer(ref)` export → `{ sources: [{ url, mime?, height? }] (1 to 8), headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`; 10 s on its own lane; a failure is no button, never an error; also in `enhancements["40"]` | https://kinotvapp.github.io/kino-plugins/en/trailer/ |
+| none (1.1.0) | plugin developer mode (`node sdk/dev.mjs push [--watch]`, `npm run push`); the SDK MCP server (`sdk/mcp/server.mjs`); Telegram linking on demand for `identity`/`vault` plugins (install sheet + a sheet over the plugin's open screen); Kino coins off (`kino.coins` → `disabled`, every theme free) | https://kinotvapp.github.io/kino-plugins/en/dev-mode/, https://kinotvapp.github.io/kino-plugins/en/mcp/, https://kinotvapp.github.io/kino-plugins/en/identity/#linking, https://kinotvapp.github.io/kino-plugins/en/kino-api/#coins |
+| none (1.0.0) | `kino.visualBrowser.open({ hide: [css selectors] })` (≤ 32, ≤ 200 chars each), `collect.cookiePaths` (≤ 8); plugin image references (`{ source: "plugin", handle }`) in `titleCard`/`titleRail`/`titleGrid` posters, `heroCard` `image`/`logo` and `Image` `url` (give an `Image` a `fallback`); `adultsUnlocked` in the screen context and `go: { adultUnlock: true }` (`caps` `"adultUnlock"`); plugin push notices (`route.args.dest`); a pressed node shows its busy look after 150 ms and stays busy until the redrawn screen shows | https://kinotvapp.github.io/kino-plugins/en/visual-browser/#hide, https://kinotvapp.github.io/kino-plugins/en/images/#screens, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-adult-unlock, https://kinotvapp.github.io/kino-plugins/en/push-notices/ |
 | 28 (0.9.90) | `vault` (needs `identity`): `await kino.vault.get()` reads the plugin's own secret | https://kinotvapp.github.io/kino-plugins/en/vault/ |
 | 29 (0.9.91) | `go.searchScreen`, `go.relinkTelegram` | https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-search-screen |
 | 30 (0.9.91) | `kino.plugins.setup(repo, inputs?)`, `kino.plugins.setupStatus(repo)` (never from a job) | https://kinotvapp.github.io/kino-plugins/en/protocol/ |
@@ -2135,7 +2163,8 @@ older Kino refuses a higher number.
       right (`removed`); `state` is small; no secret in an entry; the store never claims to install or approve anything.
 - [ ] apiVersion 15 / `identity`, `notifications`: the plugin works with them switched off or refused (`permission_denied`); no
       token logged or shown; a notice's `id` groups events, its `go` points to the plugin's own screen.
-- [ ] apiVersion 16 / `coins`: feature-detected (`typeof kino.coins === "object"`); on `disabled` nothing about kinos shows;
+- [ ] apiVersion 16 / `coins`: feature-detected (`typeof kino.coins === "object"`); on `disabled` nothing about kinos shows
+      (from Kino 1.1.0 coins are off and every call answers `disabled`);
       `give` only after the person's tap; the screen works when the call answers `not_available`.
 - [ ] apiVersion 17: `kino.library.stats`, `perProfile`, `pages`, `hero`, `share`, `enableJob` and `go.search` `scope` used
       only with `"apiVersion": 17` or more; `share` hidden on a TV; a `perProfile` job has `runOn: "any"` and no `enabledBy`, and

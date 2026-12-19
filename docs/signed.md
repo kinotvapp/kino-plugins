@@ -118,6 +118,31 @@ la **`version`**. Dos consecuencias:
 
 La rama o el tag *no* forman parte de ella: un plugin firmado se instala desde cualquier rama o tag.
 
+### Un plugin con página web (`screen.web`): la firma `v2` { #v2 }
+
+Un plugin que declara [`screen.web`](games.md) (apiVersion 41, Kino 1.1.0) firma `kino-signed-entry:v2`: el mismo texto de arriba
+más una línea con el **resumen de sus archivos web**:
+
+```
+kino-signed-entry:v2
+<owner/repo[/carpeta], en minúsculas>
+<id>
+<version>
+<sha256 de plugin.js>
+<resumen de los archivos>
+```
+
+El resumen es el sha256 en hex del texto UTF-8 formado por su lista de archivos web resuelta, ordenada por `path`, cada uno como
+`path\nbytes\nsha256\n`: los archivos del juego más los de cada paquete descargable como `packs/<id>/<path>` (sin un `./`
+inicial), tanto si el manifiesto los lista en línea como si lo hace con su archivo `screen.web.index` (el resumen cubre la
+lista que guarda el índice).
+
+- Kino acepta solo `v2` para un plugin así (una firma `v1` se rechaza) y solo `v1` para los demás.
+- Un plugin cuenta como con archivos web cuando Kino lee su `screen.web`: apiVersion 41 o más, el suyo o el de un bloque de
+  `enhancements` que trae el `screen`. `node sdk/seal.mjs --sign` aplica la misma regla.
+- El resumen cubre la lista de archivos (rutas, tamaños y hashes), no `entry`, `orientation` ni `offline`, igual que `v1` no
+  cubre el resto del manifiesto. **Firma otra vez después de cambiar cualquier archivo web.**
+
 Kino comprueba la firma **al instalar y al actualizar**, nunca mientras el plugin corre, así que no
 cuesta nada en ejecución. Kino 0.9.44 y anteriores rechazan un manifiesto con `apiVersion` 5 ("Este
 plugin necesita una versión más nueva de Kino"). Por debajo de apiVersion 5 el campo `signature` se

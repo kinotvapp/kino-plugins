@@ -11,8 +11,11 @@
 - **`insets`**: `{ top, bottom, left, right }` en dp, el área segura (barra de estado, muesca, barra de gestos) que una pantalla
   de borde a borde debe dejar libre de controles. Siempre 0 en una TV, y `left` y `right` son siempre 0 en 0.9.94. Solo cuentan
   mientras tu raíz es inmersiva. Kino vuelve a llamar `screen` cuando cambian.
-- **`caps`**: la lista de lo que este Kino dibuja, cualquiera de `"immersive"`, `"focusDetails"`, `"searchHere"` y `"focusLogo"`.
-  Detecta con `caps?.includes("immersive")`; en un Kino viejo el campo no existe.
+- **`caps`**: la lista de lo que este Kino dibuja, en este orden, cualquiera de `"immersive"`, `"focusDetails"`, `"searchHere"`,
+  `"focusLogo"`, `"steadyTimers"` (Kino 0.9.97), `"stream"`, `"lifecycle"`, `"doorStream"` (Kino 0.9.99) y `"adultUnlock"`
+  (Kino 1.0.0). Detecta con `caps?.includes("immersive")`; en un Kino viejo el campo no existe.
+- **`adultsUnlocked`** (Kino 1.0.0): si el candado +18 propio de Kino está abierto ahora para el perfil. Léelo como
+  `adultsUnlocked === true` y pide el código con [`go.adultUnlock`](screen-forms.md#go-adult-unlock).
 
 En el kit, `insets` es todo 0 y `caps` es `[]` hasta que pasas `--context '{"caps":["immersive"],"insets":{"top":37,"bottom":24,"left":0,"right":0}}'`.
 

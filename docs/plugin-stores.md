@@ -84,12 +84,13 @@ debe contestar entonces su lista **completa** (`full: true`) y no suponer que ti
 | `id` | El `id` del plugin (el de su `kino-plugin.json`). Obligatorio. |
 | `name` | De 1 a 60 caracteres. Obligatorio. |
 | `description`, `longDescription` | Hasta 300 y hasta 4000 caracteres. |
-| `categories` | `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `themes`, `adult`, o un tipo nuevo (`manga`, `audio-books`: de 2 a 24 letras minúsculas, dígitos y guiones, empezando por una letra; su chip es el id con los guiones como espacios y la primera letra en mayúscula). |
+| `categories` | `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `codecs`, `themes`, `games` (Kino 1.1.0), `adult`, o un tipo nuevo (`manga`, `audio-books`: de 2 a 24 letras minúsculas, dígitos y guiones, empezando por una letra; su chip es el id con los guiones como espacios y la primera letra en mayúscula). |
 | `tags`, `icon`, `screenshots` | Hasta 10 etiquetas de 30 caracteres; el ícono y hasta 8 capturas, solo `https` y de un sitio público (nunca una IP, `localhost`, un nombre sin punto ni una dirección de red local). |
 | `version`, `author` | Texto corto (40 y 60 caracteres). |
 | `popularity`, `updatedAt` | Números: para el orden «Populares» y «Recientes» de «De la comunidad» (`updatedAt` en ms). |
 | `stremio`, `requires`, `needsSetup` | Un addon de Stremio se instala por el flujo de Stremio (entonces `address` puede faltar); `requires` lista capacidades que la versión de Kino debe poder correr, o la entrada se oculta; `needsSetup` avisa que pide configuración. |
 | `signed`, `authorKey` | **Pistas**: la tarjeta dice «Firmado» y un plugin instalado con ese id y esa llave de autor (64 caracteres hex en minúsculas) sale como instalado. Kino lo vuelve a comprobar al instalar. |
+| `devices` | **Pista** (Kino 1.1.0): las plataformas para las que es el plugin, cualquiera de `"phone"`, `"tv"` y `"desktop"` sin repetir, como el [`devices`](manifest.md#devices) de su manifiesto. Kino oculta la tarjeta en otra plataforma; un valor malo se descarta (la tarjeta se muestra entonces en todas partes, y la instalación igual revisa el manifiesto). El índice de Kino Plugins la copia de cada manifiesto, y una entrada sin ella toma la del manifiesto instalado cuando el plugin ya está instalado. Un Kino anterior ignora la clave. |
 | `recommended` | Solo lo respeta Kino si viene de **Kino Plugins**, y es lo que pone la entrada en «De Kino»; en cualquier otra tienda se ignora. |
 
 Una entrada sin `address` ni `stremio`, sin un `id` válido o sin `name` se descarta; los textos largos se cortan; un ícono o una captura que

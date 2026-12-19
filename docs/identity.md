@@ -84,12 +84,52 @@ o la sincronización. Hasta **10 llamadas por minuto** por plugin.
 | `code` | Cuándo |
 | --- | --- |
 | `permission_denied` | La persona no la aprobó o la apagó, el plugin está desactivado, el interruptor del dueño, o la llamada no es de las permitidas; en Kino 0.9.87 y anteriores también un plugin que no está firmado con la llave de Kino. |
-| `not_available` | Este aparato no tiene token (la persona debe validarse otra vez en Kino) o la llave no pudo firmar. Desde apiVersion 29 tu pantalla puede responder `go.relinkTelegram`, que abre la pantalla «Reautenticar Telegram» de Kino. |
+| `not_available` | Este aparato no tiene token (la persona todavía no vinculó Telegram en este aparato: desde Kino 1.1.0 Kino se lo ofrece encima de tu pantalla, mira [Vincular Telegram](#linking)) o la llave no pudo firmar. Desde apiVersion 29 tu pantalla puede responder `go.relinkTelegram`, que abre la pantalla «Reautenticar Telegram» de Kino. |
 | `rate_limited` | Más de 10 llamadas en un minuto. |
 | `bad_request` | Opciones que no son un objeto, una clave desconocida o un `challenge` que no cumple el patrón. |
 
 Detéctala con `typeof kino.identity === "object"` y **aun así** atrapa los errores. Ten siempre otra forma de entrar sin ella
 (o muestra qué falta): la persona puede apagarla cuando quiera.
+
+## Vincular Telegram: cuándo lo pide Kino (Kino 1.1.0) { #linking }
+
+!!! note "Cambio de Kino 1.1.0"
+    Es un cambio de Kino, no del contrato: tu plugin no declara nada nuevo. Lo que sí cambia es **cuándo** la persona tiene
+    un token de Telegram en el aparato.
+
+Hasta Kino 1.0.0, Kino pedía validar Telegram al abrirse. **Desde Kino 1.1.0 ya no lo pide al abrir la app**: la persona
+vincula Telegram (se une al grupo de Kino en Telegram; el bot le da la invitación y la vincula, una sola vez por aparato) solo
+cuando lo necesita un plugin que declara `identity` o [`vault`](vault.md). Kino lo pide en tres lugares:
+
+1. **Al instalar.** Si el plugin, o uno que trae en [`bundles`](manifest.md#bundles), declara `identity` o `vault` y este
+   aparato no tiene un token que nombre una cuenta de Telegram, la instalación se detiene en una hoja de Kino antes de
+   instalar nada, venga de donde venga el plugin (una tienda, un repositorio, una URL, un archivo):
+    - el plugin mismo: «Para usar este plugin debes unirte al grupo de Kino en Telegram» — «Solo una vez en este aparato: el
+      bot te da la invitación y te vincula.»;
+    - solo un incluido: «Para usar &lt;nombre&gt; debes unirte al grupo de Kino en Telegram» — «Lo necesita &lt;nombre&gt;, que
+      también se instala.», con la opción **Instalar sin &lt;nombre&gt;**, que instala el resto sin ese plugin;
+    - Cancelar no instala nada.
+
+    Una actualización solo lo pide si **agrega** `identity` o `vault` (la del plugin o la de un incluido); una que ya los tenía
+    no vuelve a preguntar.
+2. **Encima de tu pantalla abierta.** Un plugin ya instalado que llega a un aparato sin token (sincronizado desde otro
+   aparato, con un token viejo, o instalado antes de Kino 1.1.0) y llama `kino.identity.telegram()` o `kino.vault.get()` desde
+   una llamada que la persona inició: la llamada rechaza con `not_available` como siempre, y Kino muestra su hoja de Telegram
+   **encima de la pantalla abierta de ese plugin** (teléfono, TV, lienzo o página web). **Nunca sobre el reproductor**: desde
+   un `panelAction` no se muestra nada. Cuando la persona vincula, Kino **recarga tu pantalla**, así que tu `screen` vuelve a
+   preguntar y esta vez recibe la identidad. «Ahora no» o Atrás: Kino no vuelve a preguntar por tu plugin hasta que su pantalla
+   se abra otra vez, aunque lo pidas en cada pulsación.
+3. **En Ajustes ▸ Comunidad ▸ Grupo de Kino.** «Únete al grupo de Kino en Telegram», o «Vinculado como @usuario» cuando ya lo
+   está. [`go.relinkTelegram`](screen-forms.md#go-relink-telegram) (apiVersion 29) abre esa misma pantalla de Kino.
+
+Lo que conviene hacer en tu plugin:
+
+- **Sigue atrapando `not_available`** y muestra qué falta («Vincula Telegram para guardar tu progreso»): la hoja de Kino sale
+  sola encima, y tras vincular tu pantalla se recarga. No necesitas un botón propio, aunque un `go.relinkTelegram` en tu
+  mensaje sigue siendo útil si la persona dijo «Ahora no».
+- **Llama `kino.identity` desde la pantalla** (`screen`, `screenEvent`), no solo desde un `panelAction`: sobre el reproductor
+  Kino nunca muestra la hoja.
+- Un plugin **sin** `identity` ni `vault` nunca hace que Kino pida Telegram.
 
 ## Consentimiento { #consent }
 

@@ -832,6 +832,7 @@ Kino opens). The guide covers `go` in
 | [`applyImageTheme`](#go-apply-image-theme) | `{ applyImageTheme: { name, image, colors, fit, dim } }` | Kino's own sheet offering an image as the theme; nothing changes without the person's yes | only the person's own press or submit, from apiVersion 33 |
 | [`episode`](#go-episode) | `{ episode: { origin, ref, season, episode, title, id, adult } }` | one chapter of another plugin's series, by its `origin` (`owner/repo`) and the series `ref`; Kino 0.9.94 | only the person's own press or submit |
 | [`addShortcut`](#go-add-shortcut) | `{ addShortcut: true }` | the launcher pins a shortcut to this plugin on the phone's home screen; Kino 0.9.94 | only the person's own press or submit |
+| [`adultUnlock`](#go-adult-unlock) | `{ adultUnlock: true }` | Kino's own 18+ code prompt (Home's padlock's); the plugin reads the result as `adultsUnlocked` in its context; Kino 1.0.0 | only the person's own press or submit |
 
 ![Navigation on the phone](assets/ui/navigation-phone.png)
 ![Navigation on the TV](assets/ui/navigation-tv.png)
@@ -1177,6 +1178,9 @@ account. It is the way out when `kino.identity.telegram` answered `not_available
 ```
 
 Only for a plugin with the `identity` capability; only from the person's own press or submit. Below apiVersion 29 it is dropped.
+From Kino 1.1.0 it opens the same screen as **Ajustes ▸ Comunidad ▸ Grupo de Kino** (join the Kino group on Telegram, or validate
+again when the device already held an account), and Kino also offers to link Telegram on its own over your screen when a call of
+yours to `kino.identity` or `kino.vault` finds no identity: see [Linking Telegram](identity.md#linking).
 
 ### `go.applyImageTheme` { #go-apply-image-theme }
 
@@ -1265,6 +1269,51 @@ opens Kino on your screen, or your section if you have none). Additive, from Kin
   cannot pin shortcuts, nothing happens: offer the button only on a phone.
 - Only from the person's own press or submit on your screen; dropped from `open`, a timer, a panel, a notice or a `playerEvent`.
   The [`homeWidget`](home-widget.en.md) heading opens the same screen on a tap.
+
+### `go.adultUnlock` and `adultsUnlocked` { #go-adult-unlock }
+
+Asks for Kino's **own 18+ code**: Kino shows the same code prompt Home's padlock opens, for the person's profile, so an 18+
+section of your plugin is governed by Kino's lock and code, never by a setting or a code of yours. Additive, from Kino 1.0.0:
+no `apiVersion` is needed to send it, and a Kino that does not know it drops the `go` (the screen stays as it is).
+
+Read whether the lock is open in your `screen` and `screenEvent` context: **`adultsUnlocked`**, a boolean (absent on an older
+Kino, so read it as `adultsUnlocked === true`). Feature-detect both with `caps.includes("adultUnlock")` (a webOS screen does
+not offer it).
+
+```json
+{ "type": "ElevatedButton", "labelText": "Desbloquear +18", "labelTextEn": "Unlock 18+",
+  "onPressed": { "go": { "adultUnlock": true } } }
+```
+
+```js
+export async function screen({ route, caps = [], adultsUnlocked }) {
+  const canAsk = caps.includes("adultUnlock");
+  if (route.name === "adults") {
+    if (adultsUnlocked === true) return adultCatalog();          // Kino's own lock is open
+    return { type: "Scaffold", body: { type: "Column", children: [
+      { type: "Text", text: "Esta sección es +18.", textEn: "This section is 18+." },
+      canAsk
+        ? { type: "ElevatedButton", labelText: "Desbloquear +18", labelTextEn: "Unlock 18+",
+            onPressed: { go: { adultUnlock: true } } }
+        : { type: "Text", text: "Desbloquéala con el candado del Home.", textEn: "Unlock it with Home's padlock." },
+    ] } };
+  }
+  return home();
+}
+```
+
+- The value is exactly `true`; it carries nothing and **you never see the code**. When the person types the right one the
+  profile is unlocked exactly as Home's padlock does it, and Kino asks `screen` again with `adultsUnlocked: true`. A wrong code
+  or Cancelar leaves it locked and tells you nothing; when it is already unlocked nothing is shown.
+- Kino calls `screen` again every time the lock changes (also when the person locks it from Home).
+- The prompt shows even on a device where 18+ was never unlocked (there the default code is the one Home's padlock announces),
+  and the answer must come within 5 s of the tap (a stream's `done` counts from the press).
+- Every screen plugin gets the `adultsUnlocked` bit, 18+ content or not; never the code.
+- Only from the person's own press or submit on your own screen (a tap, a submit, the answer to one, a pop-up's button):
+  dropped, logged, from `open`, a timer, a change, a load-more, a pop-up's `onClose`, a panel, a `playerEvent` and a bell
+  notice.
+- In the kit the fake context has `adultsUnlocked: false` until you pass
+  `--context '{"adultsUnlocked":true,"caps":["adultUnlock"]}'`.
 
 ### Routes (`route` push and pop) { #routes }
 

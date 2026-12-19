@@ -33,13 +33,45 @@ Donde se leen estos campos, un plugin que declara `imageSource` puede responder 
   `still` de un episodio, el `poster` y el `backdrop` de `episodes().series` y de una respuesta de `details`, y la
   `image` del encabezado de una sección. En cualquier otro lugar (el logo de un canal, el `art` de una categoría, una
   respuesta de `meta`, una imagen de un layout) una referencia se ignora como una URL mala, y lo mismo pasa con la
-  referencia de un plugin que no declara la capacidad.
+  referencia de un plugin que no declara la capacidad. Desde Kino 1.0.0 también vale en las imágenes de una pantalla: mira
+  [En las pantallas del plugin](#screens).
 - `handle` es tuyo y opaco para Kino: de 1 a 512 caracteres, sin caracteres de control. Una referencia mal formada no es
   imagen; el ítem en sí se queda.
 - No hay tope de referencias por respuesta: Kino solo pide las imágenes que aparecen en pantalla, una a la vez.
 - Un texto siempre es una URL. Kino convierte tu referencia en una dirección propia que nombra tu plugin, y solo el
   lector de Kino puede armar una: un texto que se le parezca se ignora, así que ningún plugin puede hacer que Kino le
   pida una imagen a otro plugin.
+
+## En las pantallas del plugin (Kino 1.0.0) { #screens }
+
+Desde Kino 1.0.0 la misma referencia también vale en las imágenes de una [pantalla](screens.md), sin `apiVersion` nuevo
+(aditivo; `additiveFromApp["screen.imageSource"]` en `contract.json`):
+
+| Nodo | Campos |
+| --- | --- |
+| [`titleCard`](screen-components.md#title-card) | el `poster` y el `backdrop` de su `item` |
+| [`titleRail`](screen-components.md#title-rail) y [`titleGrid`](screen-components.md#title-grid) | el `poster` y el `backdrop` de cada uno de sus `items` |
+| [`heroCard`](screen-components.md#hero-card) | `image` y `logo` |
+| [`Image`](screen-components.md#image) | `url` |
+
+```json
+{ "type": "heroCard", "title": "Mi serie",
+  "image": { "source": "plugin", "handle": "hero:a1" },
+  "logo": { "source": "plugin", "handle": "logo:a1" } }
+```
+
+```json
+{ "type": "titleRail", "title": "Nuevos", "items": [
+  { "id": "b2", "ref": "b2", "title": "Otra", "poster": { "source": "plugin", "handle": "thumb:b2" } } ] }
+```
+
+- Las mismas reglas que en una fila clásica: una imagen a la vez, 256 KB como máximo, nunca durante la reproducción, caché en
+  disco, y solo de un plugin que declara `imageSource`.
+- Los `headers` del nodo (`Referer`, `User-Agent`) **no** se aplican a una imagen del plugin: esos bytes salen de tu export
+  `image`, no de la red.
+- **En un Kino anterior** el campo no dibuja ninguna imagen; en un `Image` sin `fallback` un Kino anterior descarta el nodo
+  entero. Dale a cada `Image` con referencia un `fallback`, o revisa `kino.appVersion` (1.0.0 o posterior) antes de enviar
+  referencias en una pantalla.
 
 ## El export `image` { #export }
 

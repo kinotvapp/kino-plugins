@@ -860,6 +860,7 @@ instalación abre Kino; `plugin`, desde Kino 0.9.84, un repositorio cuya pantall
 | [`applyImageTheme`](#go-apply-image-theme) | `{ applyImageTheme: { name, image, colors, fit, dim } }` | la hoja propia de Kino que ofrece una imagen como tema; nada cambia sin el sí de la persona | solo la pulsación o el envío de la propia persona, desde apiVersion 33 |
 | [`episode`](#go-episode) | `{ episode: { origin, ref, season, episode, title, id, adult } }` | un capítulo de la serie de otro plugin, por su `origin` (`owner/repo`) y el `ref` de la serie; Kino 0.9.94 | solo la pulsación o el envío de la propia persona |
 | [`addShortcut`](#go-add-shortcut) | `{ addShortcut: true }` | el launcher fija un acceso directo a este plugin en el inicio del celular; Kino 0.9.94 | solo la pulsación o el envío de la propia persona |
+| [`adultUnlock`](#go-adult-unlock) | `{ adultUnlock: true }` | el aviso propio de Kino para el código +18 (el del candado del Home); el plugin lee el resultado como `adultsUnlocked` en su contexto; Kino 1.0.0 | solo la pulsación o el envío de la propia persona |
 
 ![Navegación en el teléfono](assets/ui/navigation-phone.png)
 ![Navegación en el televisor](assets/ui/navigation-tv.png)
@@ -1220,7 +1221,9 @@ Telegram. Es la salida cuando `kino.identity.telegram` respondió `not_available
 ```
 
 Solo para un plugin con la capacidad `identity`; solo desde la pulsación o el envío de la propia persona. Por debajo de apiVersion 29
-se descarta.
+se descarta. Desde Kino 1.1.0 abre la misma pantalla que **Ajustes ▸ Comunidad ▸ Grupo de Kino** (unirse al grupo de Kino en
+Telegram, o validar otra vez si el aparato ya tenía una cuenta), y Kino además ofrece vincular Telegram por su cuenta encima de tu
+pantalla cuando una llamada tuya a `kino.identity` o `kino.vault` no encuentra identidad: mira [Vincular Telegram](identity.md#linking).
 
 ### `go.applyImageTheme` { #go-apply-image-theme }
 
@@ -1310,6 +1313,52 @@ de tu plugin; tocarlo abre Kino en tu pantalla, o en tu sección si no tienes). 
   accesos, no pasa nada: ofrece el botón solo en un celular.
 - Solo desde la pulsación o el envío de la propia persona en tu pantalla; se descarta desde `open`, un temporizador, un panel, un
   aviso o un `playerEvent`. El widget de [`homeWidget`](home-widget.md) abre la misma pantalla al tocar su encabezado.
+
+### `go.adultUnlock` y `adultsUnlocked` { #go-adult-unlock }
+
+Pide el **código +18 propio de Kino**: Kino muestra el mismo aviso de código que abre el candado del Home, para el perfil de la
+persona, así que una sección +18 de tu plugin la gobiernan el candado y el código de Kino, nunca un ajuste ni un código tuyo.
+Aditivo, desde Kino 1.0.0: no hace falta ningún `apiVersion` para enviarlo, y un Kino que no lo conoce descarta el `go` (la
+pantalla se queda como está).
+
+Si el candado está abierto lo lees en el contexto de tu `screen` y de tu `screenEvent`: **`adultsUnlocked`**, un booleano
+(no viene en un Kino anterior, así que léelo como `adultsUnlocked === true`). Detecta los dos con
+`caps.includes("adultUnlock")` (una pantalla de webOS no lo ofrece).
+
+```json
+{ "type": "ElevatedButton", "labelText": "Desbloquear +18", "labelTextEn": "Unlock 18+",
+  "onPressed": { "go": { "adultUnlock": true } } }
+```
+
+```js
+export async function screen({ route, caps = [], adultsUnlocked }) {
+  const canAsk = caps.includes("adultUnlock");
+  if (route.name === "adultos") {
+    if (adultsUnlocked === true) return adultCatalog();          // Kino ya abrió su candado
+    return { type: "Scaffold", body: { type: "Column", children: [
+      { type: "Text", text: "Esta sección es +18.", textEn: "This section is 18+." },
+      canAsk
+        ? { type: "ElevatedButton", labelText: "Desbloquear +18", labelTextEn: "Unlock 18+",
+            onPressed: { go: { adultUnlock: true } } }
+        : { type: "Text", text: "Desbloquéala con el candado del Home.", textEn: "Unlock it with Home's padlock." },
+    ] } };
+  }
+  return home();
+}
+```
+
+- El valor es exactamente `true`: no lleva nada y **nunca ves el código**. Cuando la persona escribe el correcto, el perfil se
+  desbloquea igual que con el candado del Home, y Kino vuelve a pedir `screen` con `adultsUnlocked: true`. Un código malo o
+  Cancelar lo dejan bloqueado y no te dicen nada; si ya está desbloqueado, no se muestra nada.
+- Kino vuelve a llamar `screen` cada vez que el candado cambia (también si la persona lo cierra desde el Home).
+- El aviso sale incluso en un aparato donde nunca se desbloqueó +18 (ahí el código por defecto es el que anuncia el candado del
+  Home), y la respuesta debe llegar en 5 s desde el toque (el `done` de un stream cuenta desde la pulsación).
+- Todo plugin con pantalla recibe el bit `adultsUnlocked`, tenga o no contenido +18; nunca el código.
+- Solo desde la pulsación o el envío de la propia persona en tu pantalla (un toque, un envío, la respuesta a uno, el botón de un
+  pop-up): se descarta, con una línea en el registro, desde `open`, un temporizador, un cambio, un cargar más, el `onClose` de un
+  pop-up, un panel, un `playerEvent` y un aviso de la campanita.
+- En el kit, el contexto falso trae `adultsUnlocked: false` hasta que pasas
+  `--context '{"adultsUnlocked":true,"caps":["adultUnlock"]}'`.
 
 ### Rutas (`route`: push y pop) { #routes }
 

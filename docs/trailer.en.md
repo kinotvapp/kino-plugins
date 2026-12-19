@@ -1,0 +1,109 @@
+# Title trailer (`trailer`, apiVersion 40) { #trailer }
+
+!!! note "Available from Kino 1.0.0"
+    `trailer` is `apiVersion` 40 and arrives with Kino 1.0.0. You can declare `"apiVersion": 40` (an older Kino refuses the
+    plugin with "Este plugin necesita una versión más nueva de Kino") or, better, keep your `apiVersion` and offer it through
+    [`enhancements["40"]`](enhancements.md): an older Kino ignores it and your plugin keeps working as before.
+
+`trailer` lets your plugin hand Kino a **trailer for a title's page**. When the person opens a movie or a series of your
+plugin, Kino asks `trailer(ref)` in the background, beside everything else it asks for that page; if you answer with at least
+one valid source, the page shows a **Ver tráiler** (Play trailer) button that plays it in a window over the page (on the phone
+and on the TV). When it closes ("Cerrar tráiler", Close trailer) the person is still on the same page.
+
+- No consent line, no approval: it only answers addresses on your own `hosts`.
+- It is a capability with an export: declaring it requires exporting `trailer` from the entry file.
+- It goes beside the capabilities of a plugin whose titles have a page (the ones it lists with `search`, `home` or `browse`).
+
+## Declaring it { #declare }
+
+At your usual `apiVersion`, in an `enhancements` block (recommended):
+
+```json
+{
+  "id": "my-catalog",
+  "name": "My catalog",
+  "version": "1.4.0",
+  "apiVersion": 14,
+  "entry": "plugin.js",
+  "hosts": ["api.example.com", "cdn.example.com"],
+  "capabilities": ["search", "home", "episodes", "resolve"],
+  "enhancements": { "40": { "capabilities": ["trailer"] } }
+}
+```
+
+Or by raising your `apiVersion`:
+
+```json
+"apiVersion": 40,
+"capabilities": ["search", "home", "episodes", "resolve", "trailer"]
+```
+
+## The export { #export }
+
+```ts
+export async function trailer(ref: string): Promise<KinoTrailer | null>
+```
+
+`ref` is **the title's own ref**, the one Kino passes to `details` (a movie) or to `episodes` (a series). It is asked **once
+per movie or series, never per episode**.
+
+```js
+export async function trailer(ref) {
+  const t = await kino.fetch(`https://api.example.com/title/${encodeURIComponent(ref)}/trailer`).then((r) => r.json());
+  if (!t.videos?.length) return null;                     // no trailer: no button, nothing else changes
+  return {
+    sources: t.videos.map((v) => ({ url: v.url, height: v.height })), // several heights: Kino picks
+    title: t.name,                                         // read by screen readers ("Play trailer: …")
+    thumbnail: t.poster,                                   // optional
+    durationMs: t.seconds * 1000,                          // optional
+    expiresInSeconds: 3600,                                // signed addresses expire: Kino does not reuse the answer past it
+  };
+}
+```
+
+## The answer { #answer }
+
+`{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`. Unknown fields are ignored.
+
+| Field | Rule |
+| --- | --- |
+| `sources` | Required. **1 to 8** entries (extra ones are dropped), each `{ url, mime?, height? }`. |
+| `sources[].url` | An mp4 or HLS address. Checked like a stream's against your plugin's `hosts`; a bad source is dropped and logged. |
+| `sources[].mime` | Optional. Defaults from the address: `.m3u8` is HLS, anything else mp4. |
+| `sources[].height` | Optional. Its height in pixels (`1080`, `720`, `480`…). |
+| `headers` | Optional. A stream's `headers` rules. |
+| `thumbnail` | Optional. Checked like an image address; dropped if bad (the trailer is still offered). |
+| `durationMs` | Optional. Its length. |
+| `expiresInSeconds` | Optional. Kino does not reuse the answer past it: a **Play trailer** press after that asks once again (and if that fails, the button goes). |
+| `title` | Optional. Read by screen readers ("Play trailer: &lt;title&gt;"). |
+
+The types are in [`kino.d.ts`](reference/index.md) (`KinoTrailer`, `KinoTrailerSource`) and the contract in `contract.json`
+(`trailer`, `timeoutsMs.trailer`).
+
+## How Kino picks the source { #pick }
+
+Kino picks by size:
+
+- **720 px** high in the phone's window, **1080** on a TV and **480** on a metered network;
+- never above the screen's height;
+- **HLS first** when you give one.
+
+So list several heights: with a single one, Kino uses that one.
+
+## Timing and failures { #timing }
+
+- A **10 s** limit (`timeoutsMs.trailer`), on its **own lane**: the call runs on a separate runtime of your plugin, so it
+  never waits for your other calls (`details`, `episodes`, the person's `resolve`) and never holds them up.
+- **A failure is nothing**: an error, a timeout, `null` or no valid source simply mean no button. The title's page stays as
+  it was, and Kino never says "No responde" or shows an error for it.
+- **Nothing is recorded** while the trailer plays: no progress, history, "Seguir viendo", coins, or any plugin's
+  [`tracking`](contract.md#tracking).
+
+## Good practice { #tips }
+
+- Answer fast. If your site needs several requests to find the trailer, keep the result per `ref` in `kino.storage` for next
+  time.
+- Your `sources` must be on your own `hosts`: an address on any other host is dropped.
+- If your trailer addresses expire (signed URLs), say how long they last with `expiresInSeconds`.
+- There is no kit command for `trailer` yet: try it on a device with [plugin developer mode](dev-mode.md) and read the log
+  with `adb logcat -s KinoPlugin/<id>`.

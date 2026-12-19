@@ -162,6 +162,11 @@ shows a **Colores de los plugins** switch for every theme, whatever you declared
 
 ## Priced themes (`price`) { #price }
 
+!!! warning "From Kino 1.1.0 every theme is free"
+    Kino coins are switched off for now ([`kino.coins`](kino-api.md#coins)): Kino shows no purchase sheet and **any theme is
+    used for free**, with or without `price`. The field is still valid in the manifest, but today it
+    charges nothing.
+
 A theme may cost **kinos**, Kino's free coin (the person earns them by watching: 1 every 10 minutes, at most 20 a UTC day).
 
 ```json
