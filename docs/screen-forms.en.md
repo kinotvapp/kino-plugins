@@ -1178,7 +1178,7 @@ account. It is the way out when `kino.identity.telegram` answered `not_available
 ```
 
 Only for a plugin with the `identity` capability; only from the person's own press or submit. Below apiVersion 29 it is dropped.
-From Kino 1.1.0 it opens the same screen as **Ajustes ▸ Comunidad ▸ Grupo de Kino** (join the Kino group on Telegram, or validate
+From Kino 1.1.0 it opens the same screen as **Ajustes ▸ App ▸ Comunidad ▸ Grupo de Kino** (join the Kino group on Telegram, or validate
 again when the device already held an account), and Kino also offers to link Telegram on its own over your screen when a call of
 yours to `kino.identity` or `kino.vault` finds no identity: see [Linking Telegram](identity.md#linking).
 

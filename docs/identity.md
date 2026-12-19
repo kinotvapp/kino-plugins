@@ -119,7 +119,7 @@ cuando lo necesita un plugin que declara `identity` o [`vault`](vault.md). Kino 
    un `panelAction` no se muestra nada. Cuando la persona vincula, Kino **recarga tu pantalla**, así que tu `screen` vuelve a
    preguntar y esta vez recibe la identidad. «Ahora no» o Atrás: Kino no vuelve a preguntar por tu plugin hasta que su pantalla
    se abra otra vez, aunque lo pidas en cada pulsación.
-3. **En Ajustes ▸ Comunidad ▸ Grupo de Kino.** «Únete al grupo de Kino en Telegram», o «Vinculado como @usuario» cuando ya lo
+3. **En Ajustes ▸ App ▸ Comunidad ▸ Grupo de Kino.** «Únete al grupo de Kino en Telegram», o «Vinculado como @usuario» cuando ya lo
    está. [`go.relinkTelegram`](screen-forms.md#go-relink-telegram) (apiVersion 29) abre esa misma pantalla de Kino.
 
 Lo que conviene hacer en tu plugin:

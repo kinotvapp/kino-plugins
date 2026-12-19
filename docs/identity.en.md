@@ -118,7 +118,7 @@ device) only when a plugin that declares `identity` or [`vault`](vault.md) needs
    screen** (phone, TV, canvas or web page). **Never over the player**: from a `panelAction` nothing is shown. When the person
    links, Kino **reloads your screen**, so your `screen` asks again and gets the identity this time. «Ahora no» (Not now) or
    Back: Kino does not ask for your plugin again until its screen opens again, even if you ask on every press.
-3. **In Ajustes ▸ Comunidad ▸ Grupo de Kino** (Settings ▸ Community ▸ Kino group). "Join the Kino group on Telegram", or
+3. **In Ajustes ▸ App ▸ Comunidad ▸ Grupo de Kino** (Settings ▸ App ▸ Community ▸ Kino group). "Join the Kino group on Telegram", or
    "Linked as @username" once it is. [`go.relinkTelegram`](screen-forms.md#go-relink-telegram) (apiVersion 29) opens that same Kino screen.
 
 What your plugin should do:

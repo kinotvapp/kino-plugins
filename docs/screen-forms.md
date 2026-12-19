@@ -1221,7 +1221,7 @@ Telegram. Es la salida cuando `kino.identity.telegram` respondió `not_available
 ```
 
 Solo para un plugin con la capacidad `identity`; solo desde la pulsación o el envío de la propia persona. Por debajo de apiVersion 29
-se descarta. Desde Kino 1.1.0 abre la misma pantalla que **Ajustes ▸ Comunidad ▸ Grupo de Kino** (unirse al grupo de Kino en
+se descarta. Desde Kino 1.1.0 abre la misma pantalla que **Ajustes ▸ App ▸ Comunidad ▸ Grupo de Kino** (unirse al grupo de Kino en
 Telegram, o validar otra vez si el aparato ya tenía una cuenta), y Kino además ofrece vincular Telegram por su cuenta encima de tu
 pantalla cuando una llamada tuya a `kino.identity` o `kino.vault` no encuentra identidad: mira [Vincular Telegram](identity.md#linking).
 

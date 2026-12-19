@@ -17,27 +17,27 @@ plugin protocol, the one-page summary is <https://kinotvapp.github.io/kino-plugi
 
 | Line | Section |
 | --- | --- |
-| 106 | [0. The plugin's UI: screens first (one compact bar)](#0-the-plugins-ui-screens-first) |
-| 139 | [1. Read first, in this order](#1-read-first-in-this-order) |
-| 224 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
-| 349 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
-| 463 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
-| 465 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
-| 532 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
-| 706 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
-| 743 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
-| 894 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
-| 957 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
-| 1182 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
-| 1282 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
-| 1393 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
-| 1573 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
-| 1668 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
-| 1723 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
-| 1758 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
-| 1783 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
-| 1836 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
-| 1902 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
+| 121 | [0. The plugin's UI: screens first (one compact bar)](#0-the-plugins-ui-screens-first) |
+| 154 | [1. Read first, in this order](#1-read-first-in-this-order) |
+| 249 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
+| 374 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
+| 493 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
+| 495 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
+| 562 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
+| 736 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
+| 773 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
+| 924 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
+| 987 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
+| 1212 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
+| 1331 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
+| 1442 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
+| 1622 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
+| 1717 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
+| 1772 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
+| 1807 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
+| 1832 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
+| 1885 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
+| 1951 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
 | 1950 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
 | 1995 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
 | 2018 | [5. Checklist before publishing](#5-checklist-before-publishing) |

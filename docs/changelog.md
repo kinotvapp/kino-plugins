@@ -45,7 +45,7 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
   busque en esta guía, consulte el contrato y cree, valide, ejecute y firme plugins. [Servidor MCP del SDK](mcp.md).
 - **Telegram se vincula solo cuando hace falta.** Kino ya no pide Telegram al abrirse: lo pide al instalar un plugin con
   `identity` o `vault` (o un paquete que trae uno), y sobre la pantalla abierta de un plugin cuya llamada no encontró
-  identidad (nunca sobre el reproductor). También desde **Ajustes ▸ Comunidad**. Tu plugin sigue recibiendo `not_available`.
+  identidad (nunca sobre el reproductor). También desde **Ajustes ▸ App ▸ Comunidad**. Tu plugin sigue recibiendo `not_available`.
   [Vincular Telegram](identity.md#linking).
 - **Los kinos están apagados.** `kino.coins.balance()` y `give()` responden siempre `disabled` y todos los temas de la app son
   gratis. [`kino.coins`](kino-api.md#coins), [Temas con precio](themes.md#price).

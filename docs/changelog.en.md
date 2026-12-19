@@ -43,7 +43,7 @@ What changed in Kino that matters when you write a plugin, by app version. Every
   guide, looks up the contract and creates, validates, runs and signs plugins. [The SDK MCP server](mcp.md).
 - **Telegram is linked only when needed.** Kino no longer asks for Telegram when it opens: it asks when installing a plugin
   with `identity` or `vault` (or a bundle that brings one), and over the open screen of a plugin whose call found no
-  identity (never over the player). Also from **Ajustes ▸ Comunidad**. Your plugin still gets `not_available`.
+  identity (never over the player). Also from **Ajustes ▸ App ▸ Comunidad**. Your plugin still gets `not_available`.
   [Linking Telegram](identity.md#linking).
 - **Kino coins are switched off.** `kino.coins.balance()` and `give()` always answer `disabled` and every app theme is free.
   [`kino.coins`](kino-api.md#coins), [Priced themes](themes.md#price).
