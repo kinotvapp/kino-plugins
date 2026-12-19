@@ -69,6 +69,16 @@ Archive Audio** para música y podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
     [:octicons-mark-github-16: Ver en GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen){ .md-button }
 
+-   **Destino de un aviso** · `kinotvapp/kino-plugin-sdk`
+
+    ---
+
+    **Cómo una pantalla atiende el toque en uno de sus avisos push.** Kino 1.0.0, sin red: Kino abre la pantalla con
+    `route.args.dest` y el ejemplo muestra el detalle de ese elemento, o el inicio cuando la ref falta o no se conoce. Está en
+    `examples/notice-dest` del repo del kit del SDK. Mira [Avisos push de tu plugin](push-notices.md).
+
+    [:octicons-mark-github-16: Ver en GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/notice-dest){ .md-button }
+
 </div>
 
 Para probar cualquiera en Kino, abre Ajustes > Plugins y escribe `kinotvapp/kino-plugin-archive`,

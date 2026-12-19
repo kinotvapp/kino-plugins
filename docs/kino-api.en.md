@@ -851,7 +851,9 @@ storedNames?, userAgent? }`. Kino asks the person in its own sheet at every open
 `store_failed`. `kino.visualBrowser` is `undefined` without the manifest key or on a Kino before 0.9.81, and
 `kino.visualBrowser.available` is `false` on the desktop and on a device without a WebView (Android TV has one: experimental there).
 The rules, the cookie caps, `storeAs` and the "Vincular cuenta" recipe are on
-[A browser window the person drives](visual-browser.md).
+[A browser window the person drives](visual-browser.md). From Kino 1.0.0, `options.hide` (up to 32 CSS selectors) hides
+parts of the pages the window shows ([`hide`](visual-browser.md#hide)) and `collect.cookiePaths` (up to 8 paths) reads the
+cookies of those paths ([`cookiePaths`](visual-browser.md#cookie-paths)).
 
 ## `kino.theme.applyFromUrl(options)` and `kino.theme.applyFromImage(options)` (apiVersion 37, Kino 0.9.96) { #theme }
 

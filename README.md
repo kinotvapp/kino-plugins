@@ -57,9 +57,19 @@ test with the Node kit, and how to be found in the app's "De la comunidad" list.
 - **Signed plugins** (optional, Kino 0.9.45+): sign your plugin with your own key so people know every
   update is yours: [Signed plugins](https://kinotvapp.github.io/kino-plugins/en/signed/). What changed
   for authors, by Kino version: [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/).
+- **Title trailers** (apiVersion 40, Kino 1.0.0): a `trailer(ref)` export gives your titles' page a trailer button:
+  [Title trailer](https://kinotvapp.github.io/kino-plugins/en/trailer/).
+- **Web games** (apiVersion 41, Kino 1.1.0): `screen.web`, a local HTML page (canvas, WebGL) that runs full screen and
+  offline, with a game kit: [Web games](https://kinotvapp.github.io/kino-plugins/en/games/).
+- **Platforms** (apiVersion 42, Kino 1.1.0): the manifest's `devices` (`phone`, `tv`, `desktop`) chooses where a plugin
+  appears: [Choosing platforms](https://kinotvapp.github.io/kino-plugins/en/manifest/#devices).
+- **Try it on a device** (Kino 1.1.0): plugin developer mode, `npm run push -- --watch` over adb:
+  [Plugin developer mode](https://kinotvapp.github.io/kino-plugins/en/dev-mode/).
 - **Building with an AI assistant?** Point it at [`AGENTS.md`](AGENTS.md), or at
   [`llms-full.txt`](https://kinotvapp.github.io/kino-plugins/llms-full.txt) (the whole guide in one
-  file). The site has [a ready-to-paste prompt](https://kinotvapp.github.io/kino-plugins/ai/).
+  file). The site has [a ready-to-paste prompt](https://kinotvapp.github.io/kino-plugins/ai/), and the kit has
+  [an MCP server](https://kinotvapp.github.io/kino-plugins/en/mcp/) that gives an MCP client the docs, the contract and
+  the kit as tools.
 - **Machine-readable contract:** [`contract.json`](docs/reference/contract.json) and
   [`kino.d.ts`](docs/reference/kino.d.ts).
 

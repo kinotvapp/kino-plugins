@@ -70,6 +70,16 @@ podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
     [:octicons-mark-github-16: View on GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen){ .md-button }
 
+-   **Notice destination** · `kinotvapp/kino-plugin-sdk`
+
+    ---
+
+    **How a screen handles a tap on one of its push notices.** Kino 1.0.0, no network: Kino opens the screen with
+    `route.args.dest` and the example shows that item's detail, or home when the ref is missing or unknown. It lives in
+    `examples/notice-dest` of the SDK kit repo. See [Push notices from your plugin](push-notices.md).
+
+    [:octicons-mark-github-16: View on GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/notice-dest){ .md-button }
+
 </div>
 
 To try one in Kino, open Ajustes > Plugins and type `kinotvapp/kino-plugin-archive`,

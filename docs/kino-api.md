@@ -902,7 +902,9 @@ cookies?, html?, stored?, storedNames?, userAgent? }`. Kino le pregunta a la per
 `bad_args`, `forbidden`, `unavailable`, `busy` y `store_failed`. `kino.visualBrowser` es `undefined` sin la clave del manifest o en un
 Kino anterior a 0.9.81, y `kino.visualBrowser.available` es `false` en el escritorio y en un aparato sin WebView (Android TV tiene uno:
 experimental allí). Las reglas, los topes de cookies, `storeAs` y la receta "Vincular cuenta" están en
-[Una ventana de navegador que la persona maneja](visual-browser.md).
+[Una ventana de navegador que la persona maneja](visual-browser.md). Desde Kino 1.0.0, `options.hide` (hasta 32 selectores
+CSS) oculta partes de las páginas que muestra la ventana ([`hide`](visual-browser.md#hide)) y `collect.cookiePaths` (hasta 8
+rutas) lee las cookies de esas rutas ([`cookiePaths`](visual-browser.md#cookie-paths)).
 
 ## `kino.theme.applyFromUrl(options)` y `kino.theme.applyFromImage(options)` (apiVersion 37, Kino 0.9.96) { #theme }
 

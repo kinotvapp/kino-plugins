@@ -3,9 +3,80 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## Kino 1.0.0: plugin push notices { #v100 }
+## Kino 1.1.0: `apiVersion` 41 and 42, web games, platforms, developer mode and the MCP server { #v110 }
+
+!!! note "Available from Kino 1.1.0"
+    `apiVersion` 41 and 42 arrive with Kino 1.1.0: an older Kino refuses `"apiVersion": 41` or `42`. `devices` also goes in
+    `enhancements["42"]`, which an older Kino ignores (and shows the plugin everywhere), and a `screen` with `web` in
+    `enhancements["41"]`. Everything else below is a Kino or kit change and needs no new `apiVersion`.
+
+### apiVersion 41: web games (`screen.web`) { #v110-web }
+
+- **A local HTML page, full screen.** `screen.web` declares a page (canvas, WebGL, a game) the plugin's screen runs full
+  screen and **offline**, with no `screen` export: the page's `kino` bridge, the `web_<name>` exports of your `plugin.js`,
+  downloadable packs, rooms, the person's picture and the protocol's doors. The kit ships a game kit
+  (`node sdk/init.mjs my-game --kind game`). [Web games](games.md), [Canvas and the game kit](games-canvas.md).
+- **Caps.** Up to 200 files, 64 MB a file and 128 MB in all; it needs WebView 124 or newer; the page never reaches the
+  network. [Limits, the network wall and rooms](games-limits.md).
+- **The `v2` signature.** A plugin with `screen.web` signs `kino-signed-entry:v2`, which also covers its web files.
+  [Signed plugins](signed.md#v2).
+- **The `games` category.** New in `categories` (manifests and catalog entries); a plugin with `screen.web` is always filed
+  under `games`, and the store has a Juegos list. [The manifest](manifest.md).
+- **A game's `.kinoplugin` file** also holds its page files, up to 128,000,000 bytes more.
+  [Exporting and importing a plugin](plugin-files.md).
+
+### apiVersion 42: choosing platforms (`devices`) { #v110-devices }
+
+- **`devices`** in the manifest: `["phone"]`, `["tv"]`, `["desktop"]` or any mix without repeats; absent, all of them. On a
+  platform it leaves out, Kino hides the plugin from the store, refuses a first install ("Este plugin es solo para TV"),
+  skips it as a `bundles` entry and keeps an installed copy hidden. `node sdk/init.mjs <folder> --devices tv,phone` writes
+  it. [Choosing platforms](manifest.md#devices).
+- **Stores** may carry the same `devices` hint on each entry; Kino Plugins copies it from your manifest.
+  [Plugin stores](plugin-stores.md#entry).
+
+### With no new `apiVersion` { #v110-none }
+
+- **Plugin developer mode.** With **Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins** on
+  and adb debugging, `npm run push -- --watch` (or `node sdk/dev.mjs push --watch`) installs your plugin on the device and
+  pushes it again every time you save; the open screen or game reloads by itself. [Plugin developer mode](dev-mode.md).
+- **The kit's MCP server.** `sdk/mcp/server.mjs`: 8 tools, 3 resources and 3 prompts so your AI assistant searches this
+  guide, looks up the contract and creates, validates, runs and signs plugins. [The SDK MCP server](mcp.md).
+- **Telegram is linked only when needed.** Kino no longer asks for Telegram when it opens: it asks when installing a plugin
+  with `identity` or `vault` (or a bundle that brings one), and over the open screen of a plugin whose call found no
+  identity (never over the player). Also from **Ajustes ▸ Comunidad**. Your plugin still gets `not_available`.
+  [Linking Telegram](identity.md#linking).
+- **Kino coins are switched off.** `kino.coins.balance()` and `give()` always answer `disabled` and every app theme is free.
+  [`kino.coins`](kino-api.md#coins), [Priced themes](themes.md#price).
+
+## Kino 1.0.0: `apiVersion` 40, trailers, push notices and more for screens { #v100 }
+
+!!! note "Available from Kino 1.0.0"
+    Kino 1.0.0 is the version after 0.9.99 (there was no 0.9.100). `apiVersion` 40 arrives with it; the rest is additive and
+    needs no new `apiVersion`: an older Kino ignores it, so keep your fallback.
+
+### apiVersion 40: the title trailer { #v100-trailer }
+
+- **The `trailer` capability.** Export `trailer(ref)` and answer `{ sources: [{ url, mime?, height? }], headers?,
+  thumbnail?, durationMs?, expiresInSeconds?, title? }`: your titles' page shows **Ver tráiler** (Play trailer) and plays it in
+  a window. 1 to 8 sources, 10 s on its own lane, a failure only means no button. Also in `enhancements["40"]`.
+  [Title trailer](trailer.md).
+
+### With no new `apiVersion` { #v100-none }
 
 - **Plugin push notices (Kino 1.0.0).** Send a notice to the people who have your plugin installed, from the panel or with a key from your server or CI; when tapped, your plugin receives `route.args.dest`. [Push notices from your plugin](push-notices.md).
+- **`hide` in the browser window.** `kino.visualBrowser.open({ hide: [".banner", "footer"] })` hides parts of every page with
+  CSS Kino builds (up to 32 selectors of 200 characters). [The browser window](visual-browser.md#hide).
+- **`collect.cookiePaths`.** Up to 8 paths whose cookies Kino also reads and expires, for a cookie with its own `Path` set
+  before the page asks for it. [The browser window](visual-browser.md#cookie-paths).
+- **Plugin images in screens.** With `imageSource`, a `{ "source": "plugin", "handle": "…" }` reference also works in the
+  `poster`/`backdrop` of `titleCard`, `titleRail` and `titleGrid`, a `heroCard`'s `image`/`logo` and an `Image`'s `url` (give
+  it a `fallback`). [Images from the plugin](images.md#screens).
+- **`adultsUnlocked` and `go.adultUnlock`.** Your screen knows whether Kino's 18+ lock is open and can ask for its code,
+  never seeing the code (`caps` with `"adultUnlock"`). [`go.adultUnlock`](screen-forms.md#go-adult-unlock).
+- **Faster busy presses.** A pressed node's busy look shows after 150 ms (400 before) and lasts until the redrawn screen is
+  shown; a second press of the same node meanwhile is ignored. [Busy presses](screen-components.md#busy).
+- **The `notice-dest` example.** How a screen handles a tap on one of its push notices (`route.args.dest`).
+  [Example plugins](examples.md).
 
 ## Kino 0.9.99: apiVersion 38 and 39, streaming, lifecycle, AI with tools and `codec` { #v0999 }
 

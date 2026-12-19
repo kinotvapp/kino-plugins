@@ -319,7 +319,8 @@ The list drops, whatever the stars:
 4. **Is the manifest valid?** Run `node sdk/validate.mjs .` in the repository: exit code 0 and no
    "No aparecerá en la búsqueda de Kino" line. Check it is at most 16 KB.
 5. **Can that phone read it?** Is `apiVersion` at most what the person's Kino supports? Update Kino,
-   or lower the `apiVersion` if you do not need its features.
+   or lower the `apiVersion` if you do not need its features. Does your [`devices`](manifest.md#devices) (apiVersion 42,
+   Kino 1.1.0) include that platform? On a platform the list leaves out, Kino hides the plugin from every store list.
 6. **Is the `id` yours?** Not a recommended plugin's id, not the id of a plugin already
    installed on that device from another repository (not `archive-org` from the template).
 7. **Is it already recommended?** Then it is under "Recomendados", not "De la comunidad".

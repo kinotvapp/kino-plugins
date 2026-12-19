@@ -3,9 +3,83 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## Kino 1.0.0: avisos push de plugins { #v100 }
+## Kino 1.1.0: `apiVersion` 41 y 42, juegos web, plataformas, modo desarrollador y el servidor MCP { #v110 }
+
+!!! note "Disponible desde Kino 1.1.0"
+    Los `apiVersion` 41 y 42 llegan con Kino 1.1.0: un Kino anterior rechaza `"apiVersion": 41` o `42`. `devices` también va en
+    `enhancements["42"]`, que un Kino anterior ignora (y muestra el plugin en todas partes), y un `screen` con `web` en
+    `enhancements["41"]`. Lo demás de abajo es un cambio de Kino o del kit y no pide `apiVersion` nuevo.
+
+### apiVersion 41: juegos web (`screen.web`) { #v110-web }
+
+- **Una página HTML local a pantalla completa.** `screen.web` declara una página (canvas, WebGL, un juego) que la pantalla del
+  plugin corre a pantalla completa y **sin conexión**, sin export `screen`: el puente `kino` de la página, los exports
+  `web_<nombre>` de tu `plugin.js`, paquetes descargables, las salas, la imagen de la persona y las puertas del protocolo. El
+  kit trae un kit de juegos (`node sdk/init.mjs mi-juego --kind game`). [Juegos web](games.md),
+  [Lienzo y kit de juegos](games-canvas.md).
+- **Topes.** Hasta 200 archivos, 64 MB por archivo y 128 MB en total; necesita WebView 124 o más nuevo; la página no sale a
+  la red. [Límites, el muro de red y salas](games-limits.md).
+- **La firma `v2`.** Un plugin con `screen.web` firma `kino-signed-entry:v2`, que además cubre sus archivos web.
+  [Plugins firmados](signed.md#v2).
+- **La categoría `games`.** Nueva en `categories` (manifiesto y entradas de catálogo); un plugin con `screen.web` se archiva
+  siempre en `games`, y la tienda tiene la lista Juegos. [Manifiesto](manifest.md).
+- **El archivo `.kinoplugin` de un juego** lleva también los archivos de su página, hasta 128.000.000 bytes más.
+  [Exportar e importar un plugin](plugin-files.md).
+
+### apiVersion 42: elegir plataformas (`devices`) { #v110-devices }
+
+- **`devices`** en el manifiesto: `["phone"]`, `["tv"]`, `["desktop"]` o cualquier mezcla sin repetir; sin la clave, todas.
+  En una plataforma que deja fuera, Kino oculta el plugin de la tienda, rechaza una primera instalación («Este plugin es solo
+  para TV»), lo salta como `bundles` y deja oculta una copia instalada. `node sdk/init.mjs <carpeta> --devices tv,phone` lo
+  escribe. [Elegir plataformas](manifest.md#devices).
+- **Las tiendas** pueden llevar la misma pista `devices` en cada entrada; Kino Plugins la copia de tu manifiesto.
+  [Tiendas de plugins](plugin-stores.md#entry).
+
+### Sin `apiVersion` nuevo { #v110-none }
+
+- **Modo desarrollador de plugins.** Con **Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de
+  plugins** encendido y la depuración por adb, `npm run push -- --watch` (o `node sdk/dev.mjs push --watch`) instala tu
+  plugin en el aparato y lo vuelve a empujar cada vez que guardas; la pantalla o el juego abiertos se recargan solos.
+  [Modo desarrollador de plugins](dev-mode.md).
+- **El servidor MCP del kit.** `sdk/mcp/server.mjs`: 8 herramientas, 3 recursos y 3 prompts para que tu asistente de IA
+  busque en esta guía, consulte el contrato y cree, valide, ejecute y firme plugins. [Servidor MCP del SDK](mcp.md).
+- **Telegram se vincula solo cuando hace falta.** Kino ya no pide Telegram al abrirse: lo pide al instalar un plugin con
+  `identity` o `vault` (o un paquete que trae uno), y sobre la pantalla abierta de un plugin cuya llamada no encontró
+  identidad (nunca sobre el reproductor). También desde **Ajustes ▸ Comunidad**. Tu plugin sigue recibiendo `not_available`.
+  [Vincular Telegram](identity.md#linking).
+- **Los kinos están apagados.** `kino.coins.balance()` y `give()` responden siempre `disabled` y todos los temas de la app son
+  gratis. [`kino.coins`](kino-api.md#coins), [Temas con precio](themes.md#price).
+
+## Kino 1.0.0: `apiVersion` 40, tráileres, avisos push y más pantallas { #v100 }
+
+!!! note "Disponible desde Kino 1.0.0"
+    Kino 1.0.0 es la versión que sigue a la 0.9.99 (no hubo una 0.9.100). El `apiVersion` 40 llega con ella; lo demás es
+    aditivo y sin `apiVersion` nuevo: un Kino anterior lo ignora, así que ten tu respaldo.
+
+### apiVersion 40: el tráiler del título { #v100-trailer }
+
+- **Capacidad `trailer`.** Exporta `trailer(ref)` y responde `{ sources: [{ url, mime?, height? }], headers?, thumbnail?,
+  durationMs?, expiresInSeconds?, title? }`: la página de tus títulos muestra **Ver tráiler** y lo reproduce en una ventana.
+  De 1 a 8 fuentes, 10 s en su propio carril, un fallo solo significa que no hay botón. También en `enhancements["40"]`.
+  [Tráiler del título](trailer.md).
+
+### Sin `apiVersion` nuevo { #v100-none }
 
 - **Avisos push de plugins (Kino 1.0.0).** Envías un aviso a quienes tienen tu plugin instalado desde el panel o con una llave desde tu servidor o CI; al tocarlo, tu plugin recibe `route.args.dest`. [Avisos push de tu plugin](push-notices.md).
+- **`hide` en la ventana de navegador.** `kino.visualBrowser.open({ hide: [".banner", "footer"] })` oculta partes de cada
+  página con CSS que arma Kino (hasta 32 selectores de 200 caracteres). [La ventana de navegador](visual-browser.md#hide).
+- **`collect.cookiePaths`.** Hasta 8 rutas cuyas cookies Kino también lee y vence, para una cookie con `Path` propio que llega
+  antes de que la página la pida. [La ventana de navegador](visual-browser.md#cookie-paths).
+- **Imágenes del plugin en las pantallas.** Con `imageSource`, una referencia `{ "source": "plugin", "handle": "…" }` también
+  vale en el `poster`/`backdrop` de `titleCard`, `titleRail` y `titleGrid`, en el `image`/`logo` de `heroCard` y en el `url`
+  de un `Image` (dale un `fallback`). [Imágenes del plugin](images.md#screens).
+- **`adultsUnlocked` y `go.adultUnlock`.** Tu pantalla sabe si el candado +18 de Kino está abierto y puede pedir su código, sin
+  ver nunca el código (`caps` con `"adultUnlock"`). [`go.adultUnlock`](screen-forms.md#go-adult-unlock).
+- **Pulsaciones ocupadas más rápidas.** El aspecto ocupado de un nodo pulsado sale a los 150 ms (antes 400) y dura hasta que se
+  muestra la pantalla redibujada; una segunda pulsación del mismo nodo mientras tanto se ignora.
+  [Pulsaciones ocupadas](screen-components.md#busy).
+- **Ejemplo `notice-dest`.** Cómo una pantalla atiende el toque en uno de sus avisos push (`route.args.dest`).
+  [Plugins de ejemplo](examples.md).
 
 ## Kino 0.9.99: apiVersion 38 y 39, streaming, ciclo de vida, IA con herramientas y `codec` { #v0999 }
 

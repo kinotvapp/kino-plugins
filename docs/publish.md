@@ -338,7 +338,9 @@ La lista descarta, tenga las estrellas que tenga:
 4. **¿El manifiesto es válido?** Ejecuta `node sdk/validate.mjs .` en el repositorio: código de salida
    0 y sin la línea "No aparecerá en la búsqueda de Kino". Revisa que pese máximo 16 KB.
 5. **¿Ese celular lo puede leer?** ¿El `apiVersion` es máximo el que soporta el Kino de la persona?
-   Actualiza Kino, o baja el `apiVersion` si no necesitas sus funciones.
+   Actualiza Kino, o baja el `apiVersion` si no necesitas sus funciones. ¿Tu [`devices`](manifest.md#devices)
+   (apiVersion 42, Kino 1.1.0) incluye esa plataforma? En una plataforma que la lista deja fuera, Kino oculta el plugin de
+   todas las listas de la tienda.
 6. **¿El `id` es tuyo?** Que no sea el de un plugin recomendado, ni el de un plugin ya
    instalado en ese dispositivo desde otro repositorio (ni `archive-org` de la plantilla).
 7. **¿Ya es recomendado?** Entonces está en "Recomendados", no en "De la comunidad".
