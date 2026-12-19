@@ -17,32 +17,33 @@ plugin protocol, the one-page summary is <https://kinotvapp.github.io/kino-plugi
 
 | Line | Section |
 | --- | --- |
-| 121 | [0. The plugin's UI: screens first (one compact bar)](#0-the-plugins-ui-screens-first) |
-| 154 | [1. Read first, in this order](#1-read-first-in-this-order) |
-| 249 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
-| 374 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
-| 493 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
-| 495 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
-| 562 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
-| 736 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
-| 773 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
-| 924 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
-| 987 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
-| 1212 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
-| 1331 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
-| 1442 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
-| 1622 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
-| 1717 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
-| 1772 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
-| 1807 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
-| 1832 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
-| 1885 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
-| 1951 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
-| 1950 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
-| 1995 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
-| 2018 | [5. Checklist before publishing](#5-checklist-before-publishing) |
-| 2158 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
-| 2211 | [7. Common mistakes](#7-common-mistakes) |
+| 122 | [0. The plugin's UI: screens first (one compact bar)](#0-the-plugins-ui-screens-first) |
+| 155 | [1. Read first, in this order](#1-read-first-in-this-order) |
+| 253 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
+| 378 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
+| 497 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
+| 499 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
+| 566 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
+| 740 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
+| 777 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
+| 928 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
+| 991 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
+| 1216 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
+| 1335 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
+| 1446 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
+| 1626 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
+| 1721 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
+| 1776 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
+| 1811 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
+| 1836 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
+| 1889 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
+| 1955 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
+| 2003 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
+| 2048 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
+| 2103 | [Kino Games (apiVersion 41): a game inside Kino](#kino-games) |
+| 2224 | [5. Checklist before publishing](#5-checklist-before-publishing) |
+| 2365 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
+| 2418 | [7. Common mistakes](#7-common-mistakes) |
 
 
 **Start here, in this order:**
@@ -50,7 +51,7 @@ plugin protocol, the one-page summary is <https://kinotvapp.github.io/kino-plugi
 1. Settle with the person what the plugin does and the lowest `apiVersion` that works (section 2).
 2. Start from a template or a kit scaffold, never from a blank file (section 3, step 1). `node sdk/init.mjs --help` lists the
    scaffolds: a source plugin (`--host`), a provider or a consumer of the plugin protocol (`--kind provider|consumer`), a
-   store (`--store local|live`). Copy `sdk/` into the plugin **without `sdk/test/`**.
+   store (`--store local|live`), a Kino Games game (`--kind game`, section "Kino Games"). Copy `sdk/` into the plugin **without `sdk/test/`**.
 3. Write it following the hard rules (section 4), and check it with the kit before anyone installs it:
    `node sdk/validate.mjs .` (no `✗` line, and read every `!`) and `node sdk/run.mjs . <function>` (no `dropped` line on
    stderr; the exit code stays 0 even when nodes are dropped).
@@ -97,7 +98,7 @@ an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `backgrou
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 42 (42 is the maximum today, Kino 1.1.0).** apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**web games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read <https://kinotvapp.github.io/kino-plugins/en/games/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 42 (42 is the maximum today, Kino 1.1.0).** apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**Kino Games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read the section "Kino Games" below and <https://kinotvapp.github.io/kino-plugins/en/games-start/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
 `vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
 `go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
 `author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
@@ -202,10 +203,13 @@ turns the theme on with `go.useTheme`. See section 4, "apiVersion 18: app themes
    [Logs and telemetry](https://kinotvapp.github.io/kino-plugins/en/diagnostics/),
    [Hidden browser](https://kinotvapp.github.io/kino-plugins/en/browser/). For a plugin that finds its links through Nuvio scrapers (apiVersion 11, Kino 0.9.71):
    [Plugins that use Nuvio scrapers](https://kinotvapp.github.io/kino-plugins/en/nuvio-plugins/) -- the manifest, the four `kino.nuvio` calls, the limits and a complete example plugin to copy.
-   For a **web game** or any local HTML page (apiVersion 41, Kino 1.1.0):
-   [Web games](https://kinotvapp.github.io/kino-plugins/en/games/),
-   [Canvas and the game kit](https://kinotvapp.github.io/kino-plugins/en/games-canvas/) and
-   [Limits, the network wall and rooms](https://kinotvapp.github.io/kino-plugins/en/games-limits/). For a **title trailer**
+   For a **Kino Games** game or any local HTML page (apiVersion 41, Kino 1.1.0), read the section "Kino Games" of this
+   file, then [Kino Games](https://kinotvapp.github.io/kino-plugins/en/games-start/),
+   [Your first game and the manifest](https://kinotvapp.github.io/kino-plugins/en/games/),
+   [Canvas and the game kit](https://kinotvapp.github.io/kino-plugins/en/games-canvas/),
+   [Limits, the network wall and rooms](https://kinotvapp.github.io/kino-plugins/en/games-limits/) and
+   [Tools and MCP servers](https://kinotvapp.github.io/kino-plugins/en/games-tools/) (sprites, levels, 3D models and the
+   MCP servers that make them). For a **title trailer**
    (apiVersion 40, Kino 1.0.0): [Title trailer](https://kinotvapp.github.io/kino-plugins/en/trailer/). To choose the
    **platforms** a plugin appears on (apiVersion 42, Kino 1.1.0):
    [`devices`](https://kinotvapp.github.io/kino-plugins/en/manifest/#devices). To **try it on a real device** while you
@@ -2073,7 +2077,7 @@ older Kino refuses a higher number.
 | apiVersion (Kino) | What it adds | Read |
 | --- | --- | --- |
 | 42 (1.1.0) | the manifest's `devices`: `["phone"]`, `["tv"]`, `["desktop"]` or any mix without repeats (absent = everywhere; empty or unknown refuses the manifest); also in `enhancements["42"]`, which an older Kino ignores. On a platform left out Kino hides the plugin from the store, refuses a first install, skips it as a bundle and keeps an installed copy hidden. `node sdk/init.mjs <folder> --devices tv,phone` writes it | https://kinotvapp.github.io/kino-plugins/en/manifest/#devices |
-| 41 (1.1.0) | `screen.web`: a local HTML page (canvas, WebGL, a game) the screen runs full screen and offline, no `screen` export; the page's `kino` bridge, the `web_<name>` exports, packs, rooms; 64 MB a file, 128 MB in all, WebView 124+; signs with `kino-signed-entry:v2`; always filed under the `games` category | https://kinotvapp.github.io/kino-plugins/en/games/, https://kinotvapp.github.io/kino-plugins/en/games-canvas/, https://kinotvapp.github.io/kino-plugins/en/games-limits/, https://kinotvapp.github.io/kino-plugins/en/signed/#v2 |
+| 41 (1.1.0) | `screen.web`: a local HTML page (canvas, WebGL, a game) the screen runs full screen and offline, no `screen` export; the page's `kino` bridge, the `web_<name>` exports, packs, rooms; 64 MB a file, 128 MB in all, WebView 124+; signs with `kino-signed-entry:v2`; always filed under the `games` category | https://kinotvapp.github.io/kino-plugins/en/games-start/, https://kinotvapp.github.io/kino-plugins/en/games/, https://kinotvapp.github.io/kino-plugins/en/games-canvas/, https://kinotvapp.github.io/kino-plugins/en/games-limits/, https://kinotvapp.github.io/kino-plugins/en/games-tools/, https://kinotvapp.github.io/kino-plugins/en/signed/#v2 |
 | 40 (1.0.0) | the `trailer` capability and its `trailer(ref)` export → `{ sources: [{ url, mime?, height? }] (1 to 8), headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`; 10 s on its own lane; a failure is no button, never an error; also in `enhancements["40"]` | https://kinotvapp.github.io/kino-plugins/en/trailer/ |
 | none (1.1.0) | plugin developer mode (`node sdk/dev.mjs push [--watch]`, `npm run push`); the SDK MCP server (`sdk/mcp/server.mjs`); Telegram linking on demand for `identity`/`vault` plugins (install sheet + a sheet over the plugin's open screen); Kino coins off (`kino.coins` → `disabled`, every theme free) | https://kinotvapp.github.io/kino-plugins/en/dev-mode/, https://kinotvapp.github.io/kino-plugins/en/mcp/, https://kinotvapp.github.io/kino-plugins/en/identity/#linking, https://kinotvapp.github.io/kino-plugins/en/kino-api/#coins |
 | none (1.0.0) | `kino.visualBrowser.open({ hide: [css selectors] })` (≤ 32, ≤ 200 chars each), `collect.cookiePaths` (≤ 8); plugin image references (`{ source: "plugin", handle }`) in `titleCard`/`titleRail`/`titleGrid` posters, `heroCard` `image`/`logo` and `Image` `url` (give an `Image` a `fallback`); `adultsUnlocked` in the screen context and `go: { adultUnlock: true }` (`caps` `"adultUnlock"`); plugin push notices (`route.args.dest`); a pressed node shows its busy look after 150 ms and stays busy until the redrawn screen shows | https://kinotvapp.github.io/kino-plugins/en/visual-browser/#hide, https://kinotvapp.github.io/kino-plugins/en/images/#screens, https://kinotvapp.github.io/kino-plugins/en/screen-forms/#go-adult-unlock, https://kinotvapp.github.io/kino-plugins/en/push-notices/ |
@@ -2095,6 +2099,127 @@ older Kino refuses a higher number.
 | 36 (0.9.95) | the `video` screen node: `{ type: "video", key, source?: { channel } or { ref }, aspect? }`, at most 1 per screen, Play/Pause + Fullscreen, DRM / 18+ / `clockLive` go to the full player | https://kinotvapp.github.io/kino-plugins/en/screen-components/#video |
 | none (0.9.95) | `kino.crypto.xor(data, key, opts)` and the `"sha256-ctr"` algorithm (feature-detect `typeof kino.crypto.xor === "function"`), `kino.fetch` option `connectTo` (public IPv4, https only; `kino.fetchConnectTo === true`), `kino.catalog` in a background job (older Kino: `not_allowed`) and bigger job caps for `catalogLarge` (60 s, 20 requests, 8 MB, 4 MB written), Stream subtitle `format` `ass` / `ssa` | https://kinotvapp.github.io/kino-plugins/en/kino-api/#crypto, https://kinotvapp.github.io/kino-plugins/en/kino-api/#fetch, https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/#jobs-caps |
 | none (0.9.94) | `manifest.shareCatalog`, `manifest.catalogLarge` (1,000,000 items, 512 MiB), `kino.crypto` `gunzip` up to 15 MB, `timeoutsMs.upNext` | https://kinotvapp.github.io/kino-plugins/en/manifest/, https://kinotvapp.github.io/kino-plugins/en/catalog/, https://kinotvapp.github.io/kino-plugins/en/engine-limits/ |
+
+<a id="kino-games"></a>
+## Kino Games (apiVersion 41): a game inside Kino
+
+**Kino Games** is the product name for a plugin whose `screen` has a `web` property (apiVersion 41, Kino 1.1.0): the plugin
+ships a **local HTML page** (a `<canvas>`, WebGL, WebAssembly, its sprites and sounds) that Kino opens full screen and
+**offline**, on the TV and on the phone. Call it "Kino Games" ("Kino Juegos" in Spanish) when you talk to the person, not
+"web games". Pages: [Kino Games](https://kinotvapp.github.io/kino-plugins/en/games-start/) (can and cannot, the path),
+[Your first game and the manifest](https://kinotvapp.github.io/kino-plugins/en/games/),
+[Canvas and the game kit](https://kinotvapp.github.io/kino-plugins/en/games-canvas/),
+[Limits, the network wall and rooms](https://kinotvapp.github.io/kino-plugins/en/games-limits/) and
+[Tools and MCP servers](https://kinotvapp.github.io/kino-plugins/en/games-tools/).
+
+**A game or a normal plugin?** Build a Kino Games game for anything drawn at the display's frame rate: action, animation,
+3D, a ported engine. A list, a form, a catalog, a chat or a watch-together room is an ordinary
+[screen](https://kinotvapp.github.io/kino-plugins/en/screens/) (apiVersion 14, Kino draws it with its own theme and focus).
+A screen with `web` exports no `screen`/`screenEvent`.
+
+**Scaffold it, never write it from a blank file:**
+
+```
+node sdk/init.mjs my-game --kind game --id my-game --name "My game"   # --with rigid | raycast | rigid,raycast; --devices tv | phone
+cd my-game
+# once: copy sdk/ (without sdk/test/) and contract.json into this folder
+npm run build            # writes kino-files.json: every file of game/ (and packs/<id>/) with bytes and sha256
+node sdk/validate.mjs .
+```
+
+Through the kit's MCP server: `kino_create_plugin` with `kind: "game"` (and `with` for the opt-in modules). The template is
+already a game (a title menu and a box that jumps): replace `game/main.js`.
+
+**The manifest essentials** (`kino-plugin.json`):
+
+- `"apiVersion": 41` (or more), an `entry` `.js` (it may be `export {};`), `"capabilities": ["screen"]` and `"hosts": []`.
+  `"hosts": []` is allowed only while `capabilities` is exactly `["screen"]`; any other capability (`room` for rooms, `ai`
+  for `plugin.js`) brings the ordinary `hosts` rules back.
+- `screen.web`: `entry` (the page, e.g. `game/index.html`, an exact declared path), `orientation` (`any` | `landscape` |
+  `portrait`, phones only), `offline` (`true` puts it in Kino's no-connection notice), and **either** `index`
+  (`{ path: "kino-files.json", bytes, sha256 }`, written by `npm run build`) **or** inline `files`, never both; `packs`
+  (downloadable chapters) is optional.
+- `screen.label` at most 20 characters (also `labelEn`), `screen.icon` one of Kino's icons. The store always files it
+  under `games`.
+- `devices` (`["tv"]`, `["phone"]`...) needs apiVersion 42, or goes in `enhancements["42"]` for a game that stays at 41.
+- **Never declare `storageLarge`** in a game: saves stop syncing.
+- Run `npm run build` (or `npm run sign`, which signs `kino-signed-entry:v2` over the file list) after **any** change in
+  `game/` or `packs/`. Never write sizes or hashes by hand.
+
+**The kit** (`sdk/game/`, copied into `game/kit/`; ES modules, no dependencies, MIT; import from `./kit/index.mjs`):
+
+| Module | What it gives |
+| --- | --- |
+| `sprites` | `Sheet` (`fromAtlas`, `fromGrid`, `fromFrames`, `fromImage`), `AnimPlayer`, `parseAtlas`, `gridFrames`, `imageUrl` |
+| `engine` | `loop`, `fitScreen`, `input`, `overlaps`, `camera`, `parallax`, `sound`, `records`, `loadAssets` |
+| `world` / `physics` | `world`, `box`, `circle`, `fromHitbox`, `tiles`; `physics`, `controller` (arcade physics) |
+| `perspective` | `camera3d`, `billboards`, `groundPlane`, `iso`, `depthSort` |
+| `motion` / `scenes` / `fx` | `tweens`, `timers`, `easings`; `scenes`; `cameraFx`, `particles` |
+| `text` / `ui` / `dialogue` / `skin` | `bitmapFont`, `drawText`, `measure`, `t`, `kinoTheme`; `menu`, `button`, `toggle`, `slider`, `choice`, `textField`, `label`, `image`, `bar`, `counter`, `panel`, `dialog`, `widget`, `boxFill`; `dialogue`; `nineSlice`, `skin`, `drawable` |
+| `touch` / `motion-input` | `pointers`, `joystick`, `touchButton`; `tilt`, `shake` |
+| `audio` / `cutscene` | `audio` (streamed music, crossfade, volumes); `cutscene` (an `mp4`/`webm` video) |
+| `packs` / `tiled` / `path` | `awaitPack`, `packProgress`, `loadPackAssets`; `loadTiled` (orthogonal `.tmj`/`.json` maps, `.tsj` tilesets; no `.tmx`); `grid`, `astar`, `smooth`, `flowField` |
+| `achievements` / `debug` | `achievements`, `achievementToast`, `achievementsMenu`; `fpsMeter`, `debugOverlay` |
+| opt-in, not in `index.mjs` | `./kit/rigid.mjs` (`rigidWorld`, planck.js; `--with rigid`), `./kit/postfx.mjs` (`postfx`, WebGL effects), `./kit/raycast.mjs` (`raycast`, `fromTiled`; `--with raycast`) |
+
+The page talks to Kino through its own frozen `kino` object (`kino.device`, `kino.app`, `kino.input`, `kino.storage`,
+`kino.haptics`, `kino.motion`, `kino.image`, `kino.packs`, `kino.plugins`, `kino.script`, `kino.room`); its types are
+`namespace KinoWebPage` in `kino.d.ts`. Anything that needs the internet is done by `plugin.js` in a `web_<name>` export,
+which the page calls with `kino.script.call(name, arg)`.
+
+**Hard rules: what you must never generate for the page** (Kino refuses or blocks it; `node sdk/validate.mjs .` reports
+most of it):
+
+- **No network from the page**, not even to the plugin's declared hosts: no `fetch`/`XMLHttpRequest`/`WebSocket` to any
+  address other than the game's own declared files, no `RTCPeerConnection`, no service workers, no remote `<img>`,
+  `<script>` or CSS `@import`. **No CDN `<script>` tags**: copy every library (three.js, Phaser...) into `game/` and load
+  it with relative imports or an import map. Remote pictures go through `kino.image.load`; data, through `plugin.js` and
+  `kino.script`.
+- **No frames, objects or embeds**: no `<iframe>`, `<frame>`, `<object>`, `<embed>` (markup with them gets a 403 and
+  `createElement` of them throws), no `srcdoc`.
+- **No `<link>` elements** of any `rel` (403): CSS in `<style>` or `@import url(style.css)`, fonts with `@font-face`.
+- **No inline handlers** (`onclick="..."`), **no `javascript:` URLs**, **no `document.write`/`writeln`**, **no XHR
+  documents** (`responseType = "document"`): use `addEventListener`, `createElement` and `DOMParser`. Clean an engine's
+  exported HTML of all of these.
+- **No WebAssembly threads** (`-pthread`, `SharedArrayBuffer`): build without them.
+- **Back belongs to Kino** (its pause menu); stop the loop and sound on `kino.app.onPause` (the kit's `loop()` and
+  `sound()` do). No Gamepad API (use `kino.input`), no `requestPointerLock` (use `kino.input.capturePointer`).
+- **Rooms: never join without the person typing the code.** `kino.room.join({ words, name? })` takes no `code` (a `code`
+  is refused): Kino asks the person for it in its own dialog and the page never sees it. Game room codes are 8 to 12
+  digits (`open({ codeDigits })`). Rooms need the `room` capability (and so `hosts`); handle `permission_denied`.
+- Every visible text through `t({ es, en })`; playable with the arrows and OK on a TV (or `"devices": ["phone"]`) and by
+  touch on a phone (or `"devices": ["tv"]`).
+
+**Caps** (`contract.json` → `manifest.screen.web`): 200 files, **64,000,000 bytes a file**, **128,000,000 bytes in all**,
+paths of at most 200 characters, `kino-files.json` at most 2,000,000 bytes, the manifest at most 16 KB; packs: 32, 64 MB
+each, 512 MB in all; **Android System WebView 124 or newer**; `kino.storage` 256 KiB shared with `plugin.js`, synced.
+Allowed extensions: `html htm js mjs css json txt png webp jpg jpeg gif svg ogg mp3 wav m4a woff2 woff ttf otf fnt xml tmj
+tsj mp4 webm wasm glb gltf bin ktx2 hdr data wad pck`.
+
+**The engine check** (a developer plugin that exercises every canvas and kit feature on a real device, including the
+network wall, which must show every line blocked):
+
+```
+cd sdk/game/check
+# once: copy sdk/ (without sdk/test/) and contract.json into this folder
+node make-model.mjs && npm run build && node sdk/validate.mjs . && node sdk/dev.mjs push
+```
+
+The kit's own tests: `node --test sdk/test/game-*.test.mjs`.
+
+**Try it on the device** (Kino 1.1.0+, Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins,
+adb debugging): the person keeps `npm run push -- --watch` (or `node sdk/dev.mjs push --watch`) running in a terminal in
+the game's folder, and the game reloads on every save; through MCP, `kino_push` does one push (no `--watch` in a tool call).
+The first push of an id asks for consent on the device. Logs: `adb logcat -s KinoPlugin/<id> KinoDev`. Step by step:
+<https://kinotvapp.github.io/kino-plugins/en/dev-mode/#step-by-step>.
+
+**Art, levels and 3D models.** Kino ships no art. For sprites use Aseprite/TexturePacker atlases (`Sheet.fromAtlas`) or
+grid PNGs from Piskel/LibreSprite (`Sheet.fromGrid`); for levels, Tiled maps saved as orthogonal `.tmj`; for 3D, glTF
+(`.glb`) loaded with three.js's `GLTFLoader` copied into `game/lib/`. The recommended MCP servers (Piskel MCP's
+`export_atlas`, TiledMCP or the lite `tiled-mcp`, a three.js docs server and a Sketchfab model search), how to install them
+and how their output plugs into the kit are on
+[Tools and MCP servers](https://kinotvapp.github.io/kino-plugins/en/games-tools/). Check every third-party asset's licence
+before it ships inside the game and credit it in a `CREDITS.md`.
 
 ## 5. Checklist before publishing
 
