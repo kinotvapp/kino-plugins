@@ -211,7 +211,7 @@ turns the theme on with `go.useTheme`. See section 4, "apiVersion 18: app themes
    [`devices`](https://kinotvapp.github.io/kino-plugins/en/manifest/#devices). To **try it on a real device** while you
    write it: [Plugin developer mode](https://kinotvapp.github.io/kino-plugins/en/dev-mode/). If your client speaks MCP, the
    kit's [MCP server](https://kinotvapp.github.io/kino-plugins/en/mcp/) gives you these docs, the contract and the kit as
-   tools.
+   9 tools (including `kino_push`, which installs the plugin on a device in developer mode).
 3. The machine-readable contract: `contract.json` (every number and rule) and `kino.d.ts` (every
    shape and the whole `kino` API), at <https://kinotvapp.github.io/kino-plugins/reference/contract.json>
    and <https://kinotvapp.github.io/kino-plugins/reference/kino.d.ts>, and also in the template.
@@ -459,7 +459,7 @@ exact message Kino shows, never a summary.
    Then, if the person has a phone or TV with Kino 1.1.0 or later at hand, **try it inside Kino**: they switch on Ajustes ▸
    Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de plugins and adb debugging, and you run
    `node sdk/dev.mjs push --watch` (or `npm run push -- --watch`): the first push asks for consent on the device, later ones
-   install by themselves and reload the open screen or game; read the logs with `adb logcat -s KinoPlugin/<id> KinoDev`.
+   install by themselves and reload the open screen or game (an assistant with the MCP server can call `kino_push` for a single push while `--watch` runs in a terminal); read the logs with `adb logcat -s KinoPlugin/<id> KinoDev`.
    Signatures are not checked on a push. <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>
 8. **Publish**: public repository, `kino-plugin.json` and `plugin.js` at the root, `.gitignore` with
    `.kino-storage.json`, `.kino-cookies.json`, `.kino-secrets.json`, `sdk/config.json`; tag a release (`v1.0.0`);

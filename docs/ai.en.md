@@ -13,14 +13,14 @@ you what to do at each step. This site publishes the rules in the shapes those t
 
 !!! tip "Does your assistant speak MCP? Give it the kit as tools"
     Claude Code, Claude Desktop, Cursor, VS Code and any MCP client can use the **kit's MCP server**
-    (`sdk/mcp/server.mjs`, zero dependencies): 8 tools to search and read these docs, look up the contract, create, validate,
-    run and sign a plugin, 3 resources (`AGENTS.md`, `contract.json`, `kino.d.ts`) and 3 prompts (`new-plugin`,
+    (`sdk/mcp/server.mjs`, zero dependencies): 9 tools to search and read these docs, look up the contract, create, validate,
+    run and sign a plugin, and install it on your device (`kino_push`), 3 resources (`AGENTS.md`, `contract.json`, `kino.d.ts`) and 3 prompts (`new-plugin`,
     `debug-plugin`, `upgrade-api-version`). With it you need not paste this prompt: ask "build a Kino plugin for …". How to
     install it: [The SDK MCP server](mcp.md).
 
 !!! tip "Try it on your phone or TV while it writes"
     With Kino 1.1.0 or later, switch on **Ajustes ▸ Ajustes de todos los perfiles ▸ Plugins ▸ Modo desarrollador de
-    plugins** (Plugin developer mode) and adb debugging, and the assistant runs `npm run push -- --watch`: the plugin installs
+    plugins** (Plugin developer mode) and adb debugging, and the assistant can install it with the `kino_push` tool (one push) or you run `npm run push -- --watch`: the plugin installs
     on the device and reloads every time it changes. See [Plugin developer mode](dev-mode.md).
 
 !!! tip "Want to use a Nuvio scraper?"

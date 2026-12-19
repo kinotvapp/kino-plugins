@@ -169,8 +169,8 @@ device and prints one line with Kino's answer:
 
 Any other line is in [the answers table](#what-it-does) and in [Common problems](#troubleshooting).
 
-If you use an AI assistant with the [kit's MCP server](mcp.md), it can do this single push for you (the `kino_push` tool, on
-its way); `--watch` always runs in your terminal.
+If you use an AI assistant with the [kit's MCP server](mcp.md), it can do this single push for you (the `kino_push` tool, see
+[the MCP server](mcp.md#kino-push)); `--watch` always runs in your terminal.
 
 ### Step 7. Leave it running with `--watch` { #sbs-watch }
 
@@ -308,7 +308,7 @@ publish and install from your repository to test signing ([Signed plugins](signe
 | What you see | What to check |
 | --- | --- |
 | `devmode off` | Turn on **Modo desarrollador de plugins** on the device (step 2). |
-| `adb: no devices/emulators found` or `more than one device` | Connect the device or pass `--device <serial>` with one from `adb devices`. |
+| `Command failed: <adb> shell mkdir -p …` | Connect the device or pass `--device <serial>` with one from `adb devices`. |
 | `no answer from Kino in 60 s (is <package> installed and up to date?)` | The Kino you push to is not installed or is older than 1.1.0. For the Play Store build use `--play`. |
 | `refused: …` with `--dest download` | Kino may lack "All files access": use the default destination (`--dest app`). |
 | `needs consent on the device` on every push | Your change asks for something new (a host, a capability…): tap **Instalar** on the device. |

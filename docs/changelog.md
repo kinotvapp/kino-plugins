@@ -41,8 +41,8 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
   plugins** encendido y la depuración por adb, `npm run push -- --watch` (o `node sdk/dev.mjs push --watch`) instala tu
   plugin en el aparato y lo vuelve a empujar cada vez que guardas; la pantalla o el juego abiertos se recargan solos.
   [Modo desarrollador de plugins](dev-mode.md).
-- **El servidor MCP del kit.** `sdk/mcp/server.mjs`: 8 herramientas, 3 recursos y 3 prompts para que tu asistente de IA
-  busque en esta guía, consulte el contrato y cree, valide, ejecute y firme plugins. [Servidor MCP del SDK](mcp.md).
+- **El servidor MCP del kit.** `sdk/mcp/server.mjs`: 9 herramientas, 3 recursos y 3 prompts para que tu asistente de IA
+  busque en esta guía, consulte el contrato y cree, valide, ejecute y firme plugins, y con `kino_push` los instale en tu aparato (la CLI también tiene `push`). [Servidor MCP del SDK](mcp.md).
 - **Telegram se vincula solo cuando hace falta.** Kino ya no pide Telegram al abrirse: lo pide al instalar un plugin con
   `identity` o `vault` (o un paquete que trae uno), y sobre la pantalla abierta de un plugin cuya llamada no encontró
   identidad (nunca sobre el reproductor). También desde **Ajustes ▸ App ▸ Comunidad**. Tu plugin sigue recibiendo `not_available`.

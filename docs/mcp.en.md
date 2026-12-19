@@ -11,7 +11,7 @@ your side**. It is the easiest way to [build a plugin with AI](ai.md).
 
 ## What it offers { #what }
 
-### 8 tools { #tools }
+### 9 tools { #tools }
 
 | Tool | What it does | Arguments |
 | --- | --- | --- |
@@ -23,10 +23,29 @@ your side**. It is the easiest way to [build a plugin with AI](ai.md).
 | `kino_validate` | Checks a plugin the way Kino does (manifest, entry, exports), optionally running one function (`run`) with fixtures (`replay`) and settings (`config`). | `folder` (required), `run`, `args`, `config`, `replay`, `repo` |
 | `kino_run` | Runs one function of the plugin under Node with the same `kino` API the app provides and prints what Kino would keep (any `run.mjs` command: `search`, `home`, `browse`, `resolve`, `screen`, `job`, `proto`…). | `folder`, `fn` (required), `args`, `within`, `env` |
 | `kino_sign` | Author key, signature and sealed secrets: `keygen` creates the key, `sign` signs the plugin's entry for `owner/repo`, `seal` seals the secret `name` for `owner/repo`. | `action` (required: `keygen`, `sign` or `seal`), `folder`, `key`, `repo`, `name`, `use`, `encoding` |
+| `kino_push` | Installs the plugin on a phone or TV running Kino through [developer mode](dev-mode.md#step-by-step): packs it, sends it with adb and returns the script's output, ending with Kino's result line. | `folder` (required), `device`, `package`, `play`, `dest` |
 
 The kit tools (`kino_create_plugin`, `kino_validate`, `kino_run`, `kino_sign`) take `timeoutMs` (120,000 by default, at most
 600,000). `kino_validate` and `kino_run` use the plugin folder's own `sdk/` scripts when it has them (same as its `npm test`);
 `kino_sign` always uses the server's own kit.
+
+#### `kino_push`: try the plugin on the device { #kino-push }
+
+Does **one push**, the same as `node sdk/dev.mjs push` (it reads the plugin's kit from `folder`).
+
+- **Arguments.** `folder` (required); `device` is the serial from `adb devices` when several devices are connected; `package` is
+  the applicationId of a Kino build other than the default one (`com.arkiv.player.light`) and `play: true` targets the Play
+  Store build (`app.kinoverse`), never both; `dest` is `app` (default) or `download`.
+- **Prerequisites on the device.** Kino 1.1.0 or later, **Plugin developer mode** on, adb debugging on, and adb in the `PATH`
+  (or its path in the `ADB` environment variable). The steps are in the
+  [developer mode step by step](dev-mode.md#step-by-step).
+- **The first push asks for consent on the device.** The tool returns `needs consent on the device`: accept the prompt on the
+  device and the assistant pushes again.
+- **Result.** It ends with one line from Kino: `installed`, `needs consent on the device`, `refused: <why>` or `devmode off`;
+  when it did not install, the answer is an error. It waits up to 150 s.
+- **Why there is no `--watch`.** A process that never ends does not fit a tool call, and `--build` and `--adb` run arbitrary
+  commands, so they are not offered. To re-push on every save, run `node sdk/dev.mjs push --watch` in a terminal inside the
+  plugin folder.
 
 ### 3 resources { #resources }
 
@@ -44,7 +63,7 @@ The kit tools (`kino_create_plugin`, `kino_validate`, `kino_run`, `kino_sign`) t
 | `debug-plugin` | Find and fix why a function returns nothing or drops entries. | `folder`, `fn` (required) |
 | `upgrade-api-version` | Move a plugin to a newer `apiVersion` and apply what changed (it reads [What's new](changelog.md)). | `folder`, `target` (required) |
 
-Each prompt renders numbered steps naming the tools above, so the assistant follows them instead of improvising.
+Each prompt renders numbered steps naming the tools above, so the assistant follows them instead of improvising. `new-plugin` and `debug-plugin` end with an optional step: try the plugin on the device with `kino_push`.
 
 ## Install (from a clone) { #install }
 
@@ -80,7 +99,7 @@ claude mcp add kino -e KINO_TMDB_KEY=… -- node /path/to/kino-plugin-sdk/sdk/mc
 
 **A plugin's own copy.** Inside a plugin you wrote that already ships `sdk/`, use `node sdk/mcp/server.mjs` as the command.
 
-**Also a CLI:** `node sdk/mcp/cli.mjs mcp | init | validate | run | seal` (`mcp` serves over stdio; the others pass through
+**Also a CLI:** `node sdk/mcp/cli.mjs mcp | init | validate | run | seal | push` (`mcp` serves over stdio; the others pass through
 to the kit scripts).
 
 ## Secrets and keys { #secrets }
@@ -103,4 +122,4 @@ to the kit scripts).
 The assistant reads `kino://AGENTS.md`, finds the guide with `kino_docs_search`, creates the folder with
 `kino_create_plugin`, writes `plugin.js` and `kino-plugin.json`, calls `kino_validate` and `kino_run` for each export, and
 fixes every dropped entry until none is left. To try it on your phone or TV, go on with [developer mode](dev-mode.md):
-`npm run push -- --watch`.
+`npm run push -- --watch` in a terminal, or ask the assistant for a single push with `kino_push`.

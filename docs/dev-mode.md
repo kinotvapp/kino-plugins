@@ -173,7 +173,7 @@ aparato y escribe una línea con la respuesta de Kino:
 Cualquier otra línea está en [la tabla de respuestas](#what-it-does) y en [Errores comunes](#troubleshooting).
 
 Si usas un asistente de IA con el [servidor MCP del kit](mcp.md), él puede hacer este empuje único por ti (la herramienta
-`kino_push`, que está llegando); `--watch` siempre corre en tu terminal.
+`kino_push`, ver [Servidor MCP](mcp.md#kino-push)); `--watch` siempre corre en tu terminal.
 
 ### Paso 7. Déjalo corriendo con `--watch` { #sbs-watch }
 
@@ -310,7 +310,7 @@ empuje**: para probar la firma, publica e instala desde tu repositorio ([Plugins
 | Lo que ves | Qué revisar |
 | --- | --- |
 | `devmode off` | Enciende **Modo desarrollador de plugins** en el aparato (paso 2). |
-| `adb: no devices/emulators found` o `more than one device` | Conecta el aparato o pasa `--device <serial>` con uno de `adb devices`. |
+| `Command failed: <adb> shell mkdir -p …` | Conecta el aparato o pasa `--device <serial>` con uno de `adb devices`. |
 | `no answer from Kino in 60 s (is <paquete> installed and up to date?)` | El Kino al que empujas no está instalado o es anterior a 1.1.0. Con la versión de Play Store usa `--play`. |
 | `refused: …` con `--dest download` | Puede que Kino no tenga «Acceso a todos los archivos»: usa el destino por defecto (`--dest app`). |
 | `needs consent on the device` en cada empuje | Tu cambio pide algo nuevo (un host, una capacidad…): toca **Instalar** en el aparato. |
