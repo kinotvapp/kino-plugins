@@ -107,11 +107,11 @@ Antes de escribir nada:
 1. Lee completo https://kinotvapp.github.io/kino-plugins/AGENTS.md y síguelo como tus instrucciones.
    Ahí están las reglas duras con sus números, qué apiVersion pide cada función y la lista de
    chequeo. Si este prompt y AGENTS.md no coinciden, gana AGENTS.md.
-2. Lee https://kinotvapp.github.io/kino-plugins/llms-full.txt (la guía completa, contract.json y
-   kino.d.ts). De las páginas de cada función, lee a fondo solo las de lo que mi plugin usa. Si no
-   puedes abrir URL, dímelo y te los pego.
-3. Si tienes el servidor MCP del kit, busca en la guía con kino_docs_search y kino_docs_read y
-   consulta el contrato con kino_contract en vez de suponer.
+2. https://kinotvapp.github.io/kino-plugins/llms-full.txt es la guía completa (más contract.json y
+   kino.d.ts), pero pesa cerca de 3 MB: no lo leas entero. Úsalo como referencia y busca en él solo
+   lo de las funciones que mi plugin usa; si tienes el servidor MCP del kit, busca con
+   kino_docs_search y kino_docs_read y consulta el contrato con kino_contract en vez de suponer.
+   Si no puedes abrir URL, dímelo y te pego lo que haga falta.
 4. Parte de una plantilla o de un andamio del kit, nunca de un archivo en blanco ni de un fork:
    kinotvapp/kino-plugin-archive si es simple, kinotvapp/kino-plugin-own-server si necesita ajustes,
    sesión, descargas o canales en vivo, kinotvapp/kino-plugin-archive-audio para música o podcasts,
@@ -211,7 +211,8 @@ Lee, en este orden:
 1. https://kinotvapp.github.io/kino-plugins/AGENTS.md (tus instrucciones).
 2. https://kinotvapp.github.io/kino-plugins/nuvio-plugins/ (kino.nuvio: el manifiesto, las cuatro
    llamadas, los límites y un ejemplo completo que debes seguir).
-3. https://kinotvapp.github.io/kino-plugins/llms-full.txt (la guía completa, contract.json y kino.d.ts).
+3. https://kinotvapp.github.io/kino-plugins/llms-full.txt (la guía completa, contract.json y kino.d.ts):
+   pesa cerca de 3 MB, así que no lo leas entero; busca en él lo que necesites.
 
 Lo que quiero:
 - Repositorio de Nuvio: <<< owner/repo, o la dirección https de su manifest.json >>>
@@ -257,7 +258,8 @@ Lee, en este orden:
 2. https://kinotvapp.github.io/kino-plugins/protocol/ (provides, consumes, kino.plugins.call, los tipos,
    los siete códigos de error, los límites, los flujos, la puerta de instalación y el ejemplo de TMDB + Cine Trivia).
 3. https://kinotvapp.github.io/kino-plugins/llms-full.txt (la guía completa, contract.json y kino.d.ts:
-   la sección "protocol" de contract.json tiene cada número).
+   la sección "protocol" de contract.json tiene cada número). Pesa cerca de 3 MB: no lo leas entero,
+   busca en él lo que necesites.
 Estudia los dos plugins de referencia antes de escribir nada: https://github.com/kinotvapp/kino-plugin-cine-trivia
 (un consumidor) y https://github.com/kinotvapp/kino-plugin-tmdb (un proveedor, TMDB 1.3.0 y posteriores).
 

@@ -19,31 +19,31 @@ plugin protocol, the one-page summary is <https://kinotvapp.github.io/kino-plugi
 | --- | --- |
 | 122 | [0. The plugin's UI: screens first (one compact bar)](#0-the-plugins-ui-screens-first) |
 | 155 | [1. Read first, in this order](#1-read-first-in-this-order) |
-| 253 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
-| 378 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
-| 497 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
-| 499 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
-| 566 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
-| 740 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
-| 777 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
-| 928 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
-| 991 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
-| 1216 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
-| 1335 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
-| 1446 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
-| 1626 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
-| 1721 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
-| 1776 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
-| 1811 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
-| 1836 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
-| 1889 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
-| 1955 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
-| 2003 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
-| 2048 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
-| 2103 | [Kino Games (apiVersion 41): a game inside Kino](#kino-games) |
-| 2227 | [5. Checklist before publishing](#5-checklist-before-publishing) |
-| 2368 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
-| 2421 | [7. Common mistakes](#7-common-mistakes) |
+| 255 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
+| 380 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
+| 499 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
+| 501 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
+| 568 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
+| 742 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
+| 779 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
+| 930 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
+| 993 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
+| 1218 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
+| 1337 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
+| 1448 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
+| 1628 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
+| 1723 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
+| 1778 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
+| 1813 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
+| 1838 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
+| 1891 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
+| 1957 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
+| 2005 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
+| 2050 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
+| 2105 | [Kino Games (apiVersion 41): a game inside Kino](#kino-games) |
+| 2229 | [5. Checklist before publishing](#5-checklist-before-publishing) |
+| 2370 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
+| 2423 | [7. Common mistakes](#7-common-mistakes) |
 
 
 **Start here, in this order:**
@@ -156,8 +156,10 @@ turns the theme on with `go.useTheme`. See section 4, "apiVersion 18: app themes
 
 1. This file, whole.
 2. The complete guide as one text file: <https://kinotvapp.github.io/kino-plugins/llms-full.txt>
-   (English; the same pages in Spanish live at <https://kinotvapp.github.io/kino-plugins/>). If you
-   cannot fetch it, read at least these pages, in order:
+   (English; the same pages in Spanish live at <https://kinotvapp.github.io/kino-plugins/>). It weighs
+   about 3 MB, more than most context windows: **do not read it whole**. Use it as a reference and
+   search it for the features the plugin uses (with the kit's MCP server, `kino_docs_search` and
+   `kino_docs_read`). Read at least these pages, in order:
    [The contract](https://kinotvapp.github.io/kino-plugins/en/contract/),
    [The manifest](https://kinotvapp.github.io/kino-plugins/en/manifest/),
    [The `kino` API](https://kinotvapp.github.io/kino-plugins/en/kino-api/),
