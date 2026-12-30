@@ -68,6 +68,9 @@ Otro ejemplo, con un trabajo en segundo plano:
 - **Clave `"42"` (Kino 1.1.0): `devices`.** `"enhancements": { "42": { "devices": ["tv"] } }` limita las plataformas donde
   aparece tu plugin ([Elegir plataformas](manifest.md#devices)); un Kino anterior lo ignora y muestra el plugin en todas partes.
   `devices` en un bloque con clave menor que `42` descarta ese bloque entero.
+- **Clave `"44"` (Kino 1.1.3): dibujo y fuentes propias.** `"enhancements": { "44": {} }` enciende las propiedades de
+  [Dibujo](screen-reference.md#drawing) y [`screen.fonts`](screen-reference.md#own-font) sin subir tu `apiVersion`; un Kino
+  anterior ignora la clave. Comprueba `caps` antes de usarlas.
 
 ### Cuándo se descarta un bloque { #dropped }
 

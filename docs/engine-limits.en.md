@@ -51,6 +51,9 @@
 | `kino.plugins.setup` (apiVersion 30) | 4 calls in any 10 s (30 for `setupStatus`); 120 s for the person to answer; inputs at most 64 KB; only from a call the person started, never a timer's tick or a background job |
 <!-- contract:limits:end -->
 
+Drawing and your own fonts (apiVersion 44, Kino 1.1.3): a gradient of 2 to 8 colours; `polygon` of 3 to 16 points; `rotate`
+-180 to 180; up to 2 `.ttf`/`.otf` fonts of 300,000 bytes; `size` 10 to 96 ([Drawing](screen-reference.md#drawing)).
+
 <!-- Hand-written: the generated table above does not know these yet. -->
 
 | What (apiVersion 15) | Limit |

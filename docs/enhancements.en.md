@@ -67,6 +67,9 @@ Another example, with a background job:
 - **Key `"42"` (Kino 1.1.0): `devices`.** `"enhancements": { "42": { "devices": ["tv"] } }` limits the platforms your plugin
   appears on ([Choosing platforms](manifest.md#devices)); an older Kino ignores it and shows the plugin everywhere. `devices`
   in a block keyed below `42` drops that whole block.
+- **Key `"44"` (Kino 1.1.3): drawing and your own fonts.** `"enhancements": { "44": {} }` turns on the
+  [Drawing](screen-reference.md#drawing) properties and [`screen.fonts`](screen-reference.md#own-font) without raising your
+  `apiVersion`; an older Kino ignores the key. Check `caps` before using them.
 
 ### When a block is dropped { #dropped }
 

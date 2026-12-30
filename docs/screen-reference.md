@@ -246,7 +246,8 @@ Los componentes propios de Kino (`titleCard`, `titleRail`, `titleGrid`, `heroCar
 
 ### Estilo { #style }
 
-El estilo sale de escalas fijas, nunca de valores libres; un valor fuera de su escala se descarta y queda en el registro.
+El estilo sale de escalas fijas; un valor fuera de su escala se descarta y queda en el registro. La excepción son los colores,
+las formas y el giro de [Dibujo](#drawing) (apiVersion 44).
 Todos los nodos aceptan estas propiedades.
 
 | Propiedad | Nombre anterior | Valores | Por tamaño |
@@ -262,21 +263,24 @@ Todos los nodos aceptan estas propiedades.
 | `flex` | `weight` | de 1 a 12: su parte de un `Row` o un `Column` | sí |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: a lo ancho del eje principal (en un `Text`, el párrafo) | sí |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: a lo largo del eje principal | sí |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` | sí |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant`; un `Text` o un `Icon` también un hex ([Dibujo](#drawing)) | sí |
 | `span` |  | de 1 a 12 o `"auto"` (por defecto), solo en un `Row` con `wrap: true` | sí |
 | `offset` |  | de 0 a 11, solo en un `Row` con `wrap: true` | sí |
 | `maxWidthFraction` |  | de 0.25 a 1 en pasos de 0.05: como máximo esa parte del ancho del padre (exactamente, con `fill`) | sí |
 | `alignSelf` |  | `start`, `center`, `end`, `stretch`: este hijo a lo ancho de su `Row` o `Column`, por encima del `crossAxisAlignment` del padre ([propiedades de caja y texto](#box-and-text-properties)) | sí |
 | `textAlign` |  | `start`, `center`, `end`, `justify`: el párrafo de un nodo que dibuja texto (`Text`, `Button`, `Chips`, `TextField`, `TextField`, `ListTile`) | sí |
-| `border` |  | `{ width?, color? }` en una caja: ancho de 0 a 8 dp (por defecto 1), un rol de color (por defecto el contorno de Kino) | sí |
+| `border` |  | `{ width?, color? }` en una caja: ancho de 0 a 8 dp (por defecto 1), un rol de color o un hex (por defecto el contorno de Kino) | sí |
 | `elevation` |  | de 0 a 24 en un `Card` o un `Stack`: la sombra de Kino (también la elevación tonal de una tarjeta) | sí |
-| `background` |  | un rol de color: el relleno de una caja (su contenido se lee en el color «sobre» de ese rol) | sí |
+| `background` |  | un rol de color, un hex o un degradado: el relleno de una caja (su contenido se lee sobre él) ([Dibujo](#drawing)) | sí |
 | `minWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 | sí |
 | `maxWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 | sí |
 | `maxHeight` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 | sí |
 | `positioned` |  | `{ top?, left?, right?, bottom?, width?, height? }` en un hijo de `Stack`: dp o `"25%"` del `Stack` ([Stack posicionado](screen-components.md#positioned)) | sí |
 | `opacity` |  | de 0 a 1; por debajo de 0.38 el nodo no acepta pulsaciones ni foco ([animaciones](#animations)) | sí |
 | `animate` |  | `{ duration?, curve? }` en una caja o un hijo posicionado: los cambios se deslizan ([animaciones](#animations)) | sí |
+| `polygon` |  | de 3 a 16 puntos `[x, y]`, fracciones de una caja o una `Image`: su forma ([Dibujo](#drawing)) | sí |
+| `rotate` |  | de -180 a 180 grados alrededor del centro, solo dibujo ([Dibujo](#drawing)) | sí |
+| `italic` |  | `true`: un `Text` en cursiva ([Dibujo](#drawing)) | sí |
 
 ### Propiedades comunes { #common-properties }
 
@@ -354,15 +358,16 @@ aceptan el primero, y todo nodo que dibuja una caja el segundo; el anillo de foc
 
 ### Propiedades de caja y texto { #box-and-text-properties }
 
-Propiedades de estilo, todas por tamaño, cada una un token o un rol de color, nunca un valor libre:
+Propiedades de estilo, todas por tamaño, cada una un token o un rol de color (desde apiVersion 44, `border` y `background` también
+valores de [Dibujo](#drawing)):
 
 | Propiedad | La aceptan | Qué hace |
 | --- | --- | --- |
 | `alignSelf` | un hijo de un `Row`, `Column`, `Card`, `Form` o desplazamiento | `start`, `center`, `end`, `stretch` a lo ancho de su padre, por encima del `crossAxisAlignment` del padre; en una fila `stretch` se dibuja como `start` (Kino no mide alturas intrínsecas); en otro lado, también la celda de una fila que se ajusta, se ignora y queda en el registro |
 | `textAlign` | `Text`, la etiqueta de un botón, `Chips`, `TextField`, `ListTile` | `start`, `center`, `end`, `justify`; en un `Text` gana sobre la lectura anterior de `crossAxisAlignment` como párrafo. La TV dibuja sus propias entradas de campos y acciones, ajustadas a su texto: ahí se nota en un `Text` |
-| `border` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView`, un `TextField` o `TextArea` (su caja; también con `borderRadius` y `background`, Kino 0.9.99) | `{ width?, color? }`: de 0 a 8 dp (por defecto 1; fuera de rango se ajusta al límite), un rol de color (por defecto el contorno de Kino); sigue `borderRadius`; una tarjeta seleccionada conserva el contorno primario de Kino |
+| `border` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView`, un `TextField` o `TextArea` (su caja; también con `borderRadius` y `background`, Kino 0.9.99) | `{ width?, color? }`: de 0 a 8 dp (por defecto 1; fuera de rango se ajusta al límite), un rol de color o un hex (apiVersion 44) (por defecto el contorno de Kino); sigue `borderRadius`; una tarjeta seleccionada conserva el contorno primario de Kino |
 | `elevation` | `Card`, `Stack` | de 0 a 24 (ajustado al límite): la sombra de Kino, que sigue la forma; una tarjeta simple además se eleva tonalmente. Sin sombras libres |
-| `background` | una caja | un rol de color: el relleno (por encima de `color`, que una caja sigue leyendo como su relleno); el texto y los iconos de adentro se leen en el color «sobre» de ese rol, y un `Text` o `Icon` coloreado con un rol que no se leería sobre ese relleno se dibuja en el color legible del relleno |
+| `background` | una caja | un rol de color (o, desde apiVersion 44, un hex o un degradado, ver [Dibujo](#drawing)): el relleno (por encima de `color`, que una caja sigue leyendo como su relleno); el texto y los iconos de adentro se leen en el color «sobre» de ese rol, y un `Text` o `Icon` coloreado con un rol que no se leería sobre ese relleno se dibuja en el color legible del relleno |
 | `minWidth`, `maxWidth`, `maxHeight` | cualquier nodo | la escala de tamaños, junto a `minHeight`; un mínimo mayor que su máximo descarta el máximo y queda en el registro |
 
 ```json
@@ -372,6 +377,122 @@ Propiedades de estilo, todas por tamaño, cada una un token o un rol de color, n
   { "type": "Stack", "background": "primaryContainer", "padding": 12, "children": [{ "type": "Text", "text": "Destacado", "textEn": "Highlighted" }] }
 ] }
 ```
+
+### Dibujo: colores libres, formas y cursiva (apiVersion 44) { #drawing }
+
+Colores libres, degradados, formas inclinadas, etiquetas giradas y cursiva, como propiedades de los nodos. Necesitan Kino 1.1.3
+o posterior, `apiVersion` 44 (declarada, o [`enhancements["44"]`](enhancements.md)) y `caps.includes("drawing")`: compruébalo
+antes de depender de ellas. Por debajo de 44, un hex o un degradado no es un rol de color (se descarta) y `polygon`, `rotate`
+e `italic` se descartan, cada uno con su línea en el registro. Sin `"drawing"` en `caps`, dibuja con roles de color y cajas
+rectas. Todas aceptan valores por tamaño. Un valor mal formado descarta solo esa propiedad, un número fuera de rango se ajusta
+al límite y una propiedad en un nodo que no la acepta se ignora; todo queda en el registro.
+
+```js
+export async function screen({ caps }) {
+  const drawing = Array.isArray(caps) && caps.includes("drawing");
+  return { type: "Column", padding: 16, ...(drawing ? { background: "#1d1b2e" } : { background: "surfaceVariant" }),
+    children: [{ type: "Text", text: "El videoclub", textEn: "The video shop", style: "h3" }] };
+}
+```
+
+| Propiedad | En qué nodos | Límites |
+| --- | --- | --- |
+| hex en `background` y `border.color` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView`, `TextField`, `TextArea` | `"#RRGGBB"` o `"#RRGGBBAA"` |
+| hex en `color` | `Text` e `Icon` (en los demás, `color` acepta solo roles) | igual |
+| degradado en `background` | las mismas cajas | de 2 a 8 `colors` |
+| `polygon` | las mismas cajas e `Image` | de 3 a 16 puntos `[x, y]` de 0 a 1 |
+| `rotate` | cualquier nodo | de -180 a 180 grados |
+| `italic` | `Text` | `true` o `false` |
+
+**Colores hex.** Con alfa al final.
+
+```json
+{ "type": "Column", "background": "#1d1b2e", "padding": 16, "border": { "width": 2, "color": "#ffd166" }, "children": [
+  { "type": "Text", "text": "El videoclub", "color": "#ffd166" },
+  { "type": "Icon", "name": "movie", "color": "#ef476f" }
+] }
+```
+
+**Degradados**, solo como `background`: `{ "type": "gradient", "colors", "angle"?, "stops"?, "center"?, "radius"? }`. `angle`
+en grados (por defecto 180, de arriba abajo); `stops`, uno por color, de 0 a 1 y sin bajar nunca (dos iguales hacen un borde
+duro; sin `stops` se reparten parejos). Con `radius` (de 0 a 2 veces el lado más largo de la caja) es circular alrededor de
+`center` (`[x, y]`, por defecto `[0.5, 0.5]`) y `angle` se ignora. Uno mal formado descarta el fondo.
+
+```json
+{ "type": "Column", "padding": 16, "background": { "type": "gradient", "colors": ["#2d0a4e", "#0b0b12"], "angle": 160 }, "children": [
+  { "type": "Text", "text": "Noche de estreno" }
+] }
+```
+
+**`polygon`** da su forma a una caja o una `Image`, en lugar de `borderRadius`: el recorte, el relleno, el borde y el anillo de
+foco la siguen, y el contenido se corta, nunca se deforma. Corta solo lo que se dibuja: un dedo sobre una esquina recortada
+sigue pulsando la caja. El foco de la TV se mueve igual que con la caja recta, y el anillo dibuja la forma.
+
+```json
+{ "type": "Stack", "background": "#ef476f", "polygon": [[0, 0.15], [1, 0], [1, 0.85], [0, 1]], "children": [
+  { "type": "Text", "text": "Hoy", "textAlign": "center" }
+] }
+```
+
+**`rotate`** gira el nodo alrededor de su centro, con su anillo de foco y su zona de pulsación. **No reserva espacio**: el
+diseño conserva la caja recta, así que deja margen para lo que sobresale.
+
+```json
+{ "type": "Text", "text": "Nuevo", "rotate": -8 }
+```
+
+**`italic`** inclina un `Text`.
+
+```json
+{ "type": "Text", "text": "Segunda parte", "italic": true }
+```
+
+**Que se lea.** Lo pone Kino. En una caja rellena con un hex o un degradado, un texto o un icono sin color propio va en negro o
+blanco, el que mejor se lea. Tu hex sobre un fondo conocido (el de la caja, o la página de Kino detrás) se conserva si su
+contraste es de al menos 3:1; si no, pasa a negro o blanco. En un degradado tiene que leerse sobre todos sus colores. Los
+roles mantienen la regla de 4,5:1. Sobre una imagen o un relleno con transparencia, tu hex se dibuja tal como lo escribiste.
+El foco y la escala de letra de la persona también son de Kino.
+
+**Lo que no hacen:** texto con contorno, espacio entre letras, texturas, esquinas redondeadas en un polígono ni un resplandor
+elíptico (el degradado con `radius` es circular). Los [paneles del reproductor](player-panel.md#screen-mode) no dibujan estas
+propiedades ni tu fuente. En el cliente web, un borde no sigue un polígono y un degradado circular descentrado en una caja
+ancha es aproximado.
+
+### Tu propia fuente (`screen.fonts`, apiVersion 44) { #own-font }
+
+Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.1.3 o posterior, `apiVersion` 44 (o
+`enhancements["44"]`) y `caps.includes("fonts")`; por debajo de 44 la clave se ignora. Se declara en el bloque
+[`screen`](screens.md#manifest) del manifiesto:
+
+```json
+"screen": { "label": "Estrenos", "fonts": [
+  { "id": "kanit", "path": "fonts/kanit.ttf", "sha256": "<64 hex>", "bytes": 24472 }
+] }
+```
+
+- Como máximo 2 archivos, cada uno `.ttf` u `.otf` de máximo 300.000 bytes, junto a `kino-plugin.json`. `id`: de 2 a 40
+  caracteres entre `a-z`, `0-9` y `-`.
+- Un error en la lista rechaza el manifiesto. Un archivo que falta, pesa de más o no coincide con los `bytes` y el `sha256`
+  declarados solo queda fuera de la instalación. Tu firma no cubre las fuentes.
+- En el `Text`: `font` es el `id` y `size` el tamaño en sp, de 10 a 96 (se ajusta al límite), multiplicado por 1,25 en la TV;
+  la escala de letra de la persona se sigue aplicando. `size` solo funciona con `font`; con `font` y sin `size`, queda el
+  tamaño de `style`.
+
+```json
+{ "type": "Text", "text": "Estrenos", "font": "kanit", "size": 40, "italic": true, "maxLines": 1 }
+```
+
+El archivo se dibuja con su propio grosor (`bold` no lo engruesa). Si falta, se rechaza o no se puede leer, el texto se dibuja
+con la letra de Kino al tamaño de `style`, así que `style` debe seguir teniendo sentido. Los paneles del reproductor y las
+imágenes que se comparten usan siempre la letra de Kino.
+
+Recorta el archivo a las letras que usas, por ejemplo con `pyftsubset` de [fonttools](https://github.com/fonttools/fonttools):
+
+```sh
+pyftsubset Kanit-BlackItalic.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026" --output-file=kanit.ttf
+```
+
+Publica solo fuentes cuya licencia te permita redistribuirlas.
 
 <a id="animate"></a>
 
@@ -463,6 +584,8 @@ Kino más nuevo con `kino.screen.names.includes("DataTable")`, y las imágenes h
 | `gridColumns` | 12 | columnas de la fila de doce columnas |
 | `maxGoRouteChars` | 64 | caracteres del `route` de un `go.screen` |
 | `maxGoArgsBytes` | 4.096 (4 KB) | bytes de los `args` de un `go.screen`, como JSON |
+| [Dibujo](#drawing) (apiVersion 44) | 2 a 8 colores, 3 a 16 puntos, -180 a 180 grados | degradado, `polygon`, `rotate` |
+| [Fuentes propias](#own-font) (apiVersion 44) | 2 archivos de 300.000 bytes; `size` 10 a 96 | `screen.fonts` |
 | `lifecycleCloseBudgetMs` | 2.000 | ms de la llamada `close` de [`lifecycle`](screens.md#lifecycle) |
 | `streamMaxChars` | 20.000 | caracteres del texto de un [`stream`](screens.md#stream) (pasado, `too_large`) |
 | `streamPublishMs` | 80 | ms mínimos entre dos pintados del texto de un `stream` |
@@ -487,6 +610,15 @@ El panel del reproductor se puede armar con los mismos nodos: `panel(context)` p
 
 Copia, pega, adapta. Cada una es un `screen` completo (y su `screenEvent` cuando tiene eventos); el
 [ejemplo de la galería](https://github.com/kinotvapp/kino-plugin-ui-gallery) pone en marcha la mayoría.
+
+### Letreros, etiquetas, barras y degradados sin imágenes { #recipe-drawing }
+
+Si tu pantalla pega imágenes pequeñas (en línea `data:` o descargadas) para letreros, etiquetas, círculos con número,
+barras inclinadas o sombras sobre una foto, dibújalos con [Dibujo](#drawing) y, si hace falta, [tu propia fuente](#own-font):
+el árbol pesa menos, el texto se traduce y crece con la letra de la persona. Una portada pasó de 363 KB a 197 KB al
+cambiar esas imágenes por propiedades. Deja las imágenes para fotos, pósters y arte que no se arma con formas (texturas,
+texto con contorno). Comprueba `caps.includes("drawing")` y conserva un aspecto con roles de color. El ejemplo
+[`screen-drawing`](examples.md) muestra cada pieza.
 
 ### Cuadrícula de tarjetas de noticias { #recipe-news-grid }
 

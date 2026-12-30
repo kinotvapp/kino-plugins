@@ -394,6 +394,9 @@ export async function panel(context) {
 }
 ```
 
+A panel draws neither the [Drawing](screen-reference.md#drawing) properties nor [your font](screen-reference.md#own-font)
+(apiVersion 44): use colour roles.
+
 | What | In a panel in screen mode |
 | --- | --- |
 | Result | `{ format: "screen", root, title, titleEn, accent, refreshMs, tabs, tab, player, layout }` |

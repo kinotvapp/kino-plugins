@@ -402,6 +402,9 @@ export async function panel(context) {
 }
 ```
 
+Un panel no dibuja las propiedades de [Dibujo](screen-reference.md#drawing) ni [tu fuente](screen-reference.md#own-font)
+(apiVersion 44): usa roles de color.
+
 | Qué | En un panel en modo pantalla |
 | --- | --- |
 | Resultado | `{ format: "screen", root, title, titleEn, accent, refreshMs, tabs, tab, player, layout }` |

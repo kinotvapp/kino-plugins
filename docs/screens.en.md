@@ -16,7 +16,9 @@ focus), **from the same JSON**: the contract names no Android type and no pixel 
 Three ideas carry the whole guide:
 
 - **You describe, Kino draws.** `screen()` returns a tree of plain objects (nodes). Kino validates it, drops what is wrong
-  with a log line (never a crash), and draws the rest. You never touch a view, a colour value or a font.
+  with a log line (never a crash), and draws the rest. You never touch a view. Colours, italic and
+  a font of your own are yours from apiVersion 44 ([Drawing](screen-reference.md#drawing)); readability, focus and the
+  person's font scale are Kino's.
 - **The state lives in Kino.** Your runtime closes after a while idle, so nothing you keep in a variable survives. Kino keeps
   the screen's state, hands it to every call, and calls `screen()` again whenever an answer changes it.
 - **The person always gets out.** The close button and Back are Kino's and always work, whatever your code answers or while
@@ -109,6 +111,7 @@ screen draws at most 600 nodes: see [Screen limits](#limits).
 | `settingsIn` | Where your settings show: `"settings"` (Kino's form in Ajustes), `"screen"` (only your screen: Kino hides its form in your tab, on your «Mis plugins» card and in a sync provider's Configurar while the screen can open, and those open your screen instead) or `"both"` (default). `"screen"` needs a way in (`menuOpens` `"screen"`/`"both"`, or `"settings"` in `opensFrom`); see [Settings inside a screen](#settings-in-screen). |
 | `replaces` | `["categories"]`: your screen takes the place of your group in Kino's Categorías; see [`go`](#go). Needs the `browse` capability and the `categories` export. |
 | `orientation` | `"any"` (default), `"landscape"` or `"portrait"`: how your screen is held on a phone while it is open (Kino 1.1.2, no new `apiVersion`; an older Kino ignores it). A tablet and the TV are not locked, nor is your screen over the player's panel. With `web` it is ignored: `web.orientation` rules. |
+| `fonts` | apiVersion 44 (ignored below it): at most 2 font files of yours for this screen. See [Your own font](screen-reference.md#own-font). |
 | `every` | Timers that run while the screen is open, like a tree root's [`every`](#timers). A bad one is dropped and logged, never refused. |
 | `adult` | `true`: the entry shows only while the person's 18+ code is unlocked. |
 
@@ -282,7 +285,8 @@ aliases: both spellings read to the same tree. The full alias table is in
 
 ## Layout, style and per-size values { #layout }
 
-Style comes from fixed scales, never from free values; a value off its scale is dropped and logged.
+Style comes from fixed scales; a value off its scale is dropped, logged. The exception is the colours, shapes and tilt of
+[Drawing](screen-reference.md#drawing) (apiVersion 44).
 
 | Property | Older name | Values |
 | --- | --- | --- |
@@ -297,21 +301,24 @@ Style comes from fixed scales, never from free values; a value off its scale is 
 | `flex` | `weight` | 1 to 12: its share of a `Row` or `Column` |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: across the main axis (on a `Text`, the paragraph) |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: along the main axis |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant`; a `Text` or an `Icon` also a hex (apiVersion 44) |
 | `span` |  | 1 to 12 or `"auto"`, in a `Row` with `wrap: true` |
 | `offset` |  | 0 to 11, in a `Row` with `wrap: true` |
 | `maxWidthFraction` |  | 0.25 to 1 in steps of 0.05: at most that share of the parent's width (exactly, with `fill`) |
 | `alignSelf` |  | `start`, `center`, `end`, `stretch`: this child across its `Row` or `Column` |
 | `textAlign` |  | `start`, `center`, `end`, `justify`: a text's paragraph |
-| `border` |  | `{ width?, color? }` on a box: 0 to 8 dp, a colour role |
+| `border` |  | `{ width?, color? }` on a box: 0 to 8 dp, a colour role or a hex |
 | `elevation` |  | 0 to 24 on a `Card` or a `Stack`: Kino's shadow |
-| `background` |  | a colour role: a box's fill |
+| `background` |  | a colour role, a hex or a gradient: a box's fill ([Drawing](screen-reference.md#drawing)) |
 | `minWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | `maxWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | `maxHeight` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | `positioned` |  | `{ top?, left?, right?, bottom?, width?, height? }` on a `Stack` child, dp or `"25%"` |
 | `opacity` |  | 0 to 1 |
 | `animate` |  | `{ duration?, curve? }`: changes glide |
+| `polygon` |  | 3 to 16 points `[x, y]` of the box or `Image`: its shape ([Drawing](screen-reference.md#drawing)) |
+| `rotate` |  | -180 to 180 degrees, drawing only |
+| `italic` |  | `true`: a `Text` in italic |
 
 Each of these is described in detail in [Style](screen-reference.md#style).
 
@@ -379,7 +386,9 @@ or refused is kept): only `Column`, `Row`, `Stack`, `Card`, `Spacer`, `SizedBox`
   holds at ten feet. The person's font scale is respected.
 - Headings are bold already; `bold: true` makes any style bold, `bold: false` never thins a heading. `maxLines` cuts with
   an ellipsis.
-- **A plugin never sets a font family, a size, italic or a free colour.** `color` takes a role (`primary`, `secondary`,
+- **Colours, italic and a shipped font are the author's; readability, focus and the person's font scale are Kino's.** From
+  apiVersion 44: a hex or a gradient and `italic` ([Drawing](screen-reference.md#drawing)), and a `Text` in a font file of
+  your plugin with its own `size` ([your own font](screen-reference.md#own-font)). `color` takes a role (`primary`, `secondary`,
   `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, and the container roles `primaryContainer` and `surfaceVariant`,
   whose box gives its text the matching on-colour), painted with Kino's palette (your manifest's `theme` tints
   `primary` where it passes the contrast rules). A role that would not read on its surface is nudged toward the surface's
@@ -916,6 +925,7 @@ person can also reach another way.
 | Calls | `screen` and `screenEvent` 20 s each; events one at a time, at least 100 ms apart, at most 8 waiting |
 | Answers | 8 `ui` operations per action or answer; 32 settings per `config`; 1 pop-up at a time; 3 buttons in a dialog; 8 items in a menu; 2 buttons in a `heroCard` |
 | Layout | `flex` 1 to 12; `columns` 1 to 8; the twelve-column row: 12 columns |
+| Drawing and fonts (apiVersion 44) | gradient of 2 to 8 colours; `polygon` of 3 to 16 points; `rotate` -180 to 180; 2 fonts of your own of at most 300,000 bytes, `size` 10 to 96 |
 | Patterns (forms) | a pattern at most 200 characters, a count at most 1,000, 500 steps once counts are expanded (and 20,000 units of work to read it); one submit runs at most 16 patterns and 4,000,000 matcher steps (past either, the rest pass) |
 | Timers (`every`) | 3 per screen, every 1,000 ms to 86,400,000 ms (a day); 3 failures in a row switch one off; a tick's `config` writes a setting at most once every 60 s |
 | `stream` | at most 20,000 characters, one stream per screen, `timeoutMs` 5,000 to 120,000 (60,000 by default), painted at most every 80 ms ([Text streaming](#stream)) |

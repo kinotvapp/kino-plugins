@@ -150,6 +150,9 @@ The rules that break plugins most often (the detail is in AGENTS.md):
   version each one needs.
 - A screen of its own uses Kino's components, with one compact bar (AppBar with
   mergeWithKinoBar: true and dense: true), and is tested on a phone and a TV.
+- On screens, colours, italic and a shipped font are the author's (apiVersion 44, Kino 1.1.3 or later, with caps "drawing"
+  and "fonts" and a fallback look made of roles); readability, focus and the person's font scale are Kino's. Draw signs,
+  labels, bars and gradients with properties, not small pictures.
 - What the person reads is in Spanish from Bogotá with tuteo, never voseo; in English when kino.lang
   is "en-US". 18+ content carries adult: true.
 - No "debug": true in a published plugin; "telemetry" only if I accept it.

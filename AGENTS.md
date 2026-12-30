@@ -98,7 +98,7 @@ an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `backgrou
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 43 (43, Kino 1.1.1, adds the `layout` of a store's `storeSync` answer).** With no new apiVersion, Kino 1.1.2 adds `kino.haptics`, `screen.orientation`, `startAtMs` in the screen `video` node (`kino.screen.videoStartAtMs`) and a shorter install sheet; **Kino 1.1.3 or later** is needed for `kino.pluginVersion` / `kino.pluginRepo`, `go.installPlugin` updating an installed plugin, `go.updateResolver`, `alternatives` and `reading` on byte streams and downloading them. apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**Kino Games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read the section "Kino Games" below and <https://kinotvapp.github.io/kino-plugins/en/games-start/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 44 (43, Kino 1.1.1, adds the `layout` of a store's `storeSync` answer; 44, needs Kino 1.1.3 or later, adds drawing properties and your own fonts on screens).** With no new apiVersion, Kino 1.1.2 adds `kino.haptics`, `screen.orientation`, `startAtMs` in the screen `video` node (`kino.screen.videoStartAtMs`) and a shorter install sheet; **Kino 1.1.3 or later** is needed for `kino.pluginVersion` / `kino.pluginRepo`, `go.installPlugin` updating an installed plugin, `go.updateResolver`, `alternatives` and `reading` on byte streams and downloading them. apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**Kino Games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read the section "Kino Games" below and <https://kinotvapp.github.io/kino-plugins/en/games-start/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
 `vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
 `go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
 `author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
@@ -113,7 +113,7 @@ new apiVersion Kino 0.9.95 adds `kino.crypto.xor` and the `"sha256-ctr"` algorit
 (Kino 0.9.96) adds `kino.theme.applyFromUrl` / `applyFromImage` (an image as the person's theme, behind Kino's own sheet, from a press)
 and `startAtMs` on a live channel's `resolve` answer; with no new apiVersion Kino 0.9.96 adds per-word lyrics timing (`endMs`, `words`)
 and lets the visual browser reach any public https host under an approved `"fetchHosts": "any"`. apiVersion 38 (Kino 0.9.99) adds `slot.surfaces` (`tv`, `phone`, `music`: the player slot on the phone's video and music players), `surface` in the slot context and `play` in a slot press's answer. apiVersion 39 (Kino 0.9.99) adds the `codec` capability and its manifest `codec` block: a companion codec app decodes audio or video Kino cannot (https://kinotvapp.github.io/kino-plugins/en/codec/). With no new apiVersion Kino 0.9.99 also adds text streaming in screens (`stream`, `stream.door`, `caps` "stream"/"doorStream"), the screen `lifecycle` (ready/show/hide/close), `borderRadius`/`border`/`background` on `TextField`/`TextArea`, `kino.ai.ask` with `messages`/`tools`/`toolCalls` (also after a press and through a protocol door), `bundles` from any author with `bundleVersions`, a vault validated at install with a 24 h copy, and `ass`/`ssa` subtitles that keep their typesetting; Kino 0.9.97 adds `kino.catalog.importFile` and the `steady` screen timer. Each is
-summarised in the section "apiVersion 28 to 43 at a glance" before the checklist; the pages are listed in
+summarised in the section "apiVersion 28 to 44 at a glance" before the checklist; the pages are listed in
 [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/). Kino 0.9.82 also adds,
 with no new apiVersion, `onSwipeLeft`/`onSwipeRight`, `data:` images, `divider: false` on `AppBar`/`TabBar`, `logo`/`h` on
 `heroCard` and optional borders in app themes. See
@@ -861,7 +861,7 @@ logged, never drawn wrong. Full catalogue: [layout, content and actions](https:/
   saved by Kino, `bind`/`config`, `onSaved`); overlays `AlertDialog`/`BottomSheet`/`PopupMenuButton` (popup `kind` `dialog`,
   `sheet`, `menu`; declared in the tree and opened with `ui`, or sent in an answer). An unknown type is dropped, logged. Not
   available: date pickers, rich text, charts, pull-to-refresh, segmented buttons, autocomplete, file inputs.
-- **Style comes from scales, never free values** (an off-scale value is dropped): spacing `padding`/`margin`/`gap` 0, 4, 8, 12,
+- **Style comes from scales** (an off-scale value is dropped; the exception is the apiVersion 44 drawing properties below): spacing `padding`/`margin`/`gap` 0, 4, 8, 12,
   16, 24, 32, 48 (or per side); sizes `width`/`height`/`minHeight`/`minWidth`/`maxWidth`/`maxHeight` 16, 24, 32, 40, 48, 64, 80,
   96, 120, 160, 200, 240, 320, 400, 480, 560, 640; `borderRadius` `none`/`small`/`medium`/`large`/`full` (or per corner);
   colour roles `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `onPrimary`, `primaryContainer`,
@@ -869,7 +869,20 @@ logged, never drawn wrong. Full catalogue: [layout, content and actions](https:/
   `center`, `end`, `stretch`; `mainAxisAlignment` adds `spaceBetween`, `spaceAround`; `textAlign`; `maxWidthFraction` 0.25..1
   by 0.05; `border` width 0..8; `elevation` 0..24 (a `Card` or `Stack`); `opacity` 0..1 (below 0.38 it takes no press);
   `animate { duration 100..600 ms, curve standard|ease|decelerate }` (≤ 24 animating nodes); banner and toast `role` `info`,
-  `warning`, `error`, `success`. Your screen is painted in the active app theme's colours: never hard-code a hex colour.
+  `warning`, `error`, `success`. Your screen is painted in the active app theme's colours.
+- **Drawing and fonts (apiVersion 44, needs Kino 1.1.3 or later).** Colours, italic and a shipped font are the author's;
+  readability, focus and the person's font scale are Kino's. Check `caps.includes("drawing")` / `"fonts"` and keep a look
+  made of roles. Properties (per size; a bad value drops only that property): hex `#RRGGBB`/`#RRGGBBAA` on a box's
+  `background` and `border.color` and on `Text`/`Icon` `color`; `background: { type: "gradient", colors (2..8 hex), angle?
+  (default 180), stops? (rising, 0..1), center?, radius? (0..2, round) }`; `polygon` (3..16 `[x,y]` of 0..1, box or `Image`;
+  clips the drawing and the focus ring, a press on a cut corner still counts); `rotate` (-180..180, any node, reserves no
+  room); `italic` on `Text`. Not possible: outlined text, letter spacing, textures, rounded polygon corners, elliptical
+  glow. Own font: manifest `screen.fonts: [{ id, path, sha256, bytes }]` (≤ 2 `.ttf`/`.otf`, ≤ 300,000 bytes each; `id`
+  2..40 of a-z 0-9 -; not covered by the signature), then `font` and `size` (10..96, only with `font`) on a `Text`; missing
+  file = Kino's letter at `style`'s size. Trim with `pyftsubset`; ship only fonts whose licence allows redistribution.
+  Player panels draw neither; on the web client a border does not follow a polygon. Use these instead of small pictures of
+  signs, labels, bars and gradients. Kit example `screen-drawing`.
+  https://kinotvapp.github.io/kino-plugins/en/screen-reference/#drawing
 - **Per-size values**: any style or layout property may be `{ compact?, medium?, expanded? }` (a missing class takes the next
   smaller one); an invalid value in any class drops the whole node. `devices: ["tv"]` and `sizes: ["expanded"]` draw a node only
   there.
@@ -2072,13 +2085,14 @@ people. See
 `headers` (see [What people see](https://kinotvapp.github.io/kino-plugins/en/what-people-see/#cast)).
 
 <a id="api28-36"></a>
-## apiVersion 28 to 43 at a glance
+## apiVersion 28 to 44 at a glance
 
 Read the linked page before you use one; declare the lowest `apiVersion` you need (or use `enhancements["N"]`), because an
 older Kino refuses a higher number.
 
 | apiVersion (Kino) | What it adds | Read |
 | --- | --- | --- |
+| 44 (1.1.3) | needs Kino 1.1.3 or later: on screen nodes, hex colours (`background`, `border.color`; `color` on `Text`/`Icon`), gradient backgrounds, `polygon`, `rotate`, `italic` (`caps` `"drawing"`) and `screen.fonts` with `font`/`size` on `Text` (`caps` `"fonts"`); also `enhancements["44"]` | https://kinotvapp.github.io/kino-plugins/en/screen-reference/#drawing |
 | 43 (1.1.1) | a store's `storeSync` answer may carry `layout: { tabs: [{ id, title, sections: [{ id, title, items }] }] }` (6 tabs, 30 sections a tab, 50 items a section; items are entry addresses, or `stremio:` + the manifest URL) | https://kinotvapp.github.io/kino-plugins/en/plugin-stores/#layout |
 | none (1.1.3) | needs Kino 1.1.3 or later: `kino.pluginVersion` / `kino.pluginRepo` (feature-detect `typeof kino.pluginVersion === "string"`); `go.installPlugin` on an installed plugin checks for its update; `go: { updateResolver: true }` (`caps` `"updateResolver"`); byte streams take `alternatives` and `reading { chunkBytes, ahead, keep }`, 3 sessions, and download (encrypted, that device only) with `download` | https://kinotvapp.github.io/kino-plugins/en/changelog/#v113 |
 | none (1.1.2) | `kino.haptics.vibrate(pattern, { strength }?)` / `available`; `screen.orientation`; the `video` node honours `startAtMs` (`kino.screen.videoStartAtMs`) | https://kinotvapp.github.io/kino-plugins/en/changelog/#v112 |

@@ -80,6 +80,17 @@ podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
     [:octicons-mark-github-16: View on GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/notice-dest){ .md-button }
 
+-   **Screen drawing** · `kinotvapp/kino-plugin-sdk`
+
+    ---
+
+    **A video shop drawn without pictures of shapes.** apiVersion 44 (Kino 1.1.3 or later): sign, tilted label, numbered
+    circle, shelf, slanted bar, diagonally cut photo, shade over a photo and glow, with free colours, gradients, `polygon`,
+    `rotate` and `italic`; without `drawing` in `caps` it draws colour roles and straight boxes. It is in
+    `examples/screen-drawing` of the SDK kit repo. See [Drawing](screen-reference.md#drawing).
+
+    [:octicons-mark-github-16: View on GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/screen-drawing){ .md-button }
+
 </div>
 
 To try one in Kino, open Ajustes > Plugins and type `kinotvapp/kino-plugin-archive`,

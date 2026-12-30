@@ -909,6 +909,8 @@ direction. Give every text its English twin (`textEn`): Kino picks by the person
 | `textEn` | string | none | no | the English twin, shown when the app is in English |
 | `style` | `hero` \| `h1` \| `h2` \| `h3` \| `h4` \| `h5` \| `p` \| `caption` \| `label` | `p` | yes | Kino's type scale ([Text scale](#text-scale)); `display`, `title`, `subtitle`, `body` read as `h1`, `h3`, `h4`, `p` |
 | `maxLines` | integer ≥ 1 | none | yes | cut with an ellipsis |
+| `font` | a `screen.fonts` id | none | no | apiVersion 44: [your own font](screen-reference.md#own-font) |
+| `size` | 10 to 96 (sp) | `style`'s | no | only with `font`; x1.25 on the TV |
 | `bold` | boolean | `false` | yes | headings are bold already; `false` never thins one |
 | `time` | epoch ms | none | no | a whole number 0 to 253,402,300,799,999: Kino writes the time itself in the app's language ([Text with a time](#text-time)) |
 | `timeFormat` | `relative` \| `clock` \| `countdown` | `relative` | no | `relative` («hace 2 min», rewritten every 1 minute while shown, no call to you), `clock` («18:42», the device's 12/24 h) or `countdown` («0:42» left, every second, «0:00» once reached) |
@@ -931,8 +933,9 @@ export async function screen({ state }) {
 - **TV:** never focused by itself (a text inside a pressable card goes with the card).
 - **Phone and TV:** every style grows by 1.25 on the TV, so the order of the scale holds at ten feet; the person's font
   scale is respected on both.
-- **Limits and mistakes:** at most 2,000 characters; an empty text is dropped. No font family, size, italic or free
-  colour: only `style`, `bold` and a colour role. `onPrimary` never reads on a surface: it falls back to the default
+- **Limits and mistakes:** at most 2,000 characters; an empty text is dropped. A text takes `style`, `bold`, a colour
+  role and, from apiVersion 44, a hex `color`, `italic` ([Drawing](screen-reference.md#drawing)) and a font your plugin ships
+  with its `size` ([your own font](screen-reference.md#own-font)); readability, focus and the person's font scale stay Kino's. `onPrimary` never reads on a surface: it falls back to the default
   (logged).
 
 #### Text with a time { #text-time }
@@ -984,7 +987,8 @@ A Kino from before apiVersion 17 does not know it and draws `p`, so check the AP
 
 ### Colours { #colors }
 
-`color` takes a **role**, never a value: `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`,
+`color` takes a **role** (from apiVersion 44 a `Text`, an `Icon`, a `background` or a border also takes a value, see
+[Drawing](screen-reference.md#drawing)): `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`,
 `primaryContainer` and `surfaceVariant`, painted with Kino's palette (your manifest's `theme` tints `primary` where it
 passes the contrast rules). A role that would not read on its surface is nudged toward the surface's own text colour
 until it does (4.5:1). On a `Text` it colours the text; on a container (a `Stack`, a fallback) it is the fill.
@@ -1001,7 +1005,7 @@ until it does (4.5:1). On a `Text` it colours the text; on a container (a `Stack
 ] }
 ```
 
-- **Mistakes:** a hex value (`"#ff0000"`) is off the role list and is dropped. Use `MaterialBanner` or a toast's `role`
+- **Mistakes:** below apiVersion 44 a hex value (`"#ff0000"`) is off the role list and is dropped. Use `MaterialBanner` or a toast's `role`
   for the success colour (`success` is a role of those, not of `color`). A word Kino recognises gets the closest role
   named in its log line, the same in the app and the kit: `screen: text color "success" is not a color role ("success" is
   a banner and toast role; the closest color role is "primary"), dropped` (also `info` → `secondary`, `danger` → `error`,
@@ -1135,7 +1139,7 @@ not take them yet.
 
 ### Icon { #icon }
 
-One of Kino's icons by `name`; `color` takes a role. The same names serve a button's `icon` (an `IconButton` too), a
+One of Kino's icons by `name`; `color` takes a role (from apiVersion 44 also a hex). The same names serve a button's `icon` (an `IconButton` too), a
 menu item's, the empty and error states', the manifest's `screen.icon` and the player panel's `panel.icon`. They are
 Material Symbols (outlined), drawn as vectors: crisp at any size, tinted by the colour role around them. An icon says
 nothing to a screen reader: an `IconButton` is read by its `labelText`.

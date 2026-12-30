@@ -3,11 +3,23 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## Kino 1.1.3: copias y descargas de streams de bytes, tu versión y tu repositorio, actualizar desde un botón { #v113 }
+## Kino 1.1.3: `apiVersion` 44 (dibujo y fuentes propias), copias y descargas de streams de bytes, actualizar desde un botón { #v113 }
 
 !!! note "Necesita Kino 1.1.3 o posterior"
-    Todo lo de esta sección es aditivo, sin `apiVersion` nuevo, y necesita Kino 1.1.3 o posterior: un Kino anterior lo
-    ignora. Conserva tu alternativa.
+    Todo lo de esta sección necesita Kino 1.1.3 o posterior. Lo de `apiVersion` 44 pide ese número (un Kino anterior rechaza
+    `"apiVersion": 44`; `enhancements["44"]` se ignora); lo demás es aditivo y un Kino anterior lo ignora. Conserva tu
+    alternativa.
+
+### apiVersion 44: dibujo y fuentes propias { #v113-drawing }
+
+- **Colores libres, degradados, `polygon`, `rotate` e `italic`** en los nodos de una pantalla (`caps` `"drawing"`): letreros,
+  etiquetas, barras y sombras sin imágenes pequeñas. [Dibujo](screen-reference.md#drawing).
+- **Tu propia fuente** (`screen.fonts`, `font` y `size` en `Text`, `caps` `"fonts"`).
+  [Tu propia fuente](screen-reference.md#own-font).
+- **Cambia una regla:** los colores, la cursiva y una fuente propia son del autor; que se lea, el foco y la escala de letra
+  de la persona son de Kino. Los paneles del reproductor no dibujan nada de esto.
+
+### Sin `apiVersion` nuevo { #v113-additive }
 
 - **`kino.pluginVersion` y `kino.pluginRepo`**: la versión de tu manifiesto y el repositorio desde el que se instaló.
   [La API `kino`](kino-api.md#plugin-version).

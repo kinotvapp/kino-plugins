@@ -234,7 +234,8 @@ logged. Only nodes are renamed: the fields of an answer's `dialog`, `sheet` and 
 
 ### Style { #style }
 
-Style comes from fixed scales, never from free values; a value off its scale is dropped and logged. Every node takes these.
+Style comes from fixed scales; a value off its scale is dropped, logged. The exception is the colours, shapes and tilt of
+[Drawing](#drawing) (apiVersion 44). Every node takes these.
 
 | Property | Older name | Values | Per size |
 | --- | --- | --- | --- |
@@ -249,21 +250,24 @@ Style comes from fixed scales, never from free values; a value off its scale is 
 | `flex` | `weight` | 1 to 12: its share of a `Row` or `Column` | yes |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: across the main axis (on a `Text`, the paragraph) | yes |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: along the main axis | yes |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` | yes |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant`; a `Text` or an `Icon` also a hex ([Drawing](#drawing)) | yes |
 | `span` |  | 1 to 12 or `"auto"` (default), only in a `Row` with `wrap: true` | yes |
 | `offset` |  | 0 to 11, only in a `Row` with `wrap: true` | yes |
 | `maxWidthFraction` |  | 0.25 to 1 in steps of 0.05: at most that share of the parent's width (exactly, with `fill`) | yes |
 | `alignSelf` |  | `start`, `center`, `end`, `stretch`: this child across its `Row` or `Column`, over the parent's `crossAxisAlignment` ([box and text properties](#box-and-text-properties)) | yes |
 | `textAlign` |  | `start`, `center`, `end`, `justify`: the paragraph of a node that draws text (`Text`, `Button`, `Chips`, `TextField`, `TextField`, `ListTile`) | yes |
-| `border` |  | `{ width?, color? }` on a box: width 0 to 8 dp (default 1), a colour role (default Kino's outline) | yes |
+| `border` |  | `{ width?, color? }` on a box: width 0 to 8 dp (default 1), a colour role or a hex (default Kino's outline) | yes |
 | `elevation` |  | 0 to 24 on a `Card` or a `Stack`: Kino's shadow (a card's tonal lift too) | yes |
-| `background` |  | a colour role: a box's fill (its content reads in the role's on-colour) | yes |
+| `background` |  | a colour role, a hex or a gradient: a box's fill (its content reads on it) ([Drawing](#drawing)) | yes |
 | `minWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 | yes |
 | `maxWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 | yes |
 | `maxHeight` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 | yes |
 | `positioned` |  | `{ top?, left?, right?, bottom?, width?, height? }` on a `Stack` child: dp or `"25%"` of the stack ([positioned stack](screen-components.md#positioned)) | yes |
 | `opacity` |  | 0 to 1; below 0.38 the node takes no press and no focus ([animations](#animations)) | yes |
 | `animate` |  | `{ duration?, curve? }` on a box or a positioned child: changes glide ([animations](#animations)) | yes |
+| `polygon` |  | 3 to 16 points `[x, y]`, fractions of a box or an `Image`: its shape ([Drawing](#drawing)) | yes |
+| `rotate` |  | -180 to 180 degrees around the centre, drawing only ([Drawing](#drawing)) | yes |
+| `italic` |  | `true`: a `Text` in italic ([Drawing](#drawing)) | yes |
 
 ### Common properties { #common-properties }
 
@@ -335,15 +339,16 @@ every node that draws a box the second; the TV's focus ring follows the corners.
 
 ### Box and text properties { #box-and-text-properties }
 
-Style properties, every one per size, each a token or a colour role, never a free value:
+Style properties, every one per size, each a token or a colour role (from apiVersion 44, `border` and `background` also take
+[Drawing](#drawing) values):
 
 | Property | Taken by | What it does |
 | --- | --- | --- |
 | `alignSelf` | a child of a `Row`, `Column`, `Card`, `Form` or scroll | `start`, `center`, `end`, `stretch` across its parent, over the parent's `crossAxisAlignment`; in a row `stretch` draws as `start` (Kino measures no intrinsic heights); elsewhere, a wrapping row's cell too, ignored, logged |
 | `textAlign` | `Text`, a button's label, `Chips`, `TextField`, `ListTile` | `start`, `center`, `end`, `justify`; on a `Text` it wins over the older paragraph reading of `crossAxisAlignment`. The TV draws its own field and action entries, sized to their text: there it shows on a `Text` |
-| `border` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView`, a `TextField` or `TextArea` (its box; with `borderRadius` and `background` too, Kino 0.9.99) | `{ width?, color? }`: 0 to 8 dp (default 1, out of range clamped), a colour role (default Kino's outline); follows `borderRadius`; a selected card keeps Kino's primary outline |
+| `border` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView`, a `TextField` or `TextArea` (its box; with `borderRadius` and `background` too, Kino 0.9.99) | `{ width?, color? }`: 0 to 8 dp (default 1, out of range clamped), a colour role or, from apiVersion 44, a hex (default Kino's outline); follows `borderRadius`; a selected card keeps Kino's primary outline |
 | `elevation` | `Card`, `Stack` | 0 to 24 (clamped): Kino's shadow, following the shape; a plain card is also lifted tonally. No free shadows |
-| `background` | a box | a colour role: the fill (over `color`, which a box still reads as its fill); text and icons inside read in the role's on-colour, and a `Text` or `Icon` coloured with a role that would not read on that fill is drawn in the fill's readable colour |
+| `background` | a box | a colour role (or, from apiVersion 44, a hex or a gradient, see [Drawing](#drawing)): the fill (over `color`, which a box still reads as its fill); text and icons inside read in the role's on-colour, and a `Text` or `Icon` coloured with a role that would not read on that fill is drawn in the fill's readable colour |
 | `minWidth`, `maxWidth`, `maxHeight` | any node | the size scale, beside `minHeight`; a minimum above its maximum drops the maximum, logged |
 
 ```json
@@ -353,6 +358,119 @@ Style properties, every one per size, each a token or a colour role, never a fre
   { "type": "Stack", "background": "primaryContainer", "padding": 12, "children": [{ "type": "Text", "text": "Destacado", "textEn": "Highlighted" }] }
 ] }
 ```
+
+### Drawing: free colours, shapes and italic (apiVersion 44) { #drawing }
+
+Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.1.3 or later,
+`apiVersion` 44 (declared, or [`enhancements["44"]`](enhancements.md)) and `caps.includes("drawing")`: check it before relying
+on them. Below 44 a hex or a gradient is no colour role (dropped) and `polygon`, `rotate` and `italic` are dropped, each with a
+log line. Without `"drawing"` in `caps`, draw colour roles and straight boxes. All of them take per-size values. A malformed
+value drops only that property, a number out of range is clamped, and a property on a node that does not take it is ignored;
+all logged.
+
+```js
+export async function screen({ caps }) {
+  const drawing = Array.isArray(caps) && caps.includes("drawing");
+  return { type: "Column", padding: 16, ...(drawing ? { background: "#1d1b2e" } : { background: "surfaceVariant" }),
+    children: [{ type: "Text", text: "El videoclub", textEn: "The video shop", style: "h3" }] };
+}
+```
+
+| Property | On which nodes | Limits |
+| --- | --- | --- |
+| hex in `background` and `border.color` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView`, `TextField`, `TextArea` | `"#RRGGBB"` or `"#RRGGBBAA"` |
+| hex in `color` | `Text` and `Icon` (elsewhere `color` takes roles only) | the same |
+| gradient in `background` | the same boxes | 2 to 8 `colors` |
+| `polygon` | the same boxes and `Image` | 3 to 16 points `[x, y]` from 0 to 1 |
+| `rotate` | any node | -180 to 180 degrees |
+| `italic` | `Text` | `true` or `false` |
+
+**Hex colours.** Alpha last.
+
+```json
+{ "type": "Column", "background": "#1d1b2e", "padding": 16, "border": { "width": 2, "color": "#ffd166" }, "children": [
+  { "type": "Text", "text": "El videoclub", "color": "#ffd166" },
+  { "type": "Icon", "name": "movie", "color": "#ef476f" }
+] }
+```
+
+**Gradients**, only as a `background`: `{ "type": "gradient", "colors", "angle"?, "stops"?, "center"?, "radius"? }`. `angle`
+is in degrees (default 180, top to bottom); `stops`, one per colour, go from 0 to 1 and never fall (two equal ones make a hard
+edge; without `stops` they are spread evenly). With `radius` (0 to 2 times the box's longer side) it is round around `center`
+(`[x, y]`, default `[0.5, 0.5]`) and `angle` is ignored. A malformed one drops the background.
+
+```json
+{ "type": "Column", "padding": 16, "background": { "type": "gradient", "colors": ["#2d0a4e", "#0b0b12"], "angle": 160 }, "children": [
+  { "type": "Text", "text": "Noche de estreno" }
+] }
+```
+
+**`polygon`** gives a box or an `Image` its shape, in place of `borderRadius`: clip, fill, border and focus ring follow it, and
+the content is cut, never distorted. It cuts only what is drawn: a finger on a corner it cut still presses the box. TV focus
+moves as with the straight box, and the ring draws the shape.
+
+```json
+{ "type": "Stack", "background": "#ef476f", "polygon": [[0, 0.15], [1, 0], [1, 0.85], [0, 1]], "children": [
+  { "type": "Text", "text": "Hoy", "textAlign": "center" }
+] }
+```
+
+**`rotate`** turns the node around its centre, its focus ring and press area too. **It reserves no room**: the layout keeps the
+straight box, so leave a margin for what sticks out.
+
+```json
+{ "type": "Text", "text": "Nuevo", "rotate": -8 }
+```
+
+**`italic`** slants a `Text`.
+
+```json
+{ "type": "Text", "text": "Segunda parte", "italic": true }
+```
+
+**Readability** is Kino's. On a box filled with a hex or a gradient, a text or icon without a colour of its own is black or
+white, whichever reads better. Your hex on a known fill (the box's, or Kino's page behind it) is kept when its contrast is at
+least 3:1; below that it becomes black or white. On a gradient it has to read on every one of its colours. Roles keep the 4.5:1
+rule. Over a picture or a fill with transparency your hex is drawn as written. Focus and the person's font scale are Kino's too.
+
+**What they cannot do:** outlined text, letter spacing, textures, rounded corners on a polygon, or an elliptical glow (a
+gradient with `radius` is circular). [Player panels](player-panel.md#screen-mode) draw neither these properties nor your font.
+On the web client a border does not follow a polygon, and a round gradient off the centre of a wide box is approximate.
+
+### Your own font (`screen.fonts`, apiVersion 44) { #own-font }
+
+A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.1.3 or later, `apiVersion` 44 (or
+`enhancements["44"]`) and `caps.includes("fonts")`; below 44 the key is ignored. Declare it in the manifest's
+[`screen`](screens.md#manifest) block:
+
+```json
+"screen": { "label": "Estrenos", "fonts": [
+  { "id": "kanit", "path": "fonts/kanit.ttf", "sha256": "<64 hex>", "bytes": 24472 }
+] }
+```
+
+- At most 2 files, each a `.ttf` or `.otf` of at most 300,000 bytes, next to `kino-plugin.json`. `id`: 2 to 40 characters out
+  of `a-z`, `0-9` and `-`.
+- A mistake in the list refuses the manifest. A file that is missing, too large or not of the declared `bytes` and `sha256` is
+  only left out of the install. Your signature does not cover the fonts.
+- On the `Text`: `font` is the `id` and `size` the size in sp, 10 to 96 (clamped), grown by 1.25 on the TV; the person's font
+  scale still applies. `size` works only with `font`; with a `font` and no `size`, the size of `style` stays.
+
+```json
+{ "type": "Text", "text": "Estrenos", "font": "kanit", "size": 40, "italic": true, "maxLines": 1 }
+```
+
+The file is drawn at its own weight (`bold` does not thicken it). If it is missing, refused or unreadable, the text is drawn in
+Kino's letter at the size of `style`, so `style` should still make sense. Player panels and shared images always use Kino's
+letter.
+
+Trim the file to the letters you use, for example with `pyftsubset` from [fonttools](https://github.com/fonttools/fonttools):
+
+```sh
+pyftsubset Kanit-BlackItalic.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026" --output-file=kanit.ttf
+```
+
+Ship only fonts whose licence allows you to redistribute them.
 
 <a id="animate"></a>
 
@@ -441,6 +559,8 @@ inputs. Feature-detect a widget a newer Kino adds with `kino.screen.names.includ
 | `gridColumns` | 12 | columns of the twelve-column row |
 | `maxGoRouteChars` | 64 | characters of a `go.screen` `route` |
 | `maxGoArgsBytes` | 4,096 (4 KB) | bytes of `go.screen` `args`, as JSON |
+| [Drawing](#drawing) (apiVersion 44) | 2 to 8 colours, 3 to 16 points, -180 to 180 degrees | gradient, `polygon`, `rotate` |
+| [Your own fonts](#own-font) (apiVersion 44) | 2 files of 300,000 bytes; `size` 10 to 96 | `screen.fonts` |
 | `lifecycleCloseBudgetMs` | 2,000 | ms of the `close` call of [`lifecycle`](screens.md#lifecycle) |
 | `streamMaxChars` | 20,000 | characters of a [`stream`](screens.md#stream)'s text (past it, `too_large`) |
 | `streamPublishMs` | 80 | minimum ms between two paints of a `stream`'s text |
@@ -462,6 +582,15 @@ screen tree inside Kino's drawer. Everything about it lives in [The player panel
 
 Copy, paste, adapt. Each is a whole `screen` (and its `screenEvent` when it has events); the
 [gallery example](https://github.com/kinotvapp/kino-plugin-ui-gallery) runs most of them.
+
+### Signs, labels, bars and gradients without pictures { #recipe-drawing }
+
+If your screen pastes small pictures (inline `data:` or downloaded) for signs, labels, numbered circles, slanted bars or a
+shade over a photo, draw them with [Drawing](#drawing) and, if needed, [your own font](#own-font): the tree weighs less and
+the text is translated and grows with the person's font. A Home screen went from 363 KB to 197 KB after its pictures gave way
+to properties. Keep pictures for photos, posters and art that shapes cannot make (textures, outlined text). Check
+`caps.includes("drawing")` and keep a look made of colour roles. The [`screen-drawing`](examples.md) example shows each
+piece.
 
 ### News card grid { #recipe-news-grid }
 

@@ -18,8 +18,9 @@ entienda una plataforma.
 Tres ideas sostienen toda la guía:
 
 - **Tú describes, Kino dibuja.** `screen()` devuelve un árbol de objetos simples (nodos). Kino lo valida, descarta lo que
-  está mal con una línea en el registro (nunca un cierre de la app) y dibuja el resto. Nunca tocas una vista, un valor de
-  color ni una fuente.
+  está mal con una línea en el registro (nunca un cierre de la app) y dibuja el resto. Nunca tocas una vista. Los colores,
+  la cursiva y una fuente propia son tuyos desde apiVersion 44 ([Dibujo](screen-reference.md#drawing)); que se lea, el
+  foco y la escala de letra de la persona son de Kino.
 - **El estado vive en Kino.** Tu entorno de ejecución se cierra después de un rato sin uso, así que nada de lo que guardes
   en una variable sobrevive. Kino guarda el estado de la pantalla, se lo pasa a cada llamada y vuelve a llamar a
   `screen()` cada vez que una respuesta lo cambia.
@@ -114,6 +115,7 @@ chips. Una pantalla dibuja como mucho 600 nodos: mira los [límites de pantalla]
 | `settingsIn` | Dónde se muestran tus ajustes: `"settings"` (el formulario de Kino en Ajustes), `"screen"` (solo tu pantalla: Kino esconde su formulario en tu pestaña, en tu tarjeta de «Mis plugins» y en el Configurar de un proveedor de sincronización mientras la pantalla pueda abrirse, y esos lugares abren tu pantalla) o `"both"` (por defecto). `"screen"` necesita una forma de entrar (`menuOpens` `"screen"`/`"both"`, o `"settings"` en `opensFrom`); ver [Ajustes dentro de una pantalla](#settings-in-screen). |
 | `replaces` | `["categories"]`: tu pantalla toma el lugar de tu grupo en las Categorías de Kino; ver [`go`](#go). Necesita la capacidad `browse` y el export `categories`. |
 | `orientation` | `"any"` (por defecto), `"landscape"` o `"portrait"`: cómo se sostiene tu pantalla en un teléfono mientras está abierta (Kino 1.1.2, sin `apiVersion` nuevo; un Kino anterior lo ignora). Una tablet y el televisor no se bloquean, ni tu pantalla sobre el panel del reproductor. Con `web` se ignora: manda `web.orientation`. |
+| `fonts` | apiVersion 44 (se ignora por debajo): como máximo 2 archivos de fuente tuyos para esta pantalla. Ver [Tu propia fuente](screen-reference.md#own-font). |
 | `every` | Temporizadores que corren mientras la pantalla está abierta, como el [`every`](#timers) de la raíz de un árbol. Uno mal escrito se descarta y queda en el registro; nunca se rechaza el plugin. |
 | `adult` | `true`: la entrada solo se ve mientras el código 18+ de la persona está desbloqueado. |
 
@@ -297,7 +299,8 @@ siguen aceptando como alias: las dos escrituras se leen como el mismo árbol. La
 
 ## Diseño, estilo y valores por tamaño { #layout }
 
-El estilo sale de escalas fijas, nunca de valores libres; un valor fuera de su escala se descarta y queda en el registro.
+El estilo sale de escalas fijas; un valor fuera de su escala se descarta y queda en el registro. La excepción son los colores,
+las formas y el giro de [Dibujo](screen-reference.md#drawing) (apiVersion 44).
 
 | Propiedad | Nombre anterior | Valores |
 | --- | --- | --- |
@@ -312,21 +315,24 @@ El estilo sale de escalas fijas, nunca de valores libres; un valor fuera de su e
 | `flex` | `weight` | de 1 a 12: su parte de un `Row` o un `Column` |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: a través del eje principal (en un `Text`, el párrafo) |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: a lo largo del eje principal |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant` |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant`; un `Text` o un `Icon` también un hex (apiVersion 44) |
 | `span` |  | de 1 a 12 o `"auto"`, en un `Row` con `wrap: true` |
 | `offset` |  | de 0 a 11, en un `Row` con `wrap: true` |
 | `maxWidthFraction` |  | de 0.25 a 1 en pasos de 0.05: como mucho esa fracción del ancho del padre (exactamente, con `fill`) |
 | `alignSelf` |  | `start`, `center`, `end`, `stretch`: este hijo a través de su `Row` o `Column` |
 | `textAlign` |  | `start`, `center`, `end`, `justify`: el párrafo de un texto |
-| `border` |  | `{ width?, color? }` en una caja: de 0 a 8 dp, un rol de color |
+| `border` |  | `{ width?, color? }` en una caja: de 0 a 8 dp, un rol de color o un hex |
 | `elevation` |  | de 0 a 24 en un `Card` o un `Stack`: la sombra de Kino |
-| `background` |  | un rol de color: el relleno de una caja |
+| `background` |  | un rol de color, un hex o un degradado: el relleno de una caja ([Dibujo](screen-reference.md#drawing)) |
 | `minWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | `maxWidth` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | `maxHeight` |  | 16, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200, 240, 320, 400, 480, 560, 640 |
 | `positioned` |  | `{ top?, left?, right?, bottom?, width?, height? }` en un hijo de `Stack`, en dp o `"25%"` |
 | `opacity` |  | de 0 a 1 |
 | `animate` |  | `{ duration?, curve? }`: los cambios se deslizan |
+| `polygon` |  | de 3 a 16 puntos `[x, y]` de la caja o `Image`: su forma ([Dibujo](screen-reference.md#drawing)) |
+| `rotate` |  | de -180 a 180 grados, solo dibujo |
+| `italic` |  | `true`: un `Text` en cursiva |
 
 Cada una está explicada en detalle en [Estilo](screen-reference.md#style).
 
@@ -398,7 +404,9 @@ la marca de Kino ([Image](screen-components.md#image)).
   en la TV cada paso crece 1.25, así que el orden se mantiene a tres metros. Se respeta la escala de fuente de la persona.
 - Los títulos ya son negrita; `bold: true` pone en negrita cualquier estilo, `bold: false` nunca adelgaza un título.
   `maxLines` corta con puntos suspensivos.
-- **Un plugin nunca fija una familia de fuente, un tamaño, cursiva ni un color libre.** `color` recibe un rol (`primary`,
+- **Los colores, la cursiva y una fuente propia son del autor; que se lea, el foco y la escala de letra de la persona son de
+  Kino.** Desde apiVersion 44: un hex o un degradado e `italic` ([Dibujo](screen-reference.md#drawing)), y un `Text` en una
+  fuente de tu plugin con su propio `size` ([Tu propia fuente](screen-reference.md#own-font)). `color` recibe un rol (`primary`,
   `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, y los roles contenedores `primaryContainer` y
   `surfaceVariant`, cuya caja le da a su texto el color de encima correspondiente), pintado con la paleta de Kino (el
   `theme` de tu manifiesto tiñe `primary` cuando cumple las reglas de contraste). Un rol que no se leería sobre su
@@ -979,6 +987,7 @@ extras a los que la persona también puede llegar de otra forma.
 | Llamadas | `screen` y `screenEvent`, 20 s cada una; eventos de a uno, separados al menos 100 ms, máximo 8 en espera |
 | Respuestas | 8 operaciones `ui` por acción o respuesta; 32 ajustes por `config`; 1 ventana emergente a la vez; 3 botones en un diálogo; 8 elementos en un menú; 2 botones en un `heroCard` |
 | Diseño | `flex` de 1 a 12; `columns` de 1 a 8; la fila de doce columnas: 12 columnas |
+| Dibujo y fuentes (apiVersion 44) | degradado de 2 a 8 colores; `polygon` de 3 a 16 puntos; `rotate` de -180 a 180; 2 fuentes propias de máximo 300.000 bytes, `size` de 10 a 96 |
 | Patrones (formularios) | un patrón de máximo 200 caracteres, una cuenta de máximo 1.000, 500 pasos con las cuentas expandidas (y 20.000 unidades de trabajo para leerlo); un envío corre máximo 16 patrones y 4.000.000 de pasos del motor (pasado cualquiera, el resto pasa) |
 | Temporizadores (`every`) | 3 por pantalla, cada 1.000 ms a 86.400.000 ms (un día); 3 fallas seguidas apagan uno; el `config` de un tic escribe un ajuste máximo una vez cada 60 s |
 | `stream` | máximo 20.000 caracteres, un stream por pantalla, `timeoutMs` de 5.000 a 120.000 (60.000 por defecto), pintado cada 80 ms como mucho ([Streaming de texto](#stream)) |

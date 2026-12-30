@@ -3,11 +3,23 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## Kino 1.1.3: copies and downloads of byte streams, your version and repository, updating from a button { #v113 }
+## Kino 1.1.3: `apiVersion` 44 (drawing and your own fonts), byte stream copies and downloads, updates from a button { #v113 }
 
 !!! note "Needs Kino 1.1.3 or later"
-    Everything in this section is additive, with no new `apiVersion`, and needs Kino 1.1.3 or later: an older Kino ignores
-    it. Keep your fallback.
+    Everything in this section needs Kino 1.1.3 or later. The `apiVersion` 44 part asks for that number (an older Kino refuses
+    `"apiVersion": 44`; `enhancements["44"]` is ignored); the rest is additive and an older Kino ignores it. Keep your
+    fallback.
+
+### apiVersion 44: drawing and your own fonts { #v113-drawing }
+
+- **Free colours, gradients, `polygon`, `rotate` and `italic`** on screen nodes (`caps` `"drawing"`): signs, labels, bars
+  and shades without small pictures. [Drawing](screen-reference.md#drawing).
+- **Your own font** (`screen.fonts`, `font` and `size` on a `Text`, `caps` `"fonts"`).
+  [Your own font](screen-reference.md#own-font).
+- **A rule changes:** colours, italic and a shipped font are the author's; readability, focus and the person's font scale
+  are Kino's. Player panels draw none of this.
+
+### No new `apiVersion` { #v113-additive }
 
 - **`kino.pluginVersion` and `kino.pluginRepo`**: your manifest's version and the repository it was installed from.
   [The `kino` API](kino-api.md#plugin-version).

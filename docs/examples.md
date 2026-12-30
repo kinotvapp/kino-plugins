@@ -79,6 +79,17 @@ Archive Audio** para música y podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
     [:octicons-mark-github-16: Ver en GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/notice-dest){ .md-button }
 
+-   **Dibujos en pantalla** · `kinotvapp/kino-plugin-sdk`
+
+    ---
+
+    **Un videoclub dibujado sin imágenes de formas.** apiVersion 44 (Kino 1.1.3 o posterior): letrero, etiqueta inclinada,
+    círculo numerado, estante, barra inclinada, foto cortada en diagonal, sombra sobre foto y resplandor, con colores libres,
+    degradados, `polygon`, `rotate` e `italic`; sin `drawing` en `caps` dibuja roles de color y cajas rectas. Está en
+    `examples/screen-drawing` del repo del kit del SDK. Mira [Dibujo](screen-reference.md#drawing).
+
+    [:octicons-mark-github-16: Ver en GitHub](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/screen-drawing){ .md-button }
+
 </div>
 
 Para probar cualquiera en Kino, abre Ajustes > Plugins y escribe `kinotvapp/kino-plugin-archive`,

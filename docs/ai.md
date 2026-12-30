@@ -153,6 +153,9 @@ Las reglas que más rompen un plugin (el detalle está en AGENTS.md):
   de Kino pide cada cosa.
 - Una pantalla propia usa los componentes de Kino, con una sola barra compacta (AppBar con
   mergeWithKinoBar: true y dense: true) y se prueba en celular y en TV.
+- En pantallas, los colores, la cursiva y una fuente propia son del autor (apiVersion 44, Kino 1.1.3 o posterior, con
+  caps "drawing" y "fonts" y un aspecto de reserva con roles); que se lea, el foco y la escala de letra son de Kino.
+  Dibuja letreros, etiquetas, barras y degradados con propiedades, no con imágenes pequeñas.
 - Lo que lee la persona, en español de Bogotá con tuteo, nunca voseo; en inglés cuando kino.lang es
   "en-US". El contenido +18 lleva adult: true.
 - Nada de "debug": true en un plugin publicado; "telemetry" solo si yo lo acepto.

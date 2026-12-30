@@ -1,4 +1,4 @@
-# El contrato (apiVersion 1 a 43)
+# El contrato (apiVersion 1 a 44)
 
 Tu archivo de entrada es un módulo ES que exporta una función `async` por cada capacidad que
 declaraste, y no se llama nada que no hayas declarado:
@@ -47,6 +47,7 @@ reproducir](#prepare)) o declarar `"resolveAhead": true` ([Dejar listo un títul
 ```js
 export async function read({ handle, offset, length }) { /* -> { bytes: base64 } (apiVersion 13, byteSource) */ }
 export async function image({ handle }) { /* -> { bytes: base64, mime } (apiVersion 13, imageSource) */ }
+// apiVersion 44 (Kino 1.1.3): hex, degradados, polygon, rotate, italic y screen.fonts (ver Dibujo)
 export async function screen(ctx) { /* -> a tree of nodes (apiVersion 14, screen) */ }
 export async function screenEvent(ev) { /* -> { state, toast, go, ui, config... } or null (apiVersion 14, screen) */ }
 export async function job(ctx) { /* answer ignored (apiVersion 14, schedule) */ }
@@ -54,6 +55,8 @@ export async function storeSync({ reason, since, state }) { /* -> { full, entrie
 export async function storeList({ category, sort, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 export async function storeSearch({ q, category, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 ```
+
+Las pantallas de `apiVersion` 44 (Kino 1.1.3 o posterior) aceptan además [colores libres, formas y cursiva](screen-reference.md#drawing) y [una fuente propia](screen-reference.md#own-font).
 
 Desde `"apiVersion": 15` (Kino 0.9.77): `storeSync`, y `storeList` y `storeSearch` en una tienda
 en vivo, para un plugin que es una fuente de plugins ([Tiendas de plugins](plugin-stores.md)). `identity` y `notifications`
