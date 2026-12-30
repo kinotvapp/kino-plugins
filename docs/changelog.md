@@ -3,6 +3,50 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 1.1.3: copias y descargas de streams de bytes, tu versión y tu repositorio, actualizar desde un botón { #v113 }
+
+!!! note "Necesita Kino 1.1.3 o posterior"
+    Todo lo de esta sección es aditivo, sin `apiVersion` nuevo, y necesita Kino 1.1.3 o posterior: un Kino anterior lo
+    ignora. Conserva tu alternativa.
+
+- **`kino.pluginVersion` y `kino.pluginRepo`**: la versión de tu manifiesto y el repositorio desde el que se instaló.
+  [La API `kino`](kino-api.md#plugin-version).
+- **`go.installPlugin` actualiza.** Para un plugin ya instalado, busca su actualización en lugar de solo decir que ya está.
+  [`go.installPlugin`](screen-forms.md#go-install-plugin).
+- **`go.updateResolver`** (`caps` `"updateResolver"`): ofrece la compilación actual de la app de tu `externalResolver`.
+  [`go.updateResolver`](screen-forms.md#go-update-resolver).
+- **Un stream de bytes lista otras copias** (`alternatives`), y una copia perezosa puede responder un stream de bytes.
+  [Otras copias](bytes.md#copies).
+- **`reading`**: un stream de bytes dice cómo quiere leerse (`chunkBytes`, `ahead`, `keep`), y ahora hay hasta 3 streams
+  abiertos a la vez. [`reading`](bytes.md#reading).
+- **Descargar un stream de bytes** con la capacidad `download`: queda cifrado y solo se reproduce en Kino, en ese aparato.
+  [Descargas](manifest.md#downloads).
+
+## Kino 1.1.2: vibración, `startAtMs` en el nodo `video`, orientación e instalación más corta { #v112 }
+
+!!! note "Necesita Kino 1.1.2 o posterior"
+    Sin `apiVersion` nuevo.
+
+- **`kino.haptics.vibrate`** desde `plugin.js`. [`kino.haptics`](kino-api.md#haptics).
+- **El nodo `video` respeta `startAtMs`** (`kino.screen.videoStartAtMs`); la posición cuenta desde `resolve`, se vuelve a
+  ella tras un corte largo, y un canal cuyo archivo termina se resuelve otra vez.
+  [Posición de inicio](live-channels.md#start-at-ms).
+- **`screen.orientation`** fija tu pantalla en horizontal o vertical en un teléfono. [El bloque `screen`](screens.md#manifest).
+- **La hoja de instalación es más corta**: una línea por permiso en rojo, «Ver detalles» para el resto, y una actualización
+  que no pide nada nuevo lo dice. [Lo que ve la persona](what-people-see.md).
+- **En la TV, una pulsación por fila de pósters**, y cada fila horizontal recuerda dónde estabas.
+  [`Scroll`](screen-components.md).
+- **Juegos**: un juego abierto mientras se actualiza ya no mezcla dos versiones, y uno de hasta 200 archivos se puede
+  compartir como `.kinoplugin`. [Kino Juegos](games.md).
+
+## Kino 1.1.1: `apiVersion` 43, tiendas con pestañas y secciones { #v111 }
+
+!!! note "Necesita Kino 1.1.1 o posterior"
+    Un Kino anterior rechaza `"apiVersion": 43`.
+
+- **`layout`** en la respuesta de `storeSync`: tu tienda ordenada en pestañas de secciones. Sin cambios en el manifiesto.
+  [Pestañas y secciones](plugin-stores.md#layout).
+
 ## Kino 1.1.0: `apiVersion` 41 y 42, Kino Juegos, plataformas, modo desarrollador y el servidor MCP { #v110 }
 
 !!! note "Disponible desde Kino 1.1.0"

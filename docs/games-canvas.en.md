@@ -479,6 +479,8 @@ The kit's `loop()` and `sound()` do this by themselves.
 
 ## Haptics: `kino.haptics` { #haptics }
 
+This is the page's object. `plugin.js` has its own [`kino.haptics`](kino-api.md#haptics), without `on`.
+
 ```js
 const ok = await kino.haptics.vibrate(40);                          // one pulse of 40 ms
 await kino.haptics.vibrate([0, 30, 60, 30]);                        // pattern: [on, off, on, ...] in ms

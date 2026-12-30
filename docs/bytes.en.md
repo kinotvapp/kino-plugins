@@ -90,8 +90,7 @@ return { source: "plugin", handle: "msg:12345", size: 734003200, mime: "video/mp
 
 `handle` is yours (opaque to Kino, 1 to 512 characters), `size` is the total length in bytes and `mime` the media type.
 `handle` has no control character, `size` is a positive whole number and `mime` a media type (`video/mp4`,
-`video/x-matroska`...; no parameters); anything else is refused ("El video que entregó el plugin no es válido"). It is read
-only from a movie's, an episode's or a track's own `resolve`, never from a live channel or a lazy alternative. The player
+`video/x-matroska`...; no parameters); anything else is refused ("El video que entregó el plugin no es válido"). It is read only from a movie's, an episode's or a track's `resolve` (a lazy copy's included, from Kino 1.1.3), never from a live channel. The player
 then asks your `read` export for the bytes, one range at a time:
 
 ```js
@@ -112,14 +111,53 @@ export async function read({ handle, offset, length }) {
 - **One at a time.** Calls to `read` come one at a time, and a call that started always runs to its end, even when the
   person seeks meanwhile, so a connection you keep open between calls stays open.
 - **What the stream may carry.** A byte stream may carry `subtitles`, `audioTracks`, `durationMs`, `skip`, `label` and
-  `media` like any stream; it is only for a movie, an episode or a track (never a live channel nor a lazy alternative).
+  `media` and, from Kino 1.1.3, [`alternatives`](#copies) like any stream; it is only for a movie, an episode or a track (never a live channel).
 - **Casting.** It casts to a Chromecast or a DLNA TV when `mime` is a video or audio file type other than MPEG-TS
   (`video/mp4`, `video/webm`, `video/x-matroska`, `audio/mpeg`...): the TV fetches it from the phone over the home
   network, from a session of its own that ends with the cast (leaving the player doesn't stop the TV), and every byte
   still comes from your `read`, which then also serves what the TV asks for. Kino never remuxes or converts it for the
   TV, so a format the TV can't play as it is won't play there.
-- **No downloads.** It is never downloaded, so declaring `download` is pointless for a plugin whose streams are all
-  `{ source: "plugin" }`: its titles show the download button, and every download fails as not downloadable.
+- **Downloads.** With `download` declared, a video byte stream can be saved: encrypted, and played only in Kino on that device ([Downloads](manifest.md#downloads); needs Kino 1.1.3 or later, earlier versions fail the download as not downloadable).
+
+### Other copies of a byte stream { #copies }
+
+Needs Kino 1.1.3 or later (`typeof kino.pluginVersion === "string"` tells it apart; an older Kino ignores them). A byte
+stream may list `alternatives`, and so may the URL stream of a plugin that declares `byteSource`; each entry is a URL, a
+lazy `{ ref, label }` (whose `resolve` may answer a byte stream) or a byte copy:
+
+```js
+return {
+  source: "plugin", handle: "film:1080", size: 4200000000, mime: "video/mp4", label: "1080p",
+  alternatives: [
+    { source: "plugin", handle: "film:720", size: 2100000000, mime: "video/mp4", label: "720p" },
+    { ref: "film|480", label: "480p" },
+  ],
+};
+```
+
+They show in the player's **Servidor** menu and the automatic fallback walks them like any copy. Each byte copy is told
+apart by its `handle`, checked as the stream's own (a bad one is dropped alone). Kino opens the picked copy before it
+closes the one on screen, so your `read` may briefly be asked about both handles. The automatic step down to a lighter
+copy after stalls never takes a byte copy; the person can.
+
+### How it wants to be read: `reading` { #reading }
+
+Needs Kino 1.1.3 or later (an older Kino ignores it). A byte stream, and each byte copy, may say how it wants to be read:
+
+```js
+return { source: "plugin", handle, size, mime, reading: { chunkBytes: 262144, ahead: 6, keep: 16 } };
+```
+
+| Field | What it is | Values | Default |
+| --- | --- | --- | --- |
+| `chunkBytes` | what each `read` asks for | 262144, 524288 or 1048576 | 1048576 |
+| `ahead` | chunks read before they are needed | 0 to 8 | 3 |
+| `keep` | chunks kept once read | 1 to 23 | 8 |
+
+A smaller chunk helps when your source is slow: the first picture needs fewer bytes. Every call costs some time of its
+own, though, so a whole video reads slower in small chunks: keep 1 MiB unless the start is what hurts. A field out of
+range is ignored and the others count. A device short of memory never goes above 3 and 8, and a TV takes your
+`chunkBytes` with 3 and 8.
 
 ### How Kino reads, and how to make it fast { #performance }
 
@@ -143,8 +181,7 @@ chunk is kept. What makes a chunk fast is your own per-call time:
   scans the string on its way.
 
 **Memory.** Each open stream holds up to about 12 MiB of Kino's own memory (the chunks kept, the ones read ahead and the
-one in flight), outside your 64 MB sandbox; at most 2 streams are open at once on the device, plus at most 2 served to
-TVs. What your `read` builds (a hex string is 2 bytes per byte, then the base64) counts in your 64 MB: keep few chunks
+one in flight), outside your 64 MB sandbox; at most 3 streams are open at once on the device, plus at most 2 served to TVs and the one a download reads (Kino before 1.1.3: 2 on the device). With the most [`reading`](#reading) can ask for, a stream holds up to 32 MiB. What your `read` builds (a hex string is 2 bytes per byte, then the base64) counts in your 64 MB: keep few chunks
 of your own, and drop what you no longer need. Not measured yet on 1 GB TV boxes.
 
 ## Byte operations in `kino.crypto` (Kino 0.9.74: feature-detect) { #crypto }

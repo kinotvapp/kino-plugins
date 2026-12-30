@@ -193,8 +193,7 @@ A touch game says `"devices": ["phone"]` and never meets a remote. Leave the key
 
 **At install and at each update**, Kino downloads every declared file from the same place the `kino-plugin.json` came
 from, and checks the exact `bytes` and `sha256`. Anything missing or different refuses the install (a game with a missing
-file is broken, so there is no "install without it"). Files live in the plugin's own folder; an update replaces them and
-removing the plugin deletes them. Kino streams every file to storage as it downloads, so a big file costs disk, not
+file is broken, so there is no "install without it"). Files live in the plugin's own folder; an update replaces them and removing the plugin deletes them. A game that is open while its update lands keeps reading the version it opened with until it closes; the next open is the new one (Kino 1.1.2). Kino streams every file to storage as it downloads, so a big file costs disk, not
 memory. Chapters are not part of the install: they download later ([below](#packs)).
 
 The install sheet shows one neutral line ("Trae un juego o página propia (sin internet), N MB"). A page reaches nothing,

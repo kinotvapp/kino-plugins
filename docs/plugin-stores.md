@@ -60,7 +60,7 @@ export async function storeSync({ reason, since, state }) {
 }
 ```
 
-Responde `{ full, entries, removed?, state? }`:
+Responde `{ full, entries, removed?, state?, layout? }`:
 
 | Respuesta | Qué hace Kino |
 | --- | --- |
@@ -75,6 +75,30 @@ espera por él mientras la persona navega. Una tienda con 3 fallos seguidos se p
 **Prepárate para que `since` falte en cualquier momento.** Si Kino pierde las filas de tu tienda (una restauración, una base de
 datos reconstruida), la sincroniza de nuevo desde cero: sin `since` y sin `state`, igual que la primera vez. Tu `storeSync`
 debe contestar entonces su lista **completa** (`full: true`) y no suponer que tiene un cursor guardado.
+
+## Pestañas y secciones: `layout` (apiVersion 43) { #layout }
+
+Necesita Kino 1.1.1 y `"apiVersion": 43`. `layout`, opcional en la respuesta de `storeSync`, ordena tu tienda en pestañas de
+secciones:
+
+```js
+return {
+  full: true,
+  entries,
+  layout: { tabs: [{ id: "cine", title: { es: "Cine", en: "Movies" }, sections: [
+    { id: "nuevos", title: "Nuevos", items: ["ana/kino-plugin-cine", "stremio:https://addons.ana.example/manifest.json"] },
+  ] }] },
+};
+```
+
+- `title` es un texto o `{ es, en }` (Kino toma el del idioma del aparato, si no `en`, si no `es`), cortado a 40 caracteres.
+- `id` cumple `^[a-z0-9][a-z0-9-]{0,31}$` y no se repite dentro de su padre; uno malo o repetido descarta esa pestaña o
+  sección.
+- `items` son claves de entrada (cada una de máximo 2056 caracteres): la `address` de la entrada, o `stremio:` + la URL del
+  manifiesto de Stremio para una entrada sin `address`. Un ítem que no es una de tus propias entradas visibles se salta.
+- Máximo 6 pestañas, 30 secciones por pestaña y 50 ítems por sección; lo que sobre se descarta, nunca se rechaza.
+- Con `full: true` el `layout` reemplaza al anterior (ausente o inválido, lo borra); con `full: false` solo lo reemplaza
+  cuando trae uno válido, y si no, queda el anterior.
 
 ## Una entrada (`StoreEntry`) { #entry }
 
@@ -150,7 +174,7 @@ filas nunca cuentan como la lista sincronizada de la tienda.
   Plugins), donde también se elige su intervalo; sus filas salen del índice al instante.
 - **Recargar.** La vista de la tienda tiene un ícono de recargar que sincroniza ahora todas las tiendas activas. Al terminar,
   un aviso dice «Se actualizaron N plugins» o, si nada cambió, «Tus plugins están al día».
-- **Instalar.** Siempre el instalador de Kino: vista previa de la dirección, hoja de consentimiento («Plugin no verificado…» si no
+- **Instalar.** Siempre el instalador de Kino: vista previa de la dirección, hoja de consentimiento («Es de la comunidad…» si no
   está firmado) e instalación. Nada se instala solo.
 
 ## Límites { #limits }

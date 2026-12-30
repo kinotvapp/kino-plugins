@@ -149,6 +149,8 @@ Las reglas que más rompen un plugin (el detalle está en AGENTS.md):
   "password"; una clave mía sellada con node sdk/seal.mjs y leída con kino.secret.
 - El apiVersion más bajo que funcione. Lo nuevo (pantallas, protocolo, tráiler, plataformas...) va en
   "enhancements" para que el plugin siga instalándose en un Kino anterior.
+- Lo aditivo (sin apiVersion nuevo) compruébalo antes de usarlo y conserva una alternativa: AGENTS.md dice qué versión
+  de Kino pide cada cosa.
 - Una pantalla propia usa los componentes de Kino, con una sola barra compacta (AppBar con
   mergeWithKinoBar: true y dense: true) y se prueba en celular y en TV.
 - Lo que lee la persona, en español de Bogotá con tuteo, nunca voseo; en inglés cuando kino.lang es

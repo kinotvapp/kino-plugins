@@ -146,6 +146,8 @@ The rules that break plugins most often (the detail is in AGENTS.md):
   key of mine sealed with node sdk/seal.mjs and read with kino.secret.
 - The lowest apiVersion that works. New features (screens, the protocol, trailer, platforms...) go
   in "enhancements" so the plugin still installs on an older Kino.
+- Feature-detect what is additive (no new apiVersion) before using it and keep a fallback: AGENTS.md says which Kino
+  version each one needs.
 - A screen of its own uses Kino's components, with one compact bar (AppBar with
   mergeWithKinoBar: true and dense: true), and is tested on a phone and a TV.
 - What the person reads is in Spanish from Bogotá with tuteo, never voseo; in English when kino.lang

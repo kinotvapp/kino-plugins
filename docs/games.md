@@ -197,7 +197,7 @@ remoto. Si no pones la clave, el juego tiene que jugarse con los dos ([Controles
 **Al instalar y en cada actualización**, Kino descarga cada archivo declarado del mismo lugar del que vino
 `kino-plugin.json` y revisa el `bytes` y el `sha256` exactos. Cualquier archivo que falte o sea distinto rechaza la
 instalación (un juego con un archivo de menos está roto, así que no hay «instalar sin él»). Los archivos viven en la
-carpeta del propio plugin; una actualización los reemplaza y quitar el plugin los borra. Kino guarda cada archivo en el
+carpeta del propio plugin; una actualización los reemplaza y quitar el plugin los borra. Un juego abierto mientras llega su actualización sigue leyendo la versión con la que abrió hasta que se cierra; la próxima vez abre la nueva (Kino 1.1.2). Kino guarda cada archivo en el
 almacenamiento a medida que lo descarga, así que un archivo grande cuesta disco, no memoria. Los capítulos no son parte
 de la instalación: se descargan después ([abajo](#packs)).
 

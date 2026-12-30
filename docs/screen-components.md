@@ -375,10 +375,7 @@ export async function screen() {
 ```
 
 - **TV:** el desplazamiento sigue al foco: pasar a un nodo fuera de pantalla lo trae a la vista, desplazando solo lo
-  necesario (con un pequeño margen); un nodo que ya está a la vista nunca mete el resto bajo un encabezado. Arriba
-  (Abajo) solo lleva el foco a un enfocable que ya se ve en esa dirección; cuando todavía no se ve ninguno, el `Scroll`
-  se desplaza un 80% de su altura en su lugar, pulsación tras pulsación, hasta que aparece uno (y la siguiente pulsación
-  va ahí) o se llega a su inicio (final). Así un bloque sin nada enfocable (una tarjeta de estado, un pie de texto, una
+  necesario (con un pequeño margen); un `Scroll` horizontal recuerda el hijo que tenía el foco, así que Arriba o Abajo de vuelta a él cae en el que dejaste, no en el de arriba o el de abajo (Kino 1.1.2); un nodo que ya está a la vista nunca mete el resto bajo un encabezado. Arriba (Abajo) solo lleva el foco a un enfocable que ya se ve en esa dirección, o a uno que cabe en el `Scroll` junto con todo lo que hay entre él y el nodo enfocado (una fila de pósters detrás de su título: una sola pulsación, Kino 1.1.2); si no, el `Scroll` se desplaza un 80% de su altura en su lugar, pulsación tras pulsación, hasta que uno cumple (y la siguiente pulsación va ahí) o se llega a su inicio (final). Así un bloque sin nada enfocable (una tarjeta de estado, un pie de texto, una
   tabla) entre dos enfocables, encima del primero o debajo del último siempre se lee de paso, nunca se salta sin verlo;
   donde el siguiente enfocable está en pantalla (una lista densa) el foco se mueve enseguida, sin paginar. Solo en el
   inicio (final) la tecla sale del `Scroll`: en el cuerpo de un `Scaffold`, Arriba llega entonces a la pestaña elegida
@@ -900,6 +897,8 @@ o canal de 18+ muestra el aviso de bloqueo de 18+. Una `source` nueva al redibuj
 ```json
 { "type": "video", "key": "tv", "source": { "channel": "hosanna" }, "aspect": "16:9" }
 ```
+
+Un canal con [`startAtMs`](live-channels.md#start-at-ms) arranca en esa posición solo donde `kino.screen.videoStartAtMs === true` (Kino 1.1.2; uno anterior lo arranca en 0 y se queda en su final).
 
 Un ejemplo completo: [`video-screen`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen) en el repo del kit del SDK.
 

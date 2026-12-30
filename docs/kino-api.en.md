@@ -5,6 +5,8 @@
 ```js
 kino.apiVersion   // 8 on Kino 0.9.54 (7 on 0.9.51 to 0.9.53) -- the highest apiVersion this build of Kino understands, not your manifest's
 kino.appVersion   // the version of Kino, for example "1.42.0"
+kino.pluginVersion // Kino 1.1.3+: your manifest's "version", also during the install-time load; undefined on an older Kino
+kino.pluginRepo   // Kino 1.1.3+: "owner/name" when installed from a GitHub repo, else null; undefined on an older Kino
 kino.lang         // "es-CO"; from Kino 0.9.54 "en-US" too, when Kino speaks English
 kino.fetchAnyHost // Kino 0.9.55+: true when this install's kino.fetch may reach any public host; undefined before
 kino.fetchConnectTo // Kino 0.9.95+: true when kino.fetch honours the connectTo option; undefined on an older Kino
@@ -21,6 +23,15 @@ kino.progress      // apiVersion 22 (Kino 0.9.83), capability "progress": where 
 ```
 
 `kino.apiVersion` reports 13 on Kino 0.9.74 and 11 on Kino 0.9.71 to 0.9.73.
+
+### `kino.pluginVersion` and `kino.pluginRepo` { #plugin-version }
+
+They need Kino 1.1.3 or later, at any `apiVersion`; feature-detect with `typeof kino.pluginVersion === "string"`.
+`kino.pluginVersion` is the `version` of the manifest this code came with. `kino.pluginRepo` is `"owner/name"` (case as
+installed, without folder or `@ref`) when the plugin was installed from a GitHub repository, and `null` otherwise (a `url:`
+manifest, a file, a developer push, a converted addon). With them a button can update your own plugin through
+[`go.installPlugin`](screen-forms.md#go-install-plugin). In the Node kit `pluginRepo` is `null`; a test sets it with
+`createKino(manifest, { pluginRepo: "owner/name" })`.
 
 ### `kino.lang`: the person's language { #lang }
 
@@ -715,6 +726,9 @@ them, `Column`, `TextField`, `titleRail`...), `kino.screen.widgets` (the same by
 pictures over http on a public host too, as it draws a poster; `undefined` before, where they are https only
 ([http pictures](screen-components.md#http-pictures)).
 
+`kino.screen.videoStartAtMs === true` (Kino 1.1.2, no new `apiVersion`) says a screen's `video` node honours a channel's
+[`startAtMs`](live-channels.md#start-at-ms); `undefined` before (it starts at 0 there).
+
 ## `kino.library`, `kino.room`, `kino.ai` and `kino.shared` (apiVersion 14, Kino 0.9.74) { #api14 }
 
 Each needs its capability: what the person watched and saved ([`library`](rooms.md#library); from apiVersion 17 also [`kino.library.stats`](#library-stats)), a room over the Internet
@@ -910,6 +924,34 @@ try {
   throw e;                                     // a kino.error keeps its code and its userMessage
 }
 ```
+
+## `kino.haptics` (Kino 1.1.2) { #haptics }
+
+`kino.haptics.vibrate(pattern, { strength }?)` vibrates from `plugin.js` while your plugin's own screen is open, and
+`kino.haptics.available` says whether this device has some motor. For example, a quiz button that answers with a short
+pulse when right and two when wrong:
+
+```js
+export async function screenEvent({ name, arg }) {
+  if (name !== "answer") return null;
+  const right = arg === "b";
+  kino.haptics?.vibrate(right ? 30 : [80, 60, 80]); // no need to await it
+  return { toast: right ? "Correct" : "Try again" };
+}
+```
+
+- `pattern` is a pulse in ms or `[on, off, on, ...]`: each pulse is clamped to 0..500 ms, at most 20 entries and 5,000 ms in
+  total. All zeros rejects with `bad_args`, and so does anything over those limits or not a number. `strength` is 0..1
+  (default 1).
+- At most 10 calls a second per plugin (`rate_limited`).
+- It plays on the phone's motor, or on a connected gamepad when the device has none, and follows the system's vibration
+  settings.
+- It resolves `false` when there is no motor, or when your screen is not the one on display (closed, behind another app, or
+  still opening: a call inside the very first `screen()` may get `false`). Leaving the screen stops the vibration.
+- Not available in a scheduled job nor in `sign()`.
+- No capability, no consent line and no new `apiVersion`: feature-detect it with `kino.haptics?.vibrate(30)`; an older Kino
+  has no `kino.haptics`.
+- A `screen.web` page has its own [`kino.haptics`](games-canvas.md#haptics), with an `on` option and another `available`.
 
 ## `kino.config` { #config }
 

@@ -64,6 +64,8 @@ test with the Node kit, and how to be found in the app's "De la comunidad" list.
   [tools and MCP servers](https://kinotvapp.github.io/kino-plugins/en/games-tools/) to make them.
 - **Platforms** (apiVersion 42, Kino 1.1.0): the manifest's `devices` (`phone`, `tv`, `desktop`) chooses where a plugin
   appears: [Choosing platforms](https://kinotvapp.github.io/kino-plugins/en/manifest/#devices).
+- **Stores with tabs and sections** (apiVersion 43, Kino 1.1.1): the `layout` of `storeSync`:
+  [Plugin stores](https://kinotvapp.github.io/kino-plugins/en/plugin-stores/#layout).
 - **Try it on a device** (Kino 1.1.0): plugin developer mode, `npm run push -- --watch` over adb:
   [Plugin developer mode](https://kinotvapp.github.io/kino-plugins/en/dev-mode/).
 - **Building with an AI assistant?** Point it at [`AGENTS.md`](AGENTS.md), or at

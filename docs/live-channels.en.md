@@ -263,6 +263,12 @@ A live channel whose stream is a finite VOD (a 24/7 loop) may add `startAtMs`, a
 `resolve` answer: the player starts there instead of at the live edge, and again after every re-resolve that follows a cut. Out of
 range or not a whole number, it is ignored; a movie or episode never reads it. Needs `"apiVersion": 37` (Kino 0.9.96).
 
+The position counts from the moment of `resolve`: Kino adds the time elapsed until the player starts, and goes back to
+that clock position when it would otherwise return to the live edge, or after a stall of 15 s or more (at most once a
+minute). When a live channel's file ends, Kino calls `resolve` again (from Kino 1.1.2): at once, then, while it keeps
+ending within a few seconds, after 5 s, 10 s and then every 15 s. In a screen's [`video`](screen-components.md#video)
+node, check `kino.screen.videoStartAtMs === true` first.
+
 ## Live by clock (`clockLive`, apiVersion 27) { #clock-live }
 
 !!! note "Available from Kino 0.9.88"

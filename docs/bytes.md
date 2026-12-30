@@ -91,9 +91,7 @@ return { source: "plugin", handle: "msg:12345", size: 734003200, mime: "video/mp
 
 `handle` es tuyo (opaco para Kino, de 1 a 512 caracteres), `size` es el largo total en bytes y `mime` el tipo de medio.
 `handle` no lleva caracteres de control, `size` es un número entero positivo y `mime` un tipo de medio (`video/mp4`,
-`video/x-matroska`...; sin parámetros); cualquier otra cosa se rechaza ("El video que entregó el plugin no es válido"). Solo
-se lee del `resolve` propio de una película, un episodio o una pista, nunca de un canal en vivo ni de una alternativa
-perezosa. El reproductor le pide entonces los bytes a tu export `read`, un rango a la vez:
+`video/x-matroska`...; sin parámetros); cualquier otra cosa se rechaza ("El video que entregó el plugin no es válido"). Solo se lee del `resolve` de una película, un episodio o una pista (el de una copia perezosa incluido, desde Kino 1.1.3), nunca de un canal en vivo. El reproductor le pide entonces los bytes a tu export `read`, un rango a la vez:
 
 ```js
 export async function read({ handle, offset, length }) {
@@ -114,16 +112,56 @@ export async function read({ handle, offset, length }) {
 - **Una a la vez.** Las llamadas a `read` llegan de a una, y una llamada que empezó siempre corre hasta el final, aunque
   la persona salte a otro punto mientras tanto, así que una conexión que mantienes abierta entre llamadas sigue abierta.
 - **Qué puede llevar el stream.** Un stream de bytes puede llevar `subtitles`, `audioTracks`, `durationMs`, `skip`,
-  `label` y `media` como cualquier stream; es solo para una película, un episodio o una pista (nunca un canal en vivo ni
-  una alternativa perezosa).
+  `label`, `media` y, desde Kino 1.1.3, [`alternatives`](#copies) como cualquier stream; es solo para una película, un episodio o una pista (nunca un canal en vivo).
 - **Enviar al televisor.** Se puede enviar a un Chromecast o a un televisor DLNA cuando `mime` es un tipo de archivo de
   video o audio que no sea MPEG-TS (`video/mp4`, `video/webm`, `video/x-matroska`, `audio/mpeg`...): el televisor lo pide
   al teléfono por la red de la casa, con una sesión propia que termina con el envío (salir del reproductor no detiene el
   televisor), y cada byte sigue saliendo de tu `read`, que entonces también sirve lo que pide el televisor. Kino nunca lo
   reempaqueta ni lo convierte para el televisor, así que un formato que el televisor no reproduce tal cual no se verá
   ahí.
-- **Sin descargas.** Nunca se descarga, así que declarar `download` no sirve en un plugin cuyos streams son todos
-  `{ source: "plugin" }`: sus títulos muestran el botón de descarga y cada descarga falla como no descargable.
+- **Descargas.** Con `download` declarado, un stream de video se puede guardar: cifrado, y solo se reproduce en Kino en ese aparato ([Descargas](manifest.md#downloads); necesita Kino 1.1.3 o posterior, y en las versiones anteriores la descarga falla como no descargable).
+
+### Otras copias de un stream de bytes { #copies }
+
+Necesita Kino 1.1.3 o posterior (`typeof kino.pluginVersion === "string"` lo distingue; un Kino anterior las ignora). Un
+stream de bytes puede listar `alternatives`, y también el stream con URL de un plugin que declara `byteSource`; cada
+entrada es una URL, una copia perezosa `{ ref, label }` (cuyo `resolve` puede responder un stream de bytes) o una copia de
+bytes:
+
+```js
+return {
+  source: "plugin", handle: "film:1080", size: 4200000000, mime: "video/mp4", label: "1080p",
+  alternatives: [
+    { source: "plugin", handle: "film:720", size: 2100000000, mime: "video/mp4", label: "720p" },
+    { ref: "film|480", label: "480p" },
+  ],
+};
+```
+
+Salen en el menú **Servidor** del reproductor y el cambio automático las recorre como cualquier copia. Cada copia de bytes
+se distingue por su `handle` y se revisa como el del stream (una mala se descarta sola). Kino abre la copia escogida antes
+de cerrar la que está en pantalla, así que tu `read` puede recibir por un momento pedidos de los dos handles. El paso
+automático a una copia más liviana después de varios cortes nunca toma una copia de bytes; la persona sí puede.
+
+### Cómo quiere leerse: `reading` { #reading }
+
+Necesita Kino 1.1.3 o posterior (un Kino anterior lo ignora). Un stream de bytes, y cada copia de bytes, puede decir cómo
+quiere que lo lean:
+
+```js
+return { source: "plugin", handle, size, mime, reading: { chunkBytes: 262144, ahead: 6, keep: 16 } };
+```
+
+| Campo | Qué es | Valores | Por defecto |
+| --- | --- | --- | --- |
+| `chunkBytes` | lo que pide cada `read` | 262144, 524288 o 1048576 | 1048576 |
+| `ahead` | trozos leídos antes de que hagan falta | 0 a 8 | 3 |
+| `keep` | trozos que se guardan una vez leídos | 1 a 23 | 8 |
+
+Un trozo más pequeño ayuda cuando tu fuente es lenta: la primera imagen necesita menos bytes. Pero cada llamada cuesta su
+propio tiempo, así que un video entero se lee más lento en trozos pequeños: quédate en 1 MiB salvo que lo que moleste sea
+el arranque. Un campo fuera de rango se ignora y los demás cuentan. Un aparato con poca memoria nunca pasa de 3 y 8, y un
+televisor recibe tu `chunkBytes` con 3 y 8.
 
 ### Cómo lee Kino, y cómo hacerlo rápido { #performance }
 
@@ -147,8 +185,7 @@ que ya corre igual termina y su trozo se guarda. Lo que hace rápido un trozo es
   nada recorre el texto en el camino.
 
 **Memoria.** Cada stream abierto ocupa hasta cerca de 12 MiB de la memoria de Kino (los trozos guardados, los leídos por
-adelantado y el que está en camino), fuera de tus 64 MB del sandbox; hay máximo 2 streams abiertos a la vez en el
-aparato, más máximo 2 servidos a televisores. Lo que arma tu `read` (un texto hex son 2 bytes por byte, y después el
+adelantado y el que está en camino), fuera de tus 64 MB del sandbox; hay máximo 3 streams abiertos a la vez en el aparato, más máximo 2 servidos a televisores y el que lee una descarga (Kino anterior a 1.1.3: 2 en el aparato). Con el máximo de [`reading`](#reading), un stream llega hasta 32 MiB. Lo que arma tu `read` (un texto hex son 2 bytes por byte, y después el
 base64) cuenta en tus 64 MB: guarda pocos trozos propios y suelta lo que ya no necesitas. Todavía no se ha medido en
 cajas de TV de 1 GB.
 

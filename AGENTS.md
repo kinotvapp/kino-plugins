@@ -98,7 +98,7 @@ an **app theme paint**: `surfaces`, `style.gloss`, `layout`, `assets`, `backgrou
 `"enhancements": { "27": {} }` and checks `kino.pluginApiVersion` (Kino 0.9.88) at run time. Kino 0.9.88 also adds, with no
 new apiVersion, `"resolveAhead": true` and the optional `prepare(ref)` export (**a title made ready while the person reads
 its page**; section 4, "Getting a title ready ahead"), http pictures on screens (`kino.screen.httpImages`), a compact 40 dp
-plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 42 (42 is the maximum today, Kino 1.1.0).** apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**Kino Games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read the section "Kino Games" below and <https://kinotvapp.github.io/kino-plugins/en/games-start/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
+plugin button on the TV, and gives the identity token only to the author keys in `kinoIdentity.tokenAuthors`. **Valid `apiVersion` values run from 1 to 43 (43, Kino 1.1.1, adds the `layout` of a store's `storeSync` answer).** With no new apiVersion, Kino 1.1.2 adds `kino.haptics`, `screen.orientation`, `startAtMs` in the screen `video` node (`kino.screen.videoStartAtMs`) and a shorter install sheet; **Kino 1.1.3 or later** is needed for `kino.pluginVersion` / `kino.pluginRepo`, `go.installPlugin` updating an installed plugin, `go.updateResolver`, `alternatives` and `reading` on byte streams and downloading them. apiVersion 40 (Kino 1.0.0) adds the `trailer` capability (a trailer for the title's page, also in `enhancements["40"]`); apiVersion 41 (Kino 1.1.0) adds `screen.web` (**Kino Games**: a local HTML page, canvas or WebGL, that the screen runs full screen and offline, with its own page-side `kino` bridge and the `web_<name>` exports of `plugin.js`; read the section "Kino Games" below and <https://kinotvapp.github.io/kino-plugins/en/games-start/>); apiVersion 42 (Kino 1.1.0) adds the manifest's `devices` (the platforms a plugin appears on: `phone`, `tv`, `desktop`; also in `enhancements["42"]`). Kino 1.0.0 also adds, with no new apiVersion, `kino.visualBrowser.open`'s `hide` and `collect.cookiePaths`, plugin image references in screen pictures, and `adultsUnlocked` / `go.adultUnlock`. Kino 1.1.0 also adds **plugin developer mode** (`npm run push -- --watch` installs the plugin on a device over adb and reloads it on every save: <https://kinotvapp.github.io/kino-plugins/en/dev-mode/>), the kit's **MCP server** (`sdk/mcp/server.mjs`: <https://kinotvapp.github.io/kino-plugins/en/mcp/>), Telegram linking on demand (Kino asks to link Telegram only for a plugin with `identity` or `vault`) and switches Kino coins off (`kino.coins` answers `disabled`; every theme is free). apiVersion 28 (Kino 0.9.90) adds the
 `vault` capability (`kino.vault.get()`, needs `identity`). apiVersion 29 and 30 (Kino 0.9.91) add `go.searchScreen`,
 `go.relinkTelegram` and `kino.plugins.setup` / `setupStatus`. apiVersion 31 (Kino 0.9.93) adds federation (`consumes` by
 `author`, `kino.plugins.callAll` / `providers`, a card's `origin`), the `manage` capability, bundles, `go.uninstallPlugin` and
@@ -113,7 +113,7 @@ new apiVersion Kino 0.9.95 adds `kino.crypto.xor` and the `"sha256-ctr"` algorit
 (Kino 0.9.96) adds `kino.theme.applyFromUrl` / `applyFromImage` (an image as the person's theme, behind Kino's own sheet, from a press)
 and `startAtMs` on a live channel's `resolve` answer; with no new apiVersion Kino 0.9.96 adds per-word lyrics timing (`endMs`, `words`)
 and lets the visual browser reach any public https host under an approved `"fetchHosts": "any"`. apiVersion 38 (Kino 0.9.99) adds `slot.surfaces` (`tv`, `phone`, `music`: the player slot on the phone's video and music players), `surface` in the slot context and `play` in a slot press's answer. apiVersion 39 (Kino 0.9.99) adds the `codec` capability and its manifest `codec` block: a companion codec app decodes audio or video Kino cannot (https://kinotvapp.github.io/kino-plugins/en/codec/). With no new apiVersion Kino 0.9.99 also adds text streaming in screens (`stream`, `stream.door`, `caps` "stream"/"doorStream"), the screen `lifecycle` (ready/show/hide/close), `borderRadius`/`border`/`background` on `TextField`/`TextArea`, `kino.ai.ask` with `messages`/`tools`/`toolCalls` (also after a press and through a protocol door), `bundles` from any author with `bundleVersions`, a vault validated at install with a 24 h copy, and `ass`/`ssa` subtitles that keep their typesetting; Kino 0.9.97 adds `kino.catalog.importFile` and the `steady` screen timer. Each is
-summarised in the section "apiVersion 28 to 42 at a glance" before the checklist; the pages are listed in
+summarised in the section "apiVersion 28 to 43 at a glance" before the checklist; the pages are listed in
 [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/). Kino 0.9.82 also adds,
 with no new apiVersion, `onSwipeLeft`/`onSwipeRight`, `data:` images, `divider: false` on `AppBar`/`TabBar`, `logo`/`h` on
 `heroCard` and optional borders in app themes. See
@@ -325,7 +325,7 @@ Do not rely on memory of other plugin systems (Kodi, Stremio, Cloudstream…): t
 - **Offline downloads**: declare `download` (apiVersion 2) when the source allows saving titles.
   Kino (phones only) saves a movie or episode that is a progressive file (`mp4`, `mkv`, `webm`,
   `ts`…) or an HLS VOD stream (AES-128 keys fine; discontinuities kept unless the video/audio codecs
-  change at one, which is refused); a live stream, DASH, SAMPLE-AES or any DRM never downloads. A
+  change at one, which is refused); a live stream, DASH, SAMPLE-AES or any DRM never downloads; a video your plugin serves (`byteSource`) downloads from Kino 1.1.3, encrypted and playable only on that device. A
   download never asks about a host: a refused server ends it for good (the person plays the title
   once to approve a server playback would ask about, then downloads again).
 - **Whether plain `kino.fetch` is enough** (it almost always is): fetch the real pages with `curl` and
@@ -584,7 +584,7 @@ offline). Never write a synchronous infinite loop: it cannot be interrupted.
 | `kino.tmdb` (Kino 0.9.53) | 40 calls per 10 s per plugin; 15 s per call; body 2 MB; not counted in `kino.fetch`'s 60 requests |
 | `kino.crypto` | 5 MB data; PBKDF2 100,000 iterations, 64-byte keys; `randomBytes` 1,024; `modPow` 4,096 bits (Kino 0.9.74) |
 | `kino.ws` (apiVersion 13, Kino 0.9.74) | `wss://` to a declared host, port 443; 4 sockets; 8 MiB queued unread per socket; 786,000 bytes per frame sent (decoded); `recv` ≤ 60 s |
-| `byteSource` (apiVersion 13, Kino 0.9.74) | `read` 20 s, one at a time, ≤ 1 MiB at an offset multiple of 4,096; `handle` 1..512 chars; 2 streams open on the device (+2 served to TVs); 3 timed-out reads in a row stop the stream |
+| `byteSource` (apiVersion 13, Kino 0.9.74) | `read` 20 s, one at a time, ≤ 1 MiB at an offset multiple of 4,096; `handle` 1..512 chars; 3 streams open on the device (2 before Kino 1.1.3; +2 served to TVs, +1 read by a download); `reading` `chunkBytes` 262144/524288/1048576, `ahead` 0..8, `keep` 1..23 (Kino 1.1.3); 3 timed-out reads in a row stop the stream |
 | `kino.catalog` (apiVersion 13, Kino 0.9.74) | 100,000 items and a 64 MiB file; `id` 1..128, `title` 300, `data` 4,096 bytes of JSON; 500 per `upsert`/`get`/`remove`; `search` `limit` ≤ 100, `offset` ≤ 1,000,000, `q` ≤ 256 |
 | `storageLarge` (apiVersion 13, Kino 0.9.74) | 16 MB total, 2 MB per value, 1,000 keys of ≤ 256 chars; device-only, never synced, not in backups |
 | `kino.qr.scan` / `qr` setting (apiVersion 13, Kino 0.9.74) | only from a settings `action` or `panelAction`, phone only; 120 s; `title` ≤ 80; scanned text ≤ 4,096; a `qr` setting's text ≤ 512, `refreshMs` 2,000..60,000 |
@@ -904,7 +904,8 @@ logged, never drawn wrong. Full catalogue: [layout, content and actions](https:/
   | `syncProvider` | Kino's sync-provider settings (only with `syncProvider`) | the person's press or submit only |
   | `useTheme` | `{ theme }`: turns on one of your `appThemes` (or `null`: back to Kino's) | the person's press or submit on your screen, apiVersion 18, never a panel |
   | `setExperience` | `"light"` or `"full"`: asks for that whole-app experience; Kino asks first | the person's press or submit on your screen, apiVersion 18, never a panel |
-  | `installPlugin` | `{ repo: "<owner/name>" }`: Kino's normal install sheet for that plugin (its toast when it is already installed) | the person's press or submit on your screen, apiVersion 19, one repository per button |
+  | `installPlugin` | `{ repo: "<owner/name>" }`: Kino's normal install sheet for that plugin (already installed: from Kino 1.1.3 it checks for its update; before, only a toast) | the person's press or submit on your screen, apiVersion 19, one repository per button |
+  | `updateResolver` | `true` (Kino 1.1.3, `caps` `"updateResolver"`): Kino's verified install sheet for the app your manifest's `externalResolver` declares | the person's press or submit on your screen |
   | `plugin` | `{ repo, route?, args?, query? }` (Kino 0.9.84): **another** plugin's screen at a `route` it lists in its `openFrom.routes`, with `args`; else its search for `query`, else its section; offers to install it first (see "Sharing" below) | the person's press or submit on your screen, apiVersion 20 |
 
   The 18+ gate holds everywhere; one page-opening `go` per 500 ms; Back returns to your screen with its state.
@@ -939,7 +940,7 @@ before using it:
 - `byteSource` → `resolve()` answers `{ source: "plugin", handle, size, mime }` (no `url`); export
   `read({ handle, offset, length })` answering `{ bytes: <base64> }` of exactly that range (fewer only at the end), in
   under 20 s. Build the base64 with `kino.crypto.convert(hex, "hex", "base64")` or a `kino.crypto` step's
-  `outputEncoding: "base64"`, never in a JavaScript loop. Never declare `download` for such streams. Check it with
+  `outputEncoding: "base64"`, never in a JavaScript loop. With `download` declared a video one can be saved (Kino 1.1.3 or later; encrypted, played only in Kino on that device). It may carry `alternatives` (other byte copies, URLs or lazy `{ ref, label }`) and `reading: { chunkBytes, ahead, keep }` (Kino 1.1.3 or later). Check it with
   `node sdk/run.mjs . resolve <ref>` (it accepts the byte-stream shape with the app's rules) and
   `node sdk/run.mjs --size <total bytes> . read <handle> <offset> <length>`, and write a Node test with `askRead` or a
   fake `globalThis.WebSocket`, as the page's example does. `node sdk/init.mjs … --with byteSource,images,catalog,socket`
@@ -1229,7 +1230,7 @@ through `enhancements`)**. Each has its own page, read it whole before using it:
   plugins" or "Tus plugins están al día". Manifest:
   `"capabilities": ["pluginStore"]` (may stand alone: no `resolve`, no `search`) and an optional
   `"pluginStore": { "mode": "local" | "live", "name": 1..60 chars }` (the block without the capability is refused).
-  - `storeSync({ reason: "schedule" | "reload", since?, state? })` → `{ full, entries, removed?, state? }`: `full: true`
+  - `storeSync({ reason: "schedule" | "reload", since?, state? })` → `{ full, entries, removed?, state?, layout? }` (`layout`: tabs of sections, apiVersion 43, Kino 1.1.1): `full: true`
     is the whole list (Kino replaces the store's rows), `full: false` is upserts plus `removed` addresses (an empty change
     means nothing changed); `state` (<= 16 KB of JSON) comes back on the next call. It runs only in the background (every
     2 h by default, Wi-Fi only) and on reload: at most 60 s, 40 `kino.fetch` requests and 8 MB downloaded. At most 5,000
@@ -2071,13 +2072,16 @@ people. See
 `headers` (see [What people see](https://kinotvapp.github.io/kino-plugins/en/what-people-see/#cast)).
 
 <a id="api28-36"></a>
-## apiVersion 28 to 42 at a glance
+## apiVersion 28 to 43 at a glance
 
 Read the linked page before you use one; declare the lowest `apiVersion` you need (or use `enhancements["N"]`), because an
 older Kino refuses a higher number.
 
 | apiVersion (Kino) | What it adds | Read |
 | --- | --- | --- |
+| 43 (1.1.1) | a store's `storeSync` answer may carry `layout: { tabs: [{ id, title, sections: [{ id, title, items }] }] }` (6 tabs, 30 sections a tab, 50 items a section; items are entry addresses, or `stremio:` + the manifest URL) | https://kinotvapp.github.io/kino-plugins/en/plugin-stores/#layout |
+| none (1.1.3) | needs Kino 1.1.3 or later: `kino.pluginVersion` / `kino.pluginRepo` (feature-detect `typeof kino.pluginVersion === "string"`); `go.installPlugin` on an installed plugin checks for its update; `go: { updateResolver: true }` (`caps` `"updateResolver"`); byte streams take `alternatives` and `reading { chunkBytes, ahead, keep }`, 3 sessions, and download (encrypted, that device only) with `download` | https://kinotvapp.github.io/kino-plugins/en/changelog/#v113 |
+| none (1.1.2) | `kino.haptics.vibrate(pattern, { strength }?)` / `available`; `screen.orientation`; the `video` node honours `startAtMs` (`kino.screen.videoStartAtMs`) | https://kinotvapp.github.io/kino-plugins/en/changelog/#v112 |
 | 42 (1.1.0) | the manifest's `devices`: `["phone"]`, `["tv"]`, `["desktop"]` or any mix without repeats (absent = everywhere; empty or unknown refuses the manifest); also in `enhancements["42"]`, which an older Kino ignores. On a platform left out Kino hides the plugin from the store, refuses a first install, skips it as a bundle and keeps an installed copy hidden. `node sdk/init.mjs <folder> --devices tv,phone` writes it | https://kinotvapp.github.io/kino-plugins/en/manifest/#devices |
 | 41 (1.1.0) | `screen.web`: a local HTML page (canvas, WebGL, a game) the screen runs full screen and offline, no `screen` export; the page's `kino` bridge, the `web_<name>` exports, packs, rooms; 64 MB a file, 128 MB in all, WebView 124+; signs with `kino-signed-entry:v2`; always filed under the `games` category | https://kinotvapp.github.io/kino-plugins/en/games-start/, https://kinotvapp.github.io/kino-plugins/en/games/, https://kinotvapp.github.io/kino-plugins/en/games-canvas/, https://kinotvapp.github.io/kino-plugins/en/games-limits/, https://kinotvapp.github.io/kino-plugins/en/games-tools/, https://kinotvapp.github.io/kino-plugins/en/signed/#v2 |
 | 40 (1.0.0) | the `trailer` capability and its `trailer(ref)` export → `{ sources: [{ url, mime?, height? }] (1 to 8), headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`; 10 s on its own lane; a failure is no button, never an error; also in `enhancements["40"]` | https://kinotvapp.github.io/kino-plugins/en/trailer/ |
@@ -2410,7 +2414,7 @@ Every rule, as the app applies it (full detail:
 7. If GitHub cannot answer, a backup list published by the Kino team is used; it is rebuilt from the
    same search, so nothing needs requesting. A repository in `community-blocklist.json` (a claim was
    upheld) never shows, in either list. From Kino 0.9.77 the list is refreshed with every store sync.
-8. Nothing installs by itself: the person always sees the consent sheet ("Plugin no verificado…").
+8. Nothing installs by itself: the person always sees the consent sheet ("Es de la comunidad…").
 9. Where to look in the app (before Kino 0.9.77, apiVersion 15): Plugins (phone: menu ☰ → Plugins; TV: Ajustes → Plugins), the "De la
    comunidad" tab, beside "Recomendados" ("Plugins de la comunidad — Kino no los revisa ni responde por
    su contenido.") with its "Actualizar" button (from Kino 0.9.54 also "Populares"/"Recientes",

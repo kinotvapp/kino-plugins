@@ -1,9 +1,7 @@
 # Lo que ve la persona
 
 - **La hoja de consentimiento.** Cuando alguien escribe tu dirección, Kino muestra "Instalar
-  &lt;name&gt;", tu versión y tu autor, la descripción, la lista de hosts bajo "Se va a conectar con:"
-  (no sale cuando `hosts` está vacío), y la advertencia
-  "Plugin no verificado: solo instálalo si confías en quien lo hizo." con "Instalar" y "Cancelar".
+  &lt;name&gt;", tu versión y tu autor, la descripción (dos líneas en un teléfono, con "Ver más"), las líneas rojas, la nota "Es de la comunidad: instálalo si confías en quien lo creó." y "Ver detalles", con "Instalar" y "Cancelar" (así desde Kino 1.1.2). Tres líneas rojas salen cortas ahí y completas, primeras, en "Ver detalles": el alcance a cualquier sitio (una sola línea, "Se conecta a cualquier sitio de internet"), `schedule` sin una tarea por perfil ("Se actualiza solo en segundo plano") y el navegador oculto ("Abre páginas web ocultas para encontrar el video"). Una actualización que no pide nada nuevo dice solo "No pide permisos nuevos" (más la línea de 18+). En "Ver detalles" van las demás líneas y la lista de hosts bajo "Se va a conectar con:" (no sale cuando `hosts` está vacío).
   Si tu manifiesto tiene un ajuste `password` agrega "Este plugin usa tu usuario y contraseña"; un
   ajuste `url` agrega "Se conectará a los servidores que escribas en su configuración". Declarar
   `download` agrega "Puede descargar videos para verlos sin conexión", `drm` agrega "Reproduce video
@@ -25,8 +23,7 @@
   "nuevo". Nada tuyo corre antes de que acepten.
 - **Una lista larga de hosts se pliega.** Con más de 3 hosts la hoja dice "Se va a conectar con N
   servidores:", lista los 3 primeros (en una actualización, primero los nuevos) y "y N más (M
-  nuevos)", con un botón "Ver todos" / "Ver menos". Las líneas de permisos y la advertencia "Plugin no
-  verificado" van encima de la lista y nunca se pliegan; "Cancelar" e "Instalar" quedan fijos abajo
+  nuevos)", con un botón "Ver todos" / "Ver menos". La lista va dentro de "Ver detalles"; "Cancelar" e "Instalar" quedan fijos abajo
   mientras el cuerpo se desplaza. Una lista corta se lee mejor igual: declara lo que usas, no cada
   espejo que alguna vez viste.
 - **Diálogos de host.** Un `kino.fetch` a un host no declarado durante `resolve`/`episodes`, y un host
@@ -227,8 +224,7 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
   una actualización que agrega una puerta, la línea sale marcada como nueva. Nunca hay una pregunta por llamada.
 - **Un botón de instalar dentro del plugin.** Mientras falta el proveedor, el consumidor muestra su propia pantalla con un
   botón; el botón abre la hoja de instalación de siempre de Kino para el proveedor, con las líneas de consentimiento del
-  proveedor, y nada se instala hasta que la persona toca Instalar. Si ya está instalado, Kino dice «Ese plugin ya está
-  instalado».
+  proveedor, y nada se instala hasta que la persona toca Instalar. Si ya está instalado, desde Kino 1.1.3 busca su actualización (lo que no pide nada nuevo se aplica, lo que pide más abre la hoja de consentimiento); uno anterior dice «Ese plugin ya está instalado».
 - **Quitar al proveedor** deja instalado al consumidor; simplemente vuelve a mostrar su pantalla de instalación.
 - **Un plugin que solo provee** (sin capacidades, sin hosts) dice en su tarjeta que no se conecta a internet, y no aparece
   como fuente en la búsqueda ni en Inicio.
@@ -268,7 +264,7 @@ Con las capacidades de apiVersion 13 ([Novedades](changelog.md#v13)):
   no le agregan nada a la hoja de consentimiento (un socket solo llega a los hosts que la hoja ya muestra).
 - **Un stream de bytes se reproduce como cualquier video**, y se envía a un Chromecast o a un televisor DLNA desde el
   teléfono por la red de la casa. Cuando tu `read` falla la persona lee tu error, o "El plugin no entregó los datos del
-  video" si la respuesta está mal. Sus títulos muestran el botón de descarga, pero ese video nunca se descarga.
+  video" si la respuesta está mal. Con `download`, un video así se puede guardar desde Kino 1.1.3: queda cifrado y solo se reproduce en Kino, en ese aparato (antes, la descarga falla).
 - **El lector de QR**: la cámara en pantalla completa con "&lt;nombre del plugin&gt; quiere leer un código QR", tu
   `title`, "Apunta la cámara al código QR" y un botón de cerrar; un código demasiado largo dice "Este código no es
   válido para &lt;plugin&gt;". Sin el permiso de la cámara Kino lo pide, y si la persona lo niega explica por qué, con

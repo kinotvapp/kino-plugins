@@ -128,7 +128,7 @@ En cualquier caso, las estrellas te suben: pídele a la gente que usa tu plugin 
 repositorio.
 
 Un plugin que el equipo de Kino recomienda sale en "Recomendados", no en "De la comunidad". Instalar
-cualquier plugin de la lista pasa por la misma hoja de consentimiento ("Plugin no verificado…"): nada
+cualquier plugin de la lista pasa por la misma hoja de consentimiento («Es de la comunidad…»): nada
 se instala solo.
 
 ## Si no aparece { #not-showing }

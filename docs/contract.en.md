@@ -1,4 +1,4 @@
-# The contract (apiVersion 1 to 37)
+# The contract (apiVersion 1 to 43)
 
 Your entry file is one ES module that exports one `async` function for each capability you
 declared, and nothing is called that you did not declare:
@@ -49,7 +49,7 @@ export async function image({ handle }) { /* -> { bytes: base64, mime } (apiVers
 export async function screen(ctx) { /* -> a tree of nodes (apiVersion 14, screen) */ }
 export async function screenEvent(ev) { /* -> { state, toast, go, ui, config... } or null (apiVersion 14, screen) */ }
 export async function job(ctx) { /* answer ignored (apiVersion 14, schedule) */ }
-export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state? } (apiVersion 15, pluginStore) */ }
+export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state?, layout? } (apiVersion 15, pluginStore) */ }
 export async function storeList({ category, sort, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 export async function storeSearch({ q, category, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 ```
@@ -490,7 +490,7 @@ export async function resolve(ref) {
 ```
 
 Rules: `ref` is a non-blank string of at most 512 characters with no control characters (a bad or
-repeated one is dropped); an entry with a `url` is a normal copy whatever else it carries; lazy and
+repeated one is dropped); an entry with a `url` is a normal copy whatever else it carries (except, for a plugin that declares `byteSource`, one that says `source: "plugin"`: that is a [byte copy](bytes.md#copies), its `url` ignored); lazy and
 concrete copies mix freely and share the limit of 8; each `label` is trimmed, at most 48 characters, no
 control characters, or it is dropped while the copy still counts. Keep the ref enough to find that one
 server again: it may be resolved minutes after the title (a person switching servers mid-episode).

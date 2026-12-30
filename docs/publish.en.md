@@ -226,7 +226,7 @@ card falls back to the neutral look. The app keeps each card's colour and icon f
   `X-RateLimit-Reset`, else 15 minutes; always between 1 minute and 24 hours) and keeps showing its
   last list meanwhile.
 - **Nothing installs by itself.** Tapping a community card opens the same consent sheet as any other
-  plugin, with "Plugin no verificado: solo instálalo si confías en quien lo hizo.", and nothing of
+  plugin, with "Es de la comunidad: instálalo si confías en quien lo creó.", and nothing of
   the plugin runs before the person taps "Instalar".
 - **The empty states** the person may read: "Buscando plugins de la comunidad…", "Por ahora no hay
   plugins de la comunidad para mostrar." and "Todos los plugins de la comunidad que encontramos ya

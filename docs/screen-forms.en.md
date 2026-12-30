@@ -833,6 +833,7 @@ Kino opens). The guide covers `go` in
 | [`episode`](#go-episode) | `{ episode: { origin, ref, season, episode, title, id, adult } }` | one chapter of another plugin's series, by its `origin` (`owner/repo`) and the series `ref`; Kino 0.9.94 | only the person's own press or submit |
 | [`addShortcut`](#go-add-shortcut) | `{ addShortcut: true }` | the launcher pins a shortcut to this plugin on the phone's home screen; Kino 0.9.94 | only the person's own press or submit |
 | [`adultUnlock`](#go-adult-unlock) | `{ adultUnlock: true }` | Kino's own 18+ code prompt (Home's padlock's); the plugin reads the result as `adultsUnlocked` in its context; Kino 1.0.0 | only the person's own press or submit |
+| [`updateResolver`](#go-update-resolver) | `{ updateResolver: true }` | Kino's verified install sheet for the app your manifest declares in `externalResolver`; when that exact build is installed it only says so; Kino 1.1.3 | only the person's own press or submit |
 
 ![Navigation on the phone](assets/ui/navigation-phone.png)
 ![Navigation on the TV](assets/ui/navigation-tv.png)
@@ -1077,8 +1078,7 @@ export async function screen() {
 
 - The only field is `repo`, a plain GitHub `owner/name` of at most 100 characters, kept as you wrote it (case untouched). A URL
   (anything with `://`), a sub-path (`owner/name/dir`), a `@ref` or any other field drops the `go`, logged.
-- If that plugin is already installed Kino opens nothing and shows its own toast («Ese plugin ya está instalado» / "That plugin
-  is already installed"). To show «Instalado» instead of a button, declare the repositories in the manifest's
+- If that plugin is **already installed**, from Kino 1.1.3 (the one that has `kino.pluginVersion`) the same press checks it for an update, exactly like **Buscar actualización** on its card: what asks for nothing new is applied, what asks for more opens the consent sheet, otherwise Kino says it is up to date. So a button can update your own plugin (`repo: kino.pluginRepo`), and your open screen is asked again once the new version is in. An older Kino only says the plugin is already installed. To show «Instalado» instead of a button, declare the repositories in the manifest's
   [`recommends`](#recommends-installed) and read `installed`.
 - One `go` opens one repository. To offer several dependencies, show **one button each** (the list above is the recommended
   shape), never a single button that tries to install them all: the person decides each one.
@@ -1314,6 +1314,24 @@ export async function screen({ route, caps = [], adultsUnlocked }) {
   notice.
 - In the kit the fake context has `adultsUnlocked: false` until you pass
   `--context '{"adultsUnlocked":true,"caps":["adultUnlock"]}'`.
+
+### `go.updateResolver` { #go-update-resolver }
+
+Offers the current build of the external app your manifest declares in [`externalResolver`](manifest.md#external-resolver):
+Kino opens the same verified install sheet it shows when the app is missing (it downloads it, checks the `sha256`, and
+Android asks before installing), also when another build of it is already installed. When the installed app is already that
+exact file, Kino only says so. Needs Kino 1.1.3 or later; it is additive, with no new `apiVersion`, and a Kino that does
+not know it drops the `go`. Feature-detect with `caps.includes("updateResolver")`.
+
+```json
+{ "type": "ElevatedButton", "labelText": "Actualizar el resolver", "labelTextEn": "Update the resolver",
+  "onPressed": { "go": { "updateResolver": true } } }
+```
+
+- The value is exactly `true` and carries nothing: the package, url and `sha256` are read from your **installed** manifest,
+  never from an answer, so a new resolver build needs a plugin release with its new `sha256`.
+- Only from the person's own press or submit on your own screen: dropped, logged, from `open`, a timer, a change, a
+  load-more, a pop-up's `onClose`, a panel, a `playerEvent` or a bell notice.
 
 ### Routes (`route` push and pop) { #routes }
 

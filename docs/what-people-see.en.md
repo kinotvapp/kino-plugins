@@ -1,9 +1,7 @@
 # What people see
 
 - **The consent sheet.** When someone types your address, Kino shows "Instalar &lt;name&gt;", your version
-  and author, the description, the list of hosts under "Se va a conectar con:" (left out when
-  `hosts` is empty), and the warning
-  "Plugin no verificado: solo instálalo si confías en quien lo hizo." with "Instalar" and "Cancelar".
+  and author, the description (two lines on a phone, with "Ver más"), the red lines, the note "Es de la comunidad: instálalo si confías en quien lo creó." and "Ver detalles", with "Instalar" and "Cancelar" (like this from Kino 1.1.2). Three kinds of red line are worded short there and read whole first under "Ver detalles": any reach to any site (one line, "Se conecta a cualquier sitio de internet"), `schedule` without a per-profile job ("Se actualiza solo en segundo plano") and the hidden browser ("Abre páginas web ocultas para encontrar el video"). An update that asks for nothing new says only "No pide permisos nuevos" (plus the 18+ line). Under "Ver detalles" are the other lines and the list of hosts under "Se va a conectar con:" (left out when `hosts` is empty).
   If your manifest has a `password` setting it adds "Este plugin usa tu usuario y contraseña"; a `url`
   setting adds "Se conectará a los servidores que escribas en su configuración". Declaring `download`
   adds "Puede descargar videos para verlos sin conexión", `drm` adds "Reproduce video protegido (DRM)",
@@ -11,8 +9,7 @@
   before they accept.
 - **A long host list folds.** With more than 3 hosts the sheet says "Se va a conectar con N
   servidores:", lists the first 3 (on an update, the new ones first) and "y N más (M nuevos)", with a
-  "Ver todos" / "Ver menos" toggle. The permission lines and the "Plugin no verificado" warning sit
-  above the list and never fold; "Cancelar" and "Instalar" stay pinned below it while the body
+  "Ver todos" / "Ver menos" toggle. The list sits under "Ver detalles"; "Cancelar" and "Instalar" stay pinned below it while the body
   scrolls. A short list still reads better: declare what you use, not every mirror you ever saw.
 - **Host dialogs.** A `kino.fetch` to an undeclared host during `resolve`/`episodes`, and an
   undeclared host of the video the player opens or meets mid-playback, ask the person ("Rechazar" /
@@ -207,7 +204,7 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
   that adds a door the line is marked new. There is never a question per call.
 - **An install button inside the plugin.** While the provider is missing, the consumer shows its own screen with a button;
   the button opens Kino's normal install sheet for the provider, with the provider's own consent lines, and nothing is
-  installed until the person taps Instalar. If it is already installed Kino says «Ese plugin ya está instalado».
+  installed until the person taps Instalar. If it is already installed, from Kino 1.1.3 Kino checks it for an update (what asks for nothing new is applied, what asks for more opens the consent sheet); an older one says «Ese plugin ya está instalado».
 - **Removing the provider** leaves the consumer installed; it simply shows its install screen again.
 - **A plugin that only provides** (no capability, no host) says on its card that it does not connect to the internet, and
   does not show up as a source in search or Home.
@@ -246,7 +243,7 @@ With the apiVersion 13 capabilities ([What's new](changelog.md#v13)):
   the consent sheet (a socket reaches only the hosts the sheet already lists).
 - **A byte stream plays like any video**, and casts to a Chromecast or a DLNA TV from the phone over the home network.
   When your `read` fails the person reads your error, or "El plugin no entregó los datos del video" for a wrong answer.
-  Its titles show the download button, but such a video never downloads.
+  With `download`, such a video can be saved from Kino 1.1.3: encrypted, and played only in Kino on that device (before that, the download fails).
 - **The QR scanner**: the camera full screen with "&lt;plugin name&gt; quiere leer un código QR", your `title`, "Apunta la
   cámara al código QR" and a close button; a code that is too long reads "Este código no es válido para &lt;plugin&gt;".
   Without the camera permission Kino asks for it, and explains why with Retry and Cancel if the person refuses.

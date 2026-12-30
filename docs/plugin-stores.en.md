@@ -60,7 +60,7 @@ export async function storeSync({ reason, since, state }) {
 }
 ```
 
-It answers `{ full, entries, removed?, state? }`:
+It answers `{ full, entries, removed?, state?, layout? }`:
 
 | Answer | What Kino does |
 | --- | --- |
@@ -75,6 +75,29 @@ while they browse. A store that fails 3 times in a row pauses until the next rel
 **Be ready for `since` to be absent at any time.** If Kino loses your store's rows (a restore, a rebuilt database), it syncs the
 store again from scratch: no `since` and no `state`, just like the first time. Your `storeSync` must then answer its **whole**
 list (`full: true`) and not assume it has a saved cursor.
+
+## Tabs and sections: `layout` (apiVersion 43) { #layout }
+
+Needs Kino 1.1.1 and `"apiVersion": 43`. `layout`, optional in the `storeSync` answer, lays your store out in tabs of
+sections:
+
+```js
+return {
+  full: true,
+  entries,
+  layout: { tabs: [{ id: "cinema", title: { es: "Cine", en: "Movies" }, sections: [
+    { id: "new", title: "New", items: ["ana/kino-plugin-cine", "stremio:https://addons.ana.example/manifest.json"] },
+  ] }] },
+};
+```
+
+- `title` is a string or `{ es, en }` (Kino picks the device's language, else `en`, else `es`), cut at 40 characters.
+- `id` matches `^[a-z0-9][a-z0-9-]{0,31}$` and is unique in its parent; a bad or repeated one drops that tab or section.
+- `items` are entry keys (each at most 2056 characters): the entry's `address`, or `stremio:` + the Stremio manifest URL for
+  an entry without an `address`. An item that is not one of your own shown entries is skipped.
+- At most 6 tabs, 30 sections per tab and 50 items per section; extras are dropped, never refused.
+- With `full: true` the `layout` replaces the old one (absent or invalid clears it); with `full: false` it replaces it only
+  when it carries a valid one, otherwise the old one stays.
 
 ## An entry (`StoreEntry`) { #entry }
 
@@ -146,7 +169,7 @@ cache: going back to the same search or page shows it at once, and those rows ne
   Plugins), where its interval is also set; its rows leave the index at once.
 - **Reloading.** The store view has a reload icon that syncs every active store now. When it ends, a toast says
   "N plugins updated" (Spanish: «Se actualizaron N plugins») or, if nothing changed, "Your plugins are up to date" («Tus plugins están al día»).
-- **Installing.** Always the installer: address preview, consent sheet («Plugin no verificado…» when it is not signed) and
+- **Installing.** Always the installer: address preview, consent sheet («Es de la comunidad…» when it is not signed) and
   install. Nothing installs by itself.
 
 ## Limits { #limits }

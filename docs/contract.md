@@ -1,4 +1,4 @@
-# El contrato (apiVersion 1 a 37)
+# El contrato (apiVersion 1 a 43)
 
 Tu archivo de entrada es un módulo ES que exporta una función `async` por cada capacidad que
 declaraste, y no se llama nada que no hayas declarado:
@@ -50,7 +50,7 @@ export async function image({ handle }) { /* -> { bytes: base64, mime } (apiVers
 export async function screen(ctx) { /* -> a tree of nodes (apiVersion 14, screen) */ }
 export async function screenEvent(ev) { /* -> { state, toast, go, ui, config... } or null (apiVersion 14, screen) */ }
 export async function job(ctx) { /* answer ignored (apiVersion 14, schedule) */ }
-export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state? } (apiVersion 15, pluginStore) */ }
+export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state?, layout? } (apiVersion 15, pluginStore) */ }
 export async function storeList({ category, sort, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 export async function storeSearch({ q, category, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 ```
@@ -508,7 +508,7 @@ export async function resolve(ref) {
 ```
 
 Reglas: `ref` es un texto no vacío de máximo 512 caracteres sin caracteres de control (uno malo o
-repetido se descarta); una entrada con `url` es una copia normal, lleve lo que lleve; las copias
+repetido se descarta); una entrada con `url` es una copia normal, lleve lo que lleve (salvo, en un plugin que declara `byteSource`, la que dice `source: "plugin"`: esa es una [copia de bytes](bytes.md#copies) y su `url` se ignora); las copias
 perezosas y las concretas se mezclan libremente y comparten el límite de 8; cada `label` se recorta,
 máximo 48 caracteres, sin caracteres de control, o se descarta mientras la copia sigue contando. Que el
 ref alcance para volver a encontrar ese servidor: puede resolverse minutos después del título (una

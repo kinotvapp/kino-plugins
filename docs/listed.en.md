@@ -125,7 +125,7 @@ list may hold fewer than 30.
 Either way, stars put you higher: ask the people who use your plugin to give the repository a ⭐.
 
 A plugin the Kino team recommends shows under "Recomendados", not "De la comunidad". Installing any
-plugin from the list goes through the same consent sheet ("Plugin no verificado…"): nothing installs
+plugin from the list goes through the same consent sheet ("Es de la comunidad…"): nothing installs
 by itself.
 
 ## If it does not show { #not-showing }

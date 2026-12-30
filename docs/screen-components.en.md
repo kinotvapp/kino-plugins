@@ -367,9 +367,7 @@ export async function screen() {
 ```
 
 - **TV:** the scroll follows the focus: moving onto a node off screen brings it into view, scrolling only as much as it
-  needs (with a small margin); a node already in view never scrolls the rest under a header. Up (Down) moves focus only
-  to a focusable that already shows that way; when none shows yet, the `Scroll` scrolls by 80% of its height instead,
-  press after press, until one shows (then the next press moves there) or its start (end) is reached. So a block with
+  needs (with a small margin); a horizontal `Scroll` remembers its focused child, so Up or Down back into it lands on the one you left, not the one above or below (Kino 1.1.2); a node already in view never scrolls the rest under a header. Up (Down) moves focus only to a focusable that already shows that way, or to one that fits the `Scroll` together with everything between it and the focused node (a row of posters behind its heading: one press, Kino 1.1.2); otherwise the `Scroll` scrolls by 80% of its height instead, press after press, until one does (then the next press moves there) or its start (end) is reached. So a block with
   nothing focusable (a status card, a caption, a table) between two focusables, above the first or below the last is
   always read on the way, never scrolled past unseen; where the next focusable is on screen (a dense list) focus moves at
   once, with no paging. Only at the start (end) does the key leave the `Scroll`: in a `Scaffold` body Up then reaches the
@@ -865,6 +863,8 @@ switches the picture.
 ```json
 { "type": "video", "key": "tv", "source": { "channel": "hosanna" }, "aspect": "16:9" }
 ```
+
+A channel with [`startAtMs`](live-channels.md#start-at-ms) starts at that position only where `kino.screen.videoStartAtMs === true` (Kino 1.1.2; an older one starts it at 0 and stays at its end).
 
 A full example: [`video-screen`](https://github.com/kinotvapp/kino-plugin-sdk/tree/main/examples/video-screen) in the SDK kit repo.
 

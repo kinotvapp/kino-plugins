@@ -250,7 +250,7 @@ de ese repositorio instalado (nunca se instaló, o se quitó). Por eso la puerta
 llamada todavía puede responder `provider_missing` (el proveedor está apagado, le falta configurarse, o es 18+ y tu plugin no).
 Guarda ese código en tu estado y dibuja una frase para él, como «TMDB está apagado o le falta configurarse: revísalo en
 Plugins», con un botón para reintentar, no el de instalar (un `go.installPlugin` de un plugin que ya está instalado solo
-muestra el aviso de Kino «Ese plugin ya está instalado»). `recommends` no hace nada más: Kino no le muestra a la persona una
+busca su actualización desde Kino 1.1.3; uno anterior solo muestra «Ese plugin ya está instalado»). `recommends` no hace nada más: Kino no le muestra a la persona una
 lista ni una marca por él, solo llena `installed` (un Kino anterior ignora el campo).
 
 ### Preguntarle a una puerta { #calling }

@@ -5,6 +5,8 @@
 ```js
 kino.apiVersion   // 8 on Kino 0.9.54 (7 on 0.9.51 to 0.9.53) -- the highest apiVersion this build of Kino understands, not your manifest's
 kino.appVersion   // the version of Kino, for example "1.42.0"
+kino.pluginVersion // Kino 1.1.3+: your manifest's "version", also during the install-time load; undefined on an older Kino
+kino.pluginRepo   // Kino 1.1.3+: "owner/name" when installed from a GitHub repo, else null; undefined on an older Kino
 kino.lang         // "es-CO"; from Kino 0.9.54 "en-US" too, when Kino speaks English
 kino.fetchAnyHost // Kino 0.9.55+: true when this install's kino.fetch may reach any public host; undefined before
 kino.fetchConnectTo // Kino 0.9.95+: true when kino.fetch honours the connectTo option; undefined on an older Kino
@@ -24,6 +26,15 @@ kino.progress      // apiVersion 22 (Kino 0.9.83), capability "progress": where 
 
 (`kino.apiVersion` es el `apiVersion` más alto que entiende esta versión de Kino, no el de tu
 manifiesto; `kino.appVersion` es la versión de Kino.)
+
+### `kino.pluginVersion` y `kino.pluginRepo` { #plugin-version }
+
+Necesitan Kino 1.1.3 o posterior, con cualquier `apiVersion`; compruébalo con `typeof kino.pluginVersion === "string"`.
+`kino.pluginVersion` es la `version` del manifiesto con el que llegó este código. `kino.pluginRepo` es `"owner/name"` (con
+las mayúsculas como se instaló, sin carpeta ni `@ref`) cuando el plugin se instaló desde un repositorio de GitHub, y `null`
+si no (un manifiesto `url:`, un archivo, un envío de desarrollo, un addon convertido). Sirven para que un botón actualice tu
+propio plugin con [`go.installPlugin`](screen-forms.md#go-install-plugin). En el kit de Node `pluginRepo` es `null`; una
+prueba lo fija con `createKino(manifest, { pluginRepo: "owner/name" })`.
 
 ### `kino.lang`: el idioma de la persona { #lang }
 
@@ -759,6 +770,9 @@ esta guía, `Column`, `TextField`, `titleRail`...), `kino.screen.widgets` (los m
 dibuja las imágenes de una pantalla por http en un host público, como dibuja un póster; `undefined` antes, donde son solo https
 ([imágenes http](screen-components.md#http-pictures)).
 
+`kino.screen.videoStartAtMs === true` (Kino 1.1.2, sin `apiVersion` nuevo) dice que el nodo `video` de una pantalla respeta el
+[`startAtMs`](live-channels.md#start-at-ms) de un canal; `undefined` antes (ahí arranca en 0).
+
 ## `kino.library`, `kino.room`, `kino.ai` y `kino.shared` (apiVersion 14, Kino 0.9.74) { #api14 }
 
 Cada uno necesita su capacidad: lo que la persona vio y guardó ([`library`](rooms.md#library); desde apiVersion 17 también [`kino.library.stats`](#library-stats)), una sala por internet
@@ -963,6 +977,35 @@ try {
   throw e;                                     // un kino.error conserva su código y su userMessage
 }
 ```
+
+## `kino.haptics` (Kino 1.1.2) { #haptics }
+
+`kino.haptics.vibrate(pattern, { strength }?)` vibra desde `plugin.js` mientras la pantalla de tu plugin está abierta, y
+`kino.haptics.available` dice si este aparato tiene algún motor. Por ejemplo, un botón de trivia que responde con un pulso
+corto si acertó y dos si no:
+
+```js
+export async function screenEvent({ name, arg }) {
+  if (name !== "answer") return null;
+  const right = arg === "b";
+  kino.haptics?.vibrate(right ? 30 : [80, 60, 80]); // no need to await it
+  return { toast: right ? "Correcto" : "Inténtalo otra vez" };
+}
+```
+
+- `pattern` es un pulso en ms o `[on, off, on, ...]`: cada pulso se ajusta a 0..500 ms, máximo 20 entradas y 5.000 ms en
+  total. Todo en ceros rechaza con `bad_args`, igual que pasarse de esos límites o algo que no es un número. `strength` va
+  de 0 a 1 (por defecto 1).
+- Máximo 10 llamadas por segundo por plugin (`rate_limited`).
+- Suena en el motor del teléfono, o en un control conectado cuando el aparato no tiene uno, y respeta los ajustes de
+  vibración del sistema.
+- Responde `false` cuando no hay motor, o cuando tu pantalla no es la que se está viendo (cerrada, detrás de otra app o
+  todavía abriendo: una llamada dentro del primer `screen()` puede recibir `false`). Salir de la pantalla detiene la
+  vibración.
+- No está en una tarea programada ni en `sign()`.
+- No pide capacidad, línea de consentimiento ni `apiVersion` nuevo: compruébalo con `kino.haptics?.vibrate(30)`; un Kino
+  anterior no tiene `kino.haptics`.
+- Una página `screen.web` tiene su propio [`kino.haptics`](games-canvas.md#haptics), con la opción `on` y otro `available`.
 
 ## `kino.config` { #config }
 

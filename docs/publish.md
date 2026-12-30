@@ -239,7 +239,7 @@ tarjeta durante un día.
   GitHub (`Retry-After`, si no `X-RateLimit-Reset`, si no 15 minutos; siempre entre 1 minuto y 24
   horas) y mientras tanto sigue mostrando su última lista.
 - **Nada se instala solo.** Tocar una tarjeta de la comunidad abre la misma hoja de consentimiento que
-  cualquier otro plugin, con "Plugin no verificado: solo instálalo si confías en quien lo hizo.", y
+  cualquier otro plugin, con "Es de la comunidad: instálalo si confías en quien lo creó.", y
   nada del plugin corre antes de que la persona toque "Instalar".
 - **Los estados vacíos** que puede leer la persona: "Buscando plugins de la comunidad…", "Por ahora no
   hay plugins de la comunidad para mostrar." y "Todos los plugins de la comunidad que encontramos ya
