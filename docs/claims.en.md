@@ -8,7 +8,7 @@ Kino is a player: it does not host, sell or distribute content. The list of comm
    with the **"Reclamo / retiro de plugin"** template. Claims are only received this way, in public;
    there is no e-mail.
 2. Fill in its three fields:
-    - **Repositorio** (repository): the plugin, as `owner/name` (the one shown in "De la comunidad").
+    - **Repositorio** (repository): the plugin, as `owner/name` (the one the store shows).
     - **Motivo** (reason): which right it infringes, why it is harmful, or which rule for plugins it breaks.
     - **Enlace a la prueba** (link to the evidence): where what you claim can be seen.
 3. Do not include personal data you don't want public: anyone can read the issue.
@@ -28,7 +28,7 @@ Kino is a player: it does not host, sell or distribute content. The list of comm
   That
   file's git history is the public record.
 - The app downloads that list and applies it:
-    - a listed repository never shows in "De la comunidad" nor in the fallback list;
+    - a listed repository never shows in the store;
     - a listed plugin someone already has installed keeps working, but its card says "Retirado del
       índice de la comunidad." and it no longer receives updates from its repository. It is not
       uninstalled by force.

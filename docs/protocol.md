@@ -704,7 +704,7 @@ Tres usos del rol, todos con los límites del protocolo (10 s por llamada, el cu
   pasó del tiempo o rompió el contrato; nunca un host rechazado, `auth_required`, `geo_blocked` ni `rate_limited`) o respondió
   una página web que abrió él mismo, Kino ofrece a los resolutores las páginas que esa misma llamada a `resolve()` abrió
   (GET, 2xx, HTML, las más nuevas primero, máximo 6, en 25 s). Solo mientras la persona espera en el reproductor y solo
-  mientras su interruptor «Ayudar a otros plugins con el resolutor» (Ajustes ▸ Plugins, encendido por defecto, sincronizado)
+  mientras su interruptor «Ayudar a otros plugins con el resolutor» (en la pantalla Plugins, encendido por defecto, sincronizado)
   esté encendido. Un plugin que ya funciona nunca se toca.
 
 El stream de un resolutor se revisa contra **los hosts del resolutor** (cualquier host público si se aprobó su

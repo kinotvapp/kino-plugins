@@ -100,7 +100,7 @@ kit falle en la app, o de que el editor ofrezca una API que ya cambió.
 
 !!! warning "Usa la plantilla, no el botón Fork"
     **Use this template** crea un repositorio nuevo e independiente, que es tuyo. **Fork** crea una
-    copia enlazada al original, y Kino **no muestra los forks** en "De la comunidad"
+    copia enlazada al original, y Kino **no muestra los forks** en su tienda
     ([Hazte encontrar](publish.md#get-found)). Si le haces fork, tu plugin nunca aparecerá en la
     búsqueda de la app.
 

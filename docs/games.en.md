@@ -179,7 +179,7 @@ A touch game says `"devices": ["phone"]` and never meets a remote. Leave the key
 
 - The values are `"phone"`, `"tv"` and `"desktop"`, any combination without repeats. An empty list or an unknown value
   refuses the manifest.
-- On a platform the list leaves out, Kino hides the plugin from every store list (Recomendados, De la comunidad, Juegos)
+- On a platform the list leaves out, Kino hides the plugin from every store list (Recommended by Kino, Popular, the categories)
   and from the store's search, refuses a first install ("Este plugin es solo para TV"), skips it as somebody else's
   `bundles` and, when it arrives synced from another device, shows it as "No disponible en este aparato" without
   installing it.

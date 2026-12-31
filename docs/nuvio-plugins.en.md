@@ -98,7 +98,7 @@ Details that matter:
 
 The scrapers you install from a repository you name in `nuvioRepos` are **your plugin's**, not the person's choice:
 
-- Settings ▸ Plugins ▸ Installed does not list them; your plugin's card says "N Nuvio scrapers, removed with the
+- Plugins ▸ Installed does not list them; your plugin's card says "N Nuvio scrapers, removed with the
   plugin".
 - If the person uninstalls your plugin, they are uninstalled with it, unless another installed plugin names the same
   repository.

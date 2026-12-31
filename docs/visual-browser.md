@@ -70,7 +70,7 @@ que no puedes cambiar. Decir que No, Cerrar y Atrás te dan `{ status: "closed" 
 - **Solo tus hosts.** La primera `url` y cada página a la que pase la ventana deben ser https en el puerto por defecto y de un host
   de los `hosts` de tu manifest (con comodines como allí). Cualquier otra se detiene y Kino lo dice; la red local nunca es
   alcanzable. Un inicio de sesión que pasa por `accounts.google.com` necesita declararlo. Con `"fetchHosts": "any"` aprobado por la
-  persona (Kino 0.9.96), la ventana también puede ir a cualquier otro host público, https en el puerto por defecto y un nombre con
+  persona (Kino 0.9.96; `visualBrowser.anyHost` en el contrato), la ventana también puede ir a cualquier otro host público, https en el puerto por defecto y un nombre con
   punto, nunca la red local; `collect` lee entonces de todos los hosts por los que pasó la ventana.
 - **Cookies.** Los nombres de `collect.cookies` (32 como máximo) se leen de los hosts por los que pasó la ventana (los que declaras, más cualquier host público con un `"fetchHosts": "any"` aprobado),
   también las HttpOnly, con 64 cookies como máximo y 16.384 caracteres entre nombres y valores; llegan solo con `done`.

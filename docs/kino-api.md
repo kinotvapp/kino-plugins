@@ -52,7 +52,7 @@ Automático habla español en un aparato configurado en cualquier variante de es
   caché.
 - **Escribe en ese idioma lo que lee la persona**: los títulos de tus filas, tu `userMessage`, un encabezado
   `Accept-Language`. Kino muestra tu texto tal como lo escribiste. El `lang` de `kino.meta` acepta la etiqueta tal cual
-  (`lang: kino.lang`) o su código corto (`kino.lang.split("-")[0]`).
+  (`lang: kino.lang`) o su código corto (`kino.lang.split("-")[0]`, o `kino.lang.slice(0, 2)`: `es` o `en`).
 - En el kit de Node, `kino.lang` es siempre `"es-CO"` ([Probar en local](test-locally.md#differences)).
 
 ### `kino.device`: ¿TV o celular? { #device }
@@ -212,7 +212,7 @@ tiempo de tu llamada. Pide la forma que tiene el contenido.
 | `invalid_request` | una URL, método, `redirect` o `body` inválidos, o más peticiones de las que permite una llamada |
 
 Desde Kino 0.9.54 los mensajes de error de Kino (`e.message`) están en inglés y pueden cambiar; compara el `code`.
-Desde Kino 0.9.55, un `host_not_allowed` de `kino.fetch` trae `e.host`: el host que Kino rechazó (hasta 253 caracteres), para que no tengas que sacarlo del mensaje; falta en un Kino anterior y cuando no se rechazó un solo host.
+Desde Kino 0.9.55 (`fetch.errorHost` en el contrato), un `host_not_allowed` de `kino.fetch` trae `e.host`: el host que Kino rechazó (hasta 253 caracteres), para que no tengas que sacarlo del mensaje; falta en un Kino anterior y cuando no se rechazó un solo host.
 
 - **Límites:** 15 s por petición por defecto (30 s como máximo), un cuerpo de máximo 5 MB
   (decodificado con el charset de su `Content-Type`, UTF-8 por defecto), una petición (URL, headers y

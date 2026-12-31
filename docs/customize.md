@@ -9,9 +9,9 @@ declara 6 solo si usas algo de eso, porque Kino 0.9.49 y anteriores rechazan un 
 | Qué | Dónde lo ve la persona | Cómo | apiVersion | Reglas |
 | --- | --- | --- | --- | --- |
 | Nombre, descripción, autor | la hoja de consentimiento y cada tarjeta de tu plugin | `name`, `description`, `author` | 1 | [Manifiesto](manifest.md) |
-| Ícono | las tarjetas de tu plugin (Ajustes ▸ Plugins, Recomendados, "De la comunidad") | `icon`: un `.png` cuadrado, máximo 128 KB | 1 | [Manifiesto](manifest.md) |
+| Ícono | las tarjetas de tu plugin (la tienda y «Instalados») | `icon`: un `.png` cuadrado, máximo 128 KB | 1 | [Manifiesto](manifest.md) |
 | Color de acento | la pestaña y los chips de tu plugin, tu nombre sobre tus resultados de búsqueda | `color`: `#RRGGBB` | 1 | [Manifiesto](manifest.md) |
-| Chips de la tienda | los chips de categoría de Recomendados, "De la comunidad", "Elige tus plugins" | `categories` en el manifiesto | cualquiera | [Manifiesto](manifest.md) |
+| Chips de la tienda | las categorías de la tienda | `categories` en el manifiesto | cualquiera | [Manifiesto](manifest.md) |
 | Un formulario de ajustes y su propia pestaña en Ajustes | Ajustes ▸ &lt;tu plugin&gt; | `settings` (`list` desde 4) | 1 | [Formulario de ajustes](settings-form.md#types) |
 | Títulos, líneas de estado, botones, revisión antes de guardar | esa misma pestaña | ajustes `section`, `status`, `action`; `settingsStatus`, `action`, `validateSettings` | 6 | [Formulario de ajustes](settings-form.md) |
 | Un botón de ayuda y un botón que abre una dirección | esa misma pestaña (y el formulario Configurar de un proveedor de sincronización) | ajustes `help` y `link` | 12 | [Ayudas para configurar](settings-form.md#aids) |

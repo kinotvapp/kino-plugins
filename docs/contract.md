@@ -576,7 +576,7 @@ tus streams.
 
 Para una película o un episodio, esos diálogos de video, subtítulos y audio tienen una tercera opción,
 "Permitir video de cualquier servidor". Es un permiso que da la persona, visible y revocable en
-Ajustes ▸ Plugins ("Puede reproducir video desde cualquier servidor", "Quitar permiso de video
+la pantalla Plugins ("Puede reproducir video desde cualquier servidor", "Quitar permiso de video
 amplio"); la única forma de que tú pidas la misma regla de entrada es
 [`streamHosts: "any"`](manifest.md#stream-hosts) (apiVersion 4), aprobado en la hoja de
 consentimiento. Una actualización o una reinstalación lo conservan; desinstalar lo quita.
@@ -754,7 +754,7 @@ Dos formas de ofrecerlo:
 
 - **Un proveedor de subtítulos**: `"capabilities": ["subtitles"]` y nada más. No hace falta `resolve`,
   `search` ni `home`; el plugin no aparece en ninguna parte salvo en la búsqueda de subtítulos y en
-  Ajustes ▸ Plugins (no es una fuente en "Elige tus plugins"). La pantalla de consentimiento dice
+  la pantalla Plugins (no cuenta como fuente). La pantalla de consentimiento dice
   "Agrega subtítulos a tus películas y series". Las versiones anteriores de Kino rechazan una capacidad
   que no conocen: no lo instalan.
 - **Junto a tus videos**: deja tus capacidades y solo exporta `subtitles` (declarar también `subtitles`
@@ -792,7 +792,7 @@ tuyo, y lo tuyo antes que lo de TMDB y AniList ([a quién le cree Kino](#whom-ki
 primero y tu respuesta solo llena lo que quedó vacío). Es también la forma de describir títulos que TMDB no conoce, como anime
 `kitsu:`. Sin línea de consentimiento. Un plugin que solo completa los títulos de otros (`meta`, `trailer`, `storageLarge` y
 [`homeSections`](home-sections.md), sin ajustes, pantalla, panel, sección ni temas) no tiene ícono entre los plugins de la
-persona (Kino 1.2.0): aparece en Ajustes ▸ Plugins.
+persona (Kino 1.2.0): aparece en la pantalla Plugins.
 
 ```js
 export async function meta(query) {
@@ -944,7 +944,7 @@ Lo que hacen con él Kino 0.9.54 y posteriores:
 - **Su `resolve` nunca se llama.** Si igual un título suyo llega al reproductor, el reproductor dice
   "&lt;nombre&gt; solo muestra el catálogo: no reproduce videos. Busca este título en tus otros
   plugins." (o su versión en inglés), con "Ver en otros plugins" debajo.
-- **No es una fuente en "Elige tus plugins"**, y Kino lo archiva en Utilidades cuando el manifiesto no
+- **No cuenta como fuente**, y Kino lo archiva en Utilidades cuando el manifiesto no
   trae `categories`.
 - La ventana de consentimiento dice "Solo catálogo: no reproduce videos". No es un permiso: una
   actualización que agrega o quita el campo se aplica sin preguntar.
@@ -1235,7 +1235,7 @@ aceptan y todavía no tienen botón.
 **Quién gana.** La corrección de la propia persona (el editor de marcas) siempre gana, y también el
 [`skip`](#stream) del plugin que sirve el archivo. En anime, AniSkip (con "Saltar intro en anime"
 encendido) gana parte por parte: tu respuesta solo llena la intro o el final que le falte. Entre dos
-plugins `segments` gana el primero, en el orden de Ajustes ▸ Plugins, con una respuesta utilizable. Nada
+plugins `segments` gana el primero, en el orden de la pantalla Plugins, con una respuesta utilizable. Nada
 de lo que respondes se guarda ni se sincroniza. Es una llamada en segundo plano (8 s, nunca "No
 responde"); Kino la espera máximo 12 s. Pruébalo con
 `node sdk/run.mjs <carpeta del plugin> segments tt0133093 8160000` (una película y su duración) o
@@ -1379,7 +1379,7 @@ if (r.status === 401) throw kino.error("auth_required", "la sesión venció");
 
 | Código de `kino.error` | Lo que ve la persona |
 | --- | --- |
-| `auth_required` | "Configura {plugin} en Ajustes ▸ {plugin}" cuando tu plugin declara ajustes (tiene su propia pestaña en Ajustes); si no, "Configura {plugin} en Ajustes ▸ Plugins" ("Menú ▸ Plugins" en el celular), con un botón a su pantalla Configurar |
+| `auth_required` | "Configura {plugin} en Ajustes ▸ {plugin}" cuando tu plugin declara ajustes (tiene su propia pestaña en Ajustes); si no, "Configura {plugin} en Ajustes ▸ Plugins" (en el celular, "… en Mis plugins (botón Plugins) ▸ Agregar plugins"), con un botón a su pantalla Configurar |
 | `not_found` | "No se encontró en {plugin}" |
 | `geo_blocked` | "Este contenido no está disponible en tu región" |
 | `rate_limited` | "{plugin} está limitando las peticiones; intenta en unos minutos" |

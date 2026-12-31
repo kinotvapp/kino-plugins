@@ -8,7 +8,7 @@ Kino es un reproductor: no aloja, no vende ni distribuye contenido. La lista de 
    con la plantilla **"Reclamo / retiro de plugin"**. Los reclamos solo se reciben así, en público; no
    hay correo.
 2. Llena los tres campos:
-    - **Repositorio**: el plugin, como `owner/nombre` (el que aparece en "De la comunidad").
+    - **Repositorio**: el plugin, como `owner/nombre` (el que muestra la tienda).
     - **Motivo**: qué derecho infringe, por qué es dañino o qué regla para plugins incumple.
     - **Enlace a la prueba**: dónde se ve lo que reclamas.
 3. No pongas datos personales que no quieras que sean públicos: el issue lo puede leer cualquiera.
@@ -28,7 +28,7 @@ Kino es un reproductor: no aloja, no vende ni distribuye contenido. La lista de 
   El
   historial de git de ese archivo es la constancia pública.
 - La app descarga esa lista y la aplica:
-    - un repositorio de la lista nunca aparece en "De la comunidad" ni en la lista de respaldo;
+    - un repositorio de la lista nunca aparece en la tienda;
     - un plugin de la lista que alguien ya tiene instalado sigue funcionando, pero su tarjeta dice
       "Retirado del índice de la comunidad." y deja de recibir actualizaciones desde su repositorio. No se
       desinstala a la fuerza.

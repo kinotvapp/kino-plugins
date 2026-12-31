@@ -92,7 +92,7 @@ Archive Audio** para música y podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
 </div>
 
-Para probar cualquiera en Kino, abre Ajustes > Plugins y escribe `kinotvapp/kino-plugin-archive`,
+Para probar cualquiera en Kino, abre la pantalla Plugins, toca «+» y escribe `kinotvapp/kino-plugin-archive`,
 `kinotvapp/kino-plugin-own-server`, `kinotvapp/kino-plugin-archive-audio` o
 `kinotvapp/kino-plugin-vault-demo` (este último necesita Kino 0.9.90 o más nuevo).
 

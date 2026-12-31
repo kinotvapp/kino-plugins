@@ -182,8 +182,7 @@ remoto. Si no pones la clave, el juego tiene que jugarse con los dos ([Controles
 
 - Los valores son `"phone"`, `"tv"` y `"desktop"`, cualquier combinación sin repetir. Una lista vacía o un valor
   desconocido rechazan el manifiesto.
-- En una plataforma que la lista deja fuera, Kino esconde el plugin de todas las listas de la tienda (Recomendados, De la
-  comunidad, Juegos) y de su búsqueda, rechaza la primera instalación («Este plugin es solo para TV»), lo salta como parte
+- En una plataforma que la lista deja fuera, Kino esconde el plugin de todas las listas de la tienda (Recomendados por Kino, Populares, las categorías) y de su búsqueda, rechaza la primera instalación («Este plugin es solo para TV»), lo salta como parte
   de un `bundles` ajeno y, si llega sincronizado desde otro aparato, lo muestra como «No disponible en este aparato» sin
   instalarlo.
 - Cambiar `devices` no pide un consentimiento nuevo.

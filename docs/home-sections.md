@@ -15,7 +15,7 @@ Puede ser tu única capacidad, o sumarse a un plugin que conserva su `apiVersion
 `"enhancements": { "44": { "capabilities": ["homeSections"], "homeSections": [ … ] } }`. Exportas `homeSection(context)` y, cuando
 algo dentro de una sección te llama, `homeSectionEvent(event)`. Cuando las secciones son lo único que traes, declara
 [`"devices": ["phone"]`](manifest.md#devices); un plugin así no tiene ícono entre los plugins de la persona, porque no habría
-nada detrás: aparece en Ajustes ▸ Plugins.
+nada detrás: aparece en la pantalla Plugins.
 
 ## Un plugin completo { #example }
 

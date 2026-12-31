@@ -9,7 +9,7 @@ none of it to write your own plugin.
 
 ## How people add them { #add }
 
-1. In Ajustes ▸ Plugins, "Agregar plugin", the person pastes the repository's address: the URL of its
+1. On the Plugins screen, "Agregar plugin", the person pastes the repository's address: the URL of its
    `repo.json` (an object with `pluginLists`) or of a `plugins.json` (the plugin list itself). The
    `cloudstreamrepo://…` and `https://cs.repo/?…` links repositories are shared with work too (Kino
    reduces them to the `https` URL of the JSON), and so does the repository's
@@ -35,7 +35,7 @@ none of it to write your own plugin.
    everything it shows is marked 18+.
 6. "Agregar" downloads the `.cs3`, hands it to the complement to learn which sources it registers,
    generates the Kino plugin and opens the usual [consent sheet](what-people-see.md). Each CloudStream
-   plugin becomes **its own Kino plugin**, in Ajustes ▸ Plugins like any other, and the repository stays
+   plugin becomes **its own Kino plugin**, on the Plugins screen like any other, and the repository stays
    in the "Repositorios de CloudStream" list under its own name (the `repo.json`'s `name`). "Quitar" on a
    repository asks first and does not uninstall its plugins: they stay and keep updating.
 
@@ -127,7 +127,7 @@ and the "Reproducir" right after it cost one call.
 ## A plugin's settings { #settings }
 
 Some CloudStream plugins bring a settings screen of their own (the one the plugin's gear opens in
-CloudStream). In Kino it is in Ajustes ▸ Plugins, the plugin's "Gestionar" ▸ **"Ajustes del plugin"**
+CloudStream). In Kino it is on the Plugins screen, the plugin's "Gestionar" ▸ **"Ajustes del plugin"**
 ("Plugin settings"):
 
 - **Only on a phone or a tablet.** On a TV the entry does not appear.

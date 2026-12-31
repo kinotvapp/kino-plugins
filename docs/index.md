@@ -40,10 +40,9 @@ a él), y `kino.d.ts` declara toda la API `kino` para tu editor
 4. **Revísalo como lo hace Kino:** `node sdk/validate.mjs .` y luego
    `node sdk/run.mjs . search "algo"` ([Probar en local](test-locally.md)). Con Kino 1.1.0, pruébalo además en tu teléfono o tu
    TV con `npm run push -- --watch` ([Modo desarrollador de plugins](dev-mode.md)).
-5. **Publícalo** como repositorio público con el topic `kino-plugin` (obligatorio: sin él Kino no lo encuentra), e instálalo en Kino desde
-   Ajustes > Plugins escribiendo `owner/repo` o pegando la URL de su `kino-plugin.json`
+5. **Publícalo** como repositorio público con el topic `kino-plugin` (obligatorio: sin él Kino no lo encuentra), e instálalo en Kino (celular: botón «Plugins» ▸ «Agregar plugins» ▸ «+»; TV: Ajustes ▸ Plugins ▸ «+») escribiendo `owner/repo` o pegando la URL de su `kino-plugin.json`
    ([Publicar](publish.md)).
-6. **Haz que Kino lo muestre solo** en "De la comunidad": topic, nombre y descripción, y cómo
+6. **Haz que salga en la tienda de Kino:** topic, nombre y descripción, y cómo
    comprobarlo, en [Aparecer en Kino](listed.md).
 
 ¿Usas un asistente de IA? Dale [el prompt listo](ai.md): lee toda esta guía desde `llms-full.txt` y
@@ -72,7 +71,8 @@ Kino carga exactamente un archivo JavaScript, así que no hay nada a lo que un `
 resolverse. Si usas un paso de compilación o una librería, empaqueta todo en ese único archivo --
 mira [Dividir tu código en varios archivos](engine-limits.md#splitting-files) para un ejemplo completo.
 
-**Cómo lo instala la gente.** En Kino, Ajustes > Plugins, escriben la dirección de tu repositorio:
+**Cómo lo instala la gente.** En Kino (celular: botón «Plugins» ▸ «Agregar plugins» ▸ «+»; TV: Ajustes ▸ Plugins ▸ «+») escriben
+la dirección de tu repositorio:
 
 | Escriben | Kino lee |
 | --- | --- |
@@ -203,8 +203,8 @@ campo una persona puede pegar la dirección del `manifest.json` de un addon de S
 | [Avisos en la campanita](notifications.md) | apiVersion 15: `kino.notifications.post` y `clear`, límites, `go.screen` |
 | [Tiendas de plugins](plugin-stores.md) | apiVersion 15: `pluginStore`, `storeSync` completo o en cambios, tiendas locales y en vivo, cómo las mezcla Kino, lista de bloqueo, +18 y límites |
 | [Tiendas de ejemplo](store-examples.md) | Dos tiendas completas para copiar: una con un JSON estático y una con su propia API |
-| [Aparecer en Kino](listed.md) | Los cinco pasos para salir en "De la comunidad", cuánto tarda y cómo comprobarlo |
-| [Publicar](publish.md) | Versiones, actualizaciones y aprobaciones, y cómo aparecer en "De la comunidad" |
+| [Aparecer en Kino](listed.md) | Los cinco pasos para salir en la tienda, cuánto tarda y cómo comprobarlo |
+| [Publicar](publish.md) | Versiones, actualizaciones y aprobaciones, y cómo aparecer en la tienda |
 | [Lo que ve la persona](what-people-see.md) | La hoja de consentimiento, los diálogos de host, los mensajes del reproductor, Configurar, estados, desactivar y desinstalar |
 | [Recetario](cookbook.md) | Un sitio HTML con login, una API JSON con token, el servidor propio de la persona, dos proveedores de sincronización, Widevine, `http` plano |
 | [Scrapers de Nuvio](nuvio.md) | Cómo instala la gente los scrapers de Nuvio, qué arma la conversión y sus límites |

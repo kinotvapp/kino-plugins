@@ -138,11 +138,11 @@ return {
 | `categories` | `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `codecs`, `themes`, `games` (Kino 1.1.0), `adult`, o un tipo nuevo (`manga`, `audio-books`: de 2 a 24 letras minúsculas, dígitos y guiones, empezando por una letra; su chip es el id con los guiones como espacios y la primera letra en mayúscula). |
 | `tags`, `icon`, `screenshots` | Hasta 10 etiquetas de 30 caracteres; el ícono y hasta 8 capturas, solo `https` y de un sitio público (nunca una IP, `localhost`, un nombre sin punto ni una dirección de red local). |
 | `version`, `author` | Texto corto (40 y 60 caracteres). |
-| `popularity`, `updatedAt` | Números: para el orden «Populares» y «Recientes» de «De la comunidad» (`updatedAt` en ms). |
+| `popularity`, `updatedAt` | Números: para el orden «Populares» y «Recién actualizados» (`updatedAt` en ms). |
 | `stremio`, `requires`, `needsSetup` | Un addon de Stremio se instala por el flujo de Stremio (entonces `address` puede faltar); `requires` lista capacidades que la versión de Kino debe poder correr, o la entrada se oculta; `needsSetup` avisa que pide configuración. |
 | `signed`, `authorKey` | **Pistas**: la tarjeta dice «Firmado» y un plugin instalado con ese id y esa llave de autor (64 caracteres hex en minúsculas) sale como instalado. Kino lo vuelve a comprobar al instalar. |
 | `devices` | **Pista** (Kino 1.1.0): las plataformas para las que es el plugin, cualquiera de `"phone"`, `"tv"` y `"desktop"` sin repetir, como el [`devices`](manifest.md#devices) de su manifiesto. Kino oculta la tarjeta en otra plataforma; un valor malo se descarta (la tarjeta se muestra entonces en todas partes, y la instalación igual revisa el manifiesto). El índice de Kino Plugins la copia de cada manifiesto, y una entrada sin ella toma la del manifiesto instalado cuando el plugin ya está instalado. Un Kino anterior ignora la clave. |
-| `recommended` | Solo lo respeta Kino si viene de **Kino Plugins**, y es lo que pone la entrada en «De Kino»; en cualquier otra tienda se ignora. |
+| `recommended` | Solo lo respeta Kino si viene de **Kino Plugins**, y es lo que pone la entrada en «Recomendados por Kino» (en la TV, «De Kino»); en cualquier otra tienda se ignora. |
 
 Una entrada sin `address` ni `stremio`, sin un `id` válido o sin `name` se descarta; los textos largos se cortan; un ícono o una captura que
 no es `https` de un sitio público (una IP, `localhost`, un nombre sin punto o con un sufijo local como `.local`) se descarta. Pasadas 5000 entradas (contando solo las válidas, sin repetir direcciones) el resto se descarta.
@@ -175,9 +175,9 @@ filas nunca cuentan como la lista sincronizada de la tienda.
    se **agregan al final** a medida que llegan. Nada de lo que ya está en pantalla se mueve y el foco (en el TV) no salta.
 3. **Sin repetidos.** Una entrada en vivo cuya dirección ya está en la lista se omite; una misma dirección de dos tiendas se
    muestra una vez (la de Kino Plugins primero). **Un solo repositorio por `id`, en todas las tiendas:** gana el de la lista de
-   Kino Plugins; si ninguno está ahí, Kino conserva uno de forma determinista. Y ninguna tienda puede listar el `id`
+   Kino Plugins; si ninguno está ahí, Kino conserva el primero por dirección. Y ninguna tienda puede listar el `id`
    `kino-plugins`.
-   «De la comunidad» deja fuera lo que muestra «De Kino», la liste la tienda que la liste, y por eso una tienda en vivo solo
+   En la TV, «De la comunidad» deja fuera lo que muestra «De Kino», la liste la tienda que la liste, y por eso una tienda en vivo solo
    responde ahí.
 4. **Un solo «Cargar más».** Pagina primero el índice local y luego le pide a cada tienda en vivo su página siguiente.
 5. **Búsqueda.** Los resultados locales se actualizan al escribir; las búsquedas en vivo esperan a que la persona deje de
@@ -188,11 +188,11 @@ filas nunca cuentan como la lista sincronizada de la tienda.
 
 - **La lista de bloqueo.** Kino aplica su lista de bloqueo (`community-blocklist.json`, ver
   [Reclamos y retiro de plugins](claims.md)) a **cada entrada de cada tienda** antes de pintar, y otra vez al instalar. Kino
-  refresca esa lista en cada sincronización de las tiendas (y al recargar), y el índice diario de Kino Plugins ya deja fuera los
+  refresca esa lista en cada sincronización de las tiendas (y al recargar), y el índice de Kino Plugins ya deja fuera los
   repositorios bloqueados. Las tiendas no la reciben ni la aplican: como Kino pinta, ninguna tienda puede mostrar un plugin
   bloqueado.
 - **El código +18.** Mientras el código +18 de la persona esté bloqueado, una entrada con la categoría `adult`, o que Kino ya
-  conoce como +18, se oculta de «De Kino», «De la comunidad», la búsqueda, la ficha y los conteos, de todas las tiendas; una tienda
+  conoce como +18, se oculta de las pestañas de la tienda, la búsqueda, la ficha y los conteos, de todas las tiendas; una tienda
   cuyo propio plugin es +18 no sale en el filtro. Al desbloquear aparecen. Instalar uno pasa por la puerta +18 de siempre.
 - **Plugins que desaparecen.** Si un repositorio se borra o pierde el topic, sale de la siguiente lista de su tienda; un
   plugin cuyo manifiesto responde 404 al verlo o instalarlo se descarta al instante. Una tienda que se va **nunca
@@ -235,10 +235,10 @@ Viene dentro de Kino y está firmada con la llave de autor de Kino (versión 1.0
 
 1. **La primera vez**, sin red: la lista que trae el propio plugin (los plugins que Kino Plugins lista por defecto y los de la
    comunidad), así que la tienda está llena desde el primer arranque. Las del catálogo de Kino llevan `recommended`.
-2. **Una vez al día**, el `index.json` de `kinotvapp/kino-plugins`: un archivo estático que **se construye cada día** con una
-   acción de GitHub que recorre los repositorios con el topic `kino-plugin`. Releerlo trae las estrellas y quita los
-   repositorios que perdieron el topic, se borraron o están en la lista de bloqueo del dueño. Aplica la regla de un solo
-   repositorio por `id`.
+2. **Como mucho una vez por hora**, el `index.json` de `kinotvapp/kino-plugins`: un archivo estático que **se rehace cada 10
+   minutos** con los repositorios que tienen el topic `kino-plugin`. Releerlo quita los que perdieron el topic, se borraron o están
+   en la lista de bloqueo del dueño, y aplica la regla de un solo repositorio por `id`. El orden lo da la fiabilidad (las estrellas
+   solo desempatan): [En qué orden sale](publish.md#ranking).
 3. **Entre un índice y el siguiente**, un cambio pequeño (`full: false`): una búsqueda de GitHub de lo que cambió desde la
    última vez, guardando su cursor en `state`.
 4. **Cuando la persona lo pide** (`reason: "github"`), recorre en GitHub todo el topic, por tandas ([arriba](#github)). Su entrada

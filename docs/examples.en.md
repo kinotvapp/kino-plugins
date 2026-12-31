@@ -93,7 +93,7 @@ podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
 </div>
 
-To try one in Kino, open Ajustes > Plugins and type `kinotvapp/kino-plugin-archive`,
+To try one in Kino, open the Plugins screen, press «+» and type `kinotvapp/kino-plugin-archive`,
 `kinotvapp/kino-plugin-own-server` or `kinotvapp/kino-plugin-archive-audio`.
 
 **Use the template, don't fork.** "Use as template" creates a fresh repository of your own with the

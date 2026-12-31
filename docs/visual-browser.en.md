@@ -70,7 +70,7 @@ change. Saying No, Cerrar and Back all give you `{ status: "closed" }`.
 - **Your hosts only.** The first `url` and every page the window moves to must be https on the default port on a host of your
   manifest `hosts` (wildcards as there). Anything else is stopped and Kino says so; the local network is never reachable. A
   sign-in that goes through `accounts.google.com` needs it declared. With `"fetchHosts": "any"` approved by the person (Kino
-  0.9.96), the window may also go to any other public host, https on the default port and a name with a dot, never the local
+  0.9.96; `visualBrowser.anyHost` in the contract), the window may also go to any other public host, https on the default port and a name with a dot, never the local
   network; `collect` then reads from every host the window was on.
 - **Cookies.** `collect.cookies` names (at most 32) are read from the hosts the window was on (the ones you declare, plus any public host with an approved `"fetchHosts": "any"`), HttpOnly ones
   included, at most 64 cookies and 16,384 characters of names and values together; they come back with `done` only.

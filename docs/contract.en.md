@@ -305,8 +305,7 @@ When TMDB has this exact title (matched by
 
 - **Only TMDB has these, so they always come from it:** a tagline, the director or (for a series)
   creator, the cast and the age rating.
-- **Yours wins when you gave one; the person's `meta` plugins and then TMDB only fill the gap** (Kino 1.2.0, not released
-  yet; an older one preferred TMDB's texts): the poster, the backdrop, the synopsis, the year, the genres, the score and a
+- **Yours wins when you gave one; the person's `meta` plugins and then TMDB only fill the gap** (Kino 1.2.0; an older one preferred TMDB's texts): the poster, the backdrop, the synopsis, the year, the genres, the score and a
   movie's runtime. A series' runtime is never touched: it prints per episode.
 
 TMDB also gives a movie its name in the person's language, when it has one. It does **not** add seasons: those stay as your
@@ -553,7 +552,7 @@ hosts your streams use.
 ### The broad video permission { #broad-video }
 
 For a movie or an episode, those video, subtitle and audio dialogs have a third choice, "Permitir
-video de cualquier servidor". It is the person's own grant, shown and revocable in Ajustes ▸ Plugins
+video de cualquier servidor". It is the person's own grant, shown and revocable on the Plugins screen
 ("Puede reproducir video desde cualquier servidor", "Quitar permiso de video amplio"); the one way for
 you to ask for the same rule up front is [`streamHosts: "any"`](manifest.md#stream-hosts)
 (apiVersion 4), approved on the consent sheet. An update or a reinstall keeps it; uninstalling drops
@@ -725,8 +724,7 @@ online subtitle (sync offset, style, remembered for the title).
 Two ways to offer it:
 
 - **A subtitle provider**: `"capabilities": ["subtitles"]` and nothing else. No `resolve`, `search` or
-  `home` needed; the plugin appears nowhere but the subtitle search and Ajustes ▸ Plugins (it is not a
-  source in "Elige tus plugins"). The consent screen says "Agrega subtítulos a tus películas y series".
+  `home` needed; the plugin appears nowhere but the subtitle search and the Plugins screen (it does not count as a source). The consent screen says "Agrega subtítulos a tus películas y series".
   Older Kino versions refuse a capability they do not know: they do not install it.
 - **Alongside your videos**: keep your capabilities and just export `subtitles` (declaring `subtitles`
   too adds the consent line, but older Kino versions would then refuse the plugin). Kino asks every
@@ -760,7 +758,7 @@ what TMDB and AniList say ([whom Kino believes](#whom-kino-believes); a Kino old
 only fills what was left empty). It is also the way to describe titles TMDB does not know, like `kitsu:` anime. No consent line.
 A plugin that only completes other plugins' titles (`meta`, `trailer`, `storageLarge` and
 [`homeSections`](home-sections.md), with no settings, screen, panel, section or themes) has no icon among the person's plugins
-(Kino 1.2.0): Ajustes ▸ Plugins lists it.
+(Kino 1.2.0): the Plugins screen lists it.
 
 ```js
 export async function meta(query) {
@@ -906,7 +904,7 @@ What Kino 0.9.54 and later do with it:
 - **Its `resolve` is never called.** If a title of it reaches the player anyway, the player says
   "&lt;name&gt; solo muestra el catálogo: no reproduce videos. Busca este título en tus otros plugins."
   (or its English version), with "Ver en otros plugins" under it.
-- **It is not a source in "Elige tus plugins"**, and Kino files it under Utilidades when the manifest
+- **It does not count as a source**, and Kino files it under Utilidades when the manifest
   has no `categories`.
 - The consent sheet says "Solo catálogo: no reproduce videos" ("Catalog only: doesn't play videos"). It
   is no grant: an update that adds or drops the field applies without asking.
@@ -1189,7 +1187,7 @@ starts; `recap` and `preview` are accepted and have no button yet.
 **Who wins.** The person's own correction (the marker editor) always does, and so does the
 [`skip`](#stream) of the plugin serving the file. For anime, AniSkip (when "Saltar intro en anime" is on)
 wins part by part: your answer fills only the intro or ending it lacks. Between two `segments` plugins,
-the first in Ajustes ▸ Plugins' order with a usable answer wins. Nothing you answer is stored or synced.
+the first in the Plugins screen's order with a usable answer wins. Nothing you answer is stored or synced.
 The call is a background one (8 s, never "No responde"); Kino waits for it at most 12 s. Try it with
 `node sdk/run.mjs <plugin dir> segments tt0133093 8160000` (a movie and its length) or
 `segments tmdb:1396 1 2 2880000` (an episode, by the show's id): it prints what Kino keeps, what it
@@ -1326,7 +1324,7 @@ if (r.status === 401) throw kino.error("auth_required", "la sesión venció");
 <!-- contract:errors:start -->
 | `kino.error` code | What the person sees |
 | --- | --- |
-| `auth_required` | "Configura {plugin} en Ajustes ▸ {plugin}" when your plugin declares settings (its own tab in Ajustes), else "Configura {plugin} en Ajustes ▸ Plugins" ("Menú ▸ Plugins" on the phone), with a button to its Configurar screen |
+| `auth_required` | "Configura {plugin} en Ajustes ▸ {plugin}" when your plugin declares settings (its own tab in Ajustes), else "Configura {plugin} en Ajustes ▸ Plugins" (on a phone, "… en Mis plugins (botón Plugins) ▸ Agregar plugins"), with a button to its Configurar screen |
 | `not_found` | "No se encontró en {plugin}" |
 | `geo_blocked` | "Este contenido no está disponible en tu región" |
 | `rate_limited` | "{plugin} está limitando las peticiones; intenta en unos minutos" |
@@ -1337,8 +1335,7 @@ Your message is a detail for the log (cut at 200 characters); the person reads K
 unknown code becomes a plain error.
 
 From Kino 0.9.50, `auth_required` reads "Configura {plugin} en Ajustes ▸ {plugin}" when your plugin
-declares settings (it has its own tab in Ajustes), else "Configura {plugin} en Ajustes ▸ Plugins"
-("Menú ▸ Plugins" on the phone), with the same button.
+declares settings (it has its own tab in Ajustes), else "Configura {plugin} en Ajustes ▸ Plugins" (on a phone, "… en Mis plugins (botón Plugins) ▸ Agregar plugins"), with the same button.
 
 ### Your own sentence for the person (`userMessage`, apiVersion 6) { #user-message }
 

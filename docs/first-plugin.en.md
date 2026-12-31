@@ -98,7 +98,7 @@ passes the kit fails in the app, or the editor offers an API that has changed.
 
 !!! warning "Use the template, not the Fork button"
     **Use this template** creates a new, independent repository that is yours. **Fork** creates a
-    copy linked to the original, and Kino **does not show forks** in "De la comunidad"
+    copy linked to the original, and Kino **does not show forks** in its store
     ([Get found](publish.md#get-found)). If you fork, your plugin will never show up in the app's
     search.
 

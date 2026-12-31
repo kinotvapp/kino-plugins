@@ -39,7 +39,7 @@
 - **Cuando un stream no se puede reproducir**, el reproductor dice por qué en español, nunca con el
   inglés del propio reproductor: por ejemplo "Este aparato no puede reproducir este formato de video
   (4K/HEVC)", "El servidor del video respondió con un error" o "No se pudo reproducir este video".
-- **Configurar.** Un plugin con `settings` tiene un botón "Configurar" en Ajustes ▸ Plugins y, desde
+- **Configurar.** Un plugin con `settings` tiene un botón "Configurar" en la pantalla Plugins y, desde
   Kino 0.9.50, su propia pestaña en Ajustes con el mismo formulario ([Formulario de
   ajustes](settings-form.md)). Mientras algún ajuste obligatorio no tenga valor, su estado es "Falta
   configurar" y nada de él corre.
@@ -52,11 +52,10 @@
   "Continuar viendo" y en la biblioteca. Los títulos de un plugin que declara `download` se pueden
   guardar para verlos sin conexión ([Descargas](manifest.md#downloads)); los títulos de plugins se pueden enviar a una TV (Chromecast y DLNA, mira [Enviar a la TV](#cast) abajo). La tarjeta de un ítem `live` dice "EN VIVO" y se
   reproduce al tocarla, sin página de información; un canal nunca entra a "Continuar viendo" ni a la
-  biblioteca ([Canales en vivo](live-channels.md#live-items)). Un plugin encontrado por el topic
-  `kino-plugin` lleva la etiqueta "De la comunidad" en su tarjeta. En la búsqueda, un canal en vivo
+  biblioteca ([Canales en vivo](live-channels.md#live-items)). En la búsqueda, un canal en vivo
   cuyo nombre no tiene nada que ver con lo que se escribió se deja por fuera
   ([la regla](contract.md#validation)); las películas y series siempre se quedan.
-- **Estado de cada plugin** en Ajustes > Plugins: "Activo", "Desactivado", "Falta configurar", "No
+- **Estado de cada plugin** en la pantalla Plugins: "Activo", "Desactivado", "Falta configurar", "No
   responde — actívalo para volver a intentar" (tres tiempos agotados seguidos; la persona lo puede
   volver a activar), "Actualización disponible — requiere tu aprobación" y "Archivos dañados,
   reinstálalo" (el archivo instalado ya no coincide con lo que se instaló).
@@ -144,7 +143,7 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
 - **Secciones de plugins en el Inicio del teléfono.** Se agregan en el editor del Inicio, bajo el nombre del plugin, y se mueven
   o se quitan como las de Kino; ninguna entra sola y no agregan líneas a la hoja de instalación.
   [Secciones y portadas del Inicio](home-sections.md).
-- **Un plugin que solo completa títulos no tiene ícono** entre los plugins; aparece en Ajustes ▸ Plugins.
+- **Un plugin que solo completa títulos no tiene ícono** entre los plugins; aparece en la pantalla Plugins.
 - **Las fichas y el Inicio les creen a los plugins `meta` antes que a TMDB.** [A quién le cree Kino](contract.md#whom-kino-believes).
 - **La IA de Kino puede ser un plugin.** Uno con la capacidad `aiProvider` lo pide en rojo al instalar y en la actualización
   que la agrega: «Será la IA de Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins
@@ -204,8 +203,7 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
   sus servidores a tu tienda» y, si es en vivo, también en rojo «Lo que busques en la tienda llegará a sus servidores». La
   persona puede apagar `identity` y `notifications` en la pestaña del plugin en Ajustes.
 - **La tienda de plugins.** Plugins muestra una sola tienda armada con las tiendas activas (Kino Plugins viene con la app):
-  las pestañas «De Kino» (la lista por defecto de Kino Plugins), «De la comunidad» (todo lo demás, de todas las tiendas, con el orden «Populares»/«Recientes») e «Instalados», un filtro de tiendas y, en cada tarjeta, «de &lt;tienda&gt;». Un ícono de recargar sincroniza las tiendas y termina con un aviso, «Se actualizaron N plugins» o «Tus plugins están al día». Buscar, filtrar y paginar son
-  locales; Kino aplica su lista de bloqueo y el código +18 a todo lo que listan las tiendas, y deja un plugin por `id` en todas las tiendas. Un plugin que una tienda deja
+  las pestañas «De Kino» (la lista por defecto de Kino Plugins), «De la comunidad» (todo lo demás, de todas las tiendas, con el orden «Populares»/«Recientes») e «Instalados», un filtro de tiendas y, en cada tarjeta, «de &lt;tienda&gt;». Un ícono de recargar sincroniza las tiendas y termina con un aviso, «Se actualizaron N plugins» o «Tus plugins están al día». Desde Kino 1.3.0 el celular cambia esas pestañas por «Para ti», «Populares», «Categorías», «Instalados» y «De terceros», con una página para cada plugin; el televisor sigue igual. Buscar, filtrar y paginar son locales; Kino aplica su lista de bloqueo y el código +18 a todo lo que listan las tiendas, y deja un plugin por `id` en todas las tiendas. Un plugin que una tienda deja
   de listar sigue instalado y en Instalados dice «Ya no está en ninguna tienda». [Tiendas de plugins](plugin-stores.md).
 
 ## Kino 0.9.78 (apiVersion 16 y 17) { #v16 }
@@ -314,8 +312,8 @@ Sin nada nuevo en tu manifiesto, salvo donde se diga:
   cargar, el reproductor puede avisar que la conexión está lenta y, una vez, pasar por su cuenta a una
   copia claramente más liviana entre tus [alternativas](contract.md#stream) cuando sus etiquetas
   nombran la resolución.
-- **Encontrar plugins.** "De la comunidad" lista 100 plugins por página, ordenados por "Populares" o
-  "Recientes", con "Cargar más" y "Buscar en GitHub" ([Publicar](publish.md#discovery-0954)).
+- **Encontrar plugins** (hasta Kino 0.9.76; después lo hace la [tienda](publish.md#get-found)). "De la comunidad" lista 100 plugins por
+  página, ordenados por "Populares" o "Recientes", con "Cargar más" y "Buscar en GitHub".
 - **Plugins de CloudStream.** La persona puede agregar un repositorio de CloudStream e instalar sus
   plugins a través de una app complemento aparte ([Plugins de CloudStream](cloudstream.md)).
 
@@ -361,11 +359,10 @@ Sin nada nuevo en tu manifiesto, salvo donde se dice:
   la ficha de cualquier título (hasta Kino 1.2.0, ver arriba) ([Describir otros títulos](contract.md#meta)).
 - **Páginas ocultas.** La página de un plugin con `"browser"` nunca sale en pantalla: el reproductor
   muestra su carga de siempre mientras corre ([Navegador oculto](browser.md)).
-- **Actualizaciones.** Una insignia en Ajustes ▸ Plugins cuenta las actualizaciones que esperan
+- **Actualizaciones.** Una insignia (en el botón «Plugins» del celular; en Ajustes ▸ Plugins en la TV) cuenta las actualizaciones que esperan
   aprobación, y una llamada fallida de un plugin con una actualización pendiente lo dice
   ([Actualizaciones](publish.md#updates)).
-- **Plugins de la comunidad.** La sección lleva la nota "Plugins de la comunidad — Kino no los revisa ni
-  responde por su contenido.", y un plugin instalado que fue retirado del índice dice "Retirado del
+- **Plugins de la comunidad.** Un plugin instalado que fue retirado del índice dice "Retirado del
   índice de la comunidad." ([Reclamos y retiro de plugins](claims.md)).
 
 ## Plugins en los otros aparatos de la persona { #sync }

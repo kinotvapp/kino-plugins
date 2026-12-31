@@ -45,6 +45,7 @@ Descargas: [`kino-plugin.json`](slot-examples/player-clock/kino-plugin.json) ·
 ```json
 {
   "id": "player-clock",
+  "name": "Reloj del reproductor",
   "version": "1.2.0",
   "apiVersion": 38,
   "entry": "plugin.js",
@@ -58,12 +59,12 @@ Descargas: [`kino-plugin.json`](slot-examples/player-clock/kino-plugin.json) ·
     { "key": "timezone", "label": "Zona horaria", "labelEn": "Time zone", "type": "select", "default": "auto",
       "options": [{ "value": "auto", "label": "La del aparato (por defecto)", "labelEn": "This device's own (default)" },
                   { "value": "-5", "label": "UTC-5 · Colombia, Perú, Nueva York", "labelEn": "UTC-5 · Colombia, Peru, New York" }] },
-    { "key": "size", "label": "Tamaño del texto", "labelEn": "Text size", "type": "select", "default": "normal", "options": [] },
-    { "key": "weight", "label": "Grosor de la letra", "labelEn": "Letter weight", "type": "select", "default": "auto", "options": [] },
-    { "key": "color", "label": "Color de la letra", "labelEn": "Letter colour", "type": "select", "default": "auto", "options": [] },
-    { "key": "background", "label": "Fondo de la pastilla", "labelEn": "Pill background", "type": "select", "default": "default", "options": [] },
-    { "key": "left", "label": "Horizontal", "labelEn": "Horizontal", "type": "select", "default": "0", "options": [] },
-    { "key": "top", "label": "Vertical", "labelEn": "Vertical", "type": "select", "default": "0", "options": [] }
+    { "key": "size", "label": "Tamaño del texto", "labelEn": "Text size", "type": "select", "default": "normal", "options": [{ "value": "normal", "label": "normal" }] },
+    { "key": "weight", "label": "Grosor de la letra", "labelEn": "Letter weight", "type": "select", "default": "auto", "options": [{ "value": "auto", "label": "auto" }] },
+    { "key": "color", "label": "Color de la letra", "labelEn": "Letter colour", "type": "select", "default": "auto", "options": [{ "value": "auto", "label": "auto" }] },
+    { "key": "background", "label": "Fondo de la pastilla", "labelEn": "Pill background", "type": "select", "default": "default", "options": [{ "value": "default", "label": "default" }] },
+    { "key": "left", "label": "Horizontal", "labelEn": "Horizontal", "type": "select", "default": "0", "options": [{ "value": "0", "label": "0" }] },
+    { "key": "top", "label": "Vertical", "labelEn": "Vertical", "type": "select", "default": "0", "options": [{ "value": "0", "label": "0" }] }
   ]
 }
 ```

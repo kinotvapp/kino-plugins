@@ -8,7 +8,7 @@ behaves differently from a hand-written plugin. You need none of it to write you
 
 ## How people add one { #add }
 
-1. In Kino, Ajustes ▸ Plugins (on a TV also through the "Plugins" button on Home), "Agregar plugin",
+1. In Kino, on the Plugins screen (on a TV also through the "Plugins" button on Home), "Agregar plugin",
    type **Stremio**, and paste the `manifest.json` URL ("Pega la URL del manifest.json del addon de
    Stremio (o de una colección de addons)"). When the address is plainly an addon's, Kino picks the type
    by itself.
@@ -62,7 +62,7 @@ shows "No encontré ese título". Addon links (`stremio://…/manifest.json`) wo
 
 ### Category chips { #categories }
 
-In the plugin store (Instalados, Recomendados, a collection) each addon falls under the category chips
+In the plugin store (Installed, Recommended by Kino, a collection) each addon falls under the category chips
 by what its manifest declares: an addon with `stream` goes under **Películas** (`movie`, or when it says
 nothing), **Series** (`series`), **Anime** (`anime`, or `kitsu`, `mal`, `anilist`, `anidb` ids), **En
 vivo** (`tv`, `channel`) and **Radio** (`radio`, or a radio `music` catalog); an addon without `stream`
@@ -317,5 +317,5 @@ A Stremio addon works with nothing to write, but a [Kino plugin](first-plugin.md
   Widevine ([cookbook](cookbook.md#widevine)), `Stream.skip` for skipping intros, your own error
   sentences ([`userMessage`](contract.md#user-message)), sessions with `kino.storage` and
   `kino.cookies`.
-- **An author signature** and a place in "De la comunidad" ([signed plugins](signed.md),
+- **An author signature** and a place in the store ([signed plugins](signed.md),
   [get listed](listed.md)).

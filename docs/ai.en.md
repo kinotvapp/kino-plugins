@@ -32,7 +32,7 @@ you what to do at each step. This site publishes the rules in the shapes those t
     (`kino.nuvio`, Kino 0.9.71). Use [the short Nuvio prompt](#nuvio-prompt) or, in the prompt below, fill in the «Nuvio scrapers» line.
 
 !!! tip "Want to use a Stremio addon?"
-    You do not need this prompt either. In Ajustes ▸ Plugins, "Agregar plugin", choose **Stremio** and paste
+    You do not need this prompt either. On the Plugins screen, "Agregar plugin", choose **Stremio** and paste
     the address of the addon's `manifest.json`: Kino reads it and generates, on the device, a plugin that talks to the
     addon's server. See [Stremio addons](stremio.md).
 
@@ -180,7 +180,7 @@ of every line that applies, at least:
 At the end, walk me through:
 1. Publishing it: the public repository with the files at the root, the kino-plugin topic and a
    GitHub description (About → ⚙, or `gh repo edit USER/REPO --add-topic kino-plugin`).
-2. Installing it in Kino: on a phone, menu ☰ → Plugins → + button; on a TV, Ajustes → Plugins →
+2. Installing it in Kino: on a phone, the «Plugins» button on the bottom bar ▸ «Add plugins» ▸ «+»; on a TV, Ajustes ▸ Plugins ▸
    Agregar. Type USER/REPO → Agregar → read the sheet → Instalar (and Configurar if it asks for data).
 3. What to try by hand in Kino, and what to do if something fails.
 ```
@@ -387,25 +387,15 @@ step by step: [An AI workflow](games-tools.md#ai-workflow).
 
 ## Getting Kino to find your plugin { #listed }
 
-Installing it by typing its address works from the start. For it to also show up by itself in Kino,
-in the "De la comunidad" tab of the Plugins screen, the repository must:
+Installing it by typing its address works from the start. For it to also show in Kino's store, the repository must:
 
 1. be **public** and **not a fork** (create it with "Use this template");
-2. have `kino-plugin.json` at its root, valid for `node sdk/validate.mjs .`, with a `name` and a
-   `description` in Spanish (that is what the card shows);
-3. carry the topic **`kino-plugin`** (About → ⚙ → Topics) and, better, a GitHub description;
-4. on Kino 0.9.53 and older, be among the 30 with the most stars on the topic.
+2. have `kino-plugin.json` at its root, valid for `node sdk/validate.mjs .`, with a `name` and a `description` in Spanish (that is
+   what the card shows), and an `id` of your own: not a [recommended](publish.md#discovery-hidden) plugin's;
+3. carry the topic **`kino-plugin`** (About → ⚙ → Topics).
 
-From Kino 0.9.54 the app reads the matches 100 at a time, in the order the person picks ("Populares"
-or "Recientes"), "Cargar más" reads the next 100, and "Buscar en GitHub" finds a plugin by its
-repository's name and description, so a plugin with no stars is found too. Each device searches again
-every 12 hours, or when "Actualizar" is tapped. The exact clicks and how
-to check it: [Get listed in Kino](listed.md).
-
-With Kino 0.9.77 (apiVersion 15) the app no longer searches GitHub by itself: the "De la
-comunidad" tab of the store view (beside "De Kino" and "Instalados") is filled by Kino Plugins, whose daily index is built
-from the repositories with the `kino-plugin` topic; the rules above still apply. There is one plugin per `id` across stores,
-and a reload icon ends with a toast ("Se actualizaron N plugins" or "Tus plugins están al día").
+The built-in store, Kino Plugins, rebuilds its list every 10 minutes and orders it by reliability. The exact clicks and how to check
+it: [Get listed in Kino](listed.md).
 
 ## Signed plugins { #signed }
 
@@ -431,8 +421,8 @@ expected. Some common cases:
 | `La firma del autor no es válida…` | The plugin is [signed](signed.md) and `plugin.js` or `version` changed after signing: run `node sdk/seal.mjs --sign --repo owner/repo` again. |
 | `[timeout] …` | The source is slow or there are too many requests: have it make fewer requests per call. |
 | Works in the kit but fails in Kino | The Node kit is more permissive than the app ([what it does not reproduce](test-locally.md#differences)): missing globals, a `throw` before the first `await` (on Kino 0.9.49 and older), `kino.html.select`. Give the assistant the exact message Kino shows (or a photo of the screen). |
-| Kino says "Configura … en Ajustes ▸ Plugins" | The plugin needs data: tap the message's Configurar button, or go to Plugins → Instalados → your plugin → Configurar. |
-| It does not show in "De la comunidad" | See [Get listed in Kino](listed.md). |
+| Kino says "Configura … en Ajustes ▸ Plugins" | The plugin needs data: tap the message's Configurar button, or go to the plugin store ▸ Installed ▸ your plugin ▸ Configurar. |
+| It does not show in the store | See [Get listed in Kino](listed.md). |
 
 **Kino's logs** (for someone with a computer connected to the phone with `adb`):
 `adb logcat -s KinoPlugin` shows what the plugin writes with `kino.log`. Never paste passwords or

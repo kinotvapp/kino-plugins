@@ -38,7 +38,7 @@ español que nombra el campo.
 | `icon` | Opcional, ruta relativa a un `.png` cuadrado de máximo 128 KB. Un ícono que falta o que pesa demasiado se omite sin que falle la instalación. |
 | `screenshots` | <a id="screenshots"></a>Opcional, en cualquier `apiVersion` (Kino 1.3.0; un Kino anterior lo ignora): hasta 8 fotos de tu plugin para la tienda. Cada una es una ruta dentro del repositorio o una dirección `https` pública, en `.png`, `.jpg` o `.webp`. No cambia la firma ni exige subir de versión. Sin fotos, la tienda muestra carteles de títulos del tipo que trae tu plugin. Nunca rechaza el plugin: la tienda deja fuera lo que no le sirve. [Cómo se ve tu plugin en la tienda](listed.md#store-page). |
 | `discoverable` | Opcional, `true` o `false` (por defecto `true`), en cualquier `apiVersion`. `false` deja el plugin por fuera de la búsqueda de la comunidad de Kino (mira [Hazte encontrar](publish.md#get-found)); la gente igual puede instalarlo escribiendo su dirección. Cualquier otro valor se rechaza con "El campo \"discoverable\" debe ser true o false". |
-| `categories` | Opcional, en cualquier `apiVersion`: lo que ofrece tu plugin, para los chips de categoría de la tienda de plugins de Kino (Recomendados, "De la comunidad", "Elige tus plugins"). Una lista sin repetidos de `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `codecs`, `themes`, `games`, `adult` (`themes`: un plugin que ofrece [temas de la app](themes.md), listado en Temas; `games`: juegos, Kino 1.1.0; un plugin con una página [`screen.web`](games.md) se archiva siempre también en `games`, con o sin `categories`), o de un **tipo nuevo** tuyo (`manga`, `audio-books`): de 2 a 24 letras minúsculas, dígitos y guiones, empezando por una letra. Un tipo nuevo no pide cambiar Kino: su chip (el id con los guiones como espacios y la primera letra en mayúscula: "Manga", "Audio books") aparece solo mientras algún plugin listado lo lleve. Declara el tipo nuevo en la **entrada del catálogo** siempre que puedas: un Kino anterior a los tipos nuevos rechaza un manifiesto que lo nombra, mientras que en una entrada del catálogo simplemente descarta el id. Si está, reemplaza lo que Kino adivina por tus capacidades (`channels` es `live`, `episodes` es `series`, todo lo que lista y reproduce es `movies`); el chip de un plugin `adult` solo se ve mientras el código +18 de la persona está desbloqueado. Cualquier otro valor se rechaza con "The \"categories\" field must be a list without repeats of: movies, series, anime, live, radio, subtitles, utilities, codecs, themes, games, adult, or a new type (2 to 24 lowercase letters, digits and hyphens, starting with a letter)". No es lo mismo que el export `categories()` (mosaicos dentro de Categorías de Kino, mira [Sección, categorías y colores](section-theme.md)). |
+| `categories` | Opcional, en cualquier `apiVersion`: lo que ofrece tu plugin, para las categorías de la tienda de plugins de Kino. Una lista sin repetidos de `movies`, `series`, `anime`, `live`, `radio`, `subtitles`, `utilities`, `codecs`, `themes`, `games`, `adult` (`themes`: un plugin que ofrece [temas de la app](themes.md), listado en Temas; `games`: juegos, Kino 1.1.0; un plugin con una página [`screen.web`](games.md) se archiva siempre también en `games`, con o sin `categories`), o de un **tipo nuevo** tuyo (`manga`, `audio-books`): de 2 a 24 letras minúsculas, dígitos y guiones, empezando por una letra. Un tipo nuevo no pide cambiar Kino: su chip (el id con los guiones como espacios y la primera letra en mayúscula: "Manga", "Audio books") aparece solo mientras algún plugin listado lo lleve. Declara el tipo nuevo en la **entrada del catálogo** siempre que puedas: un Kino anterior a los tipos nuevos rechaza un manifiesto que lo nombra, mientras que en una entrada del catálogo simplemente descarta el id. Si está, reemplaza lo que Kino adivina por tus capacidades (`channels` es `live`, `episodes` es `series`, todo lo que lista y reproduce es `movies`); el chip de un plugin `adult` solo se ve mientras el código +18 de la persona está desbloqueado. Cualquier otro valor se rechaza con "The \"categories\" field must be a list without repeats of: movies, series, anime, live, radio, subtitles, utilities, codecs, themes, games, adult, or a new type (2 to 24 lowercase letters, digits and hyphens, starting with a letter)". No es lo mismo que el export `categories()` (mosaicos dentro de Categorías de Kino, mira [Sección, categorías y colores](section-theme.md)). |
 | `catalogOnly` | Opcional, `true` o `false` (por defecto `false`), en cualquier `apiVersion`, desde Kino 0.9.54 (un Kino anterior lo ignora). `true` dice que el plugin lista y describe títulos pero no reproduce ninguno: `resolve` deja de ser obligatorio y Kino nunca lo llama; sus títulos van a "Buscar dónde verlo". Necesita una de `home`, `browse`, `search` o `meta`, y rechaza `download`, `drm`, `channels`, `streamHosts` y `"browser": true`. Para seguir instalándose en Kino 0.9.53 y anteriores, sigue declarando y exportando `resolve` (que falle con `not_found`) y `search` o `home`. Mira [Plugins de solo catálogo](contract.md#catalog-only). Cualquier otro valor se rechaza con "El campo \"catalogOnly\" debe ser true o false". |
 | `resolveAhead` | <a id="resolve-ahead"></a>Opcional, `true` o `false` (por defecto `false`), en cualquier `apiVersion` (sin `apiVersion` propio; lo lee por primera vez Kino 0.9.88 y un Kino anterior lo ignora). `true` deja que Kino llame tu `resolve` para una película o un episodio antes de que la persona apriete reproducir, para que el video arranque antes. Kino lo hace solo cuando tu `resolve` no puede preguntarle nada a la persona: un `"fetchHosts": "any"` aprobado, video desde cualquier servidor (un `"streamHosts": "any"` aprobado o el permiso de video amplio), sin `externalResolve` y sin `browser`. Decláralo solo si un `resolve` que nadie reproduce no tiene ningún efecto que la persona note; si no, déjalo afuera y exporta [`prepare`](contract.md#prepare). Nunca rechaza el plugin: cualquier otro valor se ignora (con registro, y `sdk/validate.mjs` avisa), y también un `true` al lado de `catalogOnly` o `browser`. Mira [Dejar listo un título](contract.md#resolve-ahead). |
 | `shareCatalog` | <a id="share-catalog"></a>Opcional, `true` o `false` (por defecto `true`), en cualquier `apiVersion` (sin `apiVersion` propio; lo lee por primera vez Kino 0.9.94 y un Kino anterior lo ignora). `false` saca a tu plugin de los datos anónimos de catálogo que Kino comparte de los plugins que usan el resolutor: mira [Qué comparte Kino para el catálogo](diagnostics.md#share-catalog). Cualquier otro valor rechaza el plugin («The "shareCatalog" field must be true or false»). |
@@ -105,7 +105,7 @@ desconocido rechazan el manifiesto.
 
 En una plataforma que la lista deja fuera, Kino:
 
-- **lo oculta de todas las listas de la tienda** (Recomendados, De la comunidad, Juegos) y de su búsqueda. La entrada de una
+- **lo oculta de todas las listas de la tienda** (Recomendados por Kino, Populares, las categorías) y de su búsqueda. La entrada de una
   tienda puede llevar la misma pista `devices`; Kino Plugins la copia de tu manifiesto ([Tiendas de plugins](plugin-stores.md#entry));
 - **rechaza una primera instalación** (por dirección, URL, archivo `.kinoplugin` o [`go.installPlugin`](screen-forms.md#go-install-plugin))
   con un mensaje armado con la lista: «Este plugin es solo para TV», «Este plugin es solo para celular y computador»;
@@ -125,7 +125,11 @@ quedaron fuera.
 ```json
 {
   "id": "mi-canal-tv",
+  "name": "Mi canal de TV",
+  "version": "1.0.0",
   "apiVersion": 14,
+  "entry": "plugin.js",
+  "hosts": ["example.org"],
   "capabilities": ["home", "resolve", "channels"],
   "enhancements": { "42": { "devices": ["tv"] } }
 }
@@ -327,7 +331,7 @@ el kit de Node, en [Probar en local](test-locally.md#secrets).
 
 `settings` es una lista de máximo 12 entradas que guardan un valor (más, desde apiVersion 6, máximo 16
 que solo muestran o hacen algo: mira [Formulario de ajustes](settings-form.md)). Cada una se vuelve un
-campo en la pantalla "Configurar" del plugin (Ajustes ▸ Plugins, y desde Kino 0.9.50 también la propia
+campo en la pantalla "Configurar" del plugin (en la pantalla Plugins, y desde Kino 0.9.50 también la propia
 pestaña de tu plugin en Ajustes), y tu código lee su valor con `kino.config.get(key)`:
 
 ```json
@@ -392,7 +396,7 @@ como siempre). [Formulario de ajustes](settings-form.md#sync-false).
   ajuste `url` se rechaza; pon una dirección de ejemplo en `hint`.
 - **Un ajuste `required` sin valor** frena cualquier llamada a tu plugin antes de que corra: el
   plugin muestra "Falta configurar", no se le piden sus filas de Inicio, y todo lo que la persona abra
-  de él dice "Configura &lt;name&gt; en Ajustes ▸ Plugins" con un botón a esa pantalla.
+  de él dice "Configura &lt;name&gt; en Ajustes ▸ Plugins" (en el celular, "… en Mis plugins (botón Plugins) ▸ Agregar plugins") con un botón a esa pantalla.
 - **Las contraseñas** se guardan cifradas en el dispositivo. Tu código puede leerlas (tiene que
   enviarlas), y por eso la pantalla de consentimiento dice "Este plugin usa tu usuario y contraseña".
   Kino nunca escribe un ajuste en su log; no lo hagas tú tampoco.

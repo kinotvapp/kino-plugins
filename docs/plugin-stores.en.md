@@ -141,7 +141,7 @@ return {
 | `stremio`, `requires`, `needsSetup` | A Stremio addon installs through Kino's Stremio flow (then `address` may be absent); `requires` lists capabilities this Kino must be able to run, or the entry is hidden; `needsSetup` says it asks for configuration. |
 | `signed`, `authorKey` | **Hints**: the card says «Firmado», and an installed plugin with that id pinned to that author key (64 lowercase hex characters) reads as installed. Kino re-checks at install. |
 | `devices` | **Hint** (Kino 1.1.0): the platforms the plugin is for, any of `"phone"`, `"tv"` and `"desktop"` without repeats, as its manifest's [`devices`](manifest.md#devices). Kino hides the card on another platform; a bad value is dropped (the card then shows everywhere, and the install still checks the manifest). Kino Plugins' index copies it from each manifest, and an entry without it falls back to the installed manifest's when the plugin is installed. An older Kino ignores the key. |
-| `recommended` | Kino honours it **only** from Kino Plugins, and it is what puts the entry in "From Kino"; from any other store it is ignored. |
+| `recommended` | Kino honours it **only** from Kino Plugins, and it is what puts the entry in "Recommended by Kino" (on a TV, "From Kino"); from any other store it is ignored. |
 
 An entry with no `address` and no `stremio`, no valid `id` or no `name` is dropped; long texts are cut; an icon or screenshot that is not `https` on a public host (an IP address, `localhost`, a name
 without a dot or with a local suffix such as `.local`) is dropped. Past 5000 entries (counting only valid ones, repeats of an address skipped) the rest are dropped. Kino never trusts
@@ -173,8 +173,7 @@ cache: going back to the same search or page shows it at once, and those rows ne
    **appended at the end** as they arrive. Nothing already on screen moves and focus (on a TV) never jumps.
 3. **No repeats.** A live entry whose address is already in the list is skipped; the same address from two stores shows once
    (Kino Plugins' copy first). **One repository per `id`, across all stores:** the one in Kino Plugins' list wins; if none is
-   there, Kino keeps one deterministically. And no store may list the id `kino-plugins`. "Community" leaves out what "From
-   Kino" shows, whichever store lists it, so a live store only answers there.
+   there, Kino keeps the first by address. And no store may list the id `kino-plugins`. On a TV, "Community" leaves out what "From Kino" shows, whichever store lists it, so a live store only answers there.
 4. **One «Cargar más».** It pages through the local index first, then asks each live store for its next page.
 5. **Search.** Local results update as the person types; live searches wait until typing stops (half a second) and a newer
    search cancels an older one.
@@ -184,10 +183,9 @@ cache: going back to the same search or page shows it at once, and those rows ne
 
 - **The blocklist.** Kino applies its blocklist (`community-blocklist.json`, see [Claims and plugin takedowns](claims.md)) to
   **every entry of every store** before painting, and again at install. Stores neither receive nor apply it: because Kino
-  paints, no store can show a blocked plugin. Kino refreshes that list with every store sync (and on reload), and Kino Plugins'
-  daily index already leaves blocked repositories out.
+  paints, no store can show a blocked plugin. Kino refreshes that list with every store sync (and on reload), and Kino Plugins' index already leaves blocked repositories out.
 - **The 18+ code.** While the person's 18+ code is locked, an entry whose categories include `adult`, or that Kino already
-  knows as 18+, is hidden from "From Kino", "Community", search, the detail sheet and the counts, from every store; a store whose
+  knows as 18+, is hidden from the store's tabs, search, the detail sheet and the counts, from every store; a store whose
   own plugin is 18+ is not offered in the filter. Unlocking shows them. Installing one goes through the usual 18+ gate.
 - **Plugins that disappear.** A repository that is deleted or loses the topic leaves its store's next list; a plugin whose
   manifest answers 404 when viewed or installed is dropped at once. Leaving a store **never uninstalls** anything: an
@@ -230,9 +228,10 @@ ships inside Kino and is signed with Kino's author key (version 1.0.12 in Kino 1
 
 1. **The first time**, with no network: the list the plugin itself carries (the plugins Kino Plugins lists by default and the
    community's), so the store is full from the first start. The ones from Kino's catalog carry `recommended`.
-2. **Once a day**, `index.json` from `kinotvapp/kino-plugins`: a static file that **is built every day** by a GitHub Action
-   that walks the repositories with the `kino-plugin` topic. Re-reading it brings the stars and drops repositories that lost
-   the topic, were deleted or are on the owner's blocklist. It applies the one-repository-per-`id` rule.
+2. **At most once an hour**, `index.json` from `kinotvapp/kino-plugins`: a static file that **is rebuilt every 10 minutes** from the
+   repositories with the `kino-plugin` topic. Re-reading it drops the ones that lost the topic, were deleted or are on the owner's
+   blocklist, and applies the one-repository-per-`id` rule. Reliability gives the order (stars only break ties):
+   [The order](publish.md#ranking).
 3. **Between one index and the next**, a small change (`full: false`): a GitHub search for what changed since the last time,
    keeping its cursor in `state`.
 4. **When the person asks** (`reason: "github"`), it walks the whole topic on GitHub, in batches ([above](#github)). Its entries also

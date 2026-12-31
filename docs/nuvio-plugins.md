@@ -102,7 +102,7 @@ Detalles que importan:
 Los scrapers que instalas desde un repositorio que nombras en `nuvioRepos` son **de tu plugin**, no una elección de la
 persona:
 
-- Ajustes ▸ Plugins ▸ Instalados no los lista; la tarjeta de tu plugin dice «N scrapers de Nuvio, se quitan con el
+- Plugins ▸ Instalados no los lista; la tarjeta de tu plugin dice «N scrapers de Nuvio, se quitan con el
   plugin».
 - Si la persona desinstala tu plugin, se desinstalan con él, salvo que otro plugin instalado nombre el mismo repositorio.
 - Nada nuevo se guarda aparte: se lee de los manifiestos y registros que ya se sincronizan, así que vale en todos sus

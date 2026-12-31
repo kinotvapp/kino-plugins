@@ -21,29 +21,29 @@ plugin protocol, the one-page summary is <https://kinotvapp.github.io/kino-plugi
 | 155 | [1. Read first, in this order](#1-read-first-in-this-order) |
 | 255 | [2. Before writing code, settle these with the person](#2-before-writing-code-settle-these-with-the-person) |
 | 380 | [3. Workflow (scaffolds, copying the kit, testing)](#3-workflow) |
-| 499 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
-| 501 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
-| 568 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
+| 498 | [4. Hard rules (with the exact numbers)](#4-hard-rules-with-the-exact-numbers) |
+| 500 | &nbsp;&nbsp;[Network: hosts, https, redirects](#network) |
+| 567 | &nbsp;&nbsp;[Limits (from contract.json)](#limits) |
 | 742 | &nbsp;&nbsp;[apiVersion 14: screens, panels, rooms, jobs, AI](#api14) |
-| 779 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
-| 930 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
-| 993 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
-| 1218 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
-| 1337 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
-| 1448 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
-| 1628 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
-| 1723 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
-| 1778 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
-| 1813 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
-| 1838 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
-| 1891 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
-| 1957 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
-| 2005 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
-| 2050 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
-| 2105 | [Kino Games (apiVersion 41): a game inside Kino](#kino-games) |
-| 2229 | [5. Checklist before publishing](#5-checklist-before-publishing) |
-| 2370 | [6. Being discovered ("De la comunidad")](#6-being-discovered-de-la-comunidad) |
-| 2423 | [7. Common mistakes](#7-common-mistakes) |
+| 792 | &nbsp;&nbsp;[The screen UI in one place (widgets, styles, answers, go, a search box)](#screen-ui) |
+| 960 | &nbsp;&nbsp;[apiVersion 13: sockets, bytes, catalog, images, QR](#api13) |
+| 1023 | &nbsp;&nbsp;[Errors a plugin throws](#errors) |
+| 1248 | &nbsp;&nbsp;[apiVersion 15: identity, notifications, stores](#api15) |
+| 1364 | &nbsp;&nbsp;[apiVersion 18: app themes](#api18) |
+| 1475 | &nbsp;&nbsp;[apiVersion 20: the plugin protocol (provider, consumer, hosts: a screen-only consumer declares none, open, recipes, kit)](#protocol) |
+| 1655 | &nbsp;&nbsp;[A minimal consumer screen that draws clean, and its three traps](#minimal-consumer) |
+| 1750 | &nbsp;&nbsp;[Sharing: Kino Social's wall door, and share cards (go.plugin, openFrom, ctx.caller, kino.image.thumbnail)](#share) |
+| 1805 | &nbsp;&nbsp;[apiVersion 20: a browser window the person drives (visualBrowser)](#visual-browser) |
+| 1840 | &nbsp;&nbsp;[apiVersion 21: files on the device (files)](#files) |
+| 1865 | &nbsp;&nbsp;[apiVersion 22: where the person is (progress)](#progress) |
+| 1918 | &nbsp;&nbsp;[apiVersion 23: the player slot (playerSlot)](#player-slot) |
+| 1984 | &nbsp;&nbsp;[apiVersion 27: live by clock (clockLive), a lower base with enhancements["27"], kino.pluginApiVersion](#clock-live) |
+| 2032 | &nbsp;&nbsp;[Getting a title ready ahead (resolveAhead, prepare)](#resolve-ahead) |
+| 2077 | &nbsp;&nbsp;[The player panel (apiVersion 9)](#player-panel) |
+| 2139 | [Kino Games (apiVersion 41): a game inside Kino](#kino-games) |
+| 2263 | [5. Checklist before publishing](#5-checklist-before-publishing) |
+| 2404 | [6. Being discovered (the plugin store)](#6-being-discovered-the-plugin-store) |
+| 2438 | [7. Common mistakes](#7-common-mistakes) |
 
 
 **Start here, in this order:**
@@ -472,8 +472,7 @@ exact message Kino shows, never a summary.
    add the topic and a one-line GitHub description:
    `gh repo edit owner/repo --add-topic kino-plugin --description "…"` (or, on the repo page,
    About → ⚙ → Description + Topics → Save changes). Write a good Spanish `name` and `description` (and, from Kino 1.3.0, optionally up to 8 `screenshots`) in
-   the manifest: that is what Kino's cards show (see section 6). The person installs it from Kino (on
-   a phone: menu ☰ → Plugins → the + button; on a TV: Ajustes → Plugins → Agregar), typing
+   the manifest: that is what Kino's cards show (see section 6). The person installs it from Kino (on a phone: the «Plugins» button on the bottom bar ▸ «Agregar plugins» ▸ «+»; on a TV: Ajustes ▸ Plugins ▸ «+»), typing
    `owner/repo` → Agregar → Instalar, and must try it in the app (search, episodes, play, and download
    if declared). The same field ("Escribe usuario/repositorio de GitHub o pega la URL del manifest
    (kino-plugin.json)") also takes the URL of the `kino-plugin.json` (GitHub `blob`/`raw`,
@@ -483,7 +482,7 @@ exact message Kino shows, never a summary.
    **outside GitHub**, shared as the `https` URL of its `kino-plugin.json` on any public server (the
    file must be named exactly that; `entry`/`icon` are read next to it; no IPs, `localhost` or local
    names). Such a `url:` install cannot use sealed `secrets` (refused), always counts as unsigned,
-   updates from that same URL, and is never listed in "De la comunidad" (discovery only finds GitHub
+   updates from that same URL, and is never listed in the store (its list only finds GitHub
    repositories with the topic). Recommend GitHub + topic unless the person has a reason not to.
 9. **Updates**: raise `version` every time (an equal or lower version never reaches anyone). Adding
    hosts, `permissions`, `download`, `drm`, `channels`, `migrate`, `telemetry` (or `true` → `"verbose"`),
@@ -1027,7 +1026,7 @@ sentence, your detail (cut at 200 characters) goes to the log.
 
 | Code | The person sees |
 | --- | --- |
-| `auth_required` | "Configura {plugin} en Ajustes ▸ Plugins" (from Kino 0.9.50 "… Ajustes ▸ {plugin}" when it has settings: its own tab), with a button to Configurar |
+| `auth_required` | "Configura {plugin} en Ajustes ▸ Plugins" (on a phone "… en Mis plugins (botón Plugins) ▸ Agregar plugins") (from Kino 0.9.50 "… Ajustes ▸ {plugin}" when it has settings: its own tab), with a button to Configurar |
 | `not_found` | "No se encontró en {plugin}" |
 | `geo_blocked` | "Este contenido no está disponible en tu región" |
 | `rate_limited` | "{plugin} está limitando las peticiones; intenta en unos minutos" |
@@ -1253,14 +1252,11 @@ through `enhancements`)**. Each has its own page, read it whole before using it:
 - `pluginStore` → a **store**: the plugin is a source of plugins for Kino's store. Kino keeps one local index of every
   store's entries, paints the store from it (cards, search, categories, sort, pagination, a "de <store>" badge and a store
   filter), applies its own blocklist and the 18+ code, and installs through its own consent sheet: **a store only hands over
-  addresses and never installs anything**. Authors answer for the plugins they list; Kino only lists them. The store view
-  has three tabs: "De Kino" (EN "From Kino"), Kino Plugins' default list; "De la comunidad" (EN "Community"), everything
-  else from every store **without Kino's list**, with the "Populares"/"Recientes" sort, the store filter and the live
-  stores; and "Instalados" (EN "Installed"). A reload icon syncs every store and ends with a toast, "Se actualizaron N
+  addresses and never installs anything**. Authors answer for the plugins they list; Kino only lists them. On a phone (Kino 1.3.0) the store has the tabs "Para ti" (with "Recomendados por Kino" apart), "Populares", "Categorías", "Instalados" and, when there is something, "De terceros", and every plugin has its own page; the TV shows "De Kino", "De la comunidad" and "Instalados". A reload icon syncs every store and ends with a toast, "Se actualizaron N
   plugins" or "Tus plugins están al día". Manifest:
   `"capabilities": ["pluginStore"]` (may stand alone: no `resolve`, no `search`) and an optional
   `"pluginStore": { "mode": "local" | "live", "name": 1..60 chars }` (the block without the capability is refused).
-  - `storeSync({ reason: "schedule" | "reload", since?, state? })` → `{ full, entries, removed?, state?, layout? }` (`layout`: tabs of sections, apiVersion 43, Kino 1.1.1): `full: true`
+  - `storeSync({ reason: "schedule" | "reload" | "github", since?, state? })` → `{ full, entries, removed?, state?, layout? }` (`layout`: tabs of sections, apiVersion 43, Kino 1.1.1): `full: true`
     is the whole list (Kino replaces the store's rows), `full: false` is upserts plus `removed` addresses (an empty change
     means nothing changed); `state` (<= 16 KB of JSON) comes back on the next call. It runs only in the background (every
     2 h by default, Wi-Fi only) and on reload: at most 60 s, 40 `kino.fetch` requests and 8 MB downloaded. At most 5,000
@@ -1279,12 +1275,12 @@ through `enhancements`)**. Each has its own page, read it whole before using it:
     `needsSetup`, and the hints `signed`/`authorKey` (Kino re-checks at install). `recommended` is honoured only from
     Kino's own store (Kino Plugins). Invalid entries are dropped, long texts cut.
   - **One plugin per `id` across all stores.** If two repositories claim an id, the one in Kino Plugins' list wins; if none is
-    there, one is kept deterministically and the rest are dropped. No store may list the id `kino-plugins` (Kino's own store).
-    "De la comunidad" leaves out what "De Kino" shows. Leaving a store never uninstalls anything. 18+ entries stay hidden
+    there, the first by address is kept and the rest are dropped. No store may list the id `kino-plugins` (Kino's own store).
+    On a TV "De la comunidad" leaves out what "De Kino" shows. Leaving a store never uninstalls anything. 18+ entries stay hidden
     while the person's 18+ code is locked.
   - Consent lines: a store shows «Agrega plugins de sus servidores a tu tienda» and, if live, also in red «Lo que busques en la
     tienda llegará a sus servidores». The owner's blocklist is applied by Kino to every entry and refreshed with every store
-    sync; Kino Plugins' daily index already leaves blocked repositories out. Kino Plugins ships inside Kino (version 1.0.2),
+    sync; Kino Plugins' index already leaves blocked repositories out. Kino Plugins ships inside Kino (version 1.0.12 in Kino 1.3.0),
     signed with Kino's author key.
   - Kit: `node sdk/init.mjs my-store --host store.example.org --store local|live` scaffolds one;
     `node sdk/run.mjs . storeSync [--since <ms>] [--state '<json>']`, `storeList [popular|recent] [category]` and
@@ -2405,58 +2401,39 @@ before it ships inside the game and credit it in a `CREDITS.md`.
       the GitHub About description is optional and not read by the app.
 - [ ] The person installed it in Kino and it searched, listed episodes or tracks and played.
 
-## 6. Being discovered ("De la comunidad")
+## 6. Being discovered (the plugin store)
 
-**From Kino 0.9.77 (apiVersion 15)** the app no longer searches GitHub by itself: the community
-list comes from the built-in store, Kino Plugins (a `pluginStore` plugin), which reads an index built every day from the
-repositories with the `kino-plugin` topic plus what changed since. The rules below are still what gets a plugin into that list.
-People see it in the store view's "De la comunidad" tab (the old "Buscar en GitHub" tab is gone), beside "De Kino" and
-"Instalados". There is one plugin per `id` across stores.
-Anyone can also publish a store of their own (see apiVersion 15 above).
+Kino ships a built-in store, **Kino Plugins** (a `pluginStore` plugin), which lists every public GitHub repository with the topic
+`kino-plugin`. Nobody approves them. On a phone there is one store (tabs "Para ti", "Populares", "Categorías", "Instalados",
+"De terceros"); the TV shows "De Kino", "De la comunidad" and "Instalados". Anyone can also publish a store of their own.
 
-Kino lists community plugins itself; nobody approves them. The step-by-step for the person, with
-exact clicks and how to check it, is [Get listed in Kino](https://kinotvapp.github.io/kino-plugins/en/listed/).
-Every rule, as the app applies it (full detail:
+The step-by-step for the person is [Get listed in Kino](https://kinotvapp.github.io/kino-plugins/en/listed/). Every rule (full detail:
 [Publishing › Get found](https://kinotvapp.github.io/kino-plugins/en/publish/#get-found)):
 
-1. Public GitHub repository at `https://github.com/<owner>/<repo>` (owner `^[A-Za-z0-9][A-Za-z0-9-]{0,38}$`,
-   repo `^[A-Za-z0-9._-]{1,100}$`), **not a fork** (use the template's "Use this template").
+1. Public GitHub repository, **not a fork** (use the template's "Use this template").
 2. Topic exactly `kino-plugin`, **mandatory**, on the repository that holds `kino-plugin.json`
    (`gh repo edit owner/repo --add-topic kino-plugin`). Verify:
-   `curl -s https://api.github.com/repos/owner/repo | tr -d ' \n' | grep -o '"topics":\[[^]]*\]'` must list it. The card shows the
-   manifest `description`; the GitHub About description is optional and does not affect discovery.
-3. `kino-plugin.json` at the repository **root on the default branch**
-   (`https://raw.githubusercontent.com/<owner>/<repo>/HEAD/kino-plugin.json`), at most 16 KB, valid
-   by the installer's rules, `apiVersion` not above the person's Kino (17 to 20 from Kino 0.9.81;
-   16 from Kino 0.9.78; 15 on 0.9.77; 14 on 0.9.74 to 0.9.76, 11 on 0.9.66 to 0.9.73, 10 on 0.9.65, 9 on 0.9.55 to 0.9.64, 8 on 0.9.54, 7 on 0.9.51 to 0.9.53, 6 on 0.9.50, 5 on 0.9.45 to 0.9.49; a signed plugin needs Kino 0.9.45+), and not
-   `"discoverable": false`.
-4. An `id` of your own: never a recommended plugin's id from another repo (today `internet-archive`,
-   `own-server`), never the template's `archive-org`; the same id installed from
-   another repo hides it on that device.
-5. Order and reach. **From Kino 0.9.54** the app reads one page of 100 results at a time
-   (`https://api.github.com/search/repositories?q=topic:kino-plugin+fork:false&sort=stars&order=desc&per_page=100`,
-   or `sort=updated`), in the order the person picks ("Populares", most stars, the default; or
-   "Recientes", most recently updated); "Cargar más" reads the next 100 (up to GitHub's 1,000), and
-   "Buscar en GitHub" adds the typed words matched against the repository's name and description
-   (`in:name,description`), so a plugin with no stars is found too. **Kino 0.9.53 and older** make one
-   request with `per_page=50` sorted by stars, keep the first 30 well-formed results, then drop the
-   ones whose manifest fails (they still used a slot): below the top 30 a plugin is not listed there.
-6. Timing: each device searches when its plugins screen opens and its copy is older than 12 hours,
-   or on "Actualizar" (never twice within 60 s); 403/429 means waiting `Retry-After` /
-   `X-RateLimit-Reset` / 15 min (1 min to 24 h). GitHub indexes new topics on its own schedule;
-   raw files are cached about 5 minutes.
-7. If GitHub cannot answer, a backup list published by the Kino team is used; it is rebuilt from the
-   same search, so nothing needs requesting. A repository in `community-blocklist.json` (a claim was
-   upheld) never shows, in either list. From Kino 0.9.77 the list is refreshed with every store sync.
-8. Nothing installs by itself: the person always sees the consent sheet ("Es de la comunidad…").
-9. Where to look in the app (before Kino 0.9.77, apiVersion 15): Plugins (phone: menu ☰ → Plugins; TV: Ajustes → Plugins), the "De la
-   comunidad" tab, beside "Recomendados" ("Plugins de la comunidad — Kino no los revisa ni responde por
-   su contenido.") with its "Actualizar" button (from Kino 0.9.54 also "Populares"/"Recientes",
-   "Cargar más" and "Buscar en GitHub"); also the first-run "Elige tus fuentes", which has the same
-   tabs. On the web: <https://github.com/topics/kino-plugin>.
+   `curl -s https://api.github.com/repos/owner/repo | tr -d ' \n' | grep -o '"topics":\[[^]]*\]'` must list it.
+3. `kino-plugin.json` at the repository **root on the default branch**, at most 16 KB, with `id` and `name`, and not
+   `"discoverable": false`. The list checks only that; install applies every rule, so run `node sdk/validate.mjs .`. An
+   `apiVersion` newer than the person's Kino may be listed but does not install there.
+4. An `id` of your own: **never a recommended plugin's id** (dozens, and they change), never the template's `archive-org`, never
+   `kino-plugins`. Check before choosing:
+   `curl -s https://raw.githubusercontent.com/kinotvapp/kino-plugins/main/catalog.json | grep -o '"id": *"[^"]*"'`
+   Two repositories with one `id`: the recommended one is listed and, if neither is, the first by address (`owner/repo`).
+5. Order: **reliability** (how often the plugin fails for its users) rules; GitHub stars only break ties; a plugin with no data
+   sits in the middle. Recommended plugins have their own section and come last in "Populares" and in categories. Kino may pin
+   some plugins near the top.
+6. Timing: the list is rebuilt **every 10 minutes** (plus about 5 minutes of GitHub's file cache); Kino reads it at most once an
+   hour, on its store sync (every 2 h, Wi-Fi only, by default) or with "Actualizar mis fuentes". If it cannot be read or is old,
+   the person can press "Buscar directo en GitHub" (phone, Kino 1.3.0). GitHub indexes new topics on its own schedule.
+7. A repository in `community-blocklist.json` (a claim was upheld) never shows. 18+ plugins show only with the 18+ code unlocked.
+8. Nothing installs by itself: the person always sees the consent sheet.
+9. Where to look: phone, the «Plugins» button on the bottom bar ▸ «Agregar plugins»; TV, Ajustes ▸ Plugins. On the web:
+   <https://github.com/topics/kino-plugin>. Kino 0.9.76 and older search GitHub by themselves, ordered by stars.
 
-To debug "it does not appear": open the search URL in a browser and find the repo in `items`; open
-the raw manifest URL; run `node sdk/validate.mjs .`; check the id; tap "Actualizar" after 60 s.
+To debug "it does not appear": check the topic (command above); open the raw manifest URL; run `node sdk/validate.mjs .`;
+check the id against the catalog; wait 15 minutes and tap "Actualizar mis fuentes".
 
 ## 7. Common mistakes
 
@@ -2514,9 +2491,9 @@ the raw manifest URL; run `node sdk/validate.mjs .`; check the id; tap "Actualiz
 - A `status` or `action` setting without exporting `settingsStatus` / `action`; `"section"` without
   exporting `section` (install fails).
 - `kino.html.select` "failing" under Node: it only exists in the app; test that part in Kino.
-- Forking the template: forks never appear in "De la comunidad".
+- Forking the template: forks never appear in the store.
 - Keeping the template's `"id": "archive-org"`: install refused ("Ya hay un plugin con ese id") and
-  hidden from the community list wherever the Internet Archive plugin is installed.
+  shown but not installable wherever the Internet Archive plugin is installed.
 - English or voseo in what the person reads.
 - Copying a browser's `Accept-Encoding` or `Host` header and expecting it to be sent.
 - Pasting a secret into `kino-plugin.json` or `plugin.js` instead of sealing it (author keys) or

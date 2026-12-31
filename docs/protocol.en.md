@@ -689,7 +689,7 @@ Three ways the role is used, all with the protocol's own limits (10 s per call, 
   contract; never a refused host, `auth_required`, `geo_blocked` or `rate_limited`) or it answered a web page it had opened
   itself, Kino offers the pages that very `resolve()` call opened (GET, 2xx, HTML, newest first, at most 6, within 25 s) to
   the resolvers. Only while the person waits in the player, and only while their switch "Help other plugins with the
-  resolver" (Ajustes ▸ Plugins, on by default, synced) is on. A plugin that already works is never touched.
+  resolver" (on the Plugins screen, on by default, synced) is on. A plugin that already works is never touched.
 
 A resolver's stream is checked against **the resolver's** hosts (any public host when its `fetchHosts: "any"` was approved),
 then plays under any public host for that playback only; the label gets " · <resolver name>". Kino never names, ships or

@@ -84,7 +84,7 @@ node sdk/run.mjs . storeSearch "anime"           # live store
 
 ## Other examples { #others }
 
-- **Kino Plugins**, the store that ships in the app, is a real **local** store that combines a list it carries, a daily
+- **Kino Plugins**, the store that ships in the app, is a real **local** store that combines a list it carries, a prebuilt
   index and small changes: [Plugin stores](plugin-stores.md#kino-plugins).
 - **Kino Social**, a Kino screen plugin, is the worked example of [`identity`](identity.md#example) and
   [`notifications`](notifications.md#example).

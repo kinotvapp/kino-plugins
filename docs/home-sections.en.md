@@ -16,7 +16,7 @@ It may be your only capability, or be added to a plugin that keeps its own `apiV
 `"enhancements": { "44": { "capabilities": ["homeSections"], "homeSections": [ … ] } }`; an older Kino ignores that block. You
 export `homeSection(context)` and, when something in a section calls you, `homeSectionEvent(event)`. When sections are all you
 bring, declare `"devices": ["phone"]` ([Choosing platforms](manifest.md#devices)); such a plugin has no icon
-among the person's plugins, because there would be nothing behind it: Ajustes ▸ Plugins lists it.
+among the person's plugins, because there would be nothing behind it: the Plugins screen lists it.
 
 ## A whole plugin { #example }
 

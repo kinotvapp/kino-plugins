@@ -207,8 +207,7 @@ install it by typing `user/repository` and find it in the store when you meet [t
 
 ### Review { #review }
 
-Nobody approves community plugins by hand: the built-in store, Kino Plugins, builds its list every day from the
-repositories that meet the rules, and the owner keeps a block list ([Get listed in Kino](listed.md)). What Kino does check,
+Nobody approves community plugins by hand: the built-in store, Kino Plugins, builds its list every 10 minutes from the repositories that meet the rules, and the owner keeps a block list ([Get listed in Kino](listed.md)). What Kino does check,
 always and on each person's device:
 
 - the manifest, with the same rules as `node sdk/validate.mjs .`;

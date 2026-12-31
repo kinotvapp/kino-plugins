@@ -8,7 +8,7 @@ quieres saber por qué un plugin convertido se porta distinto de uno escrito a m
 
 ## Cómo los agrega la gente { #add }
 
-1. En Kino, Ajustes ▸ Plugins (en el televisor también se llega con el botón "Plugins" de Inicio),
+1. En Kino, en la pantalla Plugins (en el televisor también se llega con el botón "Plugins" de Inicio),
    "Agregar plugin", y se escribe la dirección del repositorio, `owner/repo`, igual que para un
    plugin de Kino. La dirección pegada también puede ser una URL `github.com/owner/repo`, una
    `/tree/<ref>/<carpeta>`, o una URL `raw.githubusercontent.com/owner/repo/<ref>/.../manifest.json`
@@ -28,7 +28,7 @@ quieres saber por qué un plugin convertido se porta distinto de uno escrito a m
    dice "Este repositorio de Nuvio no tiene scrapers instalables en Android".
 4. "Agregar" convierte ese scraper y abre la [hoja de consentimiento](what-people-see.md) de siempre;
    después de "Instalar" el selector sigue abierto para agregar otro. Cada scraper queda como su
-   propio plugin, listado en Ajustes ▸ Plugins como cualquier otro.
+   propio plugin, listado en la pantalla Plugins como cualquier otro.
 
 El selector avisa que los scrapers se convierten desde Nuvio y que su código original tiene licencia
 GPL-3.0; la descripción del plugin dice lo mismo ("Convertido desde el plugin de Nuvio …; código

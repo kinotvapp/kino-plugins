@@ -9,9 +9,9 @@ you use one of those, because Kino 0.9.49 and older refuse an apiVersion 6 plugi
 | What | Where the person sees it | How | apiVersion | Rules |
 | --- | --- | --- | --- | --- |
 | Name, description, author | the consent sheet and every card of your plugin | `name`, `description`, `author` | 1 | [The manifest](manifest.md) |
-| Icon | your plugin's cards (Ajustes ▸ Plugins, Recomendados, "De la comunidad") | `icon`: a square `.png`, at most 128 KB | 1 | [The manifest](manifest.md) |
+| Icon | your plugin's cards (the store and «Installed») | `icon`: a square `.png`, at most 128 KB | 1 | [The manifest](manifest.md) |
 | Accent color | your plugin's tab and chips, your name over your search results | `color`: `#RRGGBB` | 1 | [The manifest](manifest.md) |
-| Marketplace chips | the category chips of Recomendados, "De la comunidad", "Elige tus plugins" | `categories` in the manifest | any | [The manifest](manifest.md) |
+| Marketplace chips | the store's categories | `categories` in the manifest | any | [The manifest](manifest.md) |
 | A settings form and its own Ajustes tab | Ajustes ▸ &lt;your plugin&gt; | `settings` (`list` from 4) | 1 | [The settings form](settings-form.md#types) |
 | Headings, status lines, buttons, checks before saving | the same tab | `section`, `status`, `action` settings; `settingsStatus`, `action`, `validateSettings` | 6 | [The settings form](settings-form.md) |
 | A help button and a button that opens an address | the same tab (and the Configurar form of a sync provider) | `help` and `link` settings | 12 | [Configuration aids](settings-form.md#aids) |

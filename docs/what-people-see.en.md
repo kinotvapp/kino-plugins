@@ -24,7 +24,7 @@
 - **When a stream can't play**, the player says why in Spanish, never the player's own English: for
   example "Este aparato no puede reproducir este formato de video (4K/HEVC)", "El servidor del video
   respondió con un error" or "No se pudo reproducir este video".
-- **Configurar.** A plugin with `settings` has a "Configurar" button in Ajustes ▸ Plugins and, from
+- **Configurar.** A plugin with `settings` has a "Configurar" button on the Plugins screen and, from
   Kino 0.9.50, its own tab in Ajustes with the same form ([The settings form](settings-form.md)). Until
   every required setting has a value its status is "Falta configurar" and nothing of it runs.
 - **Ver más.** A Home row with a `ref` ends in a "Ver más" card, and a search page with a `next`
@@ -36,11 +36,10 @@
   that declares `download` can be saved for offline viewing ([Downloads](manifest.md#downloads));
   Plugin titles can be sent to a TV (Chromecast and DLNA, see [Sending to the TV](#cast) below). A `live` item's card
   says "EN VIVO" and plays on tap, with no info page; a channel never enters "Continuar viendo" or
-  the library ([Live channels](live-channels.md#live-items)). A plugin found through the `kino-plugin`
-  topic carries the label "De la comunidad" on its card. In search, a live channel whose name has
+  the library ([Live channels](live-channels.md#live-items)). In search, a live channel whose name has
   nothing to do with what was typed is left out ([the rule](contract.md#validation)); movies and
   series always stay.
-- **Status of each plugin** in Ajustes > Plugins: "Activo", "Desactivado", "Falta configurar", "No
+- **Status of each plugin** on the Plugins screen: "Activo", "Desactivado", "Falta configurar", "No
   responde — actívalo para volver a intentar" (three timeouts in a row; the person can re-enable it),
   "Actualización disponible — requiere tu aprobación", and "Archivos dañados, reinstálalo" (the
   installed file no longer matches what was installed).
@@ -124,7 +123,7 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
 
 - **Plugin sections on the phone's Home.** They are added in the Home's editor, under the plugin's name, and moved or removed
   like Kino's own; none enters by itself and they add no line to the install sheet. [Home sections and covers](home-sections.md).
-- **A plugin that only completes titles has no icon** among the plugins; Ajustes ▸ Plugins lists it.
+- **A plugin that only completes titles has no icon** among the plugins; the Plugins screen lists it.
 - **Title pages and the Home believe `meta` plugins before TMDB.** [Whom Kino believes](contract.md#whom-kino-believes).
 - **Kino's AI can be a plugin.** One with the `aiProvider` capability asks in red at install and on the update that adds it:
   «Será la IA de Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins le pidan a la
@@ -183,7 +182,7 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
 - **The plugin store.** Plugins shows one store built from the active stores (Kino Plugins ships with the app): the tabs «De Kino»
   (From Kino: Kino Plugins' default list), «De la comunidad» (Community: everything else, from every store, with the
   «Populares»/«Recientes» sort) and «Instalados» (Installed), a store filter and, on every card, «de &lt;store&gt;». A reload
-  icon syncs the stores and ends with a toast, «Se actualizaron N plugins» or «Tus plugins están al día». Searching, filtering and paging are local; Kino
+  icon syncs the stores and ends with a toast, «Se actualizaron N plugins» or «Tus plugins están al día». From Kino 1.3.0 the phone replaces those tabs with «For you», «Popular», «Categories», «Installed» and «Third-party», with a page for every plugin; the TV stays as it was. Searching, filtering and paging are local; Kino
   applies its blocklist and the 18+ code to everything stores list, and keeps one plugin per `id` across stores. A plugin a store stops listing stays installed and
   Instalados says «Ya no está en ninguna tienda». [Plugin stores](plugin-stores.md).
 
@@ -287,8 +286,8 @@ With nothing new in your manifest, except where said:
 - **A lighter copy after repeated stalls.** When playback keeps stopping to load, the player can say
   the connection is slow and, once, move by itself to a clearly lighter copy among your
   [alternatives](contract.md#stream) when their labels name the resolution.
-- **Finding plugins.** "De la comunidad" lists 100 plugins a page, sorted by "Populares" or
-  "Recientes", with "Cargar más" and "Buscar en GitHub" ([Publishing](publish.md#discovery-0954)).
+- **Finding plugins** (up to Kino 0.9.76; since then the [store](publish.md#get-found) does it). "De la comunidad" lists 100 plugins a
+  page, sorted by "Populares" or "Recientes", with "Cargar más" and "Buscar en GitHub".
 - **CloudStream plugins.** People can add a CloudStream repository and install its plugins through a
   separate complement app ([CloudStream plugins](cloudstream.md)).
 
@@ -332,10 +331,9 @@ With nothing new in your manifest, except where said:
   title's info page (until Kino 1.2.0, see above) ([Describing other titles](contract.md#meta)).
 - **Hidden pages.** A `"browser"` plugin's page is never on screen: the player shows its usual loading
   state while it runs ([Hidden browser](browser.md)).
-- **Updates.** A badge on Ajustes ▸ Plugins counts the updates waiting for approval, and a failed call
+- **Updates.** A badge (on the phone's «Plugins» button; on Ajustes ▸ Plugins on a TV) counts the updates waiting for approval, and a failed call
   of a plugin with a pending update says so ([Updates](publish.md#updates)).
-- **Community plugins.** The section carries the note "Plugins de la comunidad — Kino no los revisa ni
-  responde por su contenido.", and an installed plugin taken down from the index says "Retirado del
+- **Community plugins.** An installed plugin taken down from the index says "Retirado del
   índice de la comunidad." ([Claims and plugin takedowns](claims.md)).
 
 ## Plugins on the person's other devices { #sync }

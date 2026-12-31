@@ -7,7 +7,7 @@ repository, or you want to know why a converted plugin behaves differently from 
 
 ## How people add them { #add }
 
-1. In Kino, Ajustes ▸ Plugins (on the TV, the "Plugins" button on Home also gets there), "Agregar
+1. In Kino, on the Plugins screen (on the TV, the "Plugins" button on Home also gets there), "Agregar
    plugin", and type the repository's address, `owner/repo`, exactly as for a Kino plugin. The pasted
    address can also be a `github.com/owner/repo` URL, a `/tree/<ref>/<folder>` one, or a
    `raw.githubusercontent.com/owner/repo/<ref>/.../manifest.json` URL (also `github.com/.../blob/...`
@@ -25,7 +25,7 @@ repository, or you want to know why a converted plugin behaves differently from 
    installable says "Este repositorio de Nuvio no tiene scrapers instalables en Android".
 4. "Agregar" converts that scraper and opens the usual [consent sheet](what-people-see.md); after
    "Instalar" the picker stays open so the person can add another one. Each scraper becomes its own
-   plugin, listed in Ajustes ▸ Plugins like any other.
+   plugin, listed on the Plugins screen like any other.
 
 The picker notes that the scrapers are converted from Nuvio and that their original code is under the
 GPL-3.0 license; the plugin's description says the same ("Convertido desde el plugin de Nuvio …;

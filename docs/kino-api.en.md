@@ -47,7 +47,7 @@ feature-detect: read it where you need it.
 - On a switch Kino also clears [`kino.meta`](#meta)'s cache and asks your Home rows again, past their cache.
 - **Word what the person reads in that language**: your row titles, your `userMessage`, an `Accept-Language` header.
   Kino shows your text as you wrote it. `kino.meta`'s `lang` takes the tag as it is (`lang: kino.lang`) or its bare code
-  (`kino.lang.split("-")[0]`).
+  (`kino.lang.split("-")[0]`, or `kino.lang.slice(0, 2)`: `es` or `en`).
 - The Node kit's `kino.lang` is always `"es-CO"` ([Test it locally](test-locally.md#differences)).
 
 ### `kino.device`: TV or phone? { #device }
@@ -195,7 +195,7 @@ seconds of your call's time. Ask for the form the content is.
 <!-- contract:fetchErrors:end -->
 
 From Kino 0.9.54 Kino's own error messages (`e.message`) are English and may change; match on `code`.
-From Kino 0.9.55 a `host_not_allowed` from `kino.fetch` carries `e.host`: the host Kino refused (at most 253 characters), so you never have to read it out of the message; it is absent on an older Kino and when no single host was refused.
+From Kino 0.9.55 (`fetch.errorHost` in the contract) a `host_not_allowed` from `kino.fetch` carries `e.host`: the host Kino refused (at most 253 characters), so you never have to read it out of the message; it is absent on an older Kino and when no single host was refused.
 
 - **Limits:** 15 s per request by default (30 s at most), a body of at most 5 MB (decoded with the
   charset of its `Content-Type`, UTF-8 by default), a request (URL, headers and body, a `{ base64 }`

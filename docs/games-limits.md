@@ -212,8 +212,7 @@ instala escribiendo `usuario/repositorio` y lo encuentra en la tienda si cumples
 
 ### La revisión { #review }
 
-Nadie aprueba los plugins de la comunidad a mano: la tienda integrada, Kino Plugins, arma su lista cada día con los
-repositorios que cumplen las reglas, y el dueño mantiene una lista de bloqueo ([Aparecer en Kino](listed.md)). Lo que sí
+Nadie aprueba los plugins de la comunidad a mano: la tienda integrada, Kino Plugins, arma su lista cada 10 minutos con los repositorios que cumplen las reglas, y el dueño mantiene una lista de bloqueo ([Aparecer en Kino](listed.md)). Lo que sí
 revisa Kino, siempre y en el aparato de cada persona:
 
 - el manifiesto, con las mismas reglas de `node sdk/validate.mjs .`;

@@ -10,7 +10,7 @@ esto.
 
 ## Cómo los agrega la gente { #add }
 
-1. En Ajustes ▸ Plugins, «Agregar plugin», la persona pega la dirección del repositorio: la URL de su
+1. En la pantalla Plugins, «Agregar plugin», la persona pega la dirección del repositorio: la URL de su
    `repo.json` (un objeto con `pluginLists`) o la de un `plugins.json` (la lista de plugins
    directamente). También valen los enlaces `cloudstreamrepo://…` y `https://cs.repo/?…` con los que
    se comparten los repositorios (Kino los reduce a la URL `https` del JSON) y el
@@ -36,7 +36,7 @@ esto.
    ofrece, y todo lo que muestra queda marcado 18+.
 6. «Agregar» descarga el `.cs3`, se lo pasa al complemento para saber qué fuentes registra, genera el
    plugin de Kino y abre la [hoja de consentimiento](what-people-see.md) de siempre. Cada plugin de
-   CloudStream queda como **su propio plugin de Kino**, en Ajustes ▸ Plugins como cualquier otro, y el
+   CloudStream queda como **su propio plugin de Kino**, en la pantalla Plugins como cualquier otro, y el
    repositorio queda en la lista «Repositorios de CloudStream» con su propio nombre (el `name` del
    `repo.json`). «Quitar» un repositorio pregunta antes y no desinstala sus plugins: siguen ahí y
    siguen actualizándose.
@@ -129,7 +129,7 @@ así que la página y el «Reproducir» de justo después cuestan una sola llama
 ## Los ajustes de un plugin { #settings }
 
 Algunos plugins de CloudStream traen su propia pantalla de ajustes (la que en CloudStream abre el
-engranaje del plugin). En Kino está en Ajustes ▸ Plugins, «Gestionar» del plugin ▸ **«Ajustes del
+engranaje del plugin). En Kino está en la pantalla Plugins, «Gestionar» del plugin ▸ **«Ajustes del
 plugin»**:
 
 - **Solo en un teléfono o una tableta.** En un televisor la opción no aparece.

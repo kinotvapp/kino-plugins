@@ -38,10 +38,9 @@ whole `kino` API for your editor (`/// <reference path="./kino.d.ts" />` at the 
 4. **Check it the way Kino does:** `node sdk/validate.mjs .`, then
    `node sdk/run.mjs . search "algo"` ([Test it locally](test-locally.md)). With Kino 1.1.0, also try it on your phone or TV
    with `npm run push -- --watch` ([Plugin developer mode](dev-mode.md)).
-5. **Publish** it as a public repository with the topic `kino-plugin` (mandatory: without it Kino cannot find it), and install it in Kino from
-   Ajustes > Plugins by typing `owner/repo` or pasting the URL of its `kino-plugin.json`
+5. **Publish** it as a public repository with the topic `kino-plugin` (mandatory: without it Kino cannot find it), and install it in Kino (phone: the «Plugins» button ▸ «Add plugins» ▸ «+»; TV: Ajustes ▸ Plugins ▸ «+») by typing `owner/repo` or pasting the URL of its `kino-plugin.json`
    ([Publishing](publish.md)).
-6. **Get Kino to show it by itself** in "De la comunidad": the topic, name and description, and how
+6. **Get it into Kino's store:** the topic, name and description, and how
    to check it, in [Get listed in Kino](listed.md).
 
 Using an AI assistant? Give it [the ready-made prompt](ai.md): it reads this whole guide from
@@ -69,7 +68,8 @@ Kino loads exactly one JavaScript file, so there is nothing for an `import` to r
 use a build step or a library, bundle everything into that single file -- see
 [Splitting your code across files](engine-limits.md#splitting-files) for a worked example.
 
-**How people install it.** In Kino, Ajustes > Plugins, they type the address of your repository:
+**How people install it.** In Kino (phone: the «Plugins» button ▸ «Add plugins» ▸ «+»; TV: Ajustes ▸ Plugins ▸ «+») they type the
+address of your repository:
 
 | They type | Kino reads |
 | --- | --- |
@@ -194,8 +194,8 @@ a plugin for it. Nothing in this guide changes for your plugin.
 | [Notices in the bell](notifications.md) | apiVersion 15: `kino.notifications.post` and `clear`, limits, `go.screen` |
 | [Plugin stores](plugin-stores.md) | apiVersion 15: `pluginStore`, `storeSync` full or as changes, local and live stores, how Kino mixes them, the blocklist, 18+ and limits |
 | [Example stores](store-examples.md) | Two complete stores to copy: one with a static JSON, one with its own API |
-| [Get listed in Kino](listed.md) | The five steps to show in "De la comunidad", how long it takes and how to check it |
-| [Publishing](publish.md) | Releases, updates and approvals, and appearing in "De la comunidad" |
+| [Get listed in Kino](listed.md) | The five steps to show in the store, how long it takes and how to check it |
+| [Publishing](publish.md) | Releases, updates and approvals, and appearing in the store |
 | [What people see](what-people-see.md) | The consent sheet, host dialogs, player messages, Configurar, statuses, disabling and uninstalling |
 | [Cookbook](cookbook.md) | An HTML site with a login, a JSON API with a token, the person's own server, two sync providers, Widevine, plain `http` |
 | [Nuvio scrapers](nuvio.md) | How people install Nuvio scrapers, what the conversion builds, and its limits |

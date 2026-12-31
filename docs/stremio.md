@@ -9,7 +9,7 @@ plugin no necesitas nada de esto.
 
 ## Cómo lo agrega la gente { #add }
 
-1. En Kino, Ajustes ▸ Plugins (en el televisor también con el botón "Plugins" de Inicio), "Agregar
+1. En Kino, en la pantalla Plugins (en el televisor también con el botón "Plugins" de Inicio), "Agregar
    plugin", tipo **Stremio**, y se pega la URL del `manifest.json` ("Pega la URL del manifest.json del
    addon de Stremio (o de una colección de addons)"). Si la dirección es claramente de un addon, Kino
    escoge el tipo solo.
@@ -67,7 +67,7 @@ addons (`stremio://…/manifest.json`) funcionan como antes.
 
 ### Chips de categoría { #categories }
 
-En la tienda de plugins (Instalados, Recomendados, una colección) cada addon cae en los chips de
+En la tienda de plugins (Instalados, Recomendados por Kino, una colección) cada addon cae en los chips de
 categoría según lo que declara su manifiesto: un addon con `stream` va a **Películas** (`movie`, o si no
 dice nada), **Series** (`series`), **Anime** (`anime`, o ids `kitsu`, `mal`, `anilist`, `anidb`), **En
 vivo** (`tv`, `channel`) y **Radio** (`radio`, o un catálogo `music` de radio); un addon sin `stream`
@@ -328,5 +328,5 @@ Un addon de Stremio funciona sin escribir nada, pero un [plugin de Kino](first-p
 - **Una sección propia, categorías y colores** ([sección, categorías y colores](section-theme.md)),
   Widevine ([recetario](cookbook.md#widevine)), `Stream.skip` para saltar intro, tus propias frases de
   error ([`userMessage`](contract.md#user-message)), sesiones con `kino.storage` y `kino.cookies`.
-- **Firma de autor** y aparecer en "De la comunidad" ([plugins firmados](signed.md),
+- **Firma de autor** y aparecer en la tienda ([plugins firmados](signed.md),
   [aparecer en Kino](listed.md)).
