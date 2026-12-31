@@ -3,10 +3,10 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## Kino 1.3.0 (aún sin publicar): fotos en la tienda, buscar directo en GitHub y avisos de estrenos { #v130 }
+## Kino 1.3.0: fotos en la tienda, buscar directo en GitHub y avisos de estrenos { #v130 }
 
 !!! note "Sin `apiVersion` nuevo"
-    Kino 1.3.0 todavía no se ha publicado. Todo es aditivo: un Kino anterior lo ignora.
+    Todo es aditivo: un Kino anterior lo ignora.
 
 - **Tienda nueva en el celular**, con una página para cada plugin. [Cómo se ve tu plugin](listed.md#store-page).
 - **`screenshots`** en el manifiesto: hasta 8 fotos para la tienda, sin cambiar la firma ni subir de versión.
