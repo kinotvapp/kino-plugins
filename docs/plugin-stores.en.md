@@ -169,8 +169,8 @@ cache: going back to the same search or page shows it at once, and those rows ne
   Plugins), where its interval is also set; its rows leave the index at once.
 - **Reloading.** The store view has a reload icon that syncs every active store now. When it ends, a toast says
   "N plugins updated" (Spanish: «Se actualizaron N plugins») or, if nothing changed, "Your plugins are up to date" («Tus plugins están al día»).
-- **Installing.** Always the installer: address preview, consent sheet («Es de la comunidad…» when it is not signed) and
-  install. Nothing installs by itself.
+- **Installing.** Always the installer: address preview, consent sheet (with the «Es de la comunidad…» note,
+  signed or not) and install. Nothing installs by itself.
 
 ## Limits { #limits }
 

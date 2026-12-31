@@ -174,8 +174,8 @@ filas nunca cuentan como la lista sincronizada de la tienda.
   Plugins), donde también se elige su intervalo; sus filas salen del índice al instante.
 - **Recargar.** La vista de la tienda tiene un ícono de recargar que sincroniza ahora todas las tiendas activas. Al terminar,
   un aviso dice «Se actualizaron N plugins» o, si nada cambió, «Tus plugins están al día».
-- **Instalar.** Siempre el instalador de Kino: vista previa de la dirección, hoja de consentimiento («Es de la comunidad…» si no
-  está firmado) e instalación. Nada se instala solo.
+- **Instalar.** Siempre el instalador de Kino: vista previa de la dirección, hoja de consentimiento (con la nota «Es de la comunidad…»,
+  esté firmado o no) e instalación. Nada se instala solo.
 
 ## Límites { #limits }
 

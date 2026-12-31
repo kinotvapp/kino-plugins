@@ -1,7 +1,7 @@
 # Lo que ve la persona
 
 - **La hoja de consentimiento.** Cuando alguien escribe tu dirección, Kino muestra "Instalar
-  &lt;name&gt;", tu versión y tu autor, la descripción (dos líneas en un teléfono, con "Ver más"), las líneas rojas, la nota "Es de la comunidad: instálalo si confías en quien lo creó." y "Ver detalles", con "Instalar" y "Cancelar" (así desde Kino 1.1.2). Tres líneas rojas salen cortas ahí y completas, primeras, en "Ver detalles": el alcance a cualquier sitio (una sola línea, "Se conecta a cualquier sitio de internet"), `schedule` sin una tarea por perfil ("Se actualiza solo en segundo plano") y el navegador oculto ("Abre páginas web ocultas para encontrar el video"). Una actualización que no pide nada nuevo dice solo "No pide permisos nuevos" (más la línea de 18+). En "Ver detalles" van las demás líneas y la lista de hosts bajo "Se va a conectar con:" (no sale cuando `hosts` está vacío).
+  &lt;name&gt;", tu versión y tu autor, la descripción (dos líneas en un teléfono, con "Ver más"), las líneas rojas, la nota "Es de la comunidad: instálalo si confías en quien lo creó." y "Ver detalles", con "Instalar" y "Cancelar" (así desde Kino 1.1.2). Tres líneas rojas salen cortas ahí y completas, primeras, en "Ver detalles": el alcance a cualquier sitio (una sola línea, "Se conecta a cualquier sitio de internet"), `schedule` sin una tarea por perfil ("Se actualiza solo en segundo plano") y el navegador oculto ("Abre páginas web ocultas para encontrar el video"). Una actualización que no pide nada nuevo dice solo "No pide permisos nuevos" (más la línea de 18+). En "Ver detalles" van las demás líneas y la lista de hosts bajo "Se conectará a:" (no sale cuando `hosts` está vacío).
   Si tu manifiesto tiene un ajuste `password` agrega "Este plugin usa tu usuario y contraseña"; un
   ajuste `url` agrega "Se conectará a los servidores que escribas en su configuración". Declarar
   `download` agrega "Puede descargar videos para verlos sin conexión", `drm` agrega "Reproduce video
@@ -21,10 +21,11 @@
   seguimiento](contract.md#tracking)) y `segments` agrega "Agrega el botón para saltar la intro y los
   créditos" ([Dónde están la intro y los créditos](contract.md#segments)). En una actualización, lo nuevo lleva un chip
   "nuevo". Nada tuyo corre antes de que acepten.
-- **Una lista larga de hosts se pliega.** Con más de 3 hosts la hoja dice "Se va a conectar con N
-  servidores:", lista los 3 primeros (en una actualización, primero los nuevos) y "y N más (M
-  nuevos)", con un botón "Ver todos" / "Ver menos". La lista va dentro de "Ver detalles"; "Cancelar" e "Instalar" quedan fijos abajo
-  mientras el cuerpo se desplaza. Una lista corta se lee mejor igual: declara lo que usas, no cada
+- **Una lista larga de hosts se pliega.** La lista completa va dentro de "Ver detalles", bajo "Se conectará a N sitios:";
+  con más de 3 direcciones muestra las 3 primeras (en una actualización, primero las nuevas) y "y N más (M nuevos)", con un
+  botón "Ver todos" / "Ver menos". En una actualización, los sitios nuevos no quedan escondidos: salen a la vista en el
+  bloque "Nuevo en esta actualización" ("N sitios nuevos:", los 3 primeros y el resto tras "Ver todos"); lo que ya habías
+  aprobado queda en "Ver detalles". "Cancelar" e "Instalar" o "Actualizar" quedan fijos abajo mientras el cuerpo se desplaza. Una lista corta se lee mejor igual: declara lo que usas, no cada
   espejo que alguna vez viste.
 - **Diálogos de host.** Un `kino.fetch` a un host no declarado durante `resolve`/`episodes`, y un host
   no declarado del video que el reproductor abre o se encuentra en plena reproducción, le preguntan a
