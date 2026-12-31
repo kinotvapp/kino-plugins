@@ -3,6 +3,21 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
+## Kino 1.3.0 (not released yet): pictures in the store, searching GitHub directly and release notices { #v130 }
+
+!!! note "No new `apiVersion`"
+    Kino 1.3.0 is not released yet. All of it is additive: an older Kino ignores it.
+
+- **A new store on the phone**, with a page for every plugin. [How your plugin looks](listed.md#store-page).
+- **`screenshots`** in the manifest: up to 8 pictures for the store, with no change to the signature and no version bump.
+  [The manifest](manifest.md#screenshots).
+- **Stores:** `"pluginStore": { "github": true }`, `reason: "github"`, `more` and `asOf`.
+  [Searching GitHub directly](plugin-stores.md#github).
+- **Kino tells people about new chapters and awaited films**, and for that it calls your `episodes` or `search` and then `resolve` in
+  the background. There is nothing to implement. If each `resolve` spends a quota or counts a play, export `prepare` (with no
+  `resolveAhead` and without consuming the resolver): you are then never resolved for a notice.
+  [Notices of new chapters and films](contract.md#notices).
+
 ## Kino 1.2.0: `apiVersion` 44 (drawing, your own fonts, AI providers and Home sections) { #v120 }
 
 !!! note "Needs Kino 1.2.0 or later"

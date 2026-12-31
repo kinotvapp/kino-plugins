@@ -3,6 +3,21 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
+## Kino 1.3.0 (aún sin publicar): fotos en la tienda, buscar directo en GitHub y avisos de estrenos { #v130 }
+
+!!! note "Sin `apiVersion` nuevo"
+    Kino 1.3.0 todavía no se ha publicado. Todo es aditivo: un Kino anterior lo ignora.
+
+- **Tienda nueva en el celular**, con una página para cada plugin. [Cómo se ve tu plugin](listed.md#store-page).
+- **`screenshots`** en el manifiesto: hasta 8 fotos para la tienda, sin cambiar la firma ni subir de versión.
+  [El manifiesto](manifest.md#screenshots).
+- **Tiendas:** `"pluginStore": { "github": true }`, `reason: "github"`, `more` y `asOf`.
+  [Buscar directo en GitHub](plugin-stores.md#github).
+- **Kino avisa de capítulos nuevos y de películas esperadas**, y para eso llama en segundo plano tu `episodes` o `search` y después
+  `resolve`. No tienes que implementar nada. Si cada `resolve` gasta un cupo o cuenta una reproducción, exporta `prepare` (sin
+  `resolveAhead` ni consumir el resolvedor): así nunca se te llama `resolve` por un aviso.
+  [Avisos de capítulos y películas nuevos](contract.md#notices).
+
 ## Kino 1.2.0: `apiVersion` 44 (dibujo, fuentes propias, proveedores de IA y secciones del Inicio) { #v120 }
 
 !!! note "Necesita Kino 1.2.0 o posterior"

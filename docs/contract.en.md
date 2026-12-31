@@ -1009,7 +1009,8 @@ about that value and about `catalogOnly` or `browser` beside the field, and note
 Some services must never be asked for a stream nobody plays: a backend that allows a set number of `resolve` calls an
 hour per account, or a portal whose free plays each `resolve` spends. Such a plugin leaves `resolveAhead` out and may
 export `prepare` instead, to get ready while the person reads the title page. It works for any plugin with `resolve`,
-whatever its hosts:
+whatever its hosts. From Kino 1.3.0, exporting `prepare` also means the
+[notices of new chapters and films](#notices) never call your `resolve`:
 
 ```js
 // Kino ignores what prepare returns: warm only what resolve(ref) will need, and never count a play or spend a quota.
@@ -1058,6 +1059,23 @@ async function sessionToken() {
 
 `sdk/validate.mjs` notes what Kino does with it and warns when Kino would never call it; `node sdk/run.mjs . prepare <ref>`
 runs it ([Test it locally](test-locally.md#v0988)).
+
+## Notices of new chapters and films (Kino 1.3.0) { #notices }
+
+On a phone, Kino 1.3.0 tells the person, also while it is closed, that a new chapter of a series they follow (a favourite, or one
+they are watching) or a film they asked to be told of can be watched in one of their plugins. There is nothing to implement and no
+field to declare.
+
+- **What Kino asks of you.** Background calls: your `episodes` for the series, or `search` for the film, and then your `resolve` for
+  that chapter or film, at most twice in a row, to be sure there is something to play. When several chapters came out at once, it
+  resolves a few of them to learn up to which one can be watched. Nothing is played, and the person is asked nothing. While there is
+  no server yet, Kino asks again some hours later, for three days (a film, once a day). The weekly summary of releases uses `search`
+  only.
+- **When each `resolve` spends something.** A plugin that exports [`prepare`](#prepare) (and neither declares `resolveAhead` nor
+  consumes the [resolver](protocol.md#resolver)) is never resolved for a notice: what it lists is taken at its word. If yours has a
+  quota, or plays that are counted, export it, even if it does nothing.
+- **List only what is out.** A chapter with an `airDate` later than tomorrow is not told of.
+- **Never told of.** What an 18+ or a `catalogOnly` plugin has, nor one that is off or waiting for its settings.
 
 ## Telling a tracker what the person watches (`tracking`, apiVersion 7) { #tracking }
 

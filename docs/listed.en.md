@@ -19,6 +19,38 @@ five steps and you are in.
     list), «De la comunidad» (everything else, from every store) and «Instalados», without the old «Buscar en GitHub» tab.
     There is one plugin per `id` across all stores, and the owner's blocklist is refreshed with every sync. And you can publish a **store of your own** with another list: [Plugin stores](plugin-stores.md).
 
+!!! note "Changes on the phone with Kino 1.3.0"
+    The phone's store no longer splits «De Kino» and «De la comunidad»: its tabs are «Para ti», «Populares», «Categorías»
+    and «Instalados» (and «De terceros» when there is something). Where this page says «De la comunidad», on a phone your
+    plugin is in that store, beside all the others. The TV keeps the view it had.
+
+## How your plugin looks in the store { #store-page }
+
+On a phone, with Kino 1.3.0, every plugin has **a page of its own**: icon, name and type; three facts (signed or not, when it was
+updated and the version); the install button, which opens the usual consent sheet; your pictures; the description; which store
+it comes from; and similar plugins.
+
+- **Recommended by Kino** has a section of its own. In «Populares» and in the categories the others come first.
+- **The band on top of «Para ti»** shows up to 6 plugins, from the recommended and popular ones that have pictures of their own
+  (with fewer than 3, posters fill in). It uses your **first** picture.
+- **With no pictures**, the store shows posters of titles of the kind you bring. A plugin that brings no titles (radio,
+  utilities, themes) gets none, and an 18+ one is never shown pictures, not even its own.
+
+To make the pictures look right ([`screenshots`](manifest.md#screenshots)):
+
+```json
+"screenshots": ["previews/1.jpg", "previews/2.jpg"]
+```
+
+- **Portrait**: 1080 × 1350 works well.
+- **The title on top.** The band aligns the picture to its top and covers the lower part with your plugin's name and button, so
+  what matters goes in the top third.
+- Up to 8, ideally under 500 KB each: the phone downloads them while the person browses the store.
+- A path is relative to `kino-plugin.json` (letters, digits, `.`, `_`, `-` and `/`, same case as the file); an address must be
+  `https` on a public host, never an IP address.
+- Kino Plugins reads them when it indexes your repository: they appear with its next index, with no version bump.
+- Only pictures you may publish.
+
 ## The five steps { #steps }
 
 ### 1. A public repository, created from the template (not a fork) { #public-not-fork }

@@ -21,6 +21,38 @@ abajo. Si cumples los cinco pasos, apareces.
     del dueño se refresca con cada sincronización. Y puedes publicar tu **propia tienda** con otra lista:
     [Tiendas de plugins](plugin-stores.md).
 
+!!! note "Cambia en el celular con Kino 1.3.0"
+    La tienda del celular ya no separa «De Kino» y «De la comunidad»: sus pestañas son «Para ti», «Populares», «Categorías»
+    e «Instalados» (y «De terceros» cuando hay algo). Donde esta página dice «De la comunidad», en el celular tu plugin
+    está en esa tienda, junto a los demás. El televisor conserva su vitrina de siempre.
+
+## Cómo se ve tu plugin en la tienda { #store-page }
+
+En el celular, con Kino 1.3.0, cada plugin tiene **su página**: ícono, nombre y tipo; tres datos (firmado o sin firma, cuándo se
+actualizó y la versión); el botón de instalar, que abre la hoja de permisos de siempre; tus fotos; la descripción; de qué
+tienda viene; y «Parecidos».
+
+- **Recomendados por Kino** tiene su propia sección. En «Populares» y en las categorías van primero los demás.
+- **La banda de arriba de «Para ti»** muestra hasta 6 plugins, entre los recomendados y los populares que tengan fotos propias
+  (si no llegan a 3, se completa con carteles). Usa tu **primera** foto.
+- **Sin fotos**, la tienda pone carteles de títulos del mismo tipo que traes. A un plugin que no trae títulos (radio,
+  utilidades, temas) no le pone nada, y a uno +18 nunca se le muestran fotos, tampoco las suyas.
+
+Para que las fotos se vean bien ([`screenshots`](manifest.md#screenshots)):
+
+```json
+"screenshots": ["previews/1.jpg", "previews/2.jpg"]
+```
+
+- **Verticales**: 1080 × 1350 funciona bien.
+- **El título arriba.** La banda alinea la foto por arriba y tapa la parte de abajo con el nombre y el botón de tu plugin, así que
+  lo importante va en el tercio de arriba.
+- Hasta 8, idealmente de menos de 500 KB cada una: el teléfono las descarga mientras la persona mira la tienda.
+- Una ruta es relativa a `kino-plugin.json` (letras, dígitos, `.`, `_`, `-` y `/`, con las mismas mayúsculas que el archivo); una
+  dirección debe ser `https` de un sitio público, nunca una IP.
+- Kino Plugins las lee al indexar tu repositorio: aparecen en su siguiente índice, sin subir de versión.
+- Solo fotos que tengas derecho a publicar.
+
 ## Los cinco pasos { #steps }
 
 ### 1. Un repositorio público, creado con la plantilla (no un fork) { #public-not-fork }

@@ -19,9 +19,8 @@ por sí sola: instalar es siempre el flujo de Kino (vista previa, hoja de consen
   consultas locales, instantáneas y iguales sin red.
 - **Tu plugin solo entrega entradas.** Se sincroniza (`storeSync`) en segundo plano y, si es una tienda en vivo, responde
   mientras la persona navega (`storeList`, `storeSearch`). No dibuja nada.
-- **Tres pestañas.** La vista de la tienda tiene «De Kino», «De la comunidad» e «Instalados». «De Kino» es la lista por
-  defecto de Kino Plugins. «De la comunidad» es todo lo demás, de todas las tiendas, **sin la lista de Kino**: ahí están el
-  orden («Populares» o «Recientes»), el filtro de tiendas y las tiendas en vivo.
+- **Las pestañas.** En el celular, desde Kino 1.3.0: «Para ti», «Populares», «Categorías», «Instalados» y, cuando hay algo, «De
+  terceros». En el televisor siguen «De Kino», «De la comunidad» e «Instalados».
 - **Cada tarjeta dice de dónde viene**: abajo lleva el ícono de la tienda y «de &lt;nombre de la tienda&gt;». Arriba hay un filtro
   de tiendas: «Todas las tiendas» (por defecto) y luego cada tienda instalada y activa.
 - **Kino Plugins** es la tienda que viene en la app: un plugin corriente, firmado, que no se puede desinstalar (sí apagar).
@@ -52,7 +51,8 @@ por sí sola: instalar es siempre el flujo de Kino (vista previa, hoja de consen
 
 ```js
 export async function storeSync({ reason, since, state }) {
-  // reason: "schedule" (el refresco en segundo plano) o "reload" (la persona tocó recargar)
+  // reason: "schedule" (el refresco en segundo plano), "reload" (la persona tocó recargar)
+  //         o "github" (solo con "pluginStore": { "github": true }, ver más abajo)
   // since:  cuándo se sincronizó esta tienda por última vez, en ms (ausente la primera vez, y cuando Kino perdió tus filas)
   // state:  lo que devolviste como `state` la vez anterior (como mucho 16 KB de JSON; también ausente en esos casos)
   const r = await kino.fetch("https://plugins.ana.example/list.json");
@@ -60,13 +60,15 @@ export async function storeSync({ reason, since, state }) {
 }
 ```
 
-Responde `{ full, entries, removed?, state?, layout? }`:
+Responde `{ full, entries, removed?, state?, layout?, more?, asOf? }`:
 
 | Respuesta | Qué hace Kino |
 | --- | --- |
 | `full: true` | `entries` es la lista **completa**: Kino reemplaza las filas de tu tienda; lo que falte sale. |
 | `full: false` | `entries` son altas o cambios y `removed` las direcciones que se fueron: Kino los aplica. Un cambio vacío (`entries: []`) significa «nada cambió». |
 | `state` | Un objeto pequeño (un cursor, un etag, la fecha de tu último índice) que Kino guarda y te devuelve en la siguiente llamada. |
+| `more` | Solo con `reason: "github"`: `{ done, total }` mientras quede por leer ([abajo](#github)). |
+| `asOf` | De cuándo es tu lista, en ms desde 1970 (Kino 1.3.0). Con eso Kino le dice a la persona que está vieja. |
 
 Cómo consigues la lista (GitHub, tu servidor, un archivo estático) es asunto tuyo. `storeSync` corre **solo en segundo
 plano**, al ritmo que elija la persona (cada 2 horas por defecto, solo con Wi-Fi), y cuando toca el ícono de recargar; nada
@@ -75,6 +77,29 @@ espera por él mientras la persona navega. Una tienda con 3 fallos seguidos se p
 **Prepárate para que `since` falte en cualquier momento.** Si Kino pierde las filas de tu tienda (una restauración, una base de
 datos reconstruida), la sincroniza de nuevo desde cero: sin `since` y sin `state`, igual que la primera vez. Tu `storeSync`
 debe contestar entonces su lista **completa** (`full: true`) y no suponer que tiene un cursor guardado.
+
+## Buscar directo en GitHub (Kino 1.3.0) { #github }
+
+Para una tienda cuya lista se arma antes (un índice) y que además sabe leer su fuente en el momento, por si el índice falta o quedó
+viejo. Es aditivo: sin `apiVersion` nuevo, y un Kino anterior ignora la clave, nunca manda `"github"` e ignora `more` y `asOf`.
+
+```json
+"pluginStore": { "mode": "local", "github": true }
+```
+
+Kino ofrece entonces «Buscar directo en GitHub» en el menú ⋮ de la tienda, y un aviso con el mismo botón cuando la lista tiene más de
+24 horas o no se pudo leer. Al tocarlo llama `storeSync({ reason: "github", since, state })`:
+
+- Cada llamada cumple los topes de siempre (60 s, 40 peticiones) y responde `full: false` con lo que leyó.
+- Guarda en `state` dónde quedó (la página y la posición, no la lista: caben 16 KB).
+- Mientras quede por leer, responde `more: { "done": 60, "total": 124 }` (enteros, `0 <= done <= total`). Kino vuelve a llamar
+  enseguida con el mismo motivo, hasta 30 veces. Una respuesta sin `more` es la última.
+- Si no puede seguir (sin respuesta, límite de GitHub), **lanza un error**: lo ya entregado se queda, la persona lo ve y esos
+  fallos no cuentan para pausar tu tienda.
+- Si la persona vuelve a tocar antes de 10 minutos, sigue donde iba.
+
+Prueba una vuelta con `node sdk/run.mjs <carpeta> storeSync --reason github` y pasa el `state` que imprime con `--state` para la
+siguiente.
 
 ## Pestañas y secciones: `layout` (apiVersion 43) { #layout }
 
@@ -99,6 +124,8 @@ return {
 - Máximo 6 pestañas, 30 secciones por pestaña y 50 ítems por sección; lo que sobre se descarta, nunca se rechaza.
 - Con `full: true` el `layout` reemplaza al anterior (ausente o inválido, lo borra); con `full: false` solo lo reemplaza
   cuando trae uno válido, y si no, queda el anterior.
+- En el celular, desde Kino 1.3.0, Kino completa lo que tu `layout` no alcanza a listar: una sección con id `cat-<categoría>` muestra
+  todo lo que tienes de esa categoría. En la tienda de Kino pasa igual con `popular`, `updated` y `featured`.
 
 ## Una entrada (`StoreEntry`) { #entry }
 
@@ -204,7 +231,7 @@ node sdk/init.mjs mi-tienda --host plugins.ana.example --store local     # o --s
 
 **Kino Plugins** (`kinotvapp`, firmada con la llave de autor de Kino) es una tienda **local** corriente, con una sola
 capacidad, `pluginStore`, y los hosts `api.github.com`, `raw.githubusercontent.com`, `cdn.jsdelivr.net` y `archive.org`.
-Viene dentro de Kino y está firmada con la llave de autor de Kino (versión 1.0.2). Lo que responde su `storeSync`:
+Viene dentro de Kino y está firmada con la llave de autor de Kino (versión 1.0.12 en Kino 1.3.0). Lo que responde su `storeSync`:
 
 1. **La primera vez**, sin red: la lista que trae el propio plugin (los plugins que Kino Plugins lista por defecto y los de la
    comunidad), así que la tienda está llena desde el primer arranque. Las del catálogo de Kino llevan `recommended`.
@@ -214,6 +241,8 @@ Viene dentro de Kino y está firmada con la llave de autor de Kino (versión 1.0
    repositorio por `id`.
 3. **Entre un índice y el siguiente**, un cambio pequeño (`full: false`): una búsqueda de GitHub de lo que cambió desde la
    última vez, guardando su cursor en `state`.
+4. **Cuando la persona lo pide** (`reason: "github"`), recorre en GitHub todo el topic, por tandas ([arriba](#github)). Su entrada
+   copia además los [`screenshots`](manifest.md#screenshots) de cada manifiesto.
 
 Es el patrón para una tienda grande: una lista completa de vez en cuando y cambios pequeños entre medias. Para aparecer en
 esa lista, ver [Aparecer en Kino](listed.md).
@@ -222,7 +251,7 @@ esa lista, ver [Aparecer en Kino](listed.md).
 
 ```
 node sdk/validate.mjs <carpeta>                                  # las líneas de consentimiento y las funciones
-node sdk/run.mjs <carpeta> storeSync [--since <ms>] [--state '<json>']
+node sdk/run.mjs <carpeta> storeSync [--reason schedule|reload|github] [--since <ms>] [--state '<json>']
 node sdk/run.mjs <carpeta> storeList [popular|recent] [categoría]    # tienda en vivo
 node sdk/run.mjs <carpeta> storeSearch "<q>" [categoría]             # tienda en vivo
 ```

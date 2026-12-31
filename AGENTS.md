@@ -471,7 +471,7 @@ exact message Kino shows, never a summary.
    `.kino-storage.json`, `.kino-cookies.json`, `.kino-secrets.json`, `sdk/config.json`; tag a release (`v1.0.0`);
    add the topic and a one-line GitHub description:
    `gh repo edit owner/repo --add-topic kino-plugin --description "…"` (or, on the repo page,
-   About → ⚙ → Description + Topics → Save changes). Write a good Spanish `name` and `description` in
+   About → ⚙ → Description + Topics → Save changes). Write a good Spanish `name` and `description` (and, from Kino 1.3.0, optionally up to 8 `screenshots`) in
    the manifest: that is what Kino's cards show (see section 6). The person installs it from Kino (on
    a phone: menu ☰ → Plugins → the + button; on a TV: Ajustes → Plugins → Agregar), typing
    `owner/repo` → Agregar → Instalar, and must try it in the app (search, episodes, play, and download
@@ -617,7 +617,7 @@ offline). Never write a synchronous infinite loop: it cannot be interrupted.
 | `kino.identity.telegram` (apiVersion 15) | 10 calls a minute; `challenge` 16..128 of `A-Za-z0-9_-`; only from `screen`, `screenEvent`, `panelAction`; the `token` only for the author keys in `kinoIdentity.tokenAuthors` (any other author gets `id` and the attestation from Kino 0.9.88, `permission_denied` before) |
 | `kino.notifications` (apiVersion 15) | `id` `^[A-Za-z0-9._-]{1,64}$`; `title` 1..80, `text` ≤ 160; 20 posts an hour, 30 kept, 30 days; not synced |
 | `kino.coins` (apiVersion 16) | 30 calls a minute (both functions); `give` `to` 1..128, `postId` 1..64 characters; `give` only from `screen`, `screenEvent`, `panelAction`; `balance` also from a timer tick and a job |
-| Plugin store (`pluginStore`, apiVersion 15) | `storeSync` 60 s, 40 requests, 8 MB downloaded; ≤ 5,000 entries and 4 MB of JSON per answer; `state` 16 KB; live store 5 s a call, 20 calls a minute, 50 entries a page, cached 30 min; entry `name` 60, `description` 300, `longDescription` 4,000, 10 `tags` of 30, 8 `screenshots`, `version` 40, `author` 60 |
+| Plugin store (`pluginStore`, apiVersion 15) | `storeSync` 60 s, 40 requests, 8 MB downloaded; ≤ 5,000 entries and 4 MB of JSON per answer; `state` 16 KB; live store 5 s a call, 20 calls a minute, 50 entries a page, cached 30 min; entry `name` 60, `description` 300, `longDescription` 4,000, 10 `tags` of 30, 8 `screenshots`, `version` 40, `author` 60; from Kino 1.3.0 `"pluginStore": { "github": true }` adds `reason: "github"` (`full: false`, `more: { done, total }`, at most 30 calls in a row, throw on failure) and any answer may carry `asOf` |
 | `clockLive` (apiVersion 27, Kino 0.9.88) | `template` ≤ 2,048 with `{seg}`; `mediaCode` 1..128 of `A-Za-z0-9._~-`; `grid` 1..16 steps of 200..60,000 ms; `rate` 500..2,000 (1,000); `window.count` 2..20 (6), `window.behind` 0..20 (3); `reanchor.everySec` 60..21,600 (1,200), `reanchor.probeSpan` 0..12 (4); `segWidth` 0..12 |
 | `resolveAhead` / `prepare` (Kino 0.9.88, any apiVersion) | after about 0.3 s on a title page; a resolved answer kept ≤ 20 minutes (or until 60 s before its `expiresInSeconds`); `prepare` 15 s, once per `ref` every 5 minutes; 6 calls ahead a minute per plugin |
 | App themes (`appThemes`, apiVersion 18) | 1..8 themes; `id` `^[a-z0-9][a-z0-9-]{1,39}$`; `name` 40; 39 tokens (ranges in section 4); `adjustable` ≤ 40 tokens; gradient 2..8 colours; `price.kinos` 1..1000, `payTo` 64 lowercase hex; `logo` 1..8 paths of ≤ 2,000 characters on a canvas ≤ 1,000 × 1,000, ≤ 8 times wider than tall |

@@ -1050,7 +1050,8 @@ estuviera) se ignora, y Kino registra "The \"resolveAhead\" field must be true o
 A algunos servicios nunca hay que pedirles un stream que nadie va a reproducir: un backend que permite un número fijo de
 llamadas a `resolve` por hora y por cuenta, o un portal en el que cada `resolve` gasta una de las reproducciones gratis. Un
 plugin así deja `resolveAhead` afuera y puede exportar `prepare`, para prepararse mientras la persona lee la página del
-título. Sirve para cualquier plugin con `resolve`, sean cuales sean sus hosts:
+título. Sirve para cualquier plugin con `resolve`, sean cuales sean sus hosts. Desde Kino 1.3.0, exportar `prepare` también hace que los
+[avisos de capítulos y películas](#notices) nunca llamen tu `resolve`:
 
 ```js
 // Kino ignora lo que responde prepare: prepara solo lo que resolve(ref) va a necesitar, y nunca cuentes una reproducción ni gastes un cupo.
@@ -1099,6 +1100,23 @@ async function tokenDeSesion() {
 
 `sdk/validate.mjs` anota lo que Kino hace con él y avisa cuando Kino nunca lo llamaría; `node sdk/run.mjs . prepare <ref>` lo
 corre ([Probar en local](test-locally.md#v0988)).
+
+## Avisos de capítulos y películas nuevos (Kino 1.3.0) { #notices }
+
+En el celular, Kino 1.3.0 le avisa a la persona, también con la app cerrada, que ya se puede ver en uno de sus plugins un capítulo
+nuevo de una serie que sigue (favorita, o que está viendo) o una película que pidió que le avisaran. No hay nada que implementar ni
+campo que declarar.
+
+- **Qué te pide Kino.** Llamadas de fondo: tu `episodes` para la serie, o `search` para la película, y después tu `resolve` de ese
+  capítulo o esa película, como mucho dos veces seguidas, para asegurarse de que hay algo que reproducir. Si salieron varios capítulos
+  de golpe, resuelve algunos de ellos para saber hasta cuál se puede ver. No se reproduce nada y a la persona no se le pregunta nada.
+  Mientras no haya servidor, Kino vuelve a preguntar unas horas después, durante tres días (una película, una vez al día). El resumen
+  semanal de estrenos usa solo `search`.
+- **Si cada `resolve` gasta algo.** A un plugin que exporta [`prepare`](#prepare) (y que no declara `resolveAhead` ni consume el
+  [resolvedor](protocol.md#resolver)) nunca se le llama `resolve` por un aviso: se le cree a lo que lista. Si el tuyo tiene un cupo, o
+  reproducciones contadas, expórtalo, aunque no haga nada.
+- **Lista solo lo que ya salió.** De un capítulo con un `airDate` posterior a mañana no se avisa.
+- **De qué nunca se avisa.** De lo que tiene un plugin +18 o `catalogOnly`, ni uno apagado o esperando sus ajustes.
 
 ## Contarle a un servicio de seguimiento qué ve la persona (`tracking`, apiVersion 7) { #tracking }
 
