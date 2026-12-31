@@ -119,6 +119,15 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
   Cloudflare quick tunnel opens, the words for "Otra red"), then "Recibido para &lt;plugin&gt;: ¿aplicar?" with the labels of the settings it got,
   never their values, and "Aplicar".
 
+## Kino 1.2.0 (not released yet) { #v120 }
+
+- **Kino's AI can be a plugin.** One with the `aiProvider` capability asks in red at install and on the update that adds it:
+  «Será la IA de Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins le pidan a la
+  IA». Its tab in Ajustes has the switch «Usarlo como la IA de Kino». A `manage` plugin cannot turn it on with an update.
+  [Being Kino's AI](jobs-and-shared.md#ai-provider).
+- **A trailer from another plugin.** On the phone's Home, "Tráiler" may come from a plugin other than the one that listed the
+  title; the window names it. [Title trailer](trailer.md#by-ids).
+
 ## Kino 0.9.88 { #v0988 }
 
 - **"Continuar viendo" opens the title page.** A "Continuar viendo" card opens the title's page (a series on the episode

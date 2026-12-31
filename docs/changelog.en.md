@@ -3,14 +3,13 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## Kino 1.1.3: `apiVersion` 44 (drawing and your own fonts), byte stream copies and downloads, updates from a button { #v113 }
+## Kino 1.2.0 (not released yet): `apiVersion` 44 (drawing, your own fonts and AI providers) { #v120 }
 
-!!! note "Needs Kino 1.1.3 or later"
-    Everything in this section needs Kino 1.1.3 or later. The `apiVersion` 44 part asks for that number (an older Kino refuses
-    `"apiVersion": 44`; `enhancements["44"]` is ignored); the rest is additive and an older Kino ignores it. Keep your
-    fallback.
+!!! note "Will need Kino 1.2.0 or later"
+    Kino 1.2.0 is not released yet. The `apiVersion` 44 part asks for that number (an older Kino refuses `"apiVersion": 44`;
+    `enhancements["44"]` is ignored); the rest is additive and an older Kino ignores it. Keep your fallback.
 
-### apiVersion 44: drawing and your own fonts { #v113-drawing }
+### apiVersion 44 { #v120-api44 }
 
 - **Free colours, gradients, `polygon`, `rotate` and `italic`** on screen nodes (`caps` `"drawing"`): signs, labels, bars
   and shades without small pictures. [Drawing](screen-reference.md#drawing).
@@ -18,8 +17,26 @@ What changed in Kino that matters when you write a plugin, by app version. Every
   [Your own font](screen-reference.md#own-font).
 - **A rule changes:** colours, italic and a shipped font are the author's; readability, focus and the person's font scale
   are Kino's. Player panels draw none of this.
+- **AI providers** (`aiProvider`, export `aiAnswer`): your plugin can be Kino's AI.
+  [Being Kino's AI](jobs-and-shared.md#ai-provider). The `ai` line now says «la IA de Kino, un servicio de terceros», and
+  `kino.ai.ask` goes to whichever AI Kino has.
 
-### No new `apiVersion` { #v113-additive }
+### No new `apiVersion` { #v120-additive }
+
+- **`size.width` and `size.height`** in dp in `screen` and `screenEvent`, for `apiVersion` 44 plugins.
+  [The exports](screens.md#exports).
+- **With a font of your own**, a one-line text shrinks before it is cut when only the font scale widens it, and each line is
+  1.15 times its `size`. On a box you painted, what Kino writes is black or white. [Drawing](screen-reference.md#drawing).
+- **`trailerByIds`**: your `trailer` also answers for other plugins' titles. [Title trailer](trailer.md#by-ids).
+- **`stream`'s `pick`**: a number goes into a list (`choices.0.delta.content`). [`stream`](screens.md#stream).
+- **Kit:** the developer push works on Android 14 (the file goes straight into Kino's own folder; it works with the Kino
+  already released), and `validate.mjs` checks screen fonts. [Developer mode](dev-mode.md).
+
+## Kino 1.1.3: byte stream copies and downloads, your version and repository, updates from a button { #v113 }
+
+!!! note "Needs Kino 1.1.3 or later"
+    Everything in this section is additive, with no new `apiVersion`, and needs Kino 1.1.3 or later: an older Kino ignores it.
+    Keep your fallback.
 
 - **`kino.pluginVersion` and `kino.pluginRepo`**: your manifest's version and the repository it was installed from.
   [The `kino` API](kino-api.md#plugin-version).

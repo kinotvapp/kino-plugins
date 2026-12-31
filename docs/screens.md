@@ -150,7 +150,13 @@ export async function screenEvent({ name, arg, value, state, route, device, lang
   `route: { push: "detail", params }` entra una pantalla más adentro de tu lienzo y `{ pop: true }` vuelve; Atrás saca una
   ruta empujada antes de cerrar el lienzo. `args` viene de un [`go.screen`](#go) que la abrió.
 - **`device`** `"phone"`, `"tv"` o `"desktop"`; **`size`** `{ widthClass, heightClass, orientation }` con las clases de
-  ventana de Material (`compact` por debajo de 600 dp, `medium` de 600 a 839, `expanded` de 840 en adelante); **`lang`**
+  ventana de Material (`compact` por debajo de 600 dp, `medium` de 600 a 839, `expanded` de 840 en adelante); desde
+  apiVersion 44 (Kino 1.2.0) también `width` y `height`, esa misma ventana en dp enteros (con la barra de título de Kino), y
+  `screenEvent` recibe `size` también: una escena armada en porcentajes se encoge con el celular y un texto en sp no, así que
+  elige el `size` del texto según `width`. Kino vuelve a llamar a `screen` cuando cambia `width`, aunque siga en su clase; un
+  `height` que cambia dentro de su clase solo va con la siguiente llamada. Un Kino anterior y el cliente web no mandan `width`
+  ni `height`: `const w = size.width ?? 360`. En el kit son 412x915 en celular y 960x540 en TV, salvo que pases
+  `--context '{"size":{"width":360,"height":640}}'`; **`lang`**
   `"es"` o `"en"`; **`activeTheme`** (apiVersion 18) el id de tu tema de [`appThemes`](themes.md) activo ahora, o null
   (`screenEvent` también lo recibe); **`installed`** (Kino 0.9.81) `{ "<owner/name>": true | false }` por cada entrada del
   [`recommends`](screen-forms.md#recommends-installed) de tu manifiesto (`{}` si no hay ninguna): si ese plugin está
@@ -519,7 +525,7 @@ completo.
 | La petición | Las reglas de hosts y https de [`kino.fetch`](kino-api.md#fetch), pero **sin cookies** y sin la pregunta de host no declarado: un host no declarado termina en `done` con `error: "bad_request"`. |
 | Secretos sellados | Una petición con un marcador de secreto sellado termina con `error: "sealed"`. |
 | La respuesta | Si no es 2xx o no es `text/event-stream`, termina con `error: "http"` y el `status`. |
-| `pick` | Una ruta con puntos dentro del JSON de cada línea `data:` (`data.content`, `choices.0.delta.content`). Un string se suma al texto; una línea que no es JSON o sin valor se ignora; `[DONE]` termina. |
+| `pick` | Una ruta con puntos dentro del JSON de cada línea `data:` (`data.content`, `choices.0.delta.content`; desde Kino 1.2.0, un número entra en una lista). Un string se suma al texto; una línea que no es JSON o sin valor se ignora; `[DONE]` termina. |
 | Pintado | El texto acumulado se pinta en el `Text` con esa `key` como mucho cada 80 ms. Mientras corre, vive en `state.ui.stream.<key>`. |
 | Tamaño y tiempo | Máximo 20.000 caracteres (`too_large`); `timeoutMs` 60.000 por defecto, de 5.000 a 120.000 (`timeout`). |
 
@@ -774,7 +780,7 @@ cualquier otra cosa se descarta. Cada forma tiene su entrada en la referencia, d
 | `useTheme` | activa uno de los [`appThemes`](themes.md) de este plugin como lo hace Apariencia, o con `theme: null` vuelve al tema de Kino mientras uno de los suyos está activo; no abre nada, Kino muestra su propio aviso y vuelve a llamar a `screen`, véase [`go.useTheme`](screen-forms.md#go-use-theme) | solo un toque o envío de la propia persona en tu pantalla (un toque, un envío, la respuesta a uno, el botón de una ventana emergente), nunca un panel; desde apiVersion 18 |
 | `setExperience` | `"light"` o `"full"`: pide esa experiencia para toda la app; Kino le pregunta antes a la persona y no cambia nada sin su sí, véase [`go.setExperience`](screen-forms.md#go-set-experience) | solo un toque o envío de la propia persona en tu pantalla, nunca un panel ni un aviso; desde apiVersion 18 |
 | `installPlugin` | la hoja de instalación propia de Kino para `repo` (un `owner/name` sin más), encima de tu pantalla; nada se instala sin el Instalar de la propia persona, véase [`go.installPlugin`](screen-forms.md#go-install-plugin) | solo un toque o envío de la propia persona en tu pantalla, nunca un panel ni un aviso; desde apiVersion 19 |
-| `updateResolver` | la hoja de instalación verificada de Kino para la app que tu manifiesto declara en `externalResolver`, ver [`go.updateResolver`](screen-forms.md#go-update-resolver) (Kino 1.1.3) | solo la pulsación o el envío de la propia persona en tu pantalla |
+| `updateResolver` | la hoja de instalación verificada de Kino para la app que tu manifiesto declara en `externalResolver`, ver [`go.updateResolver`](screen-forms.md#go-update-resolver) (Kino 1.1.3) | solo la pulsación o el envío de la propia persona en tu pantalla, nunca un panel ni un aviso |
 | `plugin` | la pantalla de **otro** plugin (`repo`) en una `route` que ese plugin lista en su `openFrom.routes`, con `args`; si no, su búsqueda de `query`, o su sección; ofrece instalarlo si falta (Kino 0.9.84), véase [`go.plugin`](screen-forms.md#go-plugin) y [Compartir](share.md#cards) | solo un toque o envío de la propia persona en tu pantalla, nunca un panel ni un aviso; desde apiVersion 20 |
 
 - La página de Kino se abre encima de tu pantalla; Atrás vuelve a ella con su estado. Máximo un `go` que abre una página
@@ -1016,7 +1022,7 @@ pregunta a la persona **con sus propias palabras**, que no puedes cambiar ni esc
 | `playerControl` | "Podrá pausar, reanudar y mover tu video por sí solo" | sí | "Dejar que pause y mueva mi video" |
 | `room` | "Podrá abrir una sala a la que se entra por internet a través de este aparato, y enviar los mensajes de la sala a quienes entren" | sí | "Dejar que abra salas por internet" |
 | `schedule` | "Podrá ejecutarse en segundo plano cada cierto tiempo para actualizar sus datos, usando internet y batería" | sí | "Dejar que trabaje en segundo plano" |
-| `ai` | "Podrá enviar texto a un servicio de IA de terceros (Kilo) para que lo resuma o clasifique; lo que envíe sale de tu aparato" | sí | "Dejar que use la IA de texto" |
+| `ai` | "Podrá enviar texto a la IA de Kino, un servicio de terceros, para que lo resuma o clasifique; lo que envíe sale de tu aparato" | sí | "Dejar que use la IA de texto" |
 | `shared` | "Guarda unos pocos resultados que se sincronizan entre tus aparatos vinculados" | no | ninguno |
 | `playerSlot` | con un elemento `fixed`: "Mostrará algo suyo de forma permanente en el reproductor mientras ves un video" | sí, solo cuando un elemento es `fixed` (un hueco con solo `overlay` no pregunta nada) | "Dejar que muestre algo en el reproductor" |
 | `queue` | «Podrá elegir qué suena después y añadir canciones a tu cola» ("Can choose what plays next and add songs to your queue") | sí | el interruptor de tu pestaña en Ajustes; sin él, `upNext` no se llama y `kino.player.queue` rechaza con `not_allowed` |

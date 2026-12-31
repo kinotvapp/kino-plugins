@@ -46,16 +46,17 @@ declare `"resolveAhead": true` ([Getting a title ready ahead](#resolve-ahead)).
 ```js
 export async function read({ handle, offset, length }) { /* -> { bytes: base64 } (apiVersion 13, byteSource) */ }
 export async function image({ handle }) { /* -> { bytes: base64, mime } (apiVersion 13, imageSource) */ }
-// apiVersion 44 (Kino 1.1.3): hex, gradients, polygon, rotate, italic and screen.fonts (see Drawing)
+// apiVersion 44 (Kino 1.2.0): hex, gradients, polygon, rotate, italic and screen.fonts (see Drawing)
 export async function screen(ctx) { /* -> a tree of nodes (apiVersion 14, screen) */ }
 export async function screenEvent(ev) { /* -> { state, toast, go, ui, config... } or null (apiVersion 14, screen) */ }
 export async function job(ctx) { /* answer ignored (apiVersion 14, schedule) */ }
+export async function aiAnswer(req) { /* -> { request, format: "sse", pick } | { text } | { retryAfterMs } | null (apiVersion 44, aiProvider) */ }
 export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state?, layout? } (apiVersion 15, pluginStore) */ }
 export async function storeList({ category, sort, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 export async function storeSearch({ q, category, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 ```
 
-Screens of `apiVersion` 44 (Kino 1.1.3 or later) also take [free colours, shapes and italic](screen-reference.md#drawing) and [a font of your own](screen-reference.md#own-font).
+Screens of `apiVersion` 44 (Kino 1.2.0 or later) also take [free colours, shapes and italic](screen-reference.md#drawing) and [a font of your own](screen-reference.md#own-font).
 
 From `"apiVersion": 15` (Kino 0.9.77): `storeSync`, and `storeList` and `storeSearch` in a live
 store, for a plugin that is a source of plugins ([Plugin stores](plugin-stores.md)). `identity` and `notifications` are

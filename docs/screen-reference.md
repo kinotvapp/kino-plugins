@@ -380,7 +380,7 @@ valores de [Dibujo](#drawing)):
 
 ### Dibujo: colores libres, formas y cursiva (apiVersion 44) { #drawing }
 
-Colores libres, degradados, formas inclinadas, etiquetas giradas y cursiva, como propiedades de los nodos. Necesitan Kino 1.1.3
+Colores libres, degradados, formas inclinadas, etiquetas giradas y cursiva, como propiedades de los nodos. Necesitan Kino 1.2.0
 o posterior, `apiVersion` 44 (declarada, o [`enhancements["44"]`](enhancements.md)) y `caps.includes("drawing")`: compruébalo
 antes de depender de ellas. Por debajo de 44, un hex o un degradado no es un rol de color (se descarta) y `polygon`, `rotate`
 e `italic` se descartan, cada uno con su línea en el registro. Sin `"drawing"` en `caps`, dibuja con roles de color y cajas
@@ -450,17 +450,29 @@ diseño conserva la caja recta, así que deja margen para lo que sobresale.
 **Que se lea.** Lo pone Kino. En una caja rellena con un hex o un degradado, un texto o un icono sin color propio va en negro o
 blanco, el que mejor se lea. Tu hex sobre un fondo conocido (el de la caja, o la página de Kino detrás) se conserva si su
 contraste es de al menos 3:1; si no, pasa a negro o blanco. En un degradado tiene que leerse sobre todos sus colores. Los
-roles mantienen la regla de 4,5:1. Sobre una imagen o un relleno con transparencia, tu hex se dibuja tal como lo escribiste.
-El foco y la escala de letra de la persona también son de Kino.
+roles mantienen la regla de 4,5:1. Sobre una imagen o un relleno con transparencia, tu hex se dibuja tal como lo escribiste y
+un texto sin color propio conserva el del tema: sobre un relleno translúcido, ponle uno. El foco y la escala de letra de la
+persona también son de Kino.
+
+Lo que Kino escribe él mismo sobre esa caja (las etiquetas y ayudas de sus campos, las pestañas, un `ListTile`, los
+encabezados de un `ExpansionTile` y de `steps`, un texto de progreso o de carga, un estado vacío o de error, el título de un
+`titleRail`) va en el mismo negro o blanco. Lo que tiene fondo propio conserva ahí los colores del tema: una `Card`, una caja
+con un rol, un campo, un banner, una fila rayada de un `DataTable`. Tres cosas los conservan también sobre tu pintura: los
+títulos bajo las tarjetas de títulos, el formulario `settings` y lo que el tema dibuja en su color de acento (botones, la
+pestaña elegida). Por eso una página que pintes a mano debería ir con un [`theme`](section-theme.md) en el manifiesto que
+combine con ella.
 
 **Lo que no hacen:** texto con contorno, espacio entre letras, texturas, esquinas redondeadas en un polígono ni un resplandor
-elíptico (el degradado con `radius` es circular). Los [paneles del reproductor](player-panel.md#screen-mode) no dibujan estas
-propiedades ni tu fuente. En el cliente web, un borde no sigue un polígono y un degradado circular descentrado en una caja
-ancha es aproximado.
+elíptico (el degradado con `radius` es circular). La experiencia ligera las dibuja igual.
+
+**Dónde cambia.** Un [panel del reproductor](player-panel.md#screen-mode) no dibuja ninguna de estas propiedades ni tu fuente.
+En la TV, un `TextField` ignora `background` y `polygon`. En el cliente web, un `border` no sigue un `polygon`, un degradado
+circular descentrado en una caja ancha es aproximado, un hex solo se comprueba contra tu propia pintura (no contra la página
+de Kino ni contra un rol) y un texto sobre una imagen dentro de una página pintada toma el color del tema.
 
 ### Tu propia fuente (`screen.fonts`, apiVersion 44) { #own-font }
 
-Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.1.3 o posterior, `apiVersion` 44 (o
+Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.2.0 o posterior, `apiVersion` 44 (o
 `enhancements["44"]`) y `caps.includes("fonts")`; por debajo de 44 la clave se ignora. Se declara en el bloque
 [`screen`](screens.md#manifest) del manifiesto:
 
@@ -473,17 +485,24 @@ Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita 
 - Como máximo 2 archivos, cada uno `.ttf` u `.otf` de máximo 300.000 bytes, junto a `kino-plugin.json`. `id`: de 2 a 40
   caracteres entre `a-z`, `0-9` y `-`.
 - Un error en la lista rechaza el manifiesto. Un archivo que falta, pesa de más o no coincide con los `bytes` y el `sha256`
-  declarados solo queda fuera de la instalación. Tu firma no cubre las fuentes.
+  declarados solo queda fuera de la instalación (`node sdk/validate.mjs` falla en cada uno de esos casos). Tu firma no cubre las fuentes.
+  Un [archivo de plugin](plugin-files.md) compartido cuyas fuentes solo se declaran en `enhancements["44"]` lo rechaza un Kino
+  anterior a 1.2.0, que no las ve declaradas.
 - En el `Text`: `font` es el `id` y `size` el tamaño en sp, de 10 a 96 (se ajusta al límite), multiplicado por 1,25 en la TV;
   la escala de letra de la persona se sigue aplicando. `size` solo funciona con `font`; con `font` y sin `size`, queda el
   tamaño de `style`.
+- Con `maxLines: 1`, un texto que solo esa escala de letra deja demasiado ancho se dibuja más pequeño hasta que cabe, nunca
+  por debajo de su tamaño con escala 1; si ni así cabe, termina en puntos suspensivos.
+- Con `size`, cada línea mide 1,15 veces ese tamaño, con las letras centradas, como en CSS; una fuente de letras más altas
+  dibuja por fuera de la línea y nunca se corta.
 
 ```json
 { "type": "Text", "text": "Estrenos", "font": "kanit", "size": 40, "italic": true, "maxLines": 1 }
 ```
 
 El archivo se dibuja con su propio grosor (`bold` no lo engruesa). Si falta, se rechaza o no se puede leer, el texto se dibuja
-con la letra de Kino al tamaño de `style`, así que `style` debe seguir teniendo sentido. Los paneles del reproductor y las
+con la letra de Kino al tamaño de `style`, así que `style` debe seguir teniendo sentido. La experiencia ligera también dibuja tu fuente (solo quita la de un tema de la
+app). Los paneles del reproductor y las
 imágenes que se comparten usan siempre la letra de Kino.
 
 Recorta el archivo a las letras que usas, por ejemplo con `pyftsubset` de [fonttools](https://github.com/fonttools/fonttools):
@@ -615,7 +634,7 @@ Copia, pega, adapta. Cada una es un `screen` completo (y su `screenEvent` cuando
 
 Si tu pantalla pega imágenes pequeñas (en línea `data:` o descargadas) para letreros, etiquetas, círculos con número,
 barras inclinadas o sombras sobre una foto, dibújalos con [Dibujo](#drawing) y, si hace falta, [tu propia fuente](#own-font):
-el árbol pesa menos, el texto se traduce y crece con la letra de la persona. Una portada pasó de 363 KB a 197 KB al
+el árbol pesa menos, el texto se traduce y crece con la letra de la persona. Una portada pasó de unos 360 KB a unos 200 KB al
 cambiar esas imágenes por propiedades. Deja las imágenes para fotos, pósters y arte que no se arma con formas (texturas,
 texto con contorno). Comprueba `caps.includes("drawing")` y conserva un aspecto con roles de color. El ejemplo
 [`screen-drawing`](examples.md) muestra cada pieza.

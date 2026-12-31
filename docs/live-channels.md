@@ -288,7 +288,7 @@ Necesita `"apiVersion": 37` (Kino 0.9.96).
 
 La posición cuenta desde el momento de `resolve`: Kino le suma el tiempo que pasa hasta que el reproductor arranca, y vuelve a
 esa posición de reloj cuando si no volvería al borde en vivo, o después de un corte de 15 s o más (como mucho una vez por
-minuto). Cuando el archivo de un canal en vivo termina, Kino llama a `resolve` otra vez (desde Kino 1.1.2): de una, y
+minuto). Cuando el archivo de un canal en vivo termina, Kino llama a `resolve` otra vez (desde Kino 1.1.2): de inmediato y,
 mientras siga terminando a los pocos segundos, después de 5 s, 10 s y luego cada 15 s. En el nodo
 [`video`](screen-components.md#video) de una pantalla, comprueba antes `kino.screen.videoStartAtMs === true`.
 

@@ -251,7 +251,7 @@ Si tu `package.json` no tiene el script, agrégalo:
 | `--device <serial>` (o `-s`) | El aparato de `adb devices` al que empujar (hace falta cuando hay más de uno conectado). |
 | `--watch` | Vigila la carpeta (no `node_modules/`, `.git/` ni `packs/`) y vuelve a empujar 0,4 s después del último guardado que cambió el contenido de un archivo (Node 20 o más nuevo). Un error no detiene la vigilancia: se dice y el siguiente guardado lo intenta otra vez. |
 | `--package <id>` / `--play` | El Kino al que empujar: `com.arkiv.player.light` por defecto (el APK de la comunidad); `--play` para la versión de Play Store (`app.kinoverse`). |
-| `--dest app` / `--dest download` | Dónde queda el archivo: la carpeta propia de Kino (`/sdcard/Android/data/<paquete>/files/kino-dev/`, por defecto, que Kino lee sin ningún permiso) o `/sdcard/Download/kino-dev/` (Kino la lee solo donde Android lo deja: «Acceso a todos los archivos» en Android 11 y posteriores). |
+| `--dest app` / `--dest download` | Dónde queda el archivo: la carpeta propia de Kino (`/sdcard/Android/data/<paquete>/files/`, por defecto, que Kino lee sin ningún permiso) o `/sdcard/Download/kino-dev/` (Kino la lee solo donde Android lo deja: «Acceso a todos los archivos» en Android 11 y posteriores). |
 | `--build "<comando>"` | Corre un comando antes de cada empuje (el `npm run push` de la plantilla de paquete pasa `--build "npm run build"`). |
 | `--adb <ruta>` | El `adb` que se usa (o la variable `ADB`); si no, `adb` del `PATH`. |
 

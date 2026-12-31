@@ -312,7 +312,7 @@ para probar un plugin está en [Probar en local](test-locally.md).
     | `--device <serial>` | El aparato de `adb devices` al que empujar (hace falta si hay más de uno conectado). |
     | `--watch` | Vigila la carpeta (no `node_modules/`, `.git/` ni `packs/`) y empuja otra vez 0,4 s después del último guardado que cambió el contenido de un archivo (Node 20 o más nuevo). |
     | `--package <id>` / `--play` | A qué Kino empujar: el APK de la comunidad por defecto, `--play` para la versión de la Play Store. |
-    | `--dest app` / `--dest download` | Adónde va el archivo: la carpeta propia de Kino (`/sdcard/Android/data/<paquete>/files/kino-dev/`, la de por defecto, legible sin permisos) o `/sdcard/Download/kino-dev/` (Kino lo lee solo donde Android lo deja: «Acceso a todos los archivos» en Android 11 y siguientes). |
+    | `--dest app` / `--dest download` | Adónde va el archivo: la carpeta propia de Kino (`/sdcard/Android/data/<paquete>/files/`, la de por defecto, legible sin permisos) o `/sdcard/Download/kino-dev/` (Kino lo lee solo donde Android lo deja: «Acceso a todos los archivos» en Android 11 y siguientes). |
     | `--build "<comando>"` | Corre un comando antes de cada empujón. |
     | `--adb <ruta>` | El adb a usar (o la variable `ADB`); si no, el `adb` del `PATH`. |
 

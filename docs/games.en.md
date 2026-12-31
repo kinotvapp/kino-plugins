@@ -304,7 +304,7 @@ The usual way to test a plugin is in [Test locally](test-locally.md).
     | `--device <serial>` | The device of `adb devices` to push to (needed when more than one is connected). |
     | `--watch` | Watches the folder (not `node_modules/`, `.git/` or `packs/`) and pushes again 0.4 s after the last save that changed a file's content (Node 20 or later). |
     | `--package <id>` / `--play` | The Kino to push to: the community APK by default, `--play` for the Play Store build. |
-    | `--dest app` / `--dest download` | Where the file goes: Kino's own folder (`/sdcard/Android/data/<package>/files/kino-dev/`, the default, readable with no permission) or `/sdcard/Download/kino-dev/` (Kino reads it only where Android lets it: "All files access" on Android 11 and later). |
+    | `--dest app` / `--dest download` | Where the file goes: Kino's own folder (`/sdcard/Android/data/<package>/files/`, the default, readable with no permission) or `/sdcard/Download/kino-dev/` (Kino reads it only where Android lets it: "All files access" on Android 11 and later). |
     | `--build "<command>"` | Runs a command first, every push. |
     | `--adb <path>` | The adb to use (or the `ADB` variable); `adb` from the `PATH` otherwise. |
 

@@ -84,7 +84,7 @@ podcasts ([apiVersion 8](music.md), Kino 0.9.54).
 
     ---
 
-    **A video shop drawn without pictures of shapes.** apiVersion 44 (Kino 1.1.3 or later): sign, tilted label, numbered
+    **A video shop drawn without pictures of shapes.** apiVersion 44 (Kino 1.2.0 or later): sign, tilted label, numbered
     circle, shelf, slanted bar, diagonally cut photo, shade over a photo and glow, with free colours, gradients, `polygon`,
     `rotate` and `italic`; without `drawing` in `caps` it draws colour roles and straight boxes. It is in
     `examples/screen-drawing` of the SDK kit repo. See [Drawing](screen-reference.md#drawing).

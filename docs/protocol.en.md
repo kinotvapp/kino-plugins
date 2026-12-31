@@ -633,6 +633,9 @@ Test with the kit: `run.mjs` takes several `--provider <folder>`; a folder's rep
 
 ### Keeping an author's plugins up to date (`manage`) { #manage }
 
+!!! note "One exception (Kino 1.2.0)"
+    An update that newly asks to be Kino's AI (`aiProvider`) does not install by itself: it waits for the person.
+
 A plugin with the `manage` capability (apiVersion 31, approved once with a red consent line), pinned to an author key and
 installed from a GitHub repository, keeps the person's other plugins of that same owner and key up to date:
 `kino.manage.updates()` lists them with the update the last check found, and `kino.manage.updateAll({ only })` starts one pass

@@ -38,7 +38,7 @@ Otro ejemplo, con un trabajo en segundo plano:
   `"27"` para lo de más abajo. Un Kino que conoce la clave mezcla su bloque sobre el manifiesto, en orden numérico de claves.
   Una clave por encima del apiVersion de ese Kino se ignora.
 - **`capabilities` se suman.** Solo se pueden agregar así `screen`, `library`, `playerPanelTab`, `playerControl`, `room`,
-  `schedule`, `shared`, `ai`, [`files`](files.md) (clave `"21"`), [`progress`](progress.md) (clave `"22"`), [`playerSlot`](player-slot.md) (clave `"23"`, con su bloque `slot`, que reemplaza el del manifiesto), `queue` (clave `"32"`), [`homeWidget`](home-widget.md) (clave `"35"`) y [`trailer`](trailer.md) (clave `"40"`).
+  `schedule`, `shared`, `ai`, [`files`](files.md) (clave `"21"`), [`progress`](progress.md) (clave `"22"`), [`playerSlot`](player-slot.md) (clave `"23"`, con su bloque `slot`, que reemplaza el del manifiesto), `queue` (clave `"32"`), [`homeWidget`](home-widget.md) (clave `"35"`), [`trailer`](trailer.md) (clave `"40"`) y [`aiProvider`](jobs-and-shared.md#ai-provider) (clave `"44"`).
 - **`screen`, `settings` (la lista entera), `panel` y `jobs` reemplazan** los del manifiesto. `playerPanelTab` y un `panel`
   con `"contributes": true` van juntos en el mismo bloque, y también `schedule` y sus `jobs` (cada uno necesita al otro).
   Los `jobs` solo los trae un bloque: un `jobs` en el nivel de arriba por debajo de apiVersion 14 nunca se lee.
@@ -68,7 +68,7 @@ Otro ejemplo, con un trabajo en segundo plano:
 - **Clave `"42"` (Kino 1.1.0): `devices`.** `"enhancements": { "42": { "devices": ["tv"] } }` limita las plataformas donde
   aparece tu plugin ([Elegir plataformas](manifest.md#devices)); un Kino anterior lo ignora y muestra el plugin en todas partes.
   `devices` en un bloque con clave menor que `42` descarta ese bloque entero.
-- **Clave `"44"` (Kino 1.1.3): dibujo y fuentes propias.** `"enhancements": { "44": {} }` enciende las propiedades de
+- **Clave `"44"` (Kino 1.2.0): dibujo y fuentes propias.** `"enhancements": { "44": {} }` enciende las propiedades de
   [Dibujo](screen-reference.md#drawing) y [`screen.fonts`](screen-reference.md#own-font) sin subir tu `apiVersion`; un Kino
   anterior ignora la clave. Comprueba `caps` antes de usarlas.
 

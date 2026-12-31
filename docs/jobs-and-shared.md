@@ -24,7 +24,7 @@ noticias y un trabajo que, desde el celular, busca los titulares, los ordena con
 | Capacidad | Lo que lee la persona | En rojo, espera aprobación | El interruptor de la persona (tu pestaña en Ajustes) |
 | --- | --- | --- | --- |
 | `schedule` | «Podrá ejecutarse en segundo plano cada cierto tiempo para actualizar sus datos, usando internet y batería» | sí | «Dejar que trabaje en segundo plano» |
-| `ai` | «Podrá enviar texto a un servicio de IA de terceros (Kilo) para que lo resuma o clasifique; lo que envíe sale de tu aparato» | sí | «Dejar que use la IA de texto» |
+| `ai` | «Podrá enviar texto a la IA de Kino, un servicio de terceros, para que lo resuma o clasifique; lo que envíe sale de tu aparato» | sí | «Dejar que use la IA de texto» |
 | `shared` | «Guarda unos pocos resultados que se sincronizan entre tus aparatos vinculados» | no | ninguno |
 
 - Una línea roja se pregunta al instalar y otra vez en la actualización que la agrega, y **Kino nunca la aprueba por su
@@ -304,8 +304,8 @@ node sdk/run.mjs <carpeta> shared                                 # what the sim
 
 ## La IA de texto de Kino (`ai`) { #ai }
 
-`kino.ai.ask({ prompt, system?, json?, maxChars? })` envía un texto corto a la IA de texto de Kino (los modelos gratis
-de Kilo, el mismo destino fijo que el asistente propio de Kino; sin llave y sin un servidor tuyo) y responde
+`kino.ai.ask({ prompt, system?, json?, maxChars? })` envía un texto corto a la IA que tenga Kino: la suya, o un plugin
+[proveedor de IA](#ai-provider) aprobado (sin llave y sin un servidor tuyo), y responde
 `{ ok: true, text, model }` o `{ ok: false, error, message }`. **Nunca lanza.**
 
 ```js
@@ -366,7 +366,7 @@ pregunta falla en el acto con `rate_limited` y `retryAfterMs` (milisegundos): us
 | `maxChars` | de 1 a 4096 (por defecto 2048): la respuesta se corta ahí |
 | `messages` / `tools` | hasta 40 mensajes; hasta 16 herramientas, `parameters` de máximo 8192 bytes cada una |
 | Por plugin | 30 preguntas en cualquier minuto, 500 al día (UTC), 2 a la vez (la siguiente es `rate_limited`, nunca se encola), 20 s cada una |
-| Todo el aparato | 1500 al día y 3 a la vez para todos los plugins juntos, para que los plugins nunca dejen sin cupo al asistente propio de Kino (que comparte el cupo anónimo de Kilo) |
+| Todo el aparato | 1500 al día y 3 a la vez para todos los plugins juntos, para que los plugins nunca dejen sin cupo al asistente propio de Kino (que comparte el cupo de esa IA) |
 
 Los errores: `unavailable` (ningún modelo pudo responder: sin internet, todos los modelos gratis ocupados),
 `rate_limited` (con `retryAfterMs` cuando todos los modelos están en pausa), `too_large`, `timeout`, `refused` (todo lo demás: no aprobada, apagada, el plugin desactivado, un origen
@@ -397,6 +397,88 @@ Lo que envías sale del aparato: dilo en tu propia interfaz.
 
 El kit responde un texto de prueba. Las variables `KINO_AI_REPLY` (la respuesta), `KINO_AI_ERROR` (un error) y
 `KINO_AI_REVOKED=1` (la capacidad apagada) simulan lo que pasa en el aparato.
+
+## Ser la IA de Kino (`aiProvider`, apiVersion 44) { #ai-provider }
+
+!!! note "Necesita Kino 1.2.0 o posterior, que aún no se ha publicado"
+    Declara `"apiVersion": 44`, o conserva el tuyo y pon
+    `"enhancements": { "44": { "capabilities": ["aiProvider"] } }`, que un Kino anterior ignora.
+
+La IA de Kino contesta a Kinobot, "Para ti", los datos curiosos y el [`kino.ai.ask`](#ai) de los demás plugins. Un plugin que
+declara `aiProvider` **puede ser esa IA**: instalado, reemplaza la de Kino; si hay varios, el instalado más reciente. Puede
+ser tu única capacidad. Exportas una sola función, `aiAnswer(req)`.
+
+**Qué pide Kino y cada cuánto**, para que sepas lo que tu servicio tiene que aguantar: cada mensaje a Kinobot; "Para ti" como
+mucho una vez al día por perfil (una pregunta larga y luego una corta por candidato), en celular y TV; los datos curiosos al
+empezar un título (se guardan un mes); textos JSON cortos de fondo para Inicio, una vez al día; y lo que pidan otros plugins,
+dentro del cupo de [`kino.ai`](#ai-limits).
+
+Este es un proveedor completo. El texto llega en vivo porque responde con un `request` y no con el texto:
+
+```json
+{
+  "id": "my-ai", "name": "My AI", "version": "1.0.0", "apiVersion": 44, "entry": "plugin.js",
+  "hosts": ["api.example.com"], "capabilities": ["aiProvider"],
+  "settings": [{ "key": "key", "label": "API key", "type": "password", "required": true }]
+}
+```
+
+```js
+export async function aiAnswer(req) {
+  if (req.tools) return null;            // not something this plugin does: the next AI answers
+  if (req.tried.length >= 2) return { retryAfterMs: 60000 };
+  return {
+    request: {
+      url: "https://api.example.com/v1/chat/completions",
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + kino.config.get("key") },
+      body: JSON.stringify({ model: "small", stream: true, messages: req.messages }),
+    },
+    format: "sse",
+    pick: "choices.0.delta.content",
+    model: "small",
+  };
+}
+```
+
+`req` es `{ messages, tools?, toolChoice?, json, live, from, maxChars, timeoutMs, tried }`:
+
+- `messages`: toda la conversación cada vez, con las instrucciones de Kino (`role` es `system`, `user`, `assistant` o `tool`;
+  un turno puede traer `toolCallId` o `toolCalls`). `tools` y `toolChoice` tienen la forma de los de `kino.ai.ask`.
+- `json`: quien lee espera JSON (los mensajes ya lo piden). `live`: la persona ve llegar el texto.
+- `from`: `"kino"`, o `"plugin"` cuando pregunta el `kino.ai.ask` de otro plugin.
+- `maxChars`: ahí se corta el texto. `timeoutMs`: lo que le queda a esta llamada.
+- `tried`: `[{ model?, error, status?, retryAfterMs? }]`, tus peticiones que no dieron nada para esta misma pregunta, de la
+  más antigua a la más nueva. `error` es `"empty"` cuando una petición terminó bien y sin texto; `retryAfterMs` es el
+  `Retry-After` de una respuesta mala, cuando vino en segundos.
+
+Respondes una de cuatro cosas:
+
+1. `{ request: { url, method?, headers?, body? }, format: "sse", pick, model? }`: Kino hace la petición con tus `hosts`
+   aprobados (https, redirecciones comprobadas), igual que el [`stream`](screens.md#stream) de una pantalla, y muestra el texto
+   mientras llega. `pick` es una ruta con puntos dentro de cada JSON `data:`; un número entra en una lista.
+2. `{ text, model?, toolCalls? }`: la respuesta ya hecha (`toolCalls` es `[{ id, name, arguments }]`).
+3. `{ retryAfterMs }`: quedas en pausa ese tiempo (como mucho una hora).
+4. `null`: no es algo que hagas. Kino le pregunta a su propia IA y tu plugin no queda en pausa.
+
+**Responde con `request` siempre que puedas.** Es la única forma de que la persona vea llegar el texto, y tu plugin queda
+libre mientras la IA piensa: un `kino.fetch` dentro de `aiAnswer` conserva su tope de 30 s y retiene la llamada hasta tener
+toda la respuesta.
+
+**Tiempos.** Una llamada a `aiAnswer` dura como mucho 45 s, y nunca más que `timeoutMs`. Un `request`, como mucho 45 s (8 s
+cuando pregunta otro plugin). Si no da texto se te vuelve a preguntar con `tried`, máximo 4 peticiones por pregunta. El texto
+tiene como mucho 20.000 caracteres.
+
+**Si fallas.** La IA de Kino está detrás, así que la persona igual recibe respuesta: ante un error, un tiempo agotado o una
+respuesta mal formada, o si no hay primer texto en 20 s en Kinobot, respuesta en 45 s para lo demás de Kino o en 12 s para
+otro plugin, contesta la IA de Kino y tu plugin descansa 5 minutos (o tu `retryAfterMs`). Con texto tuyo ya en pantalla no se
+cambia nada. Tú nunca te preguntas a ti mismo: tu `kino.ai.ask` (capacidad `ai`) va a la IA de Kino. A un plugin +18 nunca se
+le pregunta.
+
+**Lo que aprueba la persona**, en rojo, al instalar y en la actualización que la agrega (o que agrega hosts): «Será la IA de
+Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins le pidan a la IA». Kino nunca
+la aprueba por su cuenta, ni siquiera en una actualización que instale un plugin `manage`, y la persona puede apagarla en tu
+pestaña de Ajustes. Quien ya tenía esa versión tuya en un Kino anterior recibe la pregunta cuando actualiza Kino.
 
 ## Límites en un lugar { #limits }
 

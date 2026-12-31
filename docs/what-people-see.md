@@ -138,6 +138,15 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
   cuando abre el túnel rápido de Cloudflare, las palabras para "Otra red"), y después "Recibido para &lt;plugin&gt;: ¿aplicar?" con las
   etiquetas de los ajustes que llegaron, nunca sus valores, y "Aplicar".
 
+## Kino 1.2.0 (aún sin publicar) { #v120 }
+
+- **La IA de Kino puede ser un plugin.** Uno con la capacidad `aiProvider` lo pide en rojo al instalar y en la actualización
+  que la agrega: «Será la IA de Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins
+  le pidan a la IA». En su pestaña de Ajustes está el interruptor «Usarlo como la IA de Kino». Un plugin `manage` no la puede
+  activar con una actualización. [Ser la IA de Kino](jobs-and-shared.md#ai-provider).
+- **Tráiler de otro plugin.** En Inicio del celular, «Tráiler» puede venir de un plugin distinto al que listó el título; la
+  ventana lo nombra. [Tráiler del título](trailer.md#by-ids).
+
 ## Kino 0.9.88 { #v0988 }
 
 - **"Continuar viendo" abre la página del título.** Una tarjeta de "Continuar viendo" abre la página del título (una serie,

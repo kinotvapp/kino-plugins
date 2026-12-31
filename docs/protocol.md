@@ -646,6 +646,9 @@ de una carpeta es su origin de git).
 
 ### Mantener al día los plugins de un autor (`manage`) { #manage }
 
+!!! note "Una excepción (Kino 1.2.0)"
+    Una actualización que pide por primera vez ser la IA de Kino (`aiProvider`) no se instala sola: espera a la persona.
+
 Un plugin con la capacidad `manage` (apiVersion 31, aprobación una vez con una línea en rojo), fijado a una llave de autor e
 instalado desde un repositorio de GitHub, mantiene al día los demás plugins de la persona de ese mismo dueño y esa misma
 llave: `kino.manage.updates()` los lista con la actualización que halló la última revisión, y

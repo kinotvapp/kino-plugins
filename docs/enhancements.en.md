@@ -37,7 +37,7 @@ Another example, with a background job:
   `"27"` for what is below. A Kino that knows the key merges its block over the manifest, keys in numeric order. A key
   above that Kino's apiVersion is ignored.
 - **`capabilities` are added.** Only `screen`, `library`, `playerPanelTab`, `playerControl`, `room`, `schedule`, `shared`,
-  `ai`, [`files`](files.md) (key `"21"`), [`progress`](progress.md) (key `"22"`), [`playerSlot`](player-slot.md) (key `"23"`, with its `slot` block, which replaces the manifest's), `queue` (key `"32"`), [`homeWidget`](home-widget.md) (key `"35"`) and [`trailer`](trailer.md) (key `"40"`) can be added this way.
+  `ai`, [`files`](files.md) (key `"21"`), [`progress`](progress.md) (key `"22"`), [`playerSlot`](player-slot.md) (key `"23"`, with its `slot` block, which replaces the manifest's), `queue` (key `"32"`), [`homeWidget`](home-widget.md) (key `"35"`), [`trailer`](trailer.md) (key `"40"`) and [`aiProvider`](jobs-and-shared.md#ai-provider) (key `"44"`) can be added this way.
 - **`screen`, `settings` (the whole list), `panel` and `jobs` replace** the manifest's. `playerPanelTab` and a `panel` with
   `"contributes": true` come together in one block, and so do `schedule` and its `jobs` (each needs the other). Only a
   block brings `jobs`: a top-level `jobs` below apiVersion 14 is never read.
@@ -67,7 +67,7 @@ Another example, with a background job:
 - **Key `"42"` (Kino 1.1.0): `devices`.** `"enhancements": { "42": { "devices": ["tv"] } }` limits the platforms your plugin
   appears on ([Choosing platforms](manifest.md#devices)); an older Kino ignores it and shows the plugin everywhere. `devices`
   in a block keyed below `42` drops that whole block.
-- **Key `"44"` (Kino 1.1.3): drawing and your own fonts.** `"enhancements": { "44": {} }` turns on the
+- **Key `"44"` (Kino 1.2.0): drawing and your own fonts.** `"enhancements": { "44": {} }` turns on the
   [Drawing](screen-reference.md#drawing) properties and [`screen.fonts`](screen-reference.md#own-font) without raising your
   `apiVersion`; an older Kino ignores the key. Check `caps` before using them.
 

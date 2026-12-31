@@ -143,7 +143,13 @@ export async function screenEvent({ name, arg, value, state, route, device, lang
   `route: { push: "detail", params }` goes one screen deeper inside your canvas, `{ pop: true }` back; Back pops a pushed
   route before it closes the canvas. `args` come from a [`go.screen`](#go) that opened it.
 - **`device`** `"phone"`, `"tv"` or `"desktop"`; **`size`** `{ widthClass, heightClass, orientation }` with the Material
-  window classes (`compact` under 600 dp, `medium` 600 to 839, `expanded` 840 and up); **`lang`** `"es"` or `"en"`;
+  window classes (`compact` under 600 dp, `medium` 600 to 839, `expanded` 840 and up); from
+  apiVersion 44 (Kino 1.2.0) also `width` and `height`, that same window in whole dp (Kino's own title bar included), and
+  `screenEvent` gets `size` too: a scene laid out in percentages shrinks with the phone and a text in sp does not, so pick the
+  text's `size` by `width`. Kino calls `screen` again when `width` changes, also inside its class; a `height` that changes
+  inside its class only goes with the next call. An older Kino and the web client send no `width` or `height`:
+  `const w = size.width ?? 360`. In the kit they are 412x915 on a phone and 960x540 on a TV, until you pass
+  `--context '{"size":{"width":360,"height":640}}'`; **`lang`** `"es"` or `"en"`;
   **`activeTheme`** (apiVersion 18) the id of your [`appThemes`](themes.md) theme active now, else null (`screenEvent` gets it too);
   **`installed`** (Kino 0.9.81) `{ "<owner/name>": true | false }` for each entry of your manifest's
   [`recommends`](screen-forms.md#recommends-installed) (`{}` without any): whether that plugin is installed now; Kino calls
@@ -495,7 +501,7 @@ of your tree, **without calling `screen()` or your plugin for each chunk**. When
 | The request | The host and https rules of [`kino.fetch`](kino-api.md#fetch), but **no cookies** and no undeclared-host prompt: an undeclared host ends in `done` with `error: "bad_request"`. |
 | Sealed secrets | A request carrying a sealed-secret marker ends with `error: "sealed"`. |
 | The response | A non-2xx response, or one that is not `text/event-stream`, ends with `error: "http"` and the `status`. |
-| `pick` | A dotted path inside the JSON of each `data:` line (`data.content`, `choices.0.delta.content`). A string is appended to the text; a line that is not JSON or has no value is ignored; `[DONE]` ends it. |
+| `pick` | A dotted path inside the JSON of each `data:` line (`data.content`, `choices.0.delta.content`; from Kino 1.2.0 a number goes into a list). A string is appended to the text; a line that is not JSON or has no value is ignored; `[DONE]` ends it. |
 | Painting | The accumulated text is painted into the `Text` with that `key` at most every 80 ms. While it runs, it lives in `state.ui.stream.<key>`. |
 | Size and time | At most 20,000 characters (`too_large`); `timeoutMs` 60,000 by default, 5,000 to 120,000 (`timeout`). |
 
@@ -954,7 +960,7 @@ cannot change or hide:
 | `playerControl` | "Podrá pausar, reanudar y mover tu video por sí solo" ("Can pause, resume and move your video by itself") | yes | "Dejar que pause y mueva mi video" ("Let it pause and move my video") |
 | `room` | "Podrá abrir una sala a la que se entra por internet a través de este aparato, y enviar los mensajes de la sala a quienes entren" ("Can open a room that people reach over the Internet through this device, and send the room's messages to whoever joins") | yes | "Dejar que abra salas por internet" ("Let it open rooms over the Internet") |
 | `schedule` | "Podrá ejecutarse en segundo plano cada cierto tiempo para actualizar sus datos, usando internet y batería" ("Can run in the background every so often to refresh its data, using your internet and battery") | yes | "Dejar que trabaje en segundo plano" ("Let it work in the background") |
-| `ai` | "Podrá enviar texto a un servicio de IA de terceros (Kilo) para que lo resuma o clasifique; lo que envíe sale de tu aparato" ("Can send text to a third-party AI service (Kilo) to have it summarized or classified; what it sends leaves your device") | yes | "Dejar que use la IA de texto" ("Let it use the text AI") |
+| `ai` | "Podrá enviar texto a la IA de Kino, un servicio de terceros, para que lo resuma o clasifique; lo que envíe sale de tu aparato" ("Can send text to Kino's AI, a third-party service, to have it summarized or classified; what it sends leaves your device") | yes | "Dejar que use la IA de texto" ("Let it use the text AI") |
 | `shared` | "Guarda unos pocos resultados que se sincronizan entre tus aparatos vinculados" ("Keeps a few small results that sync between your linked devices") | no | none |
 | `playerSlot` | with a `fixed` element: "Mostrará algo suyo de forma permanente en el reproductor mientras ves un video" ("Will keep something of its own on screen in the player while you watch a video") | yes, only when an element is `fixed` (an overlay-only slot asks nothing) | "Dejar que muestre algo en el reproductor" ("Let it show something in the player") |
 | `queue` | «Podrá elegir qué suena después y añadir canciones a tu cola» ("Can choose what plays next and add songs to your queue") | yes | the switch in your tab in Ajustes; off, `upNext` is not called and `kino.player.queue` rejects with `not_allowed` |

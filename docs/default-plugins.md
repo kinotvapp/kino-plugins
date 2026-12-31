@@ -5,6 +5,9 @@ del APK. Hoy son **Kino Social** y **Solo noticias**. La lista es un archivo, `d
 el repositorio público `kinotvapp/kino-plugins`, junto a la lista de bloqueo de la comunidad. Esta página cuenta cómo es ese
 archivo y qué hace la app con él; **no es una forma de que tu plugin venga instalado**: la lista la publica solo Kino.
 
+La IA propia de Kino (`kino-ia`, un [proveedor de IA](jobs-and-shared.md#ai-provider)) no está en esta lista: va dentro del
+APK desde Kino 1.2.0, así que funciona sin descargar nada.
+
 ## Dónde se lee { #where }
 
 La app lee el archivo de GitHub (`raw.githubusercontent.com/kinotvapp/kino-plugins/main/default-plugins.json`) y, si falla,

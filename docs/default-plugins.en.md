@@ -5,6 +5,9 @@ inside the APK. Today they are **Kino Social** and **Solo noticias**. The list i
 keeps in the public repository `kinotvapp/kino-plugins`, next to the community blocklist. This page describes that file and
 what the app does with it; **it is not a way to make your plugin come installed**: only Kino publishes the list.
 
+Kino's own AI (`kino-ia`, an [AI provider](jobs-and-shared.md#ai-provider)) is not in this list: it ships inside the APK from
+Kino 1.2.0, so there is nothing to download.
+
 ## Where it is read { #where }
 
 The app reads the file from GitHub (`raw.githubusercontent.com/kinotvapp/kino-plugins/main/default-plugins.json`) and, if that

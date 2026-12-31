@@ -361,7 +361,7 @@ Style properties, every one per size, each a token or a colour role (from apiVer
 
 ### Drawing: free colours, shapes and italic (apiVersion 44) { #drawing }
 
-Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.1.3 or later,
+Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.2.0 or later,
 `apiVersion` 44 (declared, or [`enhancements["44"]`](enhancements.md)) and `caps.includes("drawing")`: check it before relying
 on them. Below 44 a hex or a gradient is no colour role (dropped) and `polygon`, `rotate` and `italic` are dropped, each with a
 log line. Without `"drawing"` in `caps`, draw colour roles and straight boxes. All of them take per-size values. A malformed
@@ -428,18 +428,30 @@ straight box, so leave a margin for what sticks out.
 { "type": "Text", "text": "Segunda parte", "italic": true }
 ```
 
-**Readability** is Kino's. On a box filled with a hex or a gradient, a text or icon without a colour of its own is black or
-white, whichever reads better. Your hex on a known fill (the box's, or Kino's page behind it) is kept when its contrast is at
-least 3:1; below that it becomes black or white. On a gradient it has to read on every one of its colours. Roles keep the 4.5:1
-rule. Over a picture or a fill with transparency your hex is drawn as written. Focus and the person's font scale are Kino's too.
+**Readable text.** Kino's job. On a box filled with a hex or a gradient, a text or icon without a colour of its own is black
+or white, whichever reads better. Your own hex on a known fill (the box's, or Kino's page behind it) is kept when its contrast
+is at least 3:1; below that it becomes black or white. On a gradient it has to read on every one of its colours. Roles keep
+the 4.5:1 rule. Over a picture or a fill with transparency your hex is drawn as written, and a text without a colour of its
+own keeps the theme's: on a see-through fill, give it one. Focus and the person's font scale are Kino's too.
 
-**What they cannot do:** outlined text, letter spacing, textures, rounded corners on a polygon, or an elliptical glow (a
-gradient with `radius` is circular). [Player panels](player-panel.md#screen-mode) draw neither these properties nor your font.
-On the web client a border does not follow a polygon, and a round gradient off the centre of a wide box is approximate.
+What Kino writes itself on that box (the labels and hints of its inputs, tabs, a `ListTile`, the headers of an `ExpansionTile`
+and of `steps`, a progress or loading text, an empty or error state, the title of a `titleRail`) takes the same black or
+white. What has a ground of its own keeps the theme's colours on it: a `Card`, a box with a role, a field, a banner, a striped
+row of a `DataTable`. Three things keep the theme's colours on your paint too: the titles under title cards, the `settings`
+form, and what the theme draws in its own accent (buttons, the picked tab). So a page you paint by hand should come with a
+manifest [`theme`](section-theme.md) that matches it.
+
+**What they do not do:** outlined text, letter spacing, textures, rounded polygon corners or an elliptical glow (a gradient
+with `radius` is round). The light experience draws them the same.
+
+**Where it differs.** A [player panel](player-panel.md#screen-mode) draws none of these properties, nor your font. On the TV a
+`TextField` ignores `background` and `polygon`. In the web client a `border` does not follow a `polygon`, a radial gradient off
+the centre of a wide box is approximate, a hex is judged only against your own paint (not against Kino's page or a role), and a
+text over a picture inside a painted page takes the theme's colour.
 
 ### Your own font (`screen.fonts`, apiVersion 44) { #own-font }
 
-A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.1.3 or later, `apiVersion` 44 (or
+A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.2.0 or later, `apiVersion` 44 (or
 `enhancements["44"]`) and `caps.includes("fonts")`; below 44 the key is ignored. Declare it in the manifest's
 [`screen`](screens.md#manifest) block:
 
@@ -452,16 +464,22 @@ A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.1.3 or l
 - At most 2 files, each a `.ttf` or `.otf` of at most 300,000 bytes, next to `kino-plugin.json`. `id`: 2 to 40 characters out
   of `a-z`, `0-9` and `-`.
 - A mistake in the list refuses the manifest. A file that is missing, too large or not of the declared `bytes` and `sha256` is
-  only left out of the install. Your signature does not cover the fonts.
+  only left out of the install (`node sdk/validate.mjs` fails on each of those). Your signature does not cover the fonts.
+  A shared [plugin file](plugin-files.md) whose fonts are declared only in `enhancements["44"]` is refused by a Kino older
+  than 1.2.0, which does not see them declared.
 - On the `Text`: `font` is the `id` and `size` the size in sp, 10 to 96 (clamped), grown by 1.25 on the TV; the person's font
   scale still applies. `size` works only with `font`; with a `font` and no `size`, the size of `style` stays.
+- With `maxLines: 1`, a text that only that font scale makes too wide is drawn smaller until it fits, never below its size at
+  a scale of 1; if it does not fit even then, it ends in an ellipsis.
+- With a `size`, each line is 1.15 times it with the letters centred on it, as CSS does; a font whose letters are taller than
+  that draws past the line, never cut.
 
 ```json
 { "type": "Text", "text": "Estrenos", "font": "kanit", "size": 40, "italic": true, "maxLines": 1 }
 ```
 
 The file is drawn at its own weight (`bold` does not thicken it). If it is missing, refused or unreadable, the text is drawn in
-Kino's letter at the size of `style`, so `style` should still make sense. Player panels and shared images always use Kino's
+Kino's letter at the size of `style`, so `style` should still make sense. The light experience draws your font too (it drops only an app theme's). Player panels and shared images always use Kino's
 letter.
 
 Trim the file to the letters you use, for example with `pyftsubset` from [fonttools](https://github.com/fonttools/fonttools):
@@ -587,7 +605,7 @@ Copy, paste, adapt. Each is a whole `screen` (and its `screenEvent` when it has 
 
 If your screen pastes small pictures (inline `data:` or downloaded) for signs, labels, numbered circles, slanted bars or a
 shade over a photo, draw them with [Drawing](#drawing) and, if needed, [your own font](#own-font): the tree weighs less and
-the text is translated and grows with the person's font. A Home screen went from 363 KB to 197 KB after its pictures gave way
+the text is translated and grows with the person's font. A Home screen went from about 360 KB to about 200 KB after its pictures gave way
 to properties. Keep pictures for photos, posters and art that shapes cannot make (textures, outlined text). Check
 `caps.includes("drawing")` and keep a look made of colour roles. The [`screen-drawing`](examples.md) example shows each
 piece.

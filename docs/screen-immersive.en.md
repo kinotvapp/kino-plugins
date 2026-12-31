@@ -14,7 +14,7 @@
 - **`caps`**: the list of what this Kino draws, in this order, any of `"immersive"`, `"focusDetails"`, `"searchHere"`,
   `"focusLogo"`, `"steadyTimers"` (Kino 0.9.97), `"stream"`, `"lifecycle"`, `"doorStream"` (Kino 0.9.99) and `"adultUnlock"`
   (Kino 1.0.0); a plugin of apiVersion 44 also gets `"drawing"` ([Drawing](screen-reference.md#drawing)) and `"fonts"`
-  ([your own font](screen-reference.md#own-font)), from Kino 1.1.3. Feature-detect with `caps?.includes("immersive")`; on an older Kino the field is missing.
+  ([your own font](screen-reference.md#own-font)), from Kino 1.2.0. Feature-detect with `caps?.includes("immersive")`; on an older Kino the field is missing.
 - **`adultsUnlocked`** (Kino 1.0.0): whether Kino's own 18+ lock is open for the profile now. Read it as
   `adultsUnlocked === true` and ask for the code with [`go.adultUnlock`](screen-forms.md#go-adult-unlock).
 

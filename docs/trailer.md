@@ -61,6 +61,42 @@ export async function trailer(ref) {
 }
 ```
 
+## Tráilers para títulos de otros plugins (`trailerByIds`) { #by-ids }
+
+!!! note "Kino 1.2.0, que aún no se ha publicado"
+    Sin `apiVersion` propio: un Kino anterior ignora el campo y solo te pregunta por tus títulos.
+
+Un plugin que encuentra tráilers por id puede recibir preguntas sobre cualquier título, lo haya listado quien lo haya listado.
+Di en el manifiesto, en el nivel superior, con qué ids los encuentra (`"imdb"`, `"tmdb"` o ambos):
+
+```json
+"enhancements": { "40": { "capabilities": ["trailer"] } },
+"trailerByIds": ["imdb"]
+```
+
+El mismo export recibe entonces una de dos cosas: el `ref` de un título tuyo, siempre un texto, o `{ type, ids }` para un
+título que listó otro plugin.
+
+```js
+export async function trailer(title) {
+  // Another plugin's: { type: "movie", ids: { imdb: "tt0133093" } }
+  const id = typeof title === "string" ? title : title.ids.imdb;
+  const t = await kino.fetch(`https://api.example.com/title/${id}/trailer`).then((r) => r.json());
+  return t.videos?.length ? { sources: t.videos.map((v) => ({ url: v.url, height: v.height })) } : null;
+}
+```
+
+- **Cuándo.** En Inicio del celular, cuando la persona toca "Tráiler" en un título cuyo plugin no tiene tráiler o cuyo tráiler
+  no sonó. No se pregunta nada por adelantado. La página de un título solo le pregunta al plugin que lo listó.
+- **Qué recibes.** `type` (`movie` o `series`) y, en `ids`, solo los de tu lista que Kino conoce para el título (`imdb` es el
+  `tt…` de TMDB, `tmdb` un número). Siempre hay al menos uno, y nada sobre la persona.
+- **A quién le pregunta.** A los plugins que declaran el campo, encendidos, configurados y no +18, salvo al que listó el
+  título: el instalado primero va primero, de a uno, **8 s para todos juntos**. Un error, `null` o ninguna fuente válida pasan el
+  turno y, tras el último, a YouTube. Responde `null` si no conoces el título.
+- **La misma respuesta**, revisada igual: cada `url` en tus propios `hosts`. La ventana te nombra.
+- El campo va con la capacidad `trailer` y nunca dentro de `enhancements`. Es una pista: nunca rechaza el plugin (Kino deja
+  fuera un id que no conoce o algo que no es una lista, y `sdk/validate.mjs` avisa). No tiene línea de consentimiento.
+
 ## La respuesta { #answer }
 
 `{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`. Los campos desconocidos se ignoran.

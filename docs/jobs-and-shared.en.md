@@ -24,7 +24,7 @@ reads it when it opens.
 | Capability | What the person reads | Red, waits for approval | The person's switch (your tab in Ajustes) |
 | --- | --- | --- | --- |
 | `schedule` | «Podrá ejecutarse en segundo plano cada cierto tiempo para actualizar sus datos, usando internet y batería» ("Can run in the background every so often to refresh its data, using your internet and battery") | yes | «Dejar que trabaje en segundo plano» ("Let it work in the background") |
-| `ai` | «Podrá enviar texto a un servicio de IA de terceros (Kilo) para que lo resuma o clasifique; lo que envíe sale de tu aparato» ("Can send text to a third-party AI service (Kilo) to have it summarized or classified; what it sends leaves your device") | yes | «Dejar que use la IA de texto» ("Let it use the text AI") |
+| `ai` | «Podrá enviar texto a la IA de Kino, un servicio de terceros, para que lo resuma o clasifique; lo que envíe sale de tu aparato» ("Can send text to Kino's AI, a third-party service, to have it summarized or classified; what it sends leaves your device") | yes | «Dejar que use la IA de texto» ("Let it use the text AI") |
 | `shared` | «Guarda unos pocos resultados que se sincronizan entre tus aparatos vinculados» ("Keeps a few small results that sync between your linked devices") | no | none |
 
 - A red line is asked at install and again on the update that adds it, and **Kino never approves it on its own**; the
@@ -297,8 +297,8 @@ node sdk/run.mjs <folder> shared                                 # what the simu
 
 ## Kino's text AI (`ai`) { #ai }
 
-`kino.ai.ask({ prompt, system?, json?, maxChars? })` sends one short text to Kino's text AI (Kilo's free models, the same
-fixed destination as Kino's own assistant; no key and no server of yours) and answers `{ ok: true, text, model }` or
+`kino.ai.ask({ prompt, system?, json?, maxChars? })` sends one short text to whichever AI Kino has: its own, or an
+approved [AI provider](#ai-provider) plugin (no key and no server of yours), and answers `{ ok: true, text, model }` or
 `{ ok: false, error, message }`. **It never throws.**
 
 ```js
@@ -359,7 +359,7 @@ immediately with `rate_limited` and `retryAfterMs` (milliseconds): use your own 
 | `maxChars` | 1 to 4096 (default 2048): the reply is cut there |
 | `messages` / `tools` | up to 40 messages; up to 16 tools, `parameters` at most 8192 bytes each |
 | Per plugin | 30 asks in any minute, 500 a day (UTC), 2 at a time (the next is `rate_limited`, never queued), 20 s each |
-| The whole device | 1500 a day and 3 at once for every plugin together, so plugins never starve Kino's own assistant (which shares Kilo's anonymous quota) |
+| The whole device | 1500 a day and 3 at once for every plugin together, so plugins never starve Kino's own assistant (which shares that AI's quota) |
 
 The errors: `unavailable` (no model could answer: no internet, every free model busy), `rate_limited` (with `retryAfterMs` when every model is paused), `too_large`,
 `timeout`, `refused` (anything else: not approved, switched off, the plugin disabled, the wrong origin, a malformed
@@ -386,6 +386,88 @@ What you send leaves the device: say so in your own UI.
 
 The kit answers canned text. The variables `KINO_AI_REPLY` (the reply), `KINO_AI_ERROR` (an error) and
 `KINO_AI_REVOKED=1` (the capability switched off) play what happens on the device.
+
+## Being Kino's AI (`aiProvider`, apiVersion 44) { #ai-provider }
+
+!!! note "Needs Kino 1.2.0 or later, not released yet"
+    Declare `"apiVersion": 44`, or keep yours and add
+    `"enhancements": { "44": { "capabilities": ["aiProvider"] } }`, which an older Kino ignores.
+
+Kino's AI answers Kinobot, "Para ti", the fun facts and the other plugins' [`kino.ai.ask`](#ai). A plugin that declares
+`aiProvider` **can be that AI**: installed, it replaces Kino's own; the newest installed one when there are several. It may be
+your only capability. You export one function, `aiAnswer(req)`.
+
+**What Kino asks, and how often**, so you know what your service has to take: every Kinobot message; "Para ti" at most once a
+day per profile (one long question, then a short one per candidate), on phone and TV; the fun facts when a title starts (kept
+for a month); short background JSON texts for Home, once a day; and whatever other plugins ask, within the
+[`kino.ai`](#ai-limits) quota.
+
+Here is a whole provider. It streams, because it answers with a `request` instead of with the text:
+
+```json
+{
+  "id": "my-ai", "name": "My AI", "version": "1.0.0", "apiVersion": 44, "entry": "plugin.js",
+  "hosts": ["api.example.com"], "capabilities": ["aiProvider"],
+  "settings": [{ "key": "key", "label": "API key", "type": "password", "required": true }]
+}
+```
+
+```js
+export async function aiAnswer(req) {
+  if (req.tools) return null;            // not something this plugin does: the next AI answers
+  if (req.tried.length >= 2) return { retryAfterMs: 60000 };
+  return {
+    request: {
+      url: "https://api.example.com/v1/chat/completions",
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + kino.config.get("key") },
+      body: JSON.stringify({ model: "small", stream: true, messages: req.messages }),
+    },
+    format: "sse",
+    pick: "choices.0.delta.content",
+    model: "small",
+  };
+}
+```
+
+`req` is `{ messages, tools?, toolChoice?, json, live, from, maxChars, timeoutMs, tried }`:
+
+- `messages`: the whole conversation every time, Kino's own instructions included (`role` is `system`, `user`, `assistant` or
+  `tool`; a turn may carry `toolCallId` or `toolCalls`). `tools` and `toolChoice` have the shapes of `kino.ai.ask`.
+- `json`: the reader parses JSON (the messages already ask for it). `live`: the person watches the text arrive.
+- `from`: `"kino"`, or `"plugin"` when another plugin's `kino.ai.ask` is asking.
+- `maxChars`: the text is cut there. `timeoutMs`: what this call has left.
+- `tried`: `[{ model?, error, status?, retryAfterMs? }]`, your own requests that gave nothing for this same ask, oldest first.
+  `error` is `"empty"` when a request ended well with no text; `retryAfterMs` is the `Retry-After` of a bad answer, when it
+  came in seconds.
+
+You answer one of four things:
+
+1. `{ request: { url, method?, headers?, body? }, format: "sse", pick, model? }`: Kino runs the request under your approved
+   `hosts` (https, redirects checked), as a screen's [`stream`](screens.md#stream) does, and shows the text as it arrives.
+   `pick` is a dotted path into each `data:` JSON; a number goes into a list.
+2. `{ text, model?, toolCalls? }`: the answer itself (`toolCalls` is `[{ id, name, arguments }]`).
+3. `{ retryAfterMs }`: you are paused for that long (at most one hour).
+4. `null`: not something you do. Kino asks its own AI, and your plugin is not rested.
+
+**Answer a `request` whenever you can.** It is the only way the person sees the text arrive, and your plugin stays free while
+the AI thinks: a `kino.fetch` inside `aiAnswer` keeps its 30 s cap and holds the call until the whole answer is there.
+
+**Times.** One `aiAnswer` call takes at most 45 s, and never more than `timeoutMs`. One `request` takes at most 45 s (8 s when
+another plugin asks). A request that gives no text is asked for again with `tried`, at most 4 requests an ask. The text is at
+most 20,000 characters.
+
+**If you fail.** Kino's own AI is behind you, so the person still gets an answer: after a throw, a timeout or a malformed
+answer, or with no first text within 20 s in Kinobot, no answer within 45 s for Kino's other asks or within 12 s of another
+plugin's ask, Kino's AI answers and your plugin rests 5 minutes (or your `retryAfterMs`). Once some of your text is on screen
+nothing is swapped. You never receive yourself: your own `kino.ai.ask` (capability `ai`) goes to Kino's AI. An 18+ plugin is
+never asked.
+
+**What the person approves**, in red, at install and on the update that adds it (or that adds hosts): «Será la IA de Kino:
+recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins le pidan a la IA» ("Will be Kino's
+AI: it receives what you ask Kinobot, the titles you have watched and what other plugins ask the AI"). Kino never approves it
+by itself, not even in an update a `manage` plugin installs, and the person can switch it off in your tab in Ajustes. Someone
+who already had that version of yours on an older Kino is asked once they update Kino.
 
 ## Limits in one place { #limits }
 

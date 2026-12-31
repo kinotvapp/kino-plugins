@@ -61,6 +61,50 @@ export async function trailer(ref) {
 }
 ```
 
+## Trailers for other plugins' titles (`trailerByIds`) { #by-ids }
+
+!!! note "Kino 1.2.0, not released yet"
+    No `apiVersion` of its own: an older Kino ignores the field and asks you about your own titles only.
+
+A plugin that finds trailers by id can be asked for any title's, whatever plugin listed it. Name the ids it finds them by
+(`"imdb"`, `"tmdb"` or both) in the manifest, at its top level:
+
+```json
+"enhancements": { "40": { "capabilities": ["trailer"] } },
+"trailerByIds": ["imdb"]
+```
+
+The same export then gets one of two arguments: the `ref` of a title of yours, always a string, or `{ type, ids }` for a title
+another plugin listed.
+
+```json
+"enhancements": { "40": { "capabilities": ["trailer"] } },
+"trailerByIds": ["imdb"]
+```
+
+El mismo export recibe entonces una de dos cosas: el `ref` de un título tuyo, siempre un texto, o `{ type, ids }` para un
+título que listó otro plugin.
+
+```js
+export async function trailer(title) {
+  // Another plugin's: { type: "movie", ids: { imdb: "tt0133093" } }
+  const id = typeof title === "string" ? title : title.ids.imdb;
+  const t = await kino.fetch(`https://api.example.com/title/${id}/trailer`).then((r) => r.json());
+  return t.videos?.length ? { sources: t.videos.map((v) => ({ url: v.url, height: v.height })) } : null;
+}
+```
+
+- **When.** On the phone's Home, once the person touches "Tráiler" on a title whose own plugin has no trailer, or whose
+  trailer did not play. Nothing is asked ahead. A title's own page asks only the plugin that listed it.
+- **What you get.** `type` (`movie` or `series`) and, in `ids`, only the ids your list names and Kino knows for the title
+  (`imdb` is TMDB's `tt…`, `tmdb` a number). There is always at least one, and nothing about the person.
+- **Whom Kino asks.** The plugins that declare the field, switched on, set up and not 18+, but never the one that listed the
+  title: the first installed first, one at a time, **8 s for all of them together**. An error, `null` or no valid source passes
+  the turn on, and after the last one to YouTube. Answer `null` for a title you do not know.
+- **The same answer**, checked the same way: every `url` on your own `hosts`. The window names you.
+- The field goes with the `trailer` capability and never inside `enhancements`. It is a hint and never refuses the plugin:
+  Kino leaves out an id it does not know and anything that is not a list, and `sdk/validate.mjs` warns. No consent line.
+
 ## The answer { #answer }
 
 `{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`. Unknown fields are ignored.
