@@ -169,10 +169,9 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
     plugins con «Este plugin necesita una versión más nueva de Kino»; para seguir llegando a quien tiene una versión
     anterior usa `enhancements` (ver [Pantallas sin subir tu apiVersion](enhancements.md)).
 
-- **Pantallas.** Un plugin con una [pantalla](screens.md) tiene una entrada en la barra lateral del TV (las primeras tres
-  pantallas de plugins directamente, las demás bajo «Más pantallas») y un chip en la franja de Inicio del celular, o un
-  botón arriba en su página de ajustes; la pantalla se abre con la barra de título de Kino (el nombre del plugin y un
-  botón para cerrar).
+- **Pantallas.** Un plugin con una [pantalla](screens.md) se abre desde «Plugins» (su ícono en el
+  celular, su lugar en la lista del TV) o con un botón arriba en su página de ajustes; la pantalla se abre con la
+  barra de título de Kino (el nombre del plugin y un botón para cerrar).
 - **Líneas en rojo nuevas.** `library`, `playerPanelTab`, `playerControl`, `room`, `schedule` y `ai` muestran cada una
   su línea en rojo en la hoja de consentimiento y se piden en la instalación y en la actualización que las agrega; `shared`
   muestra una línea normal. La persona puede apagar cada una en la pestaña del plugin en Ajustes
@@ -338,8 +337,7 @@ Sin nada nuevo en tu manifiesto, salvo donde se dice:
   desbloqueado ([Contenido +18](contract.md#adult)).
 - **Canales en Inicio.** Un plugin apiVersion 6 puede poner canales en sus filas de Inicio
   ([Canales en tus filas de Inicio](live-channels.md#home-rows)).
-- **Una sección propia** en la barra lateral del TV o en la franja de Inicio del celular, y un grupo en
-  Categorías, para un plugin que declare `section` o exporte `categories`
+- **Una sección propia**, que se abre desde «Plugins», y un grupo en Categorías, para un plugin que declare `section` o exporte `categories`
   ([Sección, categorías y colores](section-theme.md)).
 - **Buscar dentro de un "Ver más".** Toda página "Ver más" tiene "Buscar en esta categoría"
   ([`scopedSearch`](contract.md#scoped-search)).

@@ -131,8 +131,7 @@ a plugin for it. Nothing in this guide changes for your plugin.
     server or by a JSON file ([Plugin stores](plugin-stores.md), with two [example stores](store-examples.md)). What
     changed: [What's new](changelog.md#v15).
 
-!!! tip "New: Kino coins (apiVersion 16, with Kino 0.9.78) and apiVersion 17"
-    The `coins` capability lets a plugin show the person's Kino coin balance and give coins away (`kino.coins`), and
+!!! tip "apiVersion 16 and 17 (Kino 0.9.78 and 0.9.81)"
     `kino.sync.setActive` lets a sync provider switch itself on or off. `apiVersion` 17 (with Kino 0.9.81) brings
     `kino.library.stats`, per-profile jobs, the `pages` widget and more. What changed: [What's new](changelog.md#v17).
 

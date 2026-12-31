@@ -41,7 +41,7 @@ test with the Node kit, and how to get into the app's plugin store.
   of plugins for Kino's store, local (a static list) or live (its own API); on a phone the store has the tabs For you, Popular, Categories and Installed, one plugin per id across stores:
   [Plugin stores](https://kinotvapp.github.io/kino-plugins/en/plugin-stores/) and two copyable
   [example stores](https://kinotvapp.github.io/kino-plugins/en/store-examples/).
-- **Kino coins and apiVersion 17** (apiVersion 16 arrives with Kino 0.9.78; apiVersion 17 with Kino 0.9.81): the `coins` capability (`kino.coins`), `kino.sync.setActive`, `kino.library.stats`, per-profile jobs, the
+- **apiVersion 16 and 17** (Kino 0.9.78 and 0.9.81): `kino.sync.setActive`, `kino.library.stats`, per-profile jobs, the
   `pages` widget and more: [What's new](https://kinotvapp.github.io/kino-plugins/en/changelog/).
 - **Plugins that use each other** (apiVersion 20, Kino 0.9.81): a plugin opens named
   doors (`provides`) and another uses them through Kino (`consumes`, `kino.plugins.call`), validated both ways, with an

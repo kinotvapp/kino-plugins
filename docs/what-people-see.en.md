@@ -149,9 +149,9 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
     «Este plugin necesita una versión más nueva de Kino»; to keep reaching people on an older version use
     `enhancements` (see [Screens without raising your apiVersion](enhancements.md)).
 
-- **Screens.** A plugin with a [screen](screens.md) gets an entry on the TV sidebar (the first three plugin screens
-  directly, the others under «Más pantallas») and a chip on the phone's Inicio strip, or a button at the top of its
-  settings page; the screen opens with Kino's title bar (the plugin's name and a close button).
+- **Screens.** A plugin with a [screen](screens.md) opens from «Plugins» (its icon on the phone, its place in the
+  TV's list) or with a button at the top of its settings page; the screen opens with Kino's title bar (the
+  plugin's name and a close button).
 - **New red lines.** `library`, `playerPanelTab`, `playerControl`, `room`, `schedule` and `ai` each show their red line on
   the consent sheet and are asked at install and on the update that adds them; `shared` shows a plain line. The person can
   switch each one off in the plugin's tab in Ajustes ([Rooms, the library and player control](rooms.md),
@@ -311,7 +311,7 @@ With nothing new in your manifest, except where said:
   ([18+ content](contract.md#adult)).
 - **Channels on Home.** An apiVersion 6 plugin can put channels in its Home rows
   ([Channels in your Home rows](live-channels.md#home-rows)).
-- **A section of its own** in the TV sidebar or the phone's Inicio strip, and a group in Categorías,
+- **A section of its own**, opened from «Plugins», and a group in Categorías,
   for a plugin that declares `section` or exports `categories`
   ([Section, categories and colors](section-theme.md)).
 - **Search inside a "Ver más" page.** Every "Ver más" page has "Buscar en esta categoría"

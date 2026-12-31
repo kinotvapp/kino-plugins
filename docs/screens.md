@@ -111,10 +111,10 @@ chips. Una pantalla dibuja como mucho 600 nodos: mira los [límites de pantalla]
 
 | Campo | Regla |
 | --- | --- |
-| `label` | Obligatorio, de 1 a 20 caracteres: el nombre de la entrada del menú (`labelEn`, el nombre en inglés). |
+| `label` | Obligatorio, de 1 a 20 caracteres: el nombre de la pantalla en el menú (`labelEn`, el nombre en inglés). El ícono del celular y la lista del TV usan el nombre del plugin. |
 | `icon` / `iconFile` | Uno de los nombres de ícono de Kino (los 50 de la [tabla de íconos](screen-components.md#icon-names), `refresh` entre ellos) o un PNG de 96×96 px con fondo transparente, de máximo 24 KB; nunca los dos. No hace falta sin `"menu"` en `opensFrom`. |
-| `menuOpens` | Qué abre la entrada del menú: `"section"` (las filas de tarjetas de Kino, necesita tu `section`), `"screen"` (el lienzo) o `"both"` (dos entradas, necesita `section`). Por defecto: `"section"` cuando declaras una `section` (nada cambia para un plugin que ya existe); si no, `"screen"`. Un destino sin su export se rechaza al instalar. |
-| `opensFrom` | Desde dónde se abre la pantalla: `"menu"` (el ícono: la barra lateral de la TV, la franja de Inicio del celular) y/o `"settings"` (un botón arriba de la página de ajustes de tu plugin). Por defecto `["menu"]`, nunca vacío. Sin `"menu"` no hay ícono ni entrada: `icon`, `iconFile` y `menuOpens` se ignoran. |
+| `menuOpens` | Qué abre tu plugin desde «Plugins»: `"section"` (las filas de tarjetas de Kino, necesita tu `section`), `"screen"` (el lienzo) o `"both"` (el lienzo y, si no puede abrirse, tu sección; necesita `section`). Por defecto: `"section"` cuando declaras una `section` (nada cambia para un plugin que ya existe); si no, `"screen"`. Un destino sin su export se rechaza al instalar. |
+| `opensFrom` | Desde dónde se abre la pantalla: `"menu"` («Plugins»: tu ícono en el celular, tu lugar en la lista del TV) y/o `"settings"` (un botón arriba de la página de ajustes de tu plugin). Por defecto `["menu"]`, nunca vacío. Sin `"menu"`, «Plugins» no abre la pantalla: `icon`, `iconFile` y `menuOpens` se ignoran. |
 | `settingsButton` | `{ "label", "labelEn" }`, cada uno de 1 a 40 caracteres: el nombre de ese botón de la página de ajustes (por defecto, el de Kino: «Abrir pantalla» / "Open screen"). |
 | `settingsIn` | Dónde se muestran tus ajustes: `"settings"` (el formulario de Kino en Ajustes), `"screen"` (solo tu pantalla: Kino esconde su formulario en tu pestaña, en tu tarjeta de «Mis plugins» y en el Configurar de un proveedor de sincronización mientras la pantalla pueda abrirse, y esos lugares abren tu pantalla) o `"both"` (por defecto). `"screen"` necesita una forma de entrar (`menuOpens` `"screen"`/`"both"`, o `"settings"` en `opensFrom`); ver [Ajustes dentro de una pantalla](#settings-in-screen). |
 | `replaces` | `["categories"]`: tu pantalla toma el lugar de tu grupo en las Categorías de Kino; ver [`go`](#go). Necesita la capacidad `browse` y el export `categories`. |
@@ -123,13 +123,13 @@ chips. Una pantalla dibuja como mucho 600 nodos: mira los [límites de pantalla]
 | `every` | Temporizadores que corren mientras la pantalla está abierta, como el [`every`](#timers) de la raíz de un árbol. Uno mal escrito se descarta y queda en el registro; nunca se rechaza el plugin. |
 | `adult` | `true`: la entrada solo se ve mientras el código 18+ de la persona está desbloqueado. |
 
-Dónde aparece la entrada: en la barra lateral de la TV, después de Categorías y de las secciones (las 3 primeras pantallas
-de plugins directamente, las demás dentro de «Más pantallas»), y como un chip en la franja de Inicio del celular; solo para
-un plugin activado que no necesita configuración, como una `section`. Con `opensFrom: ["settings"]` el plugin no tiene
-ícono: su página de ajustes muestra el botón arriba y, con `settingsIn: "screen"`, ese botón es todo lo que muestra la
+Desde dónde se abre: desde «Plugins», que en el celular es una pestaña del menú de abajo con un ícono por plugin y en el TV una
+sola entrada del menú de la izquierda que abre la lista. Ningún plugin tiene entrada propia en esos menús. Tocar el tuyo abre tu
+pantalla (en el celular, si le falta un ajuste obligatorio, abre su configuración). Con `opensFrom: ["settings"]` «Plugins» no abre la pantalla: la página de
+ajustes del plugin muestra el botón arriba y, con `settingsIn: "screen"`, ese botón es todo lo que muestra la
 página además de los interruptores propios de Kino (el formulario vuelve cuando la pantalla no puede abrirse: pantallas
 apagadas, 18+ bloqueado, ajustes por llenar). Atrás vuelve a la página de ajustes. Kino tiene un interruptor remoto para
-todas las pantallas de plugins: apagado, las entradas se esconden en el acto y una pantalla abierta se cierra; el mismo
+todas las pantallas de plugins: apagado, ninguna se abre y una pantalla abierta se cierra; el mismo
 interruptor detiene las [salas](rooms.md#room) y los [trabajos en segundo plano](jobs-and-shared.md#jobs).
 
 ## Los exports: `screen` y `screenEvent` { #exports }
@@ -177,7 +177,7 @@ export async function screenEvent({ name, arg, value, state, route, device, lang
 
 **Mezclar.** `screen` es una capacidad entre las demás, nunca un tipo de plugin: un mismo manifiesto puede declarar un
 catálogo, `channels`, `subtitles`, una `section`, el `panel` del reproductor y `screen` a la vez. Los exports tienen nombres
-distintos, así que nada choca; con `menuOpens: "both"` la persona recibe tu sección y tu pantalla como dos entradas.
+distintos, así que nada choca; con `menuOpens: "both"` «Plugins» abre tu pantalla, y tu sección cuando la pantalla no puede abrirse.
 
 ## Nodos y widgets { #nodes }
 

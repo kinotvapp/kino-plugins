@@ -25,10 +25,9 @@ export async function section({ tab }) {   // tab is null the first time
   "Ver más", which calls `browse(ref, null)`. Return `rows: []` for an empty tab: Kino says there is
   nothing there.
 - Choosing a tab calls `section({ tab })` again with that tab's `id`. 20 s per call.
-- Where it shows: on the **TV**, an entry in the sidebar after "Categorías" (at most 3 plugins have
-  one); on the **phone**, a chip in the strip at the top of Inicio (scrollable, at most 8). Only plugins
-  that are enabled, usable and need no setup appear: one that is off, or still asks for a required
-  setting, gets no entry. Entries are ordered by label, then by plugin id. A call that fails shows an
+- Where it opens from: **«Plugins»**, by your icon on the phone or your place in the TV's list. If your
+  plugin also has a [screen](screens.md) that opens there, the screen opens. On the phone, one that
+  still asks for a required setting opens its settings; one that is off is not listed. A call that fails shows an
   error inside the section and never touches the rest of the app.
 - A manifest that declares `section` must export it: the install fails otherwise, like any other
   required export.

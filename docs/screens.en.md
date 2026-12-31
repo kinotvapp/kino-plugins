@@ -107,10 +107,10 @@ screen draws at most 600 nodes: see [Screen limits](#limits).
 
 | Field | Rule |
 | --- | --- |
-| `label` | Required, 1 to 20 characters: the menu entry's name (`labelEn` the English one). |
+| `label` | Required, 1 to 20 characters: the screen's name in the menu (`labelEn` the English one). The phone's icon and the TV's list use the plugin's name. |
 | `icon` / `iconFile` | One of Kino's icon names (the 50 of the [icon table](screen-components.md#icon-names), `refresh` among them) or a 96×96 px PNG with a transparent background, at most 24 KB, never both. Not needed without `"menu"` in `opensFrom`. |
-| `menuOpens` | What the menu entry opens: `"section"` (Kino's rows of cards, needs your `section`), `"screen"` (the canvas) or `"both"` (two entries, needs `section`). Default: `"section"` when you declare a `section` (nothing changes for an existing plugin), else `"screen"`. A target without its export is refused at install. |
-| `opensFrom` | Where the screen opens from: `"menu"` (the icon: the TV sidebar, the phone's Inicio strip) and/or `"settings"` (a button at the top of your plugin's settings page). Default `["menu"]`, never empty. Without `"menu"` there is no icon and no entry: `icon`, `iconFile` and `menuOpens` are ignored. |
+| `menuOpens` | What your plugin opens from «Plugins»: `"section"` (Kino's rows of cards, needs your `section`), `"screen"` (the canvas) or `"both"` (the canvas and, when it cannot open, your section; needs `section`). Default: `"section"` when you declare a `section` (nothing changes for an existing plugin), else `"screen"`. A target without its export is refused at install. |
+| `opensFrom` | Where the screen opens from: `"menu"` («Plugins»: your icon on the phone, your place in the TV's list) and/or `"settings"` (a button at the top of your plugin's settings page). Default `["menu"]`, never empty. Without `"menu"`, «Plugins» does not open the screen: `icon`, `iconFile` and `menuOpens` are ignored. |
 | `settingsButton` | `{ "label", "labelEn" }`, each 1 to 40 characters: that settings-page button's name (default Kino's «Abrir pantalla» / "Open screen"). |
 | `settingsIn` | Where your settings show: `"settings"` (Kino's form in Ajustes), `"screen"` (only your screen: Kino hides its form in your tab, on your «Mis plugins» card and in a sync provider's Configurar while the screen can open, and those open your screen instead) or `"both"` (default). `"screen"` needs a way in (`menuOpens` `"screen"`/`"both"`, or `"settings"` in `opensFrom`); see [Settings inside a screen](#settings-in-screen). |
 | `replaces` | `["categories"]`: your screen takes the place of your group in Kino's Categorías; see [`go`](#go). Needs the `browse` capability and the `categories` export. |
@@ -119,12 +119,13 @@ screen draws at most 600 nodes: see [Screen limits](#limits).
 | `every` | Timers that run while the screen is open, like a tree root's [`every`](#timers). A bad one is dropped and logged, never refused. |
 | `adult` | `true`: the entry shows only while the person's 18+ code is unlocked. |
 
-Where the entry shows: on the TV sidebar after Categorías and the sections (the first 3 plugin screens directly, the others
-under «Más pantallas»), and as a chip on the phone's Inicio strip; only for an enabled plugin that needs no setup, like a
-`section`. With `opensFrom: ["settings"]` the plugin has no icon at all: its settings page shows the button at the top, and
+Where it opens from: «Plugins», which on the phone is a tab of the bottom menu with one icon per plugin, and on the TV a single
+entry of the left menu that opens the list. No plugin has an entry of its own in those menus. Touching yours opens your
+screen (on the phone, one that still asks for a required setting opens its settings). With `opensFrom: ["settings"]`, «Plugins» does not open the screen: the plugin's
+settings page shows the button at the top, and
 with `settingsIn: "screen"` that button is all the page shows besides Kino's own switches (the form comes back whenever the
 screen cannot open: screens switched off, 18+ locked, settings to fill). Back returns to the settings page. Kino keeps a
-remote switch for every plugin screen: off, the entries hide at once and an open screen closes; the same switch stops
+remote switch for every plugin screen: off, none opens and an open screen closes; the same switch stops
 [rooms](rooms.md#room) and [jobs](jobs-and-shared.md#jobs).
 
 ## The exports: `screen` and `screenEvent` { #exports }
@@ -168,7 +169,7 @@ export async function screenEvent({ name, arg, value, state, route, device, lang
 
 **Mixing.** `screen` is one capability among the others, never a kind of plugin: one manifest may declare a catalog,
 `channels`, `subtitles`, a `section`, the player `panel` and `screen` together. The exports have distinct names, so nothing
-collides; with `menuOpens: "both"` the person gets your section and your screen as two entries.
+collides; with `menuOpens: "both"`, «Plugins» opens your screen, and your section when the screen cannot open.
 
 ## Nodes and widgets { #nodes }
 

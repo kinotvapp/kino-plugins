@@ -1151,8 +1151,8 @@ only when you use one of these.
   area, 3 per run). Log codes and counts, never values from a response, never what the person typed.
   [Logs and telemetry](https://kinotvapp.github.io/kino-plugins/en/diagnostics/).
 - **`section`** (`"section": { "label": "…" }` ≤ 20 chars + export `section({ tab })` →
-  `{ tabs?, tab, hero?, rows }`, 20 s): a section of its own (TV sidebar, max 3 plugins; phone chip strip,
-  max 8). **`categories()`** (needs `browse`, 20 s): up to 24 tiles in Categorías, each opening
+  `{ tabs?, tab, hero?, rows }`, 20 s): a section of its own (opened from «Plugins»: its icon on the phone,
+  its place in the TV's list). **`categories()`** (needs `browse`, 20 s): up to 24 tiles in Categorías, each opening
   `browse(ref, null)`. **`theme`**: up to five `#RRGGBB` colors (`accent`, `onAccent`, `background`,
   `surface`, `highlight`); dark backgrounds only, contrast 3:1 / 4.5:1, nothing close to Kino's red
   `#E50914`; a failing color falls back to Kino's (accent+onAccent as a pair); errors are always Kino's

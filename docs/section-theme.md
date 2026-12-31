@@ -25,12 +25,10 @@ export async function section({ tab }) {   // tab es null la primera vez
   tiene "Ver más", que llama `browse(ref, null)`. Devuelve `rows: []` para una pestaña vacía: Kino dice
   que no hay nada ahí.
 - Escoger una pestaña vuelve a llamar `section({ tab })` con el `id` de esa pestaña. 20 s por llamada.
-- Dónde aparece: en el **TV**, una entrada en la barra lateral después de "Categorías" (máximo 3 plugins
-  tienen una); en el **celular**, un chip en la franja de arriba de Inicio (desplazable, máximo 8). Solo
-  aparecen los plugins encendidos, utilizables y que no necesitan configuración: uno apagado, o que
-  todavía pide un ajuste obligatorio, no tiene entrada. Las entradas se ordenan por etiqueta y luego por
-  id del plugin. Una llamada que falla muestra un error dentro de la sección y nunca toca el resto de la
-  app.
+- Desde dónde se abre: desde **«Plugins»**, con tu ícono en el celular o tu lugar en la lista del TV. Si tu
+  plugin también tiene una [pantalla](screens.md) que se abre ahí, se abre la pantalla. En el celular, uno
+  que todavía pide un ajuste obligatorio abre su configuración; uno apagado no sale. Una llamada que falla
+  muestra un error dentro de la sección y nunca toca el resto de la app.
 - Un manifiesto que declara `section` tiene que exportarla: si no, la instalación falla, como con
   cualquier otro export obligatorio.
 - Las entradas `adult: true` siguen el [candado +18](contract.md#adult), y un `userMessage` de
