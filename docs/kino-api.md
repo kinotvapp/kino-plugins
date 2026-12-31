@@ -462,7 +462,7 @@ plugin incompatible, se acabó el tiempo, una petición rechazada; el mensaje di
 
 ## `await kino.meta(query)`: preguntarle a Kino por un título (Kino 0.9.53) { #meta }
 
-!!! note "Kino 1.2.0, que aún no se ha publicado"
+!!! note "Kino 1.2.0"
     Las páginas de Kino les creen a los plugins `meta` antes que a TMDB ([a quién le cree Kino](contract.md#whom-kino-believes));
     esta respuesta conserva el orden de siempre.
 

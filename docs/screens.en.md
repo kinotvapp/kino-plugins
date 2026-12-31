@@ -30,7 +30,7 @@ its phone and TV behaviour and its limits, is in the reference: [Layout, content
 [gallery example](#examples) draws all of them on a device.
 
 !!! note "On the Home too"
-    From Kino 1.2.0 (not released yet) the same nodes draw [sections and covers of the Home](home-sections.md), with a few
+    From Kino 1.2.0 the same nodes draw [sections and covers of the Home](home-sections.md), with a few
     differences ([which](home-sections.md#differences)).
 
 ## A first screen { #first-screen }

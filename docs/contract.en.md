@@ -216,8 +216,7 @@ export async function details(ref) {
 - If your `resolve` needs the same page `details` read, keep it in a small cache in your module: the
   person usually presses play right after the page opens.
 
-The page is built from every answer with one fixed order per field, whatever order the answers arrive in (from Kino 1.2.0,
-not released yet; an older one put TMDB first for all but the poster and the backdrop):
+The page is built from every answer with one fixed order per field, whatever order the answers arrive in (from Kino 1.2.0; an older one put TMDB first for all but the poster and the backdrop):
 
 | Field | First → last |
 | --- | --- |
@@ -804,7 +803,7 @@ by it.
 
 #### Whom Kino believes, and when it asks { #whom-kino-believes }
 
-From Kino 1.2.0 (not released yet) there is one order, field by field, for a title's page and for the phone's Home: **the title's
+From Kino 1.2.0 there is one order, field by field, for a title's page and for the phone's Home: **the title's
 own plugin, then the `meta` plugins, then TMDB, then AniList**.
 
 - **On a title's page**, as it opens: every `meta` plugin of the person but the one that listed the title, at once, at most 6 s
@@ -826,7 +825,7 @@ own plugin, then the `meta` plugins, then TMDB, then AniList**.
 
 #### Many titles in one call (`metaMany`) { #meta-many }
 
-A source that can answer about many titles at once may export `metaMany(query)` beside `meta` (Kino 1.2.0, not released yet;
+A source that can answer about many titles at once may export `metaMany(query)` beside `meta` (Kino 1.2.0;
 optional, no `apiVersion` of its own: an older Kino never calls it). It is what the phone's Home asks when you have it.
 
 ```js

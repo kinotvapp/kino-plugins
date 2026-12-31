@@ -33,7 +33,7 @@ acciones](screen-components.md), [Formularios, ventanas y navegación](screen-fo
 límites](screen-reference.md). El [ejemplo galería](#examples) los dibuja todos en un aparato.
 
 !!! note "También en el Inicio"
-    Desde Kino 1.2.0 (aún sin publicar) los mismos nodos dibujan las [secciones y portadas del Inicio](home-sections.md), con
+    Desde Kino 1.2.0 los mismos nodos dibujan las [secciones y portadas del Inicio](home-sections.md), con
     algunas diferencias ([cuáles](home-sections.md#differences)).
 
 ## Una primera pantalla { #first-screen }

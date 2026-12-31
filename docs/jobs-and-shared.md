@@ -400,7 +400,7 @@ El kit responde un texto de prueba. Las variables `KINO_AI_REPLY` (la respuesta)
 
 ## Ser la IA de Kino (`aiProvider`, apiVersion 44) { #ai-provider }
 
-!!! note "Necesita Kino 1.2.0 o posterior, que aún no se ha publicado"
+!!! note "Necesita Kino 1.2.0 o posterior"
     Declara `"apiVersion": 44`, o conserva el tuyo y pon
     `"enhancements": { "44": { "capabilities": ["aiProvider"] } }`, que un Kino anterior ignora.
 

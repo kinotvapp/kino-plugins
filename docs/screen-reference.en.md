@@ -361,7 +361,7 @@ Style properties, every one per size, each a token or a colour role (from apiVer
 
 ### Drawing: free colours, shapes and italic (apiVersion 44) { #drawing }
 
-Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.2.0 or later (not released yet),
+Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.2.0 or later,
 `apiVersion` 44 (declared, or [`enhancements["44"]`](enhancements.md)) and `caps.includes("drawing")`: check it before relying
 on them. Below 44 a hex or a gradient is no colour role (dropped) and `polygon`, `rotate` and `italic` are dropped, each with a
 log line. Without `"drawing"` in `caps`, draw colour roles and straight boxes. All of them take per-size values. A malformed
@@ -451,7 +451,7 @@ text over a picture inside a painted page takes the theme's colour.
 
 ### Your own font (`screen.fonts`, apiVersion 44) { #own-font }
 
-A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.2.0 or later (not released yet), `apiVersion` 44 (or
+A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.2.0 or later, `apiVersion` 44 (or
 `enhancements["44"]`) and `caps.includes("fonts")`; below 44 the key is ignored. Declare it in the manifest's
 [`screen`](screens.md#manifest) block:
 

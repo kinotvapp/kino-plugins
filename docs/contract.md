@@ -223,7 +223,7 @@ export async function details(ref) {
   módulo: la persona suele darle a reproducir justo después de abrir la página.
 
 La página se arma con todas las respuestas, con un orden fijo por campo, sin importar en qué orden lleguen (desde Kino
-1.2.0, que aún no se ha publicado; uno anterior pone TMDB primero en todo menos el póster y el fondo):
+1.2.0; uno anterior pone TMDB primero en todo menos el póster y el fondo):
 
 | Campo | Primero → último |
 | --- | --- |
@@ -835,7 +835,7 @@ propio listado falló puede entonces reproducir esos capítulos con él.
 
 #### A quién le cree Kino y cuándo pregunta { #whom-kino-believes }
 
-Desde Kino 1.2.0 (aún sin publicar) hay un solo orden, campo por campo, en la página de un título y en el Inicio del teléfono:
+Desde Kino 1.2.0 hay un solo orden, campo por campo, en la página de un título y en el Inicio del teléfono:
 **el plugin propio del título, luego los plugins `meta`, luego TMDB, luego AniList**.
 
 - **En la página de un título**, al abrirla: todos los plugins `meta` de la persona menos el que listó el título, a la vez, máximo
@@ -857,7 +857,7 @@ Desde Kino 1.2.0 (aún sin publicar) hay un solo orden, campo por campo, en la p
 
 #### Muchos títulos en una llamada (`metaMany`) { #meta-many }
 
-Si tu fuente responde por muchos títulos a la vez, exporta `metaMany(query)` junto a `meta` (Kino 1.2.0, aún sin publicar;
+Si tu fuente responde por muchos títulos a la vez, exporta `metaMany(query)` junto a `meta` (Kino 1.2.0;
 opcional y sin `apiVersion` propio: un Kino anterior nunca lo llama). Es lo que usa el Inicio del teléfono cuando lo tienes.
 
 ```js

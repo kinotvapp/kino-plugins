@@ -1,6 +1,6 @@
 # Home sections and covers (`homeSections`, apiVersion 44) { #home-sections }
 
-!!! note "Needs Kino 1.2.0 or later, not released yet"
+!!! note "Needs Kino 1.2.0 or later"
     `homeSections` is apiVersion 44. Declare `"apiVersion": 44`, or keep yours and put it in
     [`enhancements["44"]`](enhancements.md): an older Kino ignores that block.
 

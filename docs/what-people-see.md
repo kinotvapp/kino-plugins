@@ -139,7 +139,7 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
   cuando abre el túnel rápido de Cloudflare, las palabras para "Otra red"), y después "Recibido para &lt;plugin&gt;: ¿aplicar?" con las
   etiquetas de los ajustes que llegaron, nunca sus valores, y "Aplicar".
 
-## Kino 1.2.0 (aún sin publicar) { #v120 }
+## Kino 1.2.0 { #v120 }
 
 - **Secciones de plugins en el Inicio del teléfono.** Se agregan en el editor del Inicio, bajo el nombre del plugin, y se mueven
   o se quitan como las de Kino; ninguna entra sola y no agregan líneas a la hoja de instalación.

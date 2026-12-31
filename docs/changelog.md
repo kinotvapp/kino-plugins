@@ -3,10 +3,10 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## Kino 1.2.0 (aún sin publicar): `apiVersion` 44 (dibujo, fuentes propias, proveedores de IA y secciones del Inicio) { #v120 }
+## Kino 1.2.0: `apiVersion` 44 (dibujo, fuentes propias, proveedores de IA y secciones del Inicio) { #v120 }
 
-!!! note "Necesitará Kino 1.2.0 o posterior"
-    Kino 1.2.0 todavía no se ha publicado. Lo de `apiVersion` 44 pide ese número (un Kino anterior rechaza `"apiVersion": 44`;
+!!! note "Necesita Kino 1.2.0 o posterior"
+    Lo de `apiVersion` 44 pide ese número (un Kino anterior rechaza `"apiVersion": 44`;
     `enhancements["44"]` se ignora); lo demás es aditivo y un Kino anterior lo ignora. Conserva tu alternativa.
 
 ### apiVersion 44 { #v120-api44 }

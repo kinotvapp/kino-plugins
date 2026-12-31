@@ -381,7 +381,7 @@ valores de [Dibujo](#drawing)):
 ### Dibujo: colores libres, formas y cursiva (apiVersion 44) { #drawing }
 
 Colores libres, degradados, formas inclinadas, etiquetas giradas y cursiva, como propiedades de los nodos. Necesitan Kino 1.2.0
-o posterior (aún sin publicar), `apiVersion` 44 (declarada, o [`enhancements["44"]`](enhancements.md)) y `caps.includes("drawing")`: compruébalo
+o posterior, `apiVersion` 44 (declarada, o [`enhancements["44"]`](enhancements.md)) y `caps.includes("drawing")`: compruébalo
 antes de depender de ellas. Por debajo de 44, un hex o un degradado no es un rol de color (se descarta) y `polygon`, `rotate`
 e `italic` se descartan, cada uno con su línea en el registro. Sin `"drawing"` en `caps`, dibuja con roles de color y cajas
 rectas. Todas aceptan valores por tamaño. Un valor mal formado descarta solo esa propiedad, un número fuera de rango se ajusta
@@ -472,7 +472,7 @@ de Kino ni contra un rol) y un texto sobre una imagen dentro de una página pint
 
 ### Tu propia fuente (`screen.fonts`, apiVersion 44) { #own-font }
 
-Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.2.0 o posterior (aún sin publicar), `apiVersion` 44 (o
+Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.2.0 o posterior, `apiVersion` 44 (o
 `enhancements["44"]`) y `caps.includes("fonts")`; por debajo de 44 la clave se ignora. Se declara en el bloque
 [`screen`](screens.md#manifest) del manifiesto:
 

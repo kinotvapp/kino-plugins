@@ -63,7 +63,7 @@ export async function trailer(ref) {
 
 ## Tráilers para títulos de otros plugins (`trailerByIds`) { #by-ids }
 
-!!! note "Kino 1.2.0, que aún no se ha publicado"
+!!! note "Kino 1.2.0"
     Sin `apiVersion` propio: un Kino anterior ignora el campo y solo te pregunta por tus títulos.
 
 Un plugin que encuentra tráilers por id puede recibir preguntas sobre cualquier título, lo haya listado quien lo haya listado.
@@ -112,7 +112,7 @@ export async function trailer(title) {
 | `durationMs` | Opcional. La duración. |
 | `expiresInSeconds` | Opcional. Kino no reutiliza la respuesta pasado ese tiempo: al pulsar **Ver tráiler** después, vuelve a preguntar una vez (y si eso falla, el botón desaparece). |
 | `title` | Opcional. Lo leen los lectores de pantalla («Ver tráiler: &lt;title&gt;»). |
-| `from` | Opcional (Kino 1.2.0, aún sin publicar; uno anterior lo ignora). De dónde sale el video, en una línea de máximo **24** caracteres. La ventana del Inicio del teléfono lo dice en lugar del nombre de tu plugin: `from: "IMDb"` se lee «Tráiler en IMDb». Cualquier otra cosa se ignora, con una línea en el registro. |
+| `from` | Opcional (Kino 1.2.0; uno anterior lo ignora). De dónde sale el video, en una línea de máximo **24** caracteres. La ventana del Inicio del teléfono lo dice en lugar del nombre de tu plugin: `from: "IMDb"` se lee «Tráiler en IMDb». Cualquier otra cosa se ignora, con una línea en el registro. |
 
 Los tipos están en [`kino.d.ts`](reference/index.md) (`KinoTrailer`, `KinoTrailerSource`) y el contrato en `contract.json`
 (`trailer`, `timeoutsMs.trailer`).

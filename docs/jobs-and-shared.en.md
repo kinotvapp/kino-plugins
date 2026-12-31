@@ -389,7 +389,7 @@ The kit answers canned text. The variables `KINO_AI_REPLY` (the reply), `KINO_AI
 
 ## Being Kino's AI (`aiProvider`, apiVersion 44) { #ai-provider }
 
-!!! note "Needs Kino 1.2.0 or later, not released yet"
+!!! note "Needs Kino 1.2.0 or later"
     Declare `"apiVersion": 44`, or keep yours and add
     `"enhancements": { "44": { "capabilities": ["aiProvider"] } }`, which an older Kino ignores.
 

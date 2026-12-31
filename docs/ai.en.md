@@ -153,10 +153,10 @@ The rules that break plugins most often (the detail is in AGENTS.md):
 - On screens, colours, italic and a shipped font are the author's (apiVersion 44, Kino 1.2.0 or later, with caps "drawing"
   and "fonts" and a fallback look made of roles); readability, focus and the person's font scale are Kino's. Draw signs,
   labels, bars and gradients with properties, not small pictures.
-- A plugin can be Kino's AI (the aiProvider capability, the aiAnswer export, apiVersion 44, Kino 1.2.0, not released yet):
+- A plugin can be Kino's AI (the aiProvider capability, the aiAnswer export, apiVersion 44, Kino 1.2.0):
   if that is what I ask for, answer with a request so the text arrives live.
 - A plugin can offer sections and covers for the phone's Home (the homeSections capability, the homeSection export,
-  apiVersion 44, Kino 1.2.0, not released yet): the margins are yours, no font of your own, and a go for a tap whenever possible.
+  apiVersion 44, Kino 1.2.0): the margins are yours, no font of your own, and a go for a tap whenever possible.
 - What the person reads is in Spanish from Bogotá with tuteo, never voseo; in English when kino.lang
   is "en-US". 18+ content carries adult: true.
 - No "debug": true in a published plugin; "telemetry" only if I accept it.

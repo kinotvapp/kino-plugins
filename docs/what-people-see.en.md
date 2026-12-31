@@ -120,7 +120,7 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
   Cloudflare quick tunnel opens, the words for "Otra red"), then "Recibido para &lt;plugin&gt;: ¿aplicar?" with the labels of the settings it got,
   never their values, and "Aplicar".
 
-## Kino 1.2.0 (not released yet) { #v120 }
+## Kino 1.2.0 { #v120 }
 
 - **Plugin sections on the phone's Home.** They are added in the Home's editor, under the plugin's name, and moved or removed
   like Kino's own; none enters by itself and they add no line to the install sheet. [Home sections and covers](home-sections.md).

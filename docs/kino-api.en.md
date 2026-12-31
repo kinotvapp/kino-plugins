@@ -435,7 +435,7 @@ which).
 
 ## `await kino.meta(query)`: asking Kino about a title (Kino 0.9.53) { #meta }
 
-!!! note "Kino 1.2.0, not released yet"
+!!! note "Kino 1.2.0"
     Kino's own pages believe the `meta` plugins before TMDB ([whom Kino believes](contract.md#whom-kino-believes)); this answer
     keeps the order it has always had.
 

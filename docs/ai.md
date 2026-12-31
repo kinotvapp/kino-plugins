@@ -156,10 +156,9 @@ Las reglas que más rompen un plugin (el detalle está en AGENTS.md):
 - En pantallas, los colores, la cursiva y una fuente propia son del autor (apiVersion 44, Kino 1.2.0 o posterior, con
   caps "drawing" y "fonts" y un aspecto de reserva con roles); que se lea, el foco y la escala de letra son de Kino.
   Dibuja letreros, etiquetas, barras y degradados con propiedades, no con imágenes pequeñas.
-- Un plugin puede ser la IA de Kino (capacidad aiProvider, export aiAnswer, apiVersion 44, Kino 1.2.0, que aún no se ha
-  publicado): si lo que pido es eso, responde con un request para que el texto llegue en vivo.
+- Un plugin puede ser la IA de Kino (capacidad aiProvider, export aiAnswer, apiVersion 44, Kino 1.2.0): si lo que pido es eso, responde con un request para que el texto llegue en vivo.
 - Un plugin puede ofrecer secciones y portadas para el Inicio del teléfono (capacidad homeSections, export homeSection,
-  apiVersion 44, Kino 1.2.0, sin publicar): márgenes propios, sin tu fuente, y un toque con go siempre que se pueda.
+  apiVersion 44, Kino 1.2.0): márgenes propios, sin tu fuente, y un toque con go siempre que se pueda.
 - Lo que lee la persona, en español de Bogotá con tuteo, nunca voseo; en inglés cuando kino.lang es
   "en-US". El contenido +18 lleva adult: true.
 - Nada de "debug": true en un plugin publicado; "telemetry" solo si yo lo acepto.

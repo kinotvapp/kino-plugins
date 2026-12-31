@@ -1,6 +1,6 @@
 # Secciones y portadas del Inicio (`homeSections`, apiVersion 44) { #home-sections }
 
-!!! note "Necesita Kino 1.2.0 o posterior, que aún no se ha publicado"
+!!! note "Necesita Kino 1.2.0 o posterior"
     `homeSections` es de `apiVersion` 44. Declara `"apiVersion": 44`, o conserva el tuyo y ponlo en
     [`enhancements["44"]`](enhancements.md): un Kino anterior ignora ese bloque.
 

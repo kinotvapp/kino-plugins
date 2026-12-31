@@ -183,7 +183,7 @@ node sdk/run.mjs . meta tt1254207 tmdb:10378        # apiVersion 6, "meta": Kino
 node sdk/validate.mjs . --run meta tt1254207        # the same, as a check; null is a note, not a problem
 ```
 
-From Kino 1.2.0 (not released yet) the kit also tries [`metaMany`](contract.md#meta-many)
+From Kino 1.2.0 the kit also tries [`metaMany`](contract.md#meta-many)
 (`node sdk/run.mjs . metaMany tt0133093 tt0944947 series`), [`trailer`](trailer.md) (`node sdk/run.mjs . trailer <ref>`) and
 [Home sections](home-sections.md) (`node sdk/run.mjs . homeSection <id> --tab movies --light`).
 
