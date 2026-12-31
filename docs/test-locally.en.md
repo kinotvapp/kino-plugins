@@ -199,25 +199,34 @@ manifest declares `meta` and the entry does not export it, the runner says Kino 
 against the [own-server reference plugin](examples.md#reference-plugin) (Tu servidor 1.5.0, its `server.mjs` running):
 
 ```
-$ node sdk/run.mjs --config server=http://192.168.2.13:18096 --config user=ana --config password=s3cr3t . meta tt1254207 tmdb:10378
+$ node sdk/run.mjs --config server=http://192.168.1.50:8096 --config user=ana --config password=s3cr3t . meta tt1254207 tmdb:10378
 meta({"type":"movie","ids":{"imdb":"tt1254207","tmdb":10378},"lang":"es"})
 the plugin answered:
 { … }
 Kino's verdict, field by field:
   ✓ title           kept: 14 characters; the page keeps the source's own title, this one is not shown
-  ✓ overview        kept: 73 characters; shown as the synopsis when TMDB and AniList have none (HTML tags stripped)
-  ✓ poster          kept: http://192.168.2.13:18096/img/poster/bbb.png (a server the person typed); used when the page has no poster
+  ✓ overview        kept: 73 characters; the synopsis when the title's own plugin has none (HTML tags stripped)
+  ✓ poster          kept: http://192.168.1.50:8096/img/poster/bbb.png (a server the person typed); used when the title's own plugin has none
+  ✓ backdrop        kept: http://192.168.1.50:8096/img/backdrop/bbb.png (a server the person typed); used when the title's own plugin has none (a landscape picture)
   ✓ year            kept: 2008
   ✓ genres          kept: 2 of 2: Animación, Comedia
   ✓ runtimeMinutes  kept: 10; shown only for a movie (a series' runtime is per episode)
   · episodes        absent: not given
+  ✓ logo            kept: http://192.168.1.50:8096/img/logo/bbb.png (a server the person typed); drawn instead of the title's name at the top of the page (Kino 0.9.51+)
   ✓ ratings         kept: 2 of 2: imdb 6.4, letterboxd 3.4/5
   ✓ cast            kept: 2 of 2
 { … }
-How the info page would use it (only where TMDB and AniList left the part blank; their values always win):
-  info line: ★ <the page's score>  ·  IMDb 6.4  ·  Letterboxd 3.4/5  ·  2008  ·  10 min
+How the info page would use it (where the title's own plugin left the part blank; before what TMDB and AniList say):
+  top: the logo http://192.168.1.50:8096/img/logo/bbb.png instead of the title's name (the name stays for TalkBack and comes back if the image fails)
+  background: http://192.168.1.50:8096/img/backdrop/bbb.png
+  poster: http://192.168.1.50:8096/img/poster/bbb.png
+  info line: ★ <the page's score>  ·  IMDb 6.4  ·  Letterboxd 3.4/5  ·  2008  ·  10 min  (the IMDb rating is the ★ when the title's own plugin has no score)
   synopsis: Un conejo enorme y tranquilo contra tres roedores que no lo dejan en paz.
-  …
+  genres: Animación, Comedia
+  Reparto (only when TMDB has no cast): Ana Prueba, Luis Ensayo; character and photo are kept for later, not shown
+  title: "Big Buck Bunny" is not shown (the page keeps the source's title)
+Kino asks this plugin only about titles another source listed (never its own), with every other meta plugin at once: each field is told by the first of them that says it, the last installed first, within 6 s, remembered 30 minutes (200 titles)
+logo, ratings, cast need Kino 0.9.51 or newer; an older Kino ignores them and uses the rest
 ```
 
 A dropped part reads like `✗ backdrop        dropped: 192.168.1.4 is a private, local or reserved IP address: never the home network`,

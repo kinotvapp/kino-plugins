@@ -17,7 +17,7 @@ Three ideas carry the whole guide:
 
 - **You describe, Kino draws.** `screen()` returns a tree of plain objects (nodes). Kino validates it, drops what is wrong
   with a log line (never a crash), and draws the rest. You never touch a view. Colours, italic and
-  a font of your own are yours from apiVersion 44 ([Drawing](screen-reference.md#drawing)); readability, focus and the
+  a font of your own are yours from apiVersion 44, Kino 1.2.0 or later, ([Drawing](screen-reference.md#drawing)); readability, focus and the
   person's font scale are Kino's.
 - **The state lives in Kino.** Your runtime closes after a while idle, so nothing you keep in a variable survives. Kino keeps
   the screen's state, hands it to every call, and calls `screen()` again whenever an answer changes it.
@@ -115,7 +115,7 @@ screen draws at most 600 nodes: see [Screen limits](#limits).
 | `settingsIn` | Where your settings show: `"settings"` (Kino's form in Ajustes), `"screen"` (only your screen: Kino hides its form in your tab, on your «Mis plugins» card and in a sync provider's Configurar while the screen can open, and those open your screen instead) or `"both"` (default). `"screen"` needs a way in (`menuOpens` `"screen"`/`"both"`, or `"settings"` in `opensFrom`); see [Settings inside a screen](#settings-in-screen). |
 | `replaces` | `["categories"]`: your screen takes the place of your group in Kino's Categorías; see [`go`](#go). Needs the `browse` capability and the `categories` export. |
 | `orientation` | `"any"` (default), `"landscape"` or `"portrait"`: how your screen is held on a phone while it is open (Kino 1.1.2, no new `apiVersion`; an older Kino ignores it). A tablet and the TV are not locked, nor is your screen over the player's panel. With `web` it is ignored: `web.orientation` rules. |
-| `fonts` | apiVersion 44 (ignored below it): at most 2 font files of yours for this screen. See [Your own font](screen-reference.md#own-font). |
+| `fonts` | apiVersion 44, Kino 1.2.0 or later, (ignored below it): at most 2 font files of yours for this screen. See [Your own font](screen-reference.md#own-font). |
 | `every` | Timers that run while the screen is open, like a tree root's [`every`](#timers). A bad one is dropped and logged, never refused. |
 | `adult` | `true`: the entry shows only while the person's 18+ code is unlocked. |
 
@@ -296,7 +296,7 @@ aliases: both spellings read to the same tree. The full alias table is in
 ## Layout, style and per-size values { #layout }
 
 Style comes from fixed scales; a value off its scale is dropped, logged. The exception is the colours, shapes and tilt of
-[Drawing](screen-reference.md#drawing) (apiVersion 44).
+[Drawing](screen-reference.md#drawing) (apiVersion 44, Kino 1.2.0 or later).
 
 | Property | Older name | Values |
 | --- | --- | --- |
@@ -311,7 +311,7 @@ Style comes from fixed scales; a value off its scale is dropped, logged. The exc
 | `flex` | `weight` | 1 to 12: its share of a `Row` or `Column` |
 | `crossAxisAlignment` | `align` | `start`, `center`, `end`, `stretch`: across the main axis (on a `Text`, the paragraph) |
 | `mainAxisAlignment` | `justify` | `start`, `center`, `end`, `spaceBetween`, `spaceAround`: along the main axis |
-| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant`; a `Text` or an `Icon` also a hex (apiVersion 44) |
+| `color` |  | `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, `primaryContainer`, `surfaceVariant`; a `Text` or an `Icon` also a hex (apiVersion 44, Kino 1.2.0 or later) |
 | `span` |  | 1 to 12 or `"auto"`, in a `Row` with `wrap: true` |
 | `offset` |  | 0 to 11, in a `Row` with `wrap: true` |
 | `maxWidthFraction` |  | 0.25 to 1 in steps of 0.05: at most that share of the parent's width (exactly, with `fill`) |
@@ -397,7 +397,7 @@ or refused is kept): only `Column`, `Row`, `Stack`, `Card`, `Spacer`, `SizedBox`
 - Headings are bold already; `bold: true` makes any style bold, `bold: false` never thins a heading. `maxLines` cuts with
   an ellipsis.
 - **Colours, italic and a shipped font are the author's; readability, focus and the person's font scale are Kino's.** From
-  apiVersion 44: a hex or a gradient and `italic` ([Drawing](screen-reference.md#drawing)), and a `Text` in a font file of
+  apiVersion 44, Kino 1.2.0 or later: a hex or a gradient and `italic` ([Drawing](screen-reference.md#drawing)), and a `Text` in a font file of
   your plugin with its own `size` ([your own font](screen-reference.md#own-font)). `color` takes a role (`primary`, `secondary`,
   `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`, and the container roles `primaryContainer` and `surfaceVariant`,
   whose box gives its text the matching on-colour), painted with Kino's palette (your manifest's `theme` tints
@@ -746,7 +746,7 @@ repository whose screen or search Kino opens); anything else is dropped. Each sh
 | `useTheme` | turns on one of this plugin's own [`appThemes`](themes.md) as Apariencia does, or with `theme: null` goes back to Kino's theme while one of its own is active; opens nothing, Kino shows its own toast and calls `screen` again, see [`go.useTheme`](screen-forms.md#go-use-theme) | only the person's own press or submit on your screen (a tap, a submit, the answer to one, a pop-up's button), never a panel; from apiVersion 18 |
 | `setExperience` | `"light"` or `"full"`: asks for that whole-app experience; Kino asks the person first and changes nothing without their yes, see [`go.setExperience`](screen-forms.md#go-set-experience) | only the person's own press or submit on your screen, never a panel or a notice; from apiVersion 18 |
 | `installPlugin` | Kino's own install sheet for `repo` (a plain `owner/name`) over your screen; nothing installs without the person's own Instalar, see [`go.installPlugin`](screen-forms.md#go-install-plugin) | only the person's own press or submit on your screen, never a panel or a notice; from apiVersion 19 |
-| `updateResolver` | Kino's verified install sheet for the app your manifest declares in `externalResolver`, see [`go.updateResolver`](screen-forms.md#go-update-resolver) (Kino 1.1.3) | only the person's own press or submit on your screen, never a panel or a notice |
+| `updateResolver` | Kino's verified install sheet for the app your manifest declares in `externalResolver`, see [`go.updateResolver`](screen-forms.md#go-update-resolver) (Kino 1.2.0) | only the person's own press or submit on your screen, never a panel or a notice |
 | `plugin` | **another** plugin's screen (`repo`) at a `route` that plugin lists in its `openFrom.routes`, with `args`; otherwise its search for `query`, or its section; offers to install it when missing (Kino 0.9.84), see [`go.plugin`](screen-forms.md#go-plugin) and [Sharing](share.md#cards) | only the person's own press or submit on your screen, never a panel or a notice; from apiVersion 20 |
 
 - Kino's page opens over your screen; Back returns to it with its state. At most one page-opening `go` every 500 ms (a
@@ -935,7 +935,7 @@ person can also reach another way.
 | Calls | `screen` and `screenEvent` 20 s each; events one at a time, at least 100 ms apart, at most 8 waiting |
 | Answers | 8 `ui` operations per action or answer; 32 settings per `config`; 1 pop-up at a time; 3 buttons in a dialog; 8 items in a menu; 2 buttons in a `heroCard` |
 | Layout | `flex` 1 to 12; `columns` 1 to 8; the twelve-column row: 12 columns |
-| Drawing and fonts (apiVersion 44) | gradient of 2 to 8 colours; `polygon` of 3 to 16 points; `rotate` -180 to 180; 2 fonts of your own of at most 300,000 bytes, `size` 10 to 96 |
+| Drawing and fonts (apiVersion 44, Kino 1.2.0 or later) | gradient of 2 to 8 colours; `polygon` of 3 to 16 points; `rotate` -180 to 180; 2 fonts of your own of at most 300,000 bytes, `size` 10 to 96 |
 | Patterns (forms) | a pattern at most 200 characters, a count at most 1,000, 500 steps once counts are expanded (and 20,000 units of work to read it); one submit runs at most 16 patterns and 4,000,000 matcher steps (past either, the rest pass) |
 | Timers (`every`) | 3 per screen, every 1,000 ms to 86,400,000 ms (a day); 3 failures in a row switch one off; a tick's `config` writes a setting at most once every 60 s |
 | `stream` | at most 20,000 characters, one stream per screen, `timeoutMs` 5,000 to 120,000 (60,000 by default), painted at most every 80 ms ([Text streaming](#stream)) |

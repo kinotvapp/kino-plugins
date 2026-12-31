@@ -239,7 +239,7 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
   una actualización que agrega una puerta, la línea sale marcada como nueva. Nunca hay una pregunta por llamada.
 - **Un botón de instalar dentro del plugin.** Mientras falta el proveedor, el consumidor muestra su propia pantalla con un
   botón; el botón abre la hoja de instalación de siempre de Kino para el proveedor, con las líneas de consentimiento del
-  proveedor, y nada se instala hasta que la persona toca Instalar. Si ya está instalado, desde Kino 1.1.3 busca su actualización (lo que no pide nada nuevo se aplica, lo que pide más abre la hoja de consentimiento); uno anterior dice «Ese plugin ya está instalado».
+  proveedor, y nada se instala hasta que la persona toca Instalar. Si ya está instalado, desde Kino 1.2.0 busca su actualización (lo que no pide nada nuevo se aplica, lo que pide más abre la hoja de consentimiento); uno anterior dice «Ese plugin ya está instalado».
 - **Quitar al proveedor** deja instalado al consumidor; simplemente vuelve a mostrar su pantalla de instalación.
 - **Un plugin que solo provee** (sin capacidades, sin hosts) dice en su tarjeta que no se conecta a internet, y no aparece
   como fuente en la búsqueda ni en Inicio.
@@ -279,7 +279,7 @@ Con las capacidades de apiVersion 13 ([Novedades](changelog.md#v13)):
   no le agregan nada a la hoja de consentimiento (un socket solo llega a los hosts que la hoja ya muestra).
 - **Un stream de bytes se reproduce como cualquier video**, y se envía a un Chromecast o a un televisor DLNA desde el
   teléfono por la red de la casa. Cuando tu `read` falla la persona lee tu error, o "El plugin no entregó los datos del
-  video" si la respuesta está mal. Con `download`, un video así se puede guardar desde Kino 1.1.3: queda cifrado y solo se reproduce en Kino, en ese aparato (antes, la descarga falla).
+  video" si la respuesta está mal. Con `download`, un video así se puede guardar desde Kino 1.2.0: queda cifrado y solo se reproduce en Kino, en ese aparato (antes, la descarga falla).
 - **El lector de QR**: la cámara en pantalla completa con "&lt;nombre del plugin&gt; quiere leer un código QR", tu
   `title`, "Apunta la cámara al código QR" y un botón de cerrar; un código demasiado largo dice "Este código no es
   válido para &lt;plugin&gt;". Sin el permiso de la cámara Kino lo pide, y si la persona lo niega explica por qué, con
@@ -308,7 +308,7 @@ Sin nada nuevo en tu manifiesto, salvo donde se diga:
   audio, una fila "Seguir escuchando" para podcasts en el Inicio, descargas de audio y envío de audio a
   la TV.
 - **La página del título es la misma sin importar en qué orden respondan sus fuentes.** TMDB va primero
-  para la sinopsis, el año, los géneros, la nota y la duración; tu ítem y el nuevo export
+  para la sinopsis, el año, los géneros, la nota y la duración (hasta Kino 1.2.0, ver arriba); tu ítem y el nuevo export
   [`details`](contract.md#details) van antes que AniList y los plugins `meta` para la sinopsis y el arte.
 - **Una copia más liviana después de varias pausas.** Cuando la reproducción se sigue deteniendo para
   cargar, el reproductor puede avisar que la conexión está lenta y, una vez, pasar por su cuenta a una
@@ -358,7 +358,7 @@ Sin nada nuevo en tu manifiesto, salvo donde se dice:
   subtítulos en línea" del reproductor para cualquier título que Kino conozca por su id de IMDb o TMDB
   ([Subtítulos para cualquier título](contract.md#subtitles)).
 - **Fichas completadas por tu plugin.** Un plugin con `meta` llena lo que TMDB y AniList dejaron vacío en
-  la ficha de cualquier título ([Describir otros títulos](contract.md#meta)).
+  la ficha de cualquier título (hasta Kino 1.2.0, ver arriba) ([Describir otros títulos](contract.md#meta)).
 - **Páginas ocultas.** La página de un plugin con `"browser"` nunca sale en pantalla: el reproductor
   muestra su carga de siempre mientras corre ([Navegador oculto](browser.md)).
 - **Actualizaciones.** Una insignia en Ajustes ▸ Plugins cuenta las actualizaciones que esperan

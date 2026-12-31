@@ -247,7 +247,7 @@ the device, **even when the person switched it off or it still needs its setting
 that repository is installed (never installed, or removed). So the gate alone is not enough: with `installed` `true` a call can
 still answer `provider_missing` (the provider is off, needs setup, or is 18+ while your plugin is not). Keep that code in your
 state and draw a sentence for it, such as «TMDB está apagado o le falta configurarse: revísalo en Plugins», with a retry
-button, not the install button (a `go.installPlugin` for a plugin that is already installed checks it for an update from Kino 1.1.3; an older one only shows «Ese plugin ya está instalado»). `recommends` does nothing else: Kino shows the person no list or badge for it, it only fills
+button, not the install button (a `go.installPlugin` for a plugin that is already installed checks it for an update from Kino 1.2.0; an older one only shows «Ese plugin ya está instalado»). `recommends` does nothing else: Kino shows the person no list or badge for it, it only fills
 `installed` (an older Kino ignores the field).
 
 ### Asking a door { #calling }

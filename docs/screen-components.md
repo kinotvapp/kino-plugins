@@ -945,7 +945,7 @@ persona.
 | `textEn` | string | ninguno | no | el gemelo en inglés, que se muestra cuando la app está en inglés |
 | `style` | `hero` \| `h1` \| `h2` \| `h3` \| `h4` \| `h5` \| `p` \| `caption` \| `label` | `p` | sí | la escala tipográfica de Kino ([Escala de texto](#text-scale)); `display`, `title`, `subtitle`, `body` se leen como `h1`, `h3`, `h4`, `p` |
 | `maxLines` | entero ≥ 1 | ninguno | sí | se corta con puntos suspensivos |
-| `font` | un `id` de `screen.fonts` | ninguno | no | apiVersion 44: [tu propia fuente](screen-reference.md#own-font) |
+| `font` | un `id` de `screen.fonts` | ninguno | no | apiVersion 44, Kino 1.2.0 o posterior: [tu propia fuente](screen-reference.md#own-font) |
 | `size` | 10 a 96 (sp) | el de `style` | no | solo con `font`; x1,25 en la TV |
 | `bold` | boolean | `false` | sí | los encabezados ya son negrita; `false` nunca adelgaza uno |
 | `time` | epoch ms | ninguno | no | un número entero de 0 a 253.402.300.799.999: Kino escribe la hora él mismo en el idioma de la app ([Texto con una hora](#text-time)) |
@@ -970,7 +970,7 @@ export async function screen({ state }) {
 - **Celular y TV:** cada estilo crece 1,25 en la TV, así el orden de la escala se mantiene a tres metros; la escala de
   letra de la persona se respeta en los dos.
 - **Límites y errores:** como mucho 2.000 caracteres; un texto vacío se descarta. Un texto acepta `style`, `bold`, un rol
-  de color y, desde apiVersion 44, un `color` hex, `italic` ([Dibujo](screen-reference.md#drawing)) y una fuente de tu plugin
+  de color y, desde apiVersion 44, Kino 1.2.0 o posterior, un `color` hex, `italic` ([Dibujo](screen-reference.md#drawing)) y una fuente de tu plugin
   con su `size` ([Tu propia fuente](screen-reference.md#own-font)); que se lea, el foco y la escala de letra de la persona
   siguen siendo de Kino. `onPrimary` nunca se lee sobre una superficie: vuelve
   al valor por defecto (con registro).
@@ -1026,7 +1026,7 @@ Un Kino anterior a apiVersion 17 no lo conoce y dibuja `p`, así que comprueba l
 
 ### Colores { #colors }
 
-`color` acepta un **rol** (desde apiVersion 44 un `Text`, un `Icon`, un `background` o un borde aceptan además un valor, mira
+`color` acepta un **rol** (desde apiVersion 44, Kino 1.2.0 o posterior, un `Text`, un `Icon`, un `background` o un borde aceptan además un valor, mira
 [Dibujo](screen-reference.md#drawing)): `primary`, `secondary`, `surface`, `muted`, `warning`, `error`, `success`, `onPrimary`,
 `primaryContainer` y `surfaceVariant`, pintados con la paleta de Kino (el `theme` de tu manifiesto tiñe `primary` donde
 pasa las reglas de contraste). Un rol que no se leería sobre su superficie se acerca al color de texto propio de esa
@@ -1045,7 +1045,7 @@ relleno.
 ] }
 ```
 
-- **Errores:** por debajo de apiVersion 44, un valor hexadecimal (`"#ff0000"`) está fuera de la lista de roles y se descarta. Usa `MaterialBanner` o
+- **Errores:** por debajo de apiVersion 44, Kino 1.2.0 o posterior, un valor hexadecimal (`"#ff0000"`) está fuera de la lista de roles y se descarta. Usa `MaterialBanner` o
   el `role` de un toast para el color de éxito (`success` es un rol de esos, no de `color`). Una palabra que Kino
   reconoce recibe el rol más cercano, nombrado en su línea de registro, igual en la app y en el kit: `screen: text color
   "success" is not a color role ("success" is a banner and toast role; the closest color role is "primary"), dropped`
@@ -1183,7 +1183,7 @@ una búsqueda) todavía no los aceptan.
 
 ### Icon { #icon }
 
-Uno de los iconos de Kino por su `name`; `color` acepta un rol (desde apiVersion 44 también un hex). Los mismos nombres sirven para el `icon` de un botón
+Uno de los iconos de Kino por su `name`; `color` acepta un rol (desde apiVersion 44, Kino 1.2.0 o posterior, también un hex). Los mismos nombres sirven para el `icon` de un botón
 (también un `IconButton`), el de un elemento de menú, el de los estados vacío y de error, el `screen.icon` del
 manifiesto y el `panel.icon` del panel del reproductor. Son Material Symbols (outlined), dibujados como vectores: nítidos
 a cualquier tamaño, teñidos por el rol de color que los rodea. Un icono no le dice nada a un lector de pantalla: un

@@ -77,14 +77,6 @@ A plugin that finds trailers by id can be asked for any title's, whatever plugin
 The same export then gets one of two arguments: the `ref` of a title of yours, always a string, or `{ type, ids }` for a title
 another plugin listed.
 
-```json
-"enhancements": { "40": { "capabilities": ["trailer"] } },
-"trailerByIds": ["imdb"]
-```
-
-El mismo export recibe entonces una de dos cosas: el `ref` de un título tuyo, siempre un texto, o `{ type, ids }` para un
-título que listó otro plugin.
-
 ```js
 export async function trailer(title) {
   // Another plugin's: { type: "movie", ids: { imdb: "tt0133093" } }

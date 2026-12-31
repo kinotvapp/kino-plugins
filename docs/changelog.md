@@ -39,13 +39,6 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
 - **`pick` de `stream`**: un número entra en una lista (`choices.0.delta.content`). [`stream`](screens.md#stream).
 - **Kit:** el envío en modo desarrollador funciona en Android 14 (el archivo va directo a la carpeta propia de Kino; sirve con
   el Kino ya publicado), y `validate.mjs` comprueba las fuentes de pantalla. [Modo desarrollador](dev-mode.md).
-
-## Kino 1.1.3: copias y descargas de streams de bytes, tu versión y tu repositorio, actualizar desde un botón { #v113 }
-
-!!! note "Necesita Kino 1.1.3 o posterior"
-    Todo lo de esta sección es aditivo, sin `apiVersion` nuevo, y necesita Kino 1.1.3 o posterior: un Kino anterior lo
-    ignora. Conserva tu alternativa.
-
 - **`kino.pluginVersion` y `kino.pluginRepo`**: la versión de tu manifiesto y el repositorio desde el que se instaló.
   [La API `kino`](kino-api.md#plugin-version).
 - **`go.installPlugin` actualiza.** Para un plugin ya instalado, busca su actualización en lugar de solo decir que ya está.

@@ -5,8 +5,8 @@
 ```js
 kino.apiVersion   // 8 on Kino 0.9.54 (7 on 0.9.51 to 0.9.53) -- the highest apiVersion this build of Kino understands, not your manifest's
 kino.appVersion   // the version of Kino, for example "1.42.0"
-kino.pluginVersion // Kino 1.1.3+: your manifest's "version", also during the install-time load; undefined on an older Kino
-kino.pluginRepo   // Kino 1.1.3+: "owner/name" when installed from a GitHub repo, else null; undefined on an older Kino
+kino.pluginVersion // Kino 1.2.0+: your manifest's "version", also during the install-time load; undefined on an older Kino
+kino.pluginRepo   // Kino 1.2.0+: "owner/name" when installed from a GitHub repo, else null; undefined on an older Kino
 kino.lang         // "es-CO"; from Kino 0.9.54 "en-US" too, when Kino speaks English
 kino.fetchAnyHost // Kino 0.9.55+: true when this install's kino.fetch may reach any public host; undefined before
 kino.fetchConnectTo // Kino 0.9.95+: true when kino.fetch honours the connectTo option; undefined on an older Kino
@@ -29,7 +29,7 @@ manifiesto; `kino.appVersion` es la versión de Kino.)
 
 ### `kino.pluginVersion` y `kino.pluginRepo` { #plugin-version }
 
-Necesitan Kino 1.1.3 o posterior, con cualquier `apiVersion`; compruébalo con `typeof kino.pluginVersion === "string"`.
+Necesitan Kino 1.2.0 o posterior, con cualquier `apiVersion`; compruébalo con `typeof kino.pluginVersion === "string"`.
 `kino.pluginVersion` es la `version` del manifiesto con el que llegó este código. `kino.pluginRepo` es `"owner/name"` (con
 las mayúsculas como se instaló, sin carpeta ni `@ref`) cuando el plugin se instaló desde un repositorio de GitHub, y `null`
 si no (un manifiesto `url:`, un archivo, un envío de desarrollo, un addon convertido). Sirven para que un botón actualice tu

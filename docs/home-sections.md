@@ -173,14 +173,13 @@ plugin, úsalo donde siempre pudo (`home`, `screen`, un `job`), guarda el result
 ## Cuándo te llama Kino { #when }
 
 El Inicio dibuja lo último que respondiste, guardado en el aparato, antes de llamar a nadie. Vuelve a preguntar cuando eso ya no
-vale y la persona está cerca de la sección: en segundo plano (nunca dice "No responde"), de a dos plugins y nunca antes de que la
+vale y la persona está cerca de la sección: en segundo plano (nunca dice "No responde"), de dos en dos y nunca antes de que la
 portada esté. Un árbol nuevo no mueve lo que la persona está leyendo: entra cuando la sección está fuera de la vista, o de una vez
 cuando responde a su propio toque. También vuelve a preguntar cuando cambian el idioma, el tema o tus ajustes. Después de `null`
 pregunta otra vez en una hora.
 
 **Cuando fallas** (un error, 8 s sin respuesta, un árbol sin nada que dibujar) la sección se queda como estaba, o no aparece si no
-había nada guardado, y Kino reintenta a los 5 minutos y luego a los 10. Tras 3 fallas seguidas la deja quieta 24 horas y el editor
-dice que no respondió. Quedarse sin conexión no es una falla, ni responder `null`. Un toque que no respondes deja la sección como
+había nada guardado, y Kino reintenta a los 5 minutos y luego a los 10. Tras 3 fallas seguidas la deja quieta 24 horas. Mientras no tiene nada que dibujar, el editor dice que no respondió. Quedarse sin conexión no es una falla, ni responder `null`. Un toque que no respondes deja la sección como
 estaba y lo dice con el nombre de tu plugin.
 
 **Lo que se guarda.** Solo el árbol pedido con el estado vacío: lo que la persona cambió dentro dura mientras Kino está abierto. Las

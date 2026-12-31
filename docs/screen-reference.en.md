@@ -235,7 +235,7 @@ logged. Only nodes are renamed: the fields of an answer's `dialog`, `sheet` and 
 ### Style { #style }
 
 Style comes from fixed scales; a value off its scale is dropped, logged. The exception is the colours, shapes and tilt of
-[Drawing](#drawing) (apiVersion 44). Every node takes these.
+[Drawing](#drawing) (apiVersion 44, Kino 1.2.0 or later). Every node takes these.
 
 | Property | Older name | Values | Per size |
 | --- | --- | --- | --- |
@@ -339,16 +339,16 @@ every node that draws a box the second; the TV's focus ring follows the corners.
 
 ### Box and text properties { #box-and-text-properties }
 
-Style properties, every one per size, each a token or a colour role (from apiVersion 44, `border` and `background` also take
+Style properties, every one per size, each a token or a colour role (from apiVersion 44, Kino 1.2.0 or later, `border` and `background` also take
 [Drawing](#drawing) values):
 
 | Property | Taken by | What it does |
 | --- | --- | --- |
 | `alignSelf` | a child of a `Row`, `Column`, `Card`, `Form` or scroll | `start`, `center`, `end`, `stretch` across its parent, over the parent's `crossAxisAlignment`; in a row `stretch` draws as `start` (Kino measures no intrinsic heights); elsewhere, a wrapping row's cell too, ignored, logged |
 | `textAlign` | `Text`, a button's label, `Chips`, `TextField`, `ListTile` | `start`, `center`, `end`, `justify`; on a `Text` it wins over the older paragraph reading of `crossAxisAlignment`. The TV draws its own field and action entries, sized to their text: there it shows on a `Text` |
-| `border` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView`, a `TextField` or `TextArea` (its box; with `borderRadius` and `background` too, Kino 0.9.99) | `{ width?, color? }`: 0 to 8 dp (default 1, out of range clamped), a colour role or, from apiVersion 44, a hex (default Kino's outline); follows `borderRadius`; a selected card keeps Kino's primary outline |
+| `border` | a box: `Column`, `Row`, `Stack`, `Card`, scroll, `GridView`, `Form`, `ListTile`, `PageView`, a `TextField` or `TextArea` (its box; with `borderRadius` and `background` too, Kino 0.9.99) | `{ width?, color? }`: 0 to 8 dp (default 1, out of range clamped), a colour role or, from apiVersion 44, Kino 1.2.0 or later, a hex (default Kino's outline); follows `borderRadius`; a selected card keeps Kino's primary outline |
 | `elevation` | `Card`, `Stack` | 0 to 24 (clamped): Kino's shadow, following the shape; a plain card is also lifted tonally. No free shadows |
-| `background` | a box | a colour role (or, from apiVersion 44, a hex or a gradient, see [Drawing](#drawing)): the fill (over `color`, which a box still reads as its fill); text and icons inside read in the role's on-colour, and a `Text` or `Icon` coloured with a role that would not read on that fill is drawn in the fill's readable colour |
+| `background` | a box | a colour role (or, from apiVersion 44, Kino 1.2.0 or later, a hex or a gradient, see [Drawing](#drawing)): the fill (over `color`, which a box still reads as its fill); text and icons inside read in the role's on-colour, and a `Text` or `Icon` coloured with a role that would not read on that fill is drawn in the fill's readable colour |
 | `minWidth`, `maxWidth`, `maxHeight` | any node | the size scale, beside `minHeight`; a minimum above its maximum drops the maximum, logged |
 
 ```json
@@ -361,7 +361,7 @@ Style properties, every one per size, each a token or a colour role (from apiVer
 
 ### Drawing: free colours, shapes and italic (apiVersion 44) { #drawing }
 
-Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.2.0 or later,
+Free colours, gradients, slanted shapes, tilted labels and italic text, as node properties. They need Kino 1.2.0 or later (not released yet),
 `apiVersion` 44 (declared, or [`enhancements["44"]`](enhancements.md)) and `caps.includes("drawing")`: check it before relying
 on them. Below 44 a hex or a gradient is no colour role (dropped) and `polygon`, `rotate` and `italic` are dropped, each with a
 log line. Without `"drawing"` in `caps`, draw colour roles and straight boxes. All of them take per-size values. A malformed
@@ -451,7 +451,7 @@ text over a picture inside a painted page takes the theme's colour.
 
 ### Your own font (`screen.fonts`, apiVersion 44) { #own-font }
 
-A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.2.0 or later, `apiVersion` 44 (or
+A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.2.0 or later (not released yet), `apiVersion` 44 (or
 `enhancements["44"]`) and `caps.includes("fonts")`; below 44 the key is ignored. Declare it in the manifest's
 [`screen`](screens.md#manifest) block:
 
@@ -577,8 +577,8 @@ inputs. Feature-detect a widget a newer Kino adds with `kino.screen.names.includ
 | `gridColumns` | 12 | columns of the twelve-column row |
 | `maxGoRouteChars` | 64 | characters of a `go.screen` `route` |
 | `maxGoArgsBytes` | 4,096 (4 KB) | bytes of `go.screen` `args`, as JSON |
-| [Drawing](#drawing) (apiVersion 44) | 2 to 8 colours, 3 to 16 points, -180 to 180 degrees | gradient, `polygon`, `rotate` |
-| [Your own fonts](#own-font) (apiVersion 44) | 2 files of 300,000 bytes; `size` 10 to 96 | `screen.fonts` |
+| [Drawing](#drawing) (apiVersion 44, Kino 1.2.0 or later) | 2 to 8 colours, 3 to 16 points, -180 to 180 degrees | gradient, `polygon`, `rotate` |
+| [Your own fonts](#own-font) (apiVersion 44, Kino 1.2.0 or later) | 2 files of 300,000 bytes; `size` 10 to 96 | `screen.fonts` |
 | `lifecycleCloseBudgetMs` | 2,000 | ms of the `close` call of [`lifecycle`](screens.md#lifecycle) |
 | `streamMaxChars` | 20,000 | characters of a [`stream`](screens.md#stream)'s text (past it, `too_large`) |
 | `streamPublishMs` | 80 | minimum ms between two paints of a `stream`'s text |

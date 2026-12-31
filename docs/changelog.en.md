@@ -38,13 +38,6 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 - **`stream`'s `pick`**: a number goes into a list (`choices.0.delta.content`). [`stream`](screens.md#stream).
 - **Kit:** the developer push works on Android 14 (the file goes straight into Kino's own folder; it works with the Kino
   already released), and `validate.mjs` checks screen fonts. [Developer mode](dev-mode.md).
-
-## Kino 1.1.3: byte stream copies and downloads, your version and repository, updates from a button { #v113 }
-
-!!! note "Needs Kino 1.1.3 or later"
-    Everything in this section is additive, with no new `apiVersion`, and needs Kino 1.1.3 or later: an older Kino ignores it.
-    Keep your fallback.
-
 - **`kino.pluginVersion` and `kino.pluginRepo`**: your manifest's version and the repository it was installed from.
   [The `kino` API](kino-api.md#plugin-version).
 - **`go.installPlugin` updates.** For a plugin already installed it checks for its update instead of only saying it is

@@ -471,7 +471,7 @@ tiene como mucho 20.000 caracteres.
 
 **Si fallas.** La IA de Kino está detrás, así que la persona igual recibe respuesta: ante un error, un tiempo agotado o una
 respuesta mal formada, o si no hay primer texto en 20 s en Kinobot, respuesta en 45 s para lo demás de Kino o en 12 s para
-otro plugin, contesta la IA de Kino y tu plugin descansa 5 minutos (o tu `retryAfterMs`). Con texto tuyo ya en pantalla no se
+otro plugin, contesta la IA de Kino y tu plugin descansa 5 minutos (o tu `retryAfterMs`; 10 minutos cuando las cuatro peticiones de una misma pregunta respondieron 429). Con texto tuyo ya en pantalla no se
 cambia nada. Tú nunca te preguntas a ti mismo: tu `kino.ai.ask` (capacidad `ai`) va a la IA de Kino. A un plugin +18 nunca se
 le pregunta.
 

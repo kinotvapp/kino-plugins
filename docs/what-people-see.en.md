@@ -218,7 +218,7 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
   that adds a door the line is marked new. There is never a question per call.
 - **An install button inside the plugin.** While the provider is missing, the consumer shows its own screen with a button;
   the button opens Kino's normal install sheet for the provider, with the provider's own consent lines, and nothing is
-  installed until the person taps Instalar. If it is already installed, from Kino 1.1.3 Kino checks it for an update (what asks for nothing new is applied, what asks for more opens the consent sheet); an older one says «Ese plugin ya está instalado».
+  installed until the person taps Instalar. If it is already installed, from Kino 1.2.0 Kino checks it for an update (what asks for nothing new is applied, what asks for more opens the consent sheet); an older one says «Ese plugin ya está instalado».
 - **Removing the provider** leaves the consumer installed; it simply shows its install screen again.
 - **A plugin that only provides** (no capability, no host) says on its card that it does not connect to the internet, and
   does not show up as a source in search or Home.
@@ -257,7 +257,7 @@ With the apiVersion 13 capabilities ([What's new](changelog.md#v13)):
   the consent sheet (a socket reaches only the hosts the sheet already lists).
 - **A byte stream plays like any video**, and casts to a Chromecast or a DLNA TV from the phone over the home network.
   When your `read` fails the person reads your error, or "El plugin no entregó los datos del video" for a wrong answer.
-  With `download`, such a video can be saved from Kino 1.1.3: encrypted, and played only in Kino on that device (before that, the download fails).
+  With `download`, such a video can be saved from Kino 1.2.0: encrypted, and played only in Kino on that device (before that, the download fails).
 - **The QR scanner**: the camera full screen with "&lt;plugin name&gt; quiere leer un código QR", your `title`, "Apunta la
   cámara al código QR" and a close button; a code that is too long reads "Este código no es válido para &lt;plugin&gt;".
   Without the camera permission Kino asks for it, and explains why with Retry and Cancel if the person refuses.
@@ -282,7 +282,7 @@ With nothing new in your manifest, except where said:
   rows of their own, album and podcast pages with "Reproducir" and "Aleatorio", an audio player, a
   "Seguir escuchando" row for podcasts on Home, audio downloads and audio cast.
 - **The title page is the same whatever order its sources answer.** TMDB comes first for the synopsis,
-  year, genres, score and runtime; your item and the new [`details`](contract.md#details) export come
+  year, genres, score and runtime (until Kino 1.2.0, see above); your item and the new [`details`](contract.md#details) export come
   before AniList and `meta` plugins for the synopsis and art.
 - **A lighter copy after repeated stalls.** When playback keeps stopping to load, the player can say
   the connection is slow and, once, move by itself to a clearly lighter copy among your
@@ -329,7 +329,7 @@ With nothing new in your manifest, except where said:
   player's "Buscar subtítulos en línea" for any title Kino knows by IMDb or TMDB id
   ([Subtitles for any title](contract.md#subtitles)).
 - **Info pages filled by your plugin.** A `meta` plugin fills what TMDB and AniList left empty on any
-  title's info page ([Describing other titles](contract.md#meta)).
+  title's info page (until Kino 1.2.0, see above) ([Describing other titles](contract.md#meta)).
 - **Hidden pages.** A `"browser"` plugin's page is never on screen: the player shows its usual loading
   state while it runs ([Hidden browser](browser.md)).
 - **Updates.** A badge on Ajustes ▸ Plugins counts the updates waiting for approval, and a failed call

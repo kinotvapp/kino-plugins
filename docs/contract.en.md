@@ -50,9 +50,9 @@ export async function image({ handle }) { /* -> { bytes: base64, mime } (apiVers
 export async function screen(ctx) { /* -> a tree of nodes (apiVersion 14, screen) */ }
 export async function screenEvent(ev) { /* -> { state, toast, go, ui, config... } or null (apiVersion 14, screen) */ }
 export async function job(ctx) { /* answer ignored (apiVersion 14, schedule) */ }
-export async function aiAnswer(req) { /* -> { request, format: "sse", pick } | { text } | { retryAfterMs } | null (apiVersion 44, aiProvider) */ }
-export async function homeSection(context) { /* -> { root, ttlMinutes } | null (apiVersion 44, homeSections) */ }
-export async function homeSectionEvent(ev) { /* -> like screenEvent, or null (apiVersion 44, homeSections; optional) */ }
+export async function aiAnswer(req) { /* -> { request, format: "sse", pick } | { text } | { retryAfterMs } | null (apiVersion 44, Kino 1.2.0, aiProvider) */ }
+export async function homeSection(context) { /* -> { root, ttlMinutes } | null (apiVersion 44, Kino 1.2.0, homeSections) */ }
+export async function homeSectionEvent(ev) { /* -> like screenEvent, or null (apiVersion 44, Kino 1.2.0, homeSections; optional) */ }
 export async function metaMany({ titles, lang }) { /* -> one meta answer or null per title (Kino 1.2.0, beside meta; optional) */ }
 export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state?, layout? } (apiVersion 15, pluginStore) */ }
 export async function storeList({ category, sort, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }

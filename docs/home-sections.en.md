@@ -102,6 +102,9 @@ everything of Kino's. Put `padding: { x: 16 }` (the nearest of the [scale](scree
 with it, and let a picture or a row that scrolls sideways go to the edge. A `titleRail` brings its own margin: leave it outside a
 padded `Column`. Between one section and the next Kino puts the space.
 
+A bad entry refuses the plugin; a tab or an icon only a newer Kino has is left out (`sdk/validate.mjs` warns). In the example,
+replace `api.example.com` with your own server.
+
 ## The two calls { #exports }
 
 **`homeSection(context)`** gets `{ id, tab, state, lang, light, size, device }`: which section, the tab it is in, its state (Kino's, as a
@@ -177,8 +180,7 @@ at once when it answers their own touch. It also asks again when the language, t
 asks again in an hour.
 
 **When you fail** (an error, 8 s without an answer, a tree with nothing to draw) the section stays as it was, or is not there if there
-was nothing kept, and Kino tries again 5 minutes later, then 10. After 3 failures in a row it leaves the section alone for 24 hours,
-and the editor says it did not answer. No connection is not a failure, and neither is `null`. A touch you do not answer leaves the
+was nothing kept, and Kino tries again 5 minutes later, then 10. After 3 failures in a row it leaves the section alone for 24 hours,. While it has nothing to draw, the editor says it did not answer. No connection is not a failure, and neither is `null`. A touch you do not answer leaves the
 section as it was and says so with your plugin's name.
 
 **What is kept.** Only the tree asked with an empty state: what the person changed inside lasts while Kino is open. The sections of an

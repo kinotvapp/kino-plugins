@@ -459,7 +459,7 @@ most 20,000 characters.
 
 **If you fail.** Kino's own AI is behind you, so the person still gets an answer: after a throw, a timeout or a malformed
 answer, or with no first text within 20 s in Kinobot, no answer within 45 s for Kino's other asks or within 12 s of another
-plugin's ask, Kino's AI answers and your plugin rests 5 minutes (or your `retryAfterMs`). Once some of your text is on screen
+plugin's ask, Kino's AI answers and your plugin rests 5 minutes (or your `retryAfterMs`; 10 minutes when all four requests of one ask answered 429). Once some of your text is on screen
 nothing is swapped. You never receive yourself: your own `kino.ai.ask` (capability `ai`) goes to Kino's AI. An 18+ plugin is
 never asked.
 

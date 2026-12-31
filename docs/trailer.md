@@ -87,11 +87,11 @@ export async function trailer(title) {
 ```
 
 - **Cuándo.** En Inicio del celular, cuando la persona toca "Tráiler" en un título cuyo plugin no tiene tráiler o cuyo tráiler
-  no sonó (a API KIMDb se le pregunta antes que a ese plugin). No se pregunta nada por adelantado. La página de un título solo le pregunta al plugin que lo listó.
+  no se reprodujo (a API KIMDb se le pregunta antes que a ese plugin). No se pregunta nada por adelantado. La página de un título solo le pregunta al plugin que lo listó.
 - **Qué recibes.** `type` (`movie` o `series`) y, en `ids`, solo los de tu lista que Kino conoce para el título (`imdb` es el
   `tt…` que trae su tarjeta o, si no, el de TMDB; `tmdb` un número). Siempre hay al menos uno, y nada sobre la persona.
 - **A quién le pregunta.** A los plugins que declaran el campo, encendidos, configurados y no +18, salvo al que listó el
-  título, en [el mismo orden que para todo lo demás](contract.md#whom-kino-believes), de a uno, **8 s para todos juntos**. Un error, `null` o ninguna fuente válida pasan el
+  título, en [el mismo orden que para todo lo demás](contract.md#whom-kino-believes), uno por uno, **8 s para todos juntos**. Un error, `null` o ninguna fuente válida pasan el
   turno y, tras el último, a YouTube. Responde `null` si no conoces el título.
 - **La misma respuesta**, revisada igual: cada `url` en tus propios `hosts`. La ventana te nombra, o dice lo que diga el `from` de tu respuesta.
 - El campo va con la capacidad `trailer` y nunca dentro de `enhancements`. Es una pista: nunca rechaza el plugin (Kino deja

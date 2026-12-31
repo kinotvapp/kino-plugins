@@ -395,7 +395,7 @@ export async function panel(context) {
 ```
 
 A panel draws neither the [Drawing](screen-reference.md#drawing) properties nor [your font](screen-reference.md#own-font)
-(apiVersion 44): use colour roles.
+(apiVersion 44, Kino 1.2.0 or later): use colour roles.
 
 | What | In a panel in screen mode |
 | --- | --- |

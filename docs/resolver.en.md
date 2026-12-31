@@ -203,7 +203,7 @@ screen turning off.
   sheet: it can download it from GitHub, checks the file has exactly that `sha256` (otherwise it is deleted and
   nothing is offered) and hands it to Android's installer, which asks the person as for any app. Kino does not
   check who signed it and has not reviewed it; the sheet says so.
-- **Offering a new build.** The sheet above appears on its own only when the app is missing. From Kino 1.1.3 your screen can offer it when another build is installed, with `go: { updateResolver: true }` from the person's own press ([`go.updateResolver`](screen-forms.md#go-update-resolver)). The `sha256` lives in your manifest, so a new build needs a plugin release.
+- **Offering a new build.** The sheet above appears on its own only when the app is missing. From Kino 1.2.0 your screen can offer it when another build is installed, with `go: { updateResolver: true }` from the person's own press ([`go.updateResolver`](screen-forms.md#go-update-resolver)). The `sha256` lives in your manifest, so a new build needs a plugin release.
 - **Other ways to get the app.** `externalResolver` may also say `"fdroid": true` (the same `package` is listed in F-Droid:
   Kino opens the F-Droid client for exactly that package, or its page on f-droid.org, or says what to search for) and/or
   `"downloader": { "code": "..." }` (3 to 10 digits: a code of the Downloader app that sideloads on a TV; Kino only **shows** it,

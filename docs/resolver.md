@@ -207,7 +207,7 @@ HEVC se reproducen. **DLNA** se probó en una TV LG webOS real, que no lista HLS
   muestra una hoja: puede descargarla de GitHub, comprueba que el archivo tenga exactamente ese `sha256` (si no,
   lo borra y no ofrece nada) y se lo entrega al instalador de Android, que le pregunta a la persona como con
   cualquier app. Kino no comprueba quién la firmó ni la ha revisado; la hoja lo dice.
-- **Ofrecer una compilación nueva.** La hoja de arriba sale sola solo cuando falta la app. Desde Kino 1.1.3 tu pantalla puede ofrecerla cuando hay otra compilación instalada, con `go: { updateResolver: true }` desde la pulsación de la persona ([`go.updateResolver`](screen-forms.md#go-update-resolver)). El `sha256` vive en tu manifiesto, así que una compilación nueva necesita publicar tu plugin.
+- **Ofrecer una compilación nueva.** La hoja de arriba sale sola solo cuando falta la app. Desde Kino 1.2.0 tu pantalla puede ofrecerla cuando hay otra compilación instalada, con `go: { updateResolver: true }` desde la pulsación de la persona ([`go.updateResolver`](screen-forms.md#go-update-resolver)). El `sha256` vive en tu manifiesto, así que una compilación nueva necesita publicar tu plugin.
 - **Otras formas de conseguir la app.** `externalResolver` también puede decir `"fdroid": true` (el mismo `package` está en F-Droid:
   Kino abre el cliente de F-Droid para exactamente ese paquete, o su página en f-droid.org, o dice qué buscar) y/o
   `"downloader": { "code": "..." }` (de 3 a 10 dígitos: un código de la app Downloader, que instala en la TV; Kino solo lo

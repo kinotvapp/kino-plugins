@@ -861,7 +861,7 @@ instalación abre Kino; `plugin`, desde Kino 0.9.84, un repositorio cuya pantall
 | [`episode`](#go-episode) | `{ episode: { origin, ref, season, episode, title, id, adult } }` | un capítulo de la serie de otro plugin, por su `origin` (`owner/repo`) y el `ref` de la serie; Kino 0.9.94 | solo la pulsación o el envío de la propia persona |
 | [`addShortcut`](#go-add-shortcut) | `{ addShortcut: true }` | el launcher fija un acceso directo a este plugin en el inicio del celular; Kino 0.9.94 | solo la pulsación o el envío de la propia persona |
 | [`adultUnlock`](#go-adult-unlock) | `{ adultUnlock: true }` | el aviso propio de Kino para el código +18 (el del candado del Home); el plugin lee el resultado como `adultsUnlocked` en su contexto; Kino 1.0.0 | solo la pulsación o el envío de la propia persona |
-| [`updateResolver`](#go-update-resolver) | `{ updateResolver: true }` | la hoja de instalación verificada de Kino para la app que tu manifiesto declara en `externalResolver`; si esa misma compilación ya está instalada, solo lo dice; Kino 1.1.3 | solo la pulsación o el envío de la propia persona |
+| [`updateResolver`](#go-update-resolver) | `{ updateResolver: true }` | la hoja de instalación verificada de Kino para la app que tu manifiesto declara en `externalResolver`; si esa misma compilación ya está instalada, solo lo dice; Kino 1.2.0 | solo la pulsación o el envío de la propia persona |
 
 ![Navegación en el teléfono](assets/ui/navigation-phone.png)
 ![Navegación en el televisor](assets/ui/navigation-tv.png)
@@ -1117,7 +1117,7 @@ export async function screen() {
 - El único campo es `repo`, un `owner/name` de GitHub sin más, de máximo 100 caracteres, que se guarda tal como lo
   escribiste (mayúsculas incluidas). Una URL (cualquier cosa con `://`), una subcarpeta (`owner/name/dir`), un `@ref` o
   cualquier otro campo descartan el `go`, con registro.
-- Si ese plugin **ya está instalado**, desde Kino 1.1.3 (el que tiene `kino.pluginVersion`) la misma pulsación busca su actualización, igual que **Buscar actualización** en su tarjeta: lo que no pide nada nuevo se aplica, lo que pide más abre la hoja de consentimiento y, si no hay nada, Kino dice que está al día. Así un botón puede actualizar tu propio plugin (`repo: kino.pluginRepo`), y tu pantalla abierta se vuelve a pedir cuando entra la versión nueva. Un Kino anterior solo dice que ya está instalado. Para mostrar «Instalado» en lugar de un botón, declara los repositorios en el
+- Si ese plugin **ya está instalado**, desde Kino 1.2.0 (el que tiene `kino.pluginVersion`) la misma pulsación busca su actualización, igual que **Buscar actualización** en su tarjeta: lo que no pide nada nuevo se aplica, lo que pide más abre la hoja de consentimiento y, si no hay nada, Kino dice que está al día. Así un botón puede actualizar tu propio plugin (`repo: kino.pluginRepo`), y tu pantalla abierta se vuelve a pedir cuando entra la versión nueva. Un Kino anterior solo dice que ya está instalado. Para mostrar «Instalado» en lugar de un botón, declara los repositorios en el
   [`recommends`](#recommends-installed) del manifiesto y lee `installed`.
 - Un `go` abre un repositorio. Para ofrecer varias dependencias, muestra **un botón para cada una** (la lista de arriba es la
   forma recomendada), nunca un solo botón que intente instalarlas todas: la persona decide cada una.
@@ -1365,7 +1365,7 @@ export async function screen({ route, caps = [], adultsUnlocked }) {
 Ofrece la compilación actual de la app externa que tu manifiesto declara en [`externalResolver`](manifest.md#external-resolver):
 Kino abre la misma hoja de instalación verificada que muestra cuando falta la app (la descarga, comprueba el `sha256` y
 Android pregunta antes de instalar), también cuando hay otra compilación instalada. Si la instalada ya es ese mismo archivo,
-Kino solo lo dice. Necesita Kino 1.1.3 o posterior; es aditivo, sin `apiVersion` nuevo, y un Kino que no lo conoce descarta
+Kino solo lo dice. Necesita Kino 1.2.0 o posterior; es aditivo, sin `apiVersion` nuevo, y un Kino que no lo conoce descarta
 el `go`. Compruébalo con `caps.includes("updateResolver")`.
 
 ```json

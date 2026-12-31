@@ -85,7 +85,7 @@ const r = await kino.plugins.call("social", "share", {
 | --- | --- |
 | `typeof kino.plugins !== "object"` (Kino before 0.9.81) | Do not call: a toast «Actualiza Kino para compartir en Kino Social» |
 | `provider_missing` and `installed["kinotvapp/kino-social"]` is not `true` | Kino Social is not installed: answer `go: { installPlugin: { repo: "kinotvapp/kino-social" } }` so Kino opens its install sheet (the person decides) |
-| `provider_missing` with `installed[…] === true` | Kino Social is off or needs setting up: say so in a sentence (a `go.installPlugin` of an installed plugin neither turns it on nor sets it up: from Kino 1.1.3 it checks for its update, before that it only says «Ese plugin ya está instalado») |
+| `provider_missing` with `installed[…] === true` | Kino Social is off or needs setting up: say so in a sentence (a `go.installPlugin` of an installed plugin neither turns it on nor sets it up: from Kino 1.2.0 it checks for its update, before that it only says «Ese plugin ya está instalado») |
 | `not_declared` | Your `consumes` does not list `share`, or the installed Kino Social is older than 0.9.7 and has no `wall` door: ask the person to update Kino Social |
 | `bad_input` | A bug in your code: an extra field or a wrong type |
 | `provider_failed` | Kino Social refused the proposal (empty, a bad title or link) or failed: «No se pudo enviar a Kino Social. Inténtalo de nuevo.» |

@@ -90,7 +90,7 @@ return { source: "plugin", handle: "msg:12345", size: 734003200, mime: "video/mp
 
 `handle` is yours (opaque to Kino, 1 to 512 characters), `size` is the total length in bytes and `mime` the media type.
 `handle` has no control character, `size` is a positive whole number and `mime` a media type (`video/mp4`,
-`video/x-matroska`...; no parameters); anything else is refused ("El video que entregó el plugin no es válido"). It is read only from a movie's, an episode's or a track's `resolve` (a lazy copy's included, from Kino 1.1.3), never from a live channel. The player
+`video/x-matroska`...; no parameters); anything else is refused ("El video que entregó el plugin no es válido"). It is read only from a movie's, an episode's or a track's `resolve` (a lazy copy's included, from Kino 1.2.0), never from a live channel. The player
 then asks your `read` export for the bytes, one range at a time:
 
 ```js
@@ -111,17 +111,17 @@ export async function read({ handle, offset, length }) {
 - **One at a time.** Calls to `read` come one at a time, and a call that started always runs to its end, even when the
   person seeks meanwhile, so a connection you keep open between calls stays open.
 - **What the stream may carry.** A byte stream may carry `subtitles`, `audioTracks`, `durationMs`, `skip`, `label` and
-  `media` and, from Kino 1.1.3, [`alternatives`](#copies) like any stream; it is only for a movie, an episode or a track (never a live channel).
+  `media` and, from Kino 1.2.0, [`alternatives`](#copies) like any stream; it is only for a movie, an episode or a track (never a live channel).
 - **Casting.** It casts to a Chromecast or a DLNA TV when `mime` is a video or audio file type other than MPEG-TS
   (`video/mp4`, `video/webm`, `video/x-matroska`, `audio/mpeg`...): the TV fetches it from the phone over the home
   network, from a session of its own that ends with the cast (leaving the player doesn't stop the TV), and every byte
   still comes from your `read`, which then also serves what the TV asks for. Kino never remuxes or converts it for the
   TV, so a format the TV can't play as it is won't play there.
-- **Downloads.** With `download` declared, a video byte stream can be saved: encrypted, and played only in Kino on that device ([Downloads](manifest.md#downloads); needs Kino 1.1.3 or later, earlier versions fail the download as not downloadable).
+- **Downloads.** With `download` declared, a video byte stream can be saved: encrypted, and played only in Kino on that device ([Downloads](manifest.md#downloads); needs Kino 1.2.0 or later, earlier versions fail the download as not downloadable).
 
 ### Other copies of a byte stream { #copies }
 
-Needs Kino 1.1.3 or later (`typeof kino.pluginVersion === "string"` tells it apart; an older Kino ignores them). A byte
+Needs Kino 1.2.0 or later (`typeof kino.pluginVersion === "string"` tells it apart; an older Kino ignores them). A byte
 stream may list `alternatives`, and so may the URL stream of a plugin that declares `byteSource`; each entry is a URL, a
 lazy `{ ref, label }` (whose `resolve` may answer a byte stream) or a byte copy:
 
@@ -142,7 +142,7 @@ copy after stalls never takes a byte copy; the person can.
 
 ### How it wants to be read: `reading` { #reading }
 
-Needs Kino 1.1.3 or later (an older Kino ignores it). A byte stream, and each byte copy, may say how it wants to be read:
+Needs Kino 1.2.0 or later (an older Kino ignores it). A byte stream, and each byte copy, may say how it wants to be read:
 
 ```js
 return { source: "plugin", handle, size, mime, reading: { chunkBytes: 262144, ahead: 6, keep: 16 } };
@@ -181,7 +181,7 @@ chunk is kept. What makes a chunk fast is your own per-call time:
   scans the string on its way.
 
 **Memory.** Each open stream holds up to about 12 MiB of Kino's own memory (the chunks kept, the ones read ahead and the
-one in flight), outside your 64 MB sandbox; at most 3 streams are open at once on the device, plus at most 2 served to TVs and the one a download reads (Kino before 1.1.3: 2 on the device). With the most [`reading`](#reading) can ask for, a stream holds up to 32 MiB. What your `read` builds (a hex string is 2 bytes per byte, then the base64) counts in your 64 MB: keep few chunks
+one in flight), outside your 64 MB sandbox; at most 3 streams are open at once on the device, plus at most 2 served to TVs and the one a download reads (Kino before 1.2.0: 2 on the device). With the most [`reading`](#reading) can ask for, a stream holds up to 32 MiB. What your `read` builds (a hex string is 2 bytes per byte, then the base64) counts in your 64 MB: keep few chunks
 of your own, and drop what you no longer need. Not measured yet on 1 GB TV boxes.
 
 ## Byte operations in `kino.crypto` (Kino 0.9.74: feature-detect) { #crypto }

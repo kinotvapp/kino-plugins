@@ -13,7 +13,7 @@
   mientras tu raíz es inmersiva. Kino vuelve a llamar `screen` cuando cambian.
 - **`caps`**: la lista de lo que este Kino dibuja, en este orden, cualquiera de `"immersive"`, `"focusDetails"`, `"searchHere"`,
   `"focusLogo"`, `"steadyTimers"` (Kino 0.9.97), `"stream"`, `"lifecycle"`, `"doorStream"` (Kino 0.9.99), `"adultUnlock"`
-  (Kino 1.0.0) y `"updateResolver"` (Kino 1.1.3); un plugin de apiVersion 44 recibe además `"drawing"` ([Dibujo](screen-reference.md#drawing)) y `"fonts"`
+  (Kino 1.0.0) y `"updateResolver"` (Kino 1.2.0); un plugin de apiVersion 44 recibe además `"drawing"` ([Dibujo](screen-reference.md#drawing)) y `"fonts"`
   ([Tu propia fuente](screen-reference.md#own-font)), desde Kino 1.2.0. Detecta con `caps?.includes("immersive")`; en un Kino viejo el campo no existe.
 - **`adultsUnlocked`** (Kino 1.0.0): si el candado +18 propio de Kino está abierto ahora para el perfil. Léelo como
   `adultsUnlocked === true` y pide el código con [`go.adultUnlock`](screen-forms.md#go-adult-unlock).

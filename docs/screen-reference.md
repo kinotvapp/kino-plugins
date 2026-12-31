@@ -247,7 +247,7 @@ Los componentes propios de Kino (`titleCard`, `titleRail`, `titleGrid`, `heroCar
 ### Estilo { #style }
 
 El estilo sale de escalas fijas; un valor fuera de su escala se descarta y queda en el registro. La excepción son los colores,
-las formas y el giro de [Dibujo](#drawing) (apiVersion 44).
+las formas y el giro de [Dibujo](#drawing) (apiVersion 44, Kino 1.2.0 o posterior).
 Todos los nodos aceptan estas propiedades.
 
 | Propiedad | Nombre anterior | Valores | Por tamaño |
@@ -358,16 +358,16 @@ aceptan el primero, y todo nodo que dibuja una caja el segundo; el anillo de foc
 
 ### Propiedades de caja y texto { #box-and-text-properties }
 
-Propiedades de estilo, todas por tamaño, cada una un token o un rol de color (desde apiVersion 44, `border` y `background` también
+Propiedades de estilo, todas por tamaño, cada una un token o un rol de color (desde apiVersion 44, Kino 1.2.0 o posterior, `border` y `background` también
 valores de [Dibujo](#drawing)):
 
 | Propiedad | La aceptan | Qué hace |
 | --- | --- | --- |
 | `alignSelf` | un hijo de un `Row`, `Column`, `Card`, `Form` o desplazamiento | `start`, `center`, `end`, `stretch` a lo ancho de su padre, por encima del `crossAxisAlignment` del padre; en una fila `stretch` se dibuja como `start` (Kino no mide alturas intrínsecas); en otro lado, también la celda de una fila que se ajusta, se ignora y queda en el registro |
 | `textAlign` | `Text`, la etiqueta de un botón, `Chips`, `TextField`, `ListTile` | `start`, `center`, `end`, `justify`; en un `Text` gana sobre la lectura anterior de `crossAxisAlignment` como párrafo. La TV dibuja sus propias entradas de campos y acciones, ajustadas a su texto: ahí se nota en un `Text` |
-| `border` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView`, un `TextField` o `TextArea` (su caja; también con `borderRadius` y `background`, Kino 0.9.99) | `{ width?, color? }`: de 0 a 8 dp (por defecto 1; fuera de rango se ajusta al límite), un rol de color o un hex (apiVersion 44) (por defecto el contorno de Kino); sigue `borderRadius`; una tarjeta seleccionada conserva el contorno primario de Kino |
+| `border` | una caja: `Column`, `Row`, `Stack`, `Card`, desplazamiento, `GridView`, `Form`, `ListTile`, `PageView`, un `TextField` o `TextArea` (su caja; también con `borderRadius` y `background`, Kino 0.9.99) | `{ width?, color? }`: de 0 a 8 dp (por defecto 1; fuera de rango se ajusta al límite), un rol de color o un hex (apiVersion 44, Kino 1.2.0 o posterior) (por defecto el contorno de Kino); sigue `borderRadius`; una tarjeta seleccionada conserva el contorno primario de Kino |
 | `elevation` | `Card`, `Stack` | de 0 a 24 (ajustado al límite): la sombra de Kino, que sigue la forma; una tarjeta simple además se eleva tonalmente. Sin sombras libres |
-| `background` | una caja | un rol de color (o, desde apiVersion 44, un hex o un degradado, ver [Dibujo](#drawing)): el relleno (por encima de `color`, que una caja sigue leyendo como su relleno); el texto y los iconos de adentro se leen en el color «sobre» de ese rol, y un `Text` o `Icon` coloreado con un rol que no se leería sobre ese relleno se dibuja en el color legible del relleno |
+| `background` | una caja | un rol de color (o, desde apiVersion 44, Kino 1.2.0 o posterior, un hex o un degradado, ver [Dibujo](#drawing)): el relleno (por encima de `color`, que una caja sigue leyendo como su relleno); el texto y los iconos de adentro se leen en el color «sobre» de ese rol, y un `Text` o `Icon` coloreado con un rol que no se leería sobre ese relleno se dibuja en el color legible del relleno |
 | `minWidth`, `maxWidth`, `maxHeight` | cualquier nodo | la escala de tamaños, junto a `minHeight`; un mínimo mayor que su máximo descarta el máximo y queda en el registro |
 
 ```json
@@ -381,7 +381,7 @@ valores de [Dibujo](#drawing)):
 ### Dibujo: colores libres, formas y cursiva (apiVersion 44) { #drawing }
 
 Colores libres, degradados, formas inclinadas, etiquetas giradas y cursiva, como propiedades de los nodos. Necesitan Kino 1.2.0
-o posterior, `apiVersion` 44 (declarada, o [`enhancements["44"]`](enhancements.md)) y `caps.includes("drawing")`: compruébalo
+o posterior (aún sin publicar), `apiVersion` 44 (declarada, o [`enhancements["44"]`](enhancements.md)) y `caps.includes("drawing")`: compruébalo
 antes de depender de ellas. Por debajo de 44, un hex o un degradado no es un rol de color (se descarta) y `polygon`, `rotate`
 e `italic` se descartan, cada uno con su línea en el registro. Sin `"drawing"` en `caps`, dibuja con roles de color y cajas
 rectas. Todas aceptan valores por tamaño. Un valor mal formado descarta solo esa propiedad, un número fuera de rango se ajusta
@@ -472,7 +472,7 @@ de Kino ni contra un rol) y un texto sobre una imagen dentro de una página pint
 
 ### Tu propia fuente (`screen.fonts`, apiVersion 44) { #own-font }
 
-Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.2.0 o posterior, `apiVersion` 44 (o
+Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita Kino 1.2.0 o posterior (aún sin publicar), `apiVersion` 44 (o
 `enhancements["44"]`) y `caps.includes("fonts")`; por debajo de 44 la clave se ignora. Se declara en el bloque
 [`screen`](screens.md#manifest) del manifiesto:
 
@@ -603,8 +603,8 @@ Kino más nuevo con `kino.screen.names.includes("DataTable")`, y las imágenes h
 | `gridColumns` | 12 | columnas de la fila de doce columnas |
 | `maxGoRouteChars` | 64 | caracteres del `route` de un `go.screen` |
 | `maxGoArgsBytes` | 4.096 (4 KB) | bytes de los `args` de un `go.screen`, como JSON |
-| [Dibujo](#drawing) (apiVersion 44) | 2 a 8 colores, 3 a 16 puntos, -180 a 180 grados | degradado, `polygon`, `rotate` |
-| [Fuentes propias](#own-font) (apiVersion 44) | 2 archivos de 300.000 bytes; `size` 10 a 96 | `screen.fonts` |
+| [Dibujo](#drawing) (apiVersion 44, Kino 1.2.0 o posterior) | 2 a 8 colores, 3 a 16 puntos, -180 a 180 grados | degradado, `polygon`, `rotate` |
+| [Fuentes propias](#own-font) (apiVersion 44, Kino 1.2.0 o posterior) | 2 archivos de 300.000 bytes; `size` 10 a 96 | `screen.fonts` |
 | `lifecycleCloseBudgetMs` | 2.000 | ms de la llamada `close` de [`lifecycle`](screens.md#lifecycle) |
 | `streamMaxChars` | 20.000 | caracteres del texto de un [`stream`](screens.md#stream) (pasado, `too_large`) |
 | `streamPublishMs` | 80 | ms mínimos entre dos pintados del texto de un `stream` |
