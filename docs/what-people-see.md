@@ -141,6 +141,11 @@ Cuando un plugin declara `syncProvider` ([Proveedores de sincronización](sync-p
 
 ## Kino 1.2.0 (aún sin publicar) { #v120 }
 
+- **Secciones de plugins en el Inicio del teléfono.** Se agregan en el editor del Inicio, bajo el nombre del plugin, y se mueven
+  o se quitan como las de Kino; ninguna entra sola y no agregan líneas a la hoja de instalación.
+  [Secciones y portadas del Inicio](home-sections.md).
+- **Un plugin que solo completa títulos no tiene ícono** entre los plugins; aparece en Ajustes ▸ Plugins.
+- **Las fichas y el Inicio les creen a los plugins `meta` antes que a TMDB.** [A quién le cree Kino](contract.md#whom-kino-believes).
 - **La IA de Kino puede ser un plugin.** Uno con la capacidad `aiProvider` lo pide en rojo al instalar y en la actualización
   que la agrega: «Será la IA de Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins
   le pidan a la IA». En su pestaña de Ajustes está el interruptor «Usarlo como la IA de Kino». Un plugin `manage` no la puede

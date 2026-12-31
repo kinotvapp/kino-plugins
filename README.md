@@ -70,6 +70,8 @@ test with the Node kit, and how to be found in the app's "De la comunidad" list.
   italic and a font file on plugin screens: [Drawing](https://kinotvapp.github.io/kino-plugins/en/screen-reference/#drawing).
 - **AI providers** (apiVersion 44, needs Kino 1.2.0 or later): a plugin can be Kino's AI:
   [AI providers](https://kinotvapp.github.io/kino-plugins/en/jobs-and-shared/#ai-provider).
+- **Home sections and covers** (apiVersion 44, needs Kino 1.2.0 or later): pieces of your own on the phone's Home:
+  [Home sections](https://kinotvapp.github.io/kino-plugins/en/home-sections/).
 - **Try it on a device** (Kino 1.1.0): plugin developer mode, `npm run push -- --watch` over adb:
   [Plugin developer mode](https://kinotvapp.github.io/kino-plugins/en/dev-mode/).
 - **Building with an AI assistant?** Point it at [`AGENTS.md`](AGENTS.md), or at

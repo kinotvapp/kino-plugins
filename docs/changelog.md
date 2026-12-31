@@ -3,7 +3,7 @@
 Lo que cambió en Kino y que importa cuando escribes un plugin, por versión de la app. Cada número
 está en [el contrato](contract.md) y en [los archivos de referencia](reference/index.md).
 
-## Kino 1.2.0 (aún sin publicar): `apiVersion` 44 (dibujo, fuentes propias y proveedores de IA) { #v120 }
+## Kino 1.2.0 (aún sin publicar): `apiVersion` 44 (dibujo, fuentes propias, proveedores de IA y secciones del Inicio) { #v120 }
 
 !!! note "Necesitará Kino 1.2.0 o posterior"
     Kino 1.2.0 todavía no se ha publicado. Lo de `apiVersion` 44 pide ese número (un Kino anterior rechaza `"apiVersion": 44`;
@@ -20,6 +20,8 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
 - **Proveedores de IA** (`aiProvider`, export `aiAnswer`): tu plugin puede ser la IA de Kino.
   [Ser la IA de Kino](jobs-and-shared.md#ai-provider). La línea de `ai` ahora dice «la IA de Kino, un servicio de terceros», y
   `kino.ai.ask` va a la IA que tenga Kino.
+- **Secciones y portadas del Inicio del teléfono** (`homeSections`, exports `homeSection` y `homeSectionEvent`).
+  [Secciones y portadas del Inicio](home-sections.md).
 
 ### Sin `apiVersion` nuevo { #v120-additive }
 
@@ -29,6 +31,11 @@ está en [el contrato](contract.md) y en [los archivos de referencia](reference/
   línea mide 1,15 veces su `size`. Sobre una caja que pintaste, lo que escribe Kino va en negro o blanco.
   [Dibujo](screen-reference.md#drawing).
 - **`trailerByIds`**: tu `trailer` responde también por títulos de otros plugins. [Tráiler del título](trailer.md#by-ids).
+- **`metaMany` y `{width}`**: muchos títulos en una llamada, y Kino elige el ancho de la imagen. [`metaMany`](contract.md#meta-many).
+- **A quién le cree Kino**: los plugins `meta` van antes que TMDB y AniList, y el Inicio del teléfono también les pregunta.
+  [A quién le cree Kino](contract.md#whom-kino-believes).
+- **`from` en la respuesta de `trailer`**: de dónde sale el video. [La respuesta](trailer.md#answer).
+- **Un plugin que solo completa títulos no tiene ícono.**
 - **`pick` de `stream`**: un número entra en una lista (`choices.0.delta.content`). [`stream`](screens.md#stream).
 - **Kit:** el envío en modo desarrollador funciona en Android 14 (el archivo va directo a la carpeta propia de Kino; sirve con
   el Kino ya publicado), y `validate.mjs` comprueba las fuentes de pantalla. [Modo desarrollador](dev-mode.md).

@@ -87,19 +87,19 @@ export async function trailer(title) {
 ```
 
 - **Cuándo.** En Inicio del celular, cuando la persona toca "Tráiler" en un título cuyo plugin no tiene tráiler o cuyo tráiler
-  no sonó. No se pregunta nada por adelantado. La página de un título solo le pregunta al plugin que lo listó.
+  no sonó (a API KIMDb se le pregunta antes que a ese plugin). No se pregunta nada por adelantado. La página de un título solo le pregunta al plugin que lo listó.
 - **Qué recibes.** `type` (`movie` o `series`) y, en `ids`, solo los de tu lista que Kino conoce para el título (`imdb` es el
-  `tt…` de TMDB, `tmdb` un número). Siempre hay al menos uno, y nada sobre la persona.
+  `tt…` que trae su tarjeta o, si no, el de TMDB; `tmdb` un número). Siempre hay al menos uno, y nada sobre la persona.
 - **A quién le pregunta.** A los plugins que declaran el campo, encendidos, configurados y no +18, salvo al que listó el
-  título: el instalado primero va primero, de a uno, **8 s para todos juntos**. Un error, `null` o ninguna fuente válida pasan el
+  título, en [el mismo orden que para todo lo demás](contract.md#whom-kino-believes), de a uno, **8 s para todos juntos**. Un error, `null` o ninguna fuente válida pasan el
   turno y, tras el último, a YouTube. Responde `null` si no conoces el título.
-- **La misma respuesta**, revisada igual: cada `url` en tus propios `hosts`. La ventana te nombra.
+- **La misma respuesta**, revisada igual: cada `url` en tus propios `hosts`. La ventana te nombra, o dice lo que diga el `from` de tu respuesta.
 - El campo va con la capacidad `trailer` y nunca dentro de `enhancements`. Es una pista: nunca rechaza el plugin (Kino deja
   fuera un id que no conoce o algo que no es una lista, y `sdk/validate.mjs` avisa). No tiene línea de consentimiento.
 
 ## La respuesta { #answer }
 
-`{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`. Los campos desconocidos se ignoran.
+`{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title?, from? }`. Los campos desconocidos se ignoran.
 
 | Campo | Regla |
 | --- | --- |
@@ -112,6 +112,7 @@ export async function trailer(title) {
 | `durationMs` | Opcional. La duración. |
 | `expiresInSeconds` | Opcional. Kino no reutiliza la respuesta pasado ese tiempo: al pulsar **Ver tráiler** después, vuelve a preguntar una vez (y si eso falla, el botón desaparece). |
 | `title` | Opcional. Lo leen los lectores de pantalla («Ver tráiler: &lt;title&gt;»). |
+| `from` | Opcional (Kino 1.2.0, aún sin publicar; uno anterior lo ignora). De dónde sale el video, en una línea de máximo **24** caracteres. La ventana del Inicio del teléfono lo dice en lugar del nombre de tu plugin: `from: "IMDb"` se lee «Tráiler en IMDb». Cualquier otra cosa se ignora, con una línea en el registro. |
 
 Los tipos están en [`kino.d.ts`](reference/index.md) (`KinoTrailer`, `KinoTrailerSource`) y el contrato en `contract.json`
 (`trailer`, `timeoutsMs.trailer`).

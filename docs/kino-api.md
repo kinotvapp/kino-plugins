@@ -462,6 +462,10 @@ plugin incompatible, se acabó el tiempo, una petición rechazada; el mensaje di
 
 ## `await kino.meta(query)`: preguntarle a Kino por un título (Kino 0.9.53) { #meta }
 
+!!! note "Kino 1.2.0, que aún no se ha publicado"
+    Las páginas de Kino les creen a los plugins `meta` antes que a TMDB ([a quién le cree Kino](contract.md#whom-kino-believes));
+    esta respuesta conserva el orden de siempre.
+
 ```js
 if (typeof kino.meta === "function") {                       // Kino 0.9.53 o superior: antes no existe, compruébalo
   const m = await kino.meta({ type: "series", ids: { imdb: "tt0944947" }, lang: kino.lang });

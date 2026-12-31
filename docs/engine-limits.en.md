@@ -7,7 +7,7 @@
 | --- | --- |
 | Manifest / entry file / icon | 16 KB / 1 MB / 128 KB |
 | Memory / stack, per plugin | 64 MB / 1 MB |
-| Time per call | `search` 15 s; `home`, `browse`, `episodes`, `resolve` 20 s each (`resolve` of a plugin Kino itself generates, from a Nuvio scraper or a Stremio addon: 75 s); `prepare` 15 s (a background call, its answer ignored); `liveCategories`, `liveChannels`, `guide` 20 s each; `liveSearch` 15 s; `subtitles` 10 s; `track` 10 s (apiVersion 7); `segments` 8 s (apiVersion 7); `lyrics` 10 s (apiVersion 19); `meta` 6 s (apiVersion 6; past it, no answer); `section`, `categories` 20 s each (apiVersion 6); `details` 20 s (apiVersion 8); `migrate` 10 s; `settingsStatus` 10 s, `action` 30 s, `validateSettings` 20 s; `sign` 1.5 s (and 3 s counting its wait); counting all your fetches and sleeps together, but not the time the person spends answering a host question for that call |
+| Time per call | `search` 15 s; `home`, `browse`, `episodes`, `resolve` 20 s each (`resolve` of a plugin Kino itself generates, from a Nuvio scraper or a Stremio addon: 75 s); `prepare` 15 s (a background call, its answer ignored); `liveCategories`, `liveChannels`, `guide` 20 s each; `liveSearch` 15 s; `subtitles` 10 s; `track` 10 s (apiVersion 7); `segments` 8 s (apiVersion 7); `lyrics` 10 s (apiVersion 19); `meta` 6 s (apiVersion 6; past it, no answer); `metaMany` 10 s (Kino 1.2.0; a background call); `section`, `categories` 20 s each (apiVersion 6); `details` 20 s (apiVersion 8); `migrate` 10 s; `settingsStatus` 10 s, `action` 30 s, `validateSettings` 20 s; `sign` 1.5 s (and 3 s counting its wait); counting all your fetches and sleeps together, but not the time the person spends answering a host question for that call |
 | Loading the module (its top level) | 10 s |
 | Idle sandbox | closed after 5 minutes without calls |
 | Consecutive timeouts | 3 in a row and Kino disables the plugin ("No responde") |
@@ -50,6 +50,9 @@
 | `kino.plugins.call` (apiVersion 20) | a request and an answer at most 64 KB of JSON; 10 s a call; 30 calls in any 10 s per door; a manifest holds at most 4 doors (each 16 calls and 8 streams) and 8 `consumes` entries; a stream polls every 30 s at least; 4 live subscriptions per plugin; in a background job (apiVersion 35) each call, `callAll` and `providers` is one of the run's 10 requests |
 | `kino.plugins.setup` (apiVersion 30) | 4 calls in any 10 s (30 for `setupStatus`); 120 s for the person to answer; inputs at most 64 KB; only from a call the person started, never a timer's tick or a background job |
 <!-- contract:limits:end -->
+
+Home sections (apiVersion 44, Kino 1.2.0): 1 to 8 per plugin, 150 nodes and 8 levels, 8 s a call, 640 dp tall (a cover 620); every
+limit is in [Home sections](home-sections.md#limits).
 
 Drawing and your own fonts (apiVersion 44, Kino 1.2.0): a gradient of 2 to 8 colours; `polygon` of 3 to 16 points; `rotate`
 -180 to 180; up to 2 `.ttf`/`.otf` fonts of 300,000 bytes; `size` 10 to 96 ([Drawing](screen-reference.md#drawing)).

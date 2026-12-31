@@ -188,6 +188,10 @@ node sdk/run.mjs . meta tt1254207 tmdb:10378        # apiVersion 6, "meta": Kino
 node sdk/validate.mjs . --run meta tt1254207        # the same, as a check; null is a note, not a problem
 ```
 
+Desde Kino 1.2.0 (aún sin publicar) el kit también prueba [`metaMany`](contract.md#meta-many)
+(`node sdk/run.mjs . metaMany tt0133093 tt0944947 series`), [`trailer`](trailer.md) (`node sdk/run.mjs . trailer <ref>`) y las
+[secciones del Inicio](home-sections.md) (`node sdk/run.mjs . homeSection <id> --tab movies --light`).
+
 `meta <ids> [movie|series]` llama tu `meta()` con la consulta que arma Kino para un título que listó otra fuente,
 `{ type, ids: { imdb?, tmdb?, kitsu?, mal?, anilist? }, id?, lang? }`: `tt…` es `ids.imdb`, `tmdb:N` es `ids.tmdb`, y
 `kitsu:N`, `mal:N`, `anilist:N` fijan ese id y el `id` de la consulta (el id propio de la fuente, como en un anime de

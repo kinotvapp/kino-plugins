@@ -95,19 +95,19 @@ export async function trailer(title) {
 ```
 
 - **When.** On the phone's Home, once the person touches "Tráiler" on a title whose own plugin has no trailer, or whose
-  trailer did not play. Nothing is asked ahead. A title's own page asks only the plugin that listed it.
+  trailer did not play (API KIMDb is asked before that plugin). Nothing is asked ahead. A title's own page asks only the plugin that listed it.
 - **What you get.** `type` (`movie` or `series`) and, in `ids`, only the ids your list names and Kino knows for the title
-  (`imdb` is TMDB's `tt…`, `tmdb` a number). There is always at least one, and nothing about the person.
+  (`imdb` is the `tt…` its card brings, else TMDB's; `tmdb` a number). There is always at least one, and nothing about the person.
 - **Whom Kino asks.** The plugins that declare the field, switched on, set up and not 18+, but never the one that listed the
-  title: the first installed first, one at a time, **8 s for all of them together**. An error, `null` or no valid source passes
+  title, in [the same order as for everything else](contract.md#whom-kino-believes), one at a time, **8 s for all of them together**. An error, `null` or no valid source passes
   the turn on, and after the last one to YouTube. Answer `null` for a title you do not know.
-- **The same answer**, checked the same way: every `url` on your own `hosts`. The window names you.
+- **The same answer**, checked the same way: every `url` on your own `hosts`. The window names you, or says what your answer's `from` says.
 - The field goes with the `trailer` capability and never inside `enhancements`. It is a hint and never refuses the plugin:
   Kino leaves out an id it does not know and anything that is not a list, and `sdk/validate.mjs` warns. No consent line.
 
 ## The answer { #answer }
 
-`{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title? }`. Unknown fields are ignored.
+`{ sources, headers?, thumbnail?, durationMs?, expiresInSeconds?, title?, from? }`. Unknown fields are ignored.
 
 | Field | Rule |
 | --- | --- |
@@ -120,6 +120,7 @@ export async function trailer(title) {
 | `durationMs` | Optional. Its length. |
 | `expiresInSeconds` | Optional. Kino does not reuse the answer past it: a **Play trailer** press after that asks once again (and if that fails, the button goes). |
 | `title` | Optional. Read by screen readers ("Play trailer: &lt;title&gt;"). |
+| `from` | Optional (Kino 1.2.0, not released yet; an older one ignores it). Where the video comes from, one line of at most **24** characters. The modal on the phone's Home says it instead of your plugin's name: `from: "IMDb"` reads «Tráiler en IMDb». Anything else is ignored with a line in your log. |
 
 The types are in [`kino.d.ts`](reference/index.md) (`KinoTrailer`, `KinoTrailerSource`) and the contract in `contract.json`
 (`trailer`, `timeoutsMs.trailer`).

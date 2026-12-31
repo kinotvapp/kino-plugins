@@ -502,8 +502,8 @@ Un `Text` puede dibujarse con un archivo de fuente que trae tu plugin. Necesita 
 
 El archivo se dibuja con su propio grosor (`bold` no lo engruesa). Si falta, se rechaza o no se puede leer, el texto se dibuja
 con la letra de Kino al tamaño de `style`, así que `style` debe seguir teniendo sentido. La experiencia ligera también dibuja tu fuente (solo quita la de un tema de la
-app). Los paneles del reproductor y las
-imágenes que se comparten usan siempre la letra de Kino.
+app). Los paneles del reproductor, las
+[secciones del Inicio](home-sections.md) y las imágenes que se comparten usan siempre la letra de Kino.
 
 Recorta el archivo a las letras que usas, por ejemplo con `pyftsubset` de [fonttools](https://github.com/fonttools/fonttools):
 

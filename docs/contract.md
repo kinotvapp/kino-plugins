@@ -52,6 +52,9 @@ export async function screen(ctx) { /* -> a tree of nodes (apiVersion 14, screen
 export async function screenEvent(ev) { /* -> { state, toast, go, ui, config... } or null (apiVersion 14, screen) */ }
 export async function job(ctx) { /* answer ignored (apiVersion 14, schedule) */ }
 export async function aiAnswer(req) { /* -> { request, format: "sse", pick } | { text } | { retryAfterMs } | null (apiVersion 44, aiProvider) */ }
+export async function homeSection(context) { /* -> { root, ttlMinutes } | null (apiVersion 44, homeSections) */ }
+export async function homeSectionEvent(ev) { /* -> like screenEvent, or null (apiVersion 44, homeSections; optional) */ }
+export async function metaMany({ titles, lang }) { /* -> one meta answer or null per title (Kino 1.2.0, beside meta; optional) */ }
 export async function storeSync({ reason, since, state }) { /* -> { full, entries, removed?, state?, layout? } (apiVersion 15, pluginStore) */ }
 export async function storeList({ category, sort, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
 export async function storeSearch({ q, category, cursor }) { /* -> { entries, next? } (apiVersion 15, a live store) */ }
@@ -219,21 +222,22 @@ export async function details(ref) {
 - Si tu `resolve` necesita la misma página que leyó `details`, guárdala en una caché pequeña en tu
   módulo: la persona suele darle a reproducir justo después de abrir la página.
 
-La página se arma con todas las respuestas, con un orden fijo por campo, sin importar en qué orden
-lleguen:
+La página se arma con todas las respuestas, con un orden fijo por campo, sin importar en qué orden lleguen (desde Kino
+1.2.0, que aún no se ha publicado; uno anterior pone TMDB primero en todo menos el póster y el fondo):
 
 | Campo | Primero → último |
 | --- | --- |
-| sinopsis, año, géneros | TMDB → tu ítem → `details` → AniList → plugins meta |
-| póster, fondo | tu ítem → `details` → AniList → plugins meta |
-| nota | TMDB → tu ítem → `details` (también en la página de una serie: TMDB → tu ítem → `episodes().series`) |
-| duración | TMDB → plugins meta → tu ítem → `details` |
-| reparto; eslogan, dirección, clasificación | TMDB (el reparto, luego los plugins meta) |
-| logo, notas de otros sitios | tu ítem → plugins meta |
+| póster, fondo, sinopsis, año, géneros, nota, duración de una película | tu ítem → `details` (una serie: `episodes().series`) → plugins meta → TMDB → AniList |
+| título de una película | TMDB → tu ítem |
+| logo | tu ítem → TMDB → plugins meta |
+| reparto | TMDB → plugins meta |
+| eslogan, dirección, clasificación | TMDB |
+| notas de otros sitios | las de tu ítem y las de los plugins meta, juntas |
 
-Mientras `details` no haya respondido (hasta su límite), la sinopsis, el año, los géneros y el arte de
-AniList y de los plugins meta lo esperan, porque `details` va antes que ellos; todo lo demás se muestra
-de una vez.
+Un plugin va antes que tu ítem en la primera fila, mientras la persona lo tenga encendido: API KIMDb
+([a quién le cree Kino](#whom-kino-believes)). Mientras alguien anterior en esa fila no haya respondido, lo que digan los de
+después sobre un campo que todavía puede llenar se retiene, como mucho 1,5 s, para que ningún texto cambie bajo los ojos de la
+persona; todo lo demás se muestra de una vez.
 
 ### Buscar dentro de un "Ver más" (`scopedSearch`, apiVersion 6) { #scoped-search }
 
@@ -305,27 +309,16 @@ el resto sobrevive; lo que pasa de un tope se corta. Un `Stream` es todo o nada.
 ### `ids.tmdb` enriquece la página de información, no solo el emparejamiento { #tmdb }
 
 Cuando TMDB tiene exactamente este título (emparejado por `ids.tmdb`, o por `ids.imdb` en una
-película cuando no diste `ids.tmdb`), al abrirlo se agregan tres tipos de campo, cada uno llenado de
-forma distinta:
+película cuando no diste `ids.tmdb`), al abrirlo se agrega lo que dejaste por fuera:
 
 - **Solo TMDB los tiene, así que siempre vienen de ahí:** un eslogan, el director o (en una serie) el
   creador, el reparto y la clasificación por edad.
-- **TMDB gana siempre que tenga respuesta; el tuyo solo es el respaldo de lo que TMDB dejó vacío:**
-  el año y los géneros. Un título con su propio año o géneros igual muestra los de TMDB una vez
-  emparejado, no los suyos.
-- **El tuyo gana cuando lo diste; TMDB solo llena el hueco:** la sinopsis (solo se reemplaza si la
-  tuya estaba vacía), la calificación (solo si la dejaste por fuera) y la duración de una película
-  (solo si no la pusiste -- la duración de una serie nunca se toca, ni la de TMDB; se muestra por
-  capítulo, no para toda la serie).
+- **El tuyo gana cuando lo diste; los plugins `meta` de la persona y luego TMDB solo llenan el hueco** (Kino 1.2.0, que aún
+  no se ha publicado; uno anterior prefiere los textos de TMDB): el póster, el fondo, la sinopsis, el año, los géneros, la nota
+  y la duración de una película. La duración de una serie nunca se toca: se muestra por capítulo.
 
-**No** agrega un póster, un fondo ni temporadas desde TMDB -- esos quedan exactamente como los dio
-tu respuesta de `Item`/`SeriesInfo`/`episodes`, o vacíos si los dejaste por fuera.
-
-**Kino 0.9.54 cambia el tercer grupo.** Desde 0.9.54 TMDB va primero también para la sinopsis, el año,
-los géneros, la nota y la duración de una película, tanto en la página de una película como en la de una
-serie: tus valores son el respaldo de lo que TMDB dejó vacío. El orden completo por campo, con el nuevo
-export `details`, AniList y los plugins `meta`, está en [Los detalles propios de un título](#details).
-Los títulos de música y podcast nunca se emparejan con TMDB.
+TMDB también pone el nombre de una película en el idioma de la persona, cuando lo tiene. **No** agrega temporadas: esas quedan
+como las dio tu `episodes`. Los títulos de música y podcast nunca se emparejan con TMDB.
 
 ### Las reglas del `Stream` { #stream }
 
@@ -793,12 +786,13 @@ para los idiomas).
 
 ## Describir otros títulos (`meta`, apiVersion 6) { #meta }
 
-Declara `"meta"` y exporta `meta(query)` para completar lo que Kino no encontró de un título en su
-página de información, sin importar qué plugin lo listó: una sinopsis, un póster o fondo, géneros, un
-año, una duración, una lista de capítulos. Kino le pregunta primero a TMDB y, para un anime, a AniList;
-tu respuesta solo llena lo que ellos dejaron vacío, nunca reemplaza un valor que dieron (ni el del
-plugin propio del título). Es la forma de describir títulos que TMDB no conoce, como anime `kitsu:`. Sin
-línea de consentimiento.
+Declara `"meta"` y exporta `meta(query)` para decir lo que sabes de un título, sin importar qué plugin lo listó: una sinopsis,
+un póster o fondo, géneros, un año, una duración, una lista de capítulos. Lo que diga el plugin propio del título va antes que lo
+tuyo, y lo tuyo antes que lo de TMDB y AniList ([a quién le cree Kino](#whom-kino-believes); un Kino anterior a 1.2.0 pone TMDB
+primero y tu respuesta solo llena lo que quedó vacío). Es también la forma de describir títulos que TMDB no conoce, como anime
+`kitsu:`. Sin línea de consentimiento. Un plugin que solo completa los títulos de otros (`meta`, `trailer`, `storageLarge` y
+[`homeSections`](home-sections.md), sin ajustes, pantalla, panel, sección ni temas) no tiene ícono entre los plugins de la
+persona (Kino 1.2.0): aparece en Ajustes ▸ Plugins.
 
 ```js
 export async function meta(query) {
@@ -817,7 +811,8 @@ export async function meta(query) {
 }
 ```
 
-Todos los campos son opcionales. Las imágenes siguen las mismas reglas que las de un ítem. Desde Kino
+Todos los campos son opcionales. Las imágenes siguen las mismas reglas que las de un ítem, y `backdrop` es una imagen apaisada
+(16:9): si solo tienes una vertical, no la mandes y la pondrá quien venga después. Desde Kino
 0.9.51 hay tres más (las versiones anteriores los ignoran; sin `apiVersion` nuevo):
 
 - `logo`: el logo del título (su nombre dibujado como arte, con fondo transparente). La ficha lo
@@ -828,17 +823,68 @@ Todos los campos son opcionales. Las imágenes siguen las mismas reglas que las 
   escribe el sitio, hasta 3 dígitos con hasta 2 decimales, con un `%` o una escala opcional (`"8.8"`,
   `"94%"`, `"4.1/5"`; también sirve un número de JSON). Se muestran junto a la nota ★ de la ficha ("IMDb
   8.8 · Rotten Tomatoes 94%"). A diferencia de los demás campos, se suman: la nota propia de TMDB se
-  queda, y un rating `tmdb` se descarta cuando la ficha ya tiene nota. Una entrada mala se descarta y el
+  queda, y un rating `tmdb` se descarta cuando la ficha ya tiene nota. Desde Kino 1.2.0 tu nota `imdb` es la nota de un título cuyo propio plugin no
+  trae ninguna, y entonces no se repite. Una entrada mala se descarta y el
   resto se conserva.
 - `cast`: máximo 20 `{ name, character?, photo? }` (`name` y `character` de 60 caracteres; `photo` una
   imagen como un `poster`). Como todo campo, solo llena un hueco: Kino muestra el reparto de TMDB cuando
   TMDB lo tiene. Kino muestra los nombres; `character` y `photo` se guardan para después.
 
 `episodes[].id` es el id de video estilo Stremio del capítulo: un título de un addon de Stremio cuyo
-propio listado falló puede entonces reproducir esos capítulos con él. Kino le pregunta a la vez a todos
-los plugins `meta` de la persona, máximo 6 s cada uno, usa la primera respuesta en orden de instalación
-y la recuerda 30 minutos; una falla o un tiempo agotado es simplemente no responder, y la página nunca
-te espera.
+propio listado falló puede entonces reproducir esos capítulos con él.
+
+#### A quién le cree Kino y cuándo pregunta { #whom-kino-believes }
+
+Desde Kino 1.2.0 (aún sin publicar) hay un solo orden, campo por campo, en la página de un título y en el Inicio del teléfono:
+**el plugin propio del título, luego los plugins `meta`, luego TMDB, luego AniList**.
+
+- **En la página de un título**, al abrirla: todos los plugins `meta` de la persona menos el que listó el título, a la vez, máximo
+  6 s cada uno, y se recuerda 30 minutos. Una falla o un tiempo agotado es simplemente no responder; la página nunca te espera.
+- **En el Inicio del teléfono**, por detrás. El Inicio se dibuja con lo que Kino ya tenía y luego se les pregunta a los plugins
+  `meta` por sus películas y series, primero las de las primeras pantallas. Recibes `ids.imdb`, `ids.tmdb` y `lang`, y nada sobre
+  la persona. Lo que respondes se guarda en el aparato, por título e idioma, 7 días (2 si no conoces el título), y se muestra desde
+  la próxima vez que se abra el Inicio. Solo pregunta en una red que no cuenta datos y solo por títulos a los que les falta algo.
+  Con [`metaMany`](#meta-many) son como mucho 4 llamadas cada vez que se abre el Inicio y 12 al día; sin él, 10 llamadas de un
+  título cada una y 30 al día. Tras 2 fallas seguidas te deja 6 horas.
+- **Varios plugins `meta`** van en un solo orden, para esto y para los [tráileres](trailer.md#by-ids): los que muestra la tienda,
+  del último instalado al primero, y luego los que oculta (`"discoverable": false`). Cada campo lo dice el primero que lo tenga. A
+  uno para adultos nunca se le pregunta.
+- **API KIMDb va primero.** El catálogo propio de Kino, `kinotvapp/kino-plugin-imdb-api`, va antes que todos mientras la persona lo
+  tenga encendido, incluido el plugin propio del título. Un título tuyo conserva su nombre, su `ref` y su lugar en el Inicio, y la
+  persona lo guarda y lo abre como lo mandaste.
+- **Lo que nadie puede decir por un título**: la pestaña del Inicio a la que va la dicen su propio plugin y TMDB, nunca un plugin
+  `meta`.
+
+#### Muchos títulos en una llamada (`metaMany`) { #meta-many }
+
+Si tu fuente responde por muchos títulos a la vez, exporta `metaMany(query)` junto a `meta` (Kino 1.2.0, aún sin publicar;
+opcional y sin `apiVersion` propio: un Kino anterior nunca lo llama). Es lo que usa el Inicio del teléfono cuando lo tienes.
+
+```js
+export async function metaMany({ titles, lang }) {
+  // titles: 1 to 25 of { type: "movie" | "series", ids: { imdb?, tmdb? } }
+  const found = await lookUpAll(titles.map((t) => t.ids.imdb).filter(Boolean), lang);   // your own: one request for all
+  return titles.map((t) => {
+    const f = found[t.ids.imdb];
+    return f ? {
+      overview: f.plot, year: f.year, genres: f.genres, runtimeMinutes: f.minutes, ratings: [{ source: "imdb", value: f.rating }],
+      poster: `https://img.example.org/${f.poster}_{width}.jpg`,         // Kino writes the width
+      backdrop: `https://img.example.org/${f.scene}_{width}.jpg`,
+    } : null;                                                            // not a title you know
+  });
+}
+```
+
+- **La respuesta** es una lista con una entrada por título, en el mismo orden: lo que respondería `meta`, o `null`. Aquí no se leen
+  `cast` ni `episodes`. Una lista de otro largo, o algo que no es una lista, es una falla completa.
+- **10 s** como máximo; tardar más nunca marca tu plugin como que no responde. Aun así responde pronto: un plugin corre una llamada
+  a la vez, así que lo que la persona haga en él mientras tanto espera.
+- **`{width}`**: un servidor de imágenes que dibuja cualquier tamaño puede dejarle el ancho a Kino. Escribe la marca, tal cual,
+  donde va el ancho en un `poster` o un `backdrop`, las veces que haga falta, nunca en el nombre del servidor. Kino guarda la
+  dirección así y, cada vez que pide la imagen, pone el primero de 160, 240, 342, 500, 780, 1280 y 1920 que llene la caja donde la
+  dibuja (780 si no la conoce). Solo en esos dos campos de `metaMany`: en cualquier otra respuesta, una dirección con la marca no
+  es una dirección de imagen y se descarta.
+- Pruébalo con `node sdk/run.mjs <carpeta del plugin> metaMany tt0133093 tt0944947 series`.
 
 Lo que Kino lee, campo por campo (el resto de una respuesta se ignora, y cada parte se descarta por su
 cuenta):

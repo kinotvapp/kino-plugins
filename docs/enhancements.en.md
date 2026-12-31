@@ -37,8 +37,8 @@ Another example, with a background job:
   `"27"` for what is below. A Kino that knows the key merges its block over the manifest, keys in numeric order. A key
   above that Kino's apiVersion is ignored.
 - **`capabilities` are added.** Only `screen`, `library`, `playerPanelTab`, `playerControl`, `room`, `schedule`, `shared`,
-  `ai`, [`files`](files.md) (key `"21"`), [`progress`](progress.md) (key `"22"`), [`playerSlot`](player-slot.md) (key `"23"`, with its `slot` block, which replaces the manifest's), `queue` (key `"32"`), [`homeWidget`](home-widget.md) (key `"35"`), [`trailer`](trailer.md) (key `"40"`) and [`aiProvider`](jobs-and-shared.md#ai-provider) (key `"44"`) can be added this way.
-- **`screen`, `settings` (the whole list), `panel` and `jobs` replace** the manifest's. `playerPanelTab` and a `panel` with
+  `ai`, [`files`](files.md) (key `"21"`), [`progress`](progress.md) (key `"22"`), [`playerSlot`](player-slot.md) (key `"23"`, with its `slot` block, which replaces the manifest's), `queue` (key `"32"`), [`homeWidget`](home-widget.md) (key `"35"`), [`trailer`](trailer.md) (key `"40"`), [`aiProvider`](jobs-and-shared.md#ai-provider) and [`homeSections`](home-sections.md) (with its list, in the same block; key `"44"`) can be added this way.
+- **`screen`, `settings` (the whole list), `panel`, `jobs` and `homeSections` replace** the manifest's. `playerPanelTab` and a `panel` with
   `"contributes": true` come together in one block, and so do `schedule` and its `jobs` (each needs the other). Only a
   block brings `jobs`: a top-level `jobs` below apiVersion 14 is never read.
 - Then **everything is checked at that apiVersion**, with the very same rules as the plain fields:

@@ -479,7 +479,7 @@ A `Text` may be drawn in a font file your plugin ships. It needs Kino 1.2.0 or l
 ```
 
 The file is drawn at its own weight (`bold` does not thicken it). If it is missing, refused or unreadable, the text is drawn in
-Kino's letter at the size of `style`, so `style` should still make sense. The light experience draws your font too (it drops only an app theme's). Player panels and shared images always use Kino's
+Kino's letter at the size of `style`, so `style` should still make sense. The light experience draws your font too (it drops only an app theme's). Player panels, [Home sections](home-sections.md) and shared images always use Kino's
 letter.
 
 Trim the file to the letters you use, for example with `pyftsubset` from [fonttools](https://github.com/fonttools/fonttools):

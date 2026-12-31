@@ -122,6 +122,10 @@ When a plugin declares `syncProvider` ([Sync providers](sync-providers.md)):
 
 ## Kino 1.2.0 (not released yet) { #v120 }
 
+- **Plugin sections on the phone's Home.** They are added in the Home's editor, under the plugin's name, and moved or removed
+  like Kino's own; none enters by itself and they add no line to the install sheet. [Home sections and covers](home-sections.md).
+- **A plugin that only completes titles has no icon** among the plugins; Ajustes ▸ Plugins lists it.
+- **Title pages and the Home believe `meta` plugins before TMDB.** [Whom Kino believes](contract.md#whom-kino-believes).
 - **Kino's AI can be a plugin.** One with the `aiProvider` capability asks in red at install and on the update that adds it:
   «Será la IA de Kino: recibirá lo que le preguntes a Kinobot, los títulos que has visto y lo que otros plugins le pidan a la
   IA». Its tab in Ajustes has the switch «Usarlo como la IA de Kino». A `manage` plugin cannot turn it on with an update.

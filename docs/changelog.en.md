@@ -3,7 +3,7 @@
 What changed in Kino that matters when you write a plugin, by app version. Every number is in
 [the contract](contract.md) and [the reference files](reference/index.md).
 
-## Kino 1.2.0 (not released yet): `apiVersion` 44 (drawing, your own fonts and AI providers) { #v120 }
+## Kino 1.2.0 (not released yet): `apiVersion` 44 (drawing, your own fonts, AI providers and Home sections) { #v120 }
 
 !!! note "Will need Kino 1.2.0 or later"
     Kino 1.2.0 is not released yet. The `apiVersion` 44 part asks for that number (an older Kino refuses `"apiVersion": 44`;
@@ -20,6 +20,8 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 - **AI providers** (`aiProvider`, export `aiAnswer`): your plugin can be Kino's AI.
   [Being Kino's AI](jobs-and-shared.md#ai-provider). The `ai` line now says «la IA de Kino, un servicio de terceros», and
   `kino.ai.ask` goes to whichever AI Kino has.
+- **Sections and covers on the phone's Home** (`homeSections`, the `homeSection` and `homeSectionEvent` exports).
+  [Home sections and covers](home-sections.md).
 
 ### No new `apiVersion` { #v120-additive }
 
@@ -28,6 +30,11 @@ What changed in Kino that matters when you write a plugin, by app version. Every
 - **With a font of your own**, a one-line text shrinks before it is cut when only the font scale widens it, and each line is
   1.15 times its `size`. On a box you painted, what Kino writes is black or white. [Drawing](screen-reference.md#drawing).
 - **`trailerByIds`**: your `trailer` also answers for other plugins' titles. [Title trailer](trailer.md#by-ids).
+- **`metaMany` and `{width}`**: many titles in one call, and Kino picks the picture's width. [`metaMany`](contract.md#meta-many).
+- **Whom Kino believes**: `meta` plugins go before TMDB and AniList, and the phone's Home asks them too.
+  [Whom Kino believes](contract.md#whom-kino-believes).
+- **`from` in `trailer`'s answer**: where the video comes from. [The answer](trailer.md#answer).
+- **A plugin that only completes titles has no icon.**
 - **`stream`'s `pick`**: a number goes into a list (`choices.0.delta.content`). [`stream`](screens.md#stream).
 - **Kit:** the developer push works on Android 14 (the file goes straight into Kino's own folder; it works with the Kino
   already released), and `validate.mjs` checks screen fonts. [Developer mode](dev-mode.md).

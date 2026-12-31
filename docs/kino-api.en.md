@@ -435,6 +435,10 @@ which).
 
 ## `await kino.meta(query)`: asking Kino about a title (Kino 0.9.53) { #meta }
 
+!!! note "Kino 1.2.0, not released yet"
+    Kino's own pages believe the `meta` plugins before TMDB ([whom Kino believes](contract.md#whom-kino-believes)); this answer
+    keeps the order it has always had.
+
 ```js
 if (typeof kino.meta === "function") {                       // Kino 0.9.53+: absent before, so check first
   const m = await kino.meta({ type: "series", ids: { imdb: "tt0944947" }, lang: kino.lang });

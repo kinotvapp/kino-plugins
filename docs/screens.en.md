@@ -29,6 +29,10 @@ its phone and TV behaviour and its limits, is in the reference: [Layout, content
 [Forms, pop-ups and navigation](screen-forms.md) and [Data, behaviour and limits](screen-reference.md). The
 [gallery example](#examples) draws all of them on a device.
 
+!!! note "On the Home too"
+    From Kino 1.2.0 (not released yet) the same nodes draw [sections and covers of the Home](home-sections.md), with a few
+    differences ([which](home-sections.md#differences)).
+
 ## A first screen { #first-screen }
 
 `kino-plugin.json`:

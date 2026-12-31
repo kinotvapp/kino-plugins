@@ -38,8 +38,8 @@ Otro ejemplo, con un trabajo en segundo plano:
   `"27"` para lo de más abajo. Un Kino que conoce la clave mezcla su bloque sobre el manifiesto, en orden numérico de claves.
   Una clave por encima del apiVersion de ese Kino se ignora.
 - **`capabilities` se suman.** Solo se pueden agregar así `screen`, `library`, `playerPanelTab`, `playerControl`, `room`,
-  `schedule`, `shared`, `ai`, [`files`](files.md) (clave `"21"`), [`progress`](progress.md) (clave `"22"`), [`playerSlot`](player-slot.md) (clave `"23"`, con su bloque `slot`, que reemplaza el del manifiesto), `queue` (clave `"32"`), [`homeWidget`](home-widget.md) (clave `"35"`), [`trailer`](trailer.md) (clave `"40"`) y [`aiProvider`](jobs-and-shared.md#ai-provider) (clave `"44"`).
-- **`screen`, `settings` (la lista entera), `panel` y `jobs` reemplazan** los del manifiesto. `playerPanelTab` y un `panel`
+  `schedule`, `shared`, `ai`, [`files`](files.md) (clave `"21"`), [`progress`](progress.md) (clave `"22"`), [`playerSlot`](player-slot.md) (clave `"23"`, con su bloque `slot`, que reemplaza el del manifiesto), `queue` (clave `"32"`), [`homeWidget`](home-widget.md) (clave `"35"`), [`trailer`](trailer.md) (clave `"40"`), y [`aiProvider`](jobs-and-shared.md#ai-provider) y [`homeSections`](home-sections.md) (con su lista, en el mismo bloque; clave `"44"`).
+- **`screen`, `settings` (la lista entera), `panel`, `jobs` y `homeSections` reemplazan** los del manifiesto. `playerPanelTab` y un `panel`
   con `"contributes": true` van juntos en el mismo bloque, y también `schedule` y sus `jobs` (cada uno necesita al otro).
   Los `jobs` solo los trae un bloque: un `jobs` en el nivel de arriba por debajo de apiVersion 14 nunca se lee.
 - Después **todo se revisa con ese apiVersion**, con las mismas reglas que los campos normales:
